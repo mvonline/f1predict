@@ -213,6 +213,107 @@ pub fn extract_battles(events: &[Event]) -> Vec<BattleEvent> {
     battles
 }
 
+/// Extract ground-truth pure on-track OVERTAKE episodes (position swaps only, no `<0.5s` defended battles).
+pub fn extract_overtakes(events: &[Event]) -> Vec<BattleEvent> {
+    let mut pit_times: HashMap<u16, Vec<i64>> = HashMap::new();
+    for ev in events {
+        match &ev.kind {
+            EventKind::Pit { driver, .. } => {
+                pit_times.entry(*driver).or_default().push(ev.ts_ms);
+            }
+            EventKind::LapStart {
+                driver,
+                is_pit_out_lap: true,
+                ..
+            } => {
+                pit_times.entry(*driver).or_default().push(ev.ts_ms);
+            }
+            _ => {}
+        }
+    }
+    let near_pit = |driver: u16, ts_ms: i64| -> bool {
+        pit_times.get(&driver).is_some_and(|ts| {
+            ts.iter()
+                .any(|&p| (ts_ms - p).abs() <= PIT_SUPPRESS_MS)
+        })
+    };
+
+    let mut drivers: BTreeMap<u16, LabelDriver> = BTreeMap::new();
+    let mut safety_car = false;
+    let mut red_flag = false;
+    let mut max_lap = 0u16;
+    let mut last_ov_ms: HashMap<(u16, u16), i64> = HashMap::new();
+    let mut overtakes = Vec::new();
+
+    for ev in events {
+        match &ev.kind {
+            EventKind::RaceControl { lap, category, flag, message } => {
+                if let Some(l) = lap { max_lap = max_lap.max(*l); }
+                let msg = message.to_ascii_uppercase();
+                let cat = category.to_ascii_uppercase();
+                let flg = flag.to_ascii_uppercase();
+                if flg == "RED" { red_flag = true; }
+                else if flg == "GREEN" || flg == "CLEAR" { red_flag = false; safety_car = false; }
+                if cat == "SAFETYCAR" {
+                    if msg.contains("DEPLOYED") { safety_car = true; }
+                    else if msg.contains("ENDING") || msg.contains("IN THIS LAP") || msg.contains("WITHDRAWN") { safety_car = false; }
+                }
+            }
+            EventKind::LapStart { driver, lap, .. } => {
+                drivers.entry(*driver).or_default().lap = *lap;
+                max_lap = max_lap.max(*lap);
+            }
+            EventKind::Pit { driver, lap, .. } => {
+                let d = drivers.entry(*driver).or_default();
+                d.last_pit_ms = Some(ev.ts_ms);
+                if let Some(l) = lap { d.lap = d.lap.max(*l); max_lap = max_lap.max(*l); }
+            }
+            EventKind::Interval { driver, is_lapped, .. } => {
+                drivers.entry(*driver).or_default().is_lapped = *is_lapped;
+            }
+            EventKind::Position { driver, position } => {
+                let prev_pos = drivers.get(driver).and_then(|d| d.position);
+                if let Some(old_p) = prev_pos {
+                    if *position < old_p && max_lap >= 2 && !safety_car && !red_flag {
+                        let d_ok = drivers.get(driver).is_some_and(|d| !d.is_lapped && !near_pit(*driver, ev.ts_ms));
+                        if d_ok {
+                            let passed_list: Vec<u16> = drivers
+                                .iter()
+                                .filter(|(num, st)| {
+                                    if **num == *driver || st.is_lapped || near_pit(**num, ev.ts_ms) {
+                                        return false;
+                                    }
+                                    let still_in_range = st.position.is_some_and(|p| p >= *position && p < old_p);
+                                    let just_dropped = st.prev_position.is_some_and(|pp| pp >= *position && pp < old_p)
+                                        && st.position.is_some_and(|p| p > *position)
+                                        && ev.ts_ms - st.pos_updated_ms <= 5_000;
+                                    still_in_range || just_dropped
+                                })
+                                .map(|(&num, _)| num)
+                                .collect();
+                            for other in passed_list {
+                                // Directed pair (passer, passed) so y_pass_90 measures chaser passing ahead.
+                                let pair = (*driver, other);
+                                if last_ov_ms.get(&pair).is_none_or(|&prev| ev.ts_ms - prev >= BATTLE_COOLDOWN_MS) {
+                                    last_ov_ms.insert(pair, ev.ts_ms);
+                                    overtakes.push(BattleEvent { ts_ms: ev.ts_ms, pair });
+                                }
+                            }
+                        }
+                    }
+                }
+                let d = drivers.entry(*driver).or_default();
+                if d.position != Some(*position) {
+                    d.prev_position = d.position;
+                    d.pos_updated_ms = ev.ts_ms;
+                    d.position = Some(*position);
+                }
+            }
+        }
+    }
+    overtakes
+}
+
 /// Gap-only comparison baseline (Section 8.5): fires when gap in [0.5, 1.2]s
 /// without checking closing rate, using the same 90s cooldown and exclusions.
 pub fn replay_gap_only(events: &[Event]) -> Vec<Prediction> {
@@ -247,6 +348,7 @@ pub fn replay_gap_only(events: &[Event]) -> Vec<Prediction> {
                 gap_s: f.gap_s,
                 closing_15s: f.closing_15s.unwrap_or(0.0),
                 probability: 0.65,
+                pass_probability: None,
                 reason: format!("gap {:.2}s (gap-only)", f.gap_s),
                 features: crate::engine::AlertFeatures {
                     gap_s: f.gap_s,

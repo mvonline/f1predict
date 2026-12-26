@@ -202,6 +202,7 @@ pub struct Prediction {
     pub gap_s: f64,
     pub closing_15s: f64,
     pub probability: f64,
+    pub pass_probability: Option<f64>,
     pub reason: String,
     pub features: AlertFeatures,
 }
@@ -221,6 +222,7 @@ pub struct StreamEngine {
     pending_alerts: Vec<PendingAlert>,
     recent_overtakes: Vec<OvertakeEvent>,
     model: Option<BattleModel>,
+    pass_model: Option<BattleModel>,
 }
 
 impl StreamEngine {
@@ -231,6 +233,14 @@ impl StreamEngine {
     pub fn with_model(model: BattleModel) -> Self {
         Self {
             model: Some(model),
+            ..Self::default()
+        }
+    }
+
+    pub fn with_models(model: Option<BattleModel>, pass_model: Option<BattleModel>) -> Self {
+        Self {
+            model,
+            pass_model,
             ..Self::default()
         }
     }
@@ -668,6 +678,8 @@ impl StreamEngine {
             saw_close_battle: false,
         });
 
+        let pass_probability = self.pass_model.as_ref().map(|pm| pm.predict_proba(f));
+
         Some(Prediction {
             id,
             ts_ms: f.ts_ms,
@@ -679,6 +691,7 @@ impl StreamEngine {
             gap_s: f.gap_s,
             closing_15s: c15,
             probability: prob,
+            pass_probability,
             reason: format!(
                 "gap {:.2}s, pace {:+.2}s/lap, closing {:.2}s/15s",
                 f.gap_s,
@@ -756,6 +769,7 @@ impl StreamEngine {
             gap_s: f.gap_s,
             closing_15s: c15,
             probability,
+            pass_probability: None,
             reason: format!("gap {:.2}s, closing {:.2}s/15s", f.gap_s, c15 * 15.0),
             features: AlertFeatures {
                 gap_s: f.gap_s,

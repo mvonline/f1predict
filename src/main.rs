@@ -232,7 +232,7 @@ fn main() {
             let mut w = BufWriter::new(file);
             writeln!(
                 w,
-                "session_key,ts_ms,chaser,ahead,{},y_30,y_60,y_90",
+                "session_key,ts_ms,chaser,ahead,{},y_30,y_60,y_90,y_pass_90",
                 model::FEATURE_NAMES.join(",")
             )
             .unwrap();
@@ -246,10 +246,15 @@ fn main() {
                     continue;
                 }
                 let battles = eval::extract_battles(&events);
-                // Index battle timestamps per unordered pair for O(log N) lookup.
+                let overtakes = eval::extract_overtakes(&events);
+                // Index battle timestamps per unordered pair and overtake timestamps per directed (chaser, ahead).
                 let mut battle_map: HashMap<(u16, u16), Vec<i64>> = HashMap::new();
                 for b in &battles {
                     battle_map.entry(b.pair).or_default().push(b.ts_ms);
+                }
+                let mut pass_map: HashMap<(u16, u16), Vec<i64>> = HashMap::new();
+                for o in &overtakes {
+                    pass_map.entry(o.pair).or_default().push(o.ts_ms);
                 }
 
                 let mut eng = engine::StreamEngine::new();
@@ -277,6 +282,13 @@ fn main() {
                             }
                         })
                     };
+                    let has_pass_90: u8 = pass_map.get(&(f.chaser, f.ahead)).map_or(0, |ts| {
+                        if ts.iter().any(|&ot| ot > f.ts_ms && ot <= f.ts_ms + 90_000) {
+                            1
+                        } else {
+                            0
+                        }
+                    });
                     let arr = model::features_to_array(&f);
                     write!(w, "{},{},{},{}", key, f.ts_ms, f.chaser, f.ahead).unwrap();
                     for v in arr {
@@ -284,10 +296,11 @@ fn main() {
                     }
                     writeln!(
                         w,
-                        ",{},{},{}",
+                        ",{},{},{},{}",
                         has_battle(30_000),
                         has_battle(60_000),
-                        has_battle(90_000)
+                        has_battle(90_000),
+                        has_pass_90
                     )
                     .unwrap();
                     total_rows += 1;
@@ -405,7 +418,15 @@ fn main() {
             } else {
                 None
             };
-            if let Err(e) = server::export_static_site(&keys, loaded_model.as_ref()) {
+            let pass_model_path = Path::new("models/pass_model.json");
+            let loaded_pass_model = if pass_model_path.exists() {
+                model::BattleModel::load(pass_model_path).ok()
+            } else {
+                None
+            };
+            if let Err(e) =
+                server::export_static_site(&keys, loaded_model.as_ref(), loaded_pass_model.as_ref())
+            {
                 eprintln!("Static export error: {e}");
                 process::exit(1);
             }

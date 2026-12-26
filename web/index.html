@@ -142,6 +142,26 @@
   .clip-chip { padding: 4px 8px; border-radius: 4px; background: rgba(255,214,0,.12); border: 1px solid rgba(255,214,0,.4); color: var(--yellow); }
   .clip-chip.hard { background: rgba(225,6,0,.18); border-color: rgba(225,6,0,.5); color: #ff6b66; }
 
+  /* Pit Window / Undercut badges */
+  .pit-line { display: flex; align-items: center; gap: 6px; padding-left: 32px; margin-top: 3px; font-size: 10.5px; color: var(--muted); }
+  .pit-tag { font-size: 9.5px; font-weight: 800; padding: 1px 5px; border-radius: 3px; letter-spacing: .4px; }
+  .pit-UNDERCUT { background: rgba(0,210,106,.18); color: var(--green); border: 1px solid rgba(0,210,106,.45); }
+  .pit-CLEAR { background: rgba(0,210,190,.12); color: var(--cyan); }
+  .pit-TRAFFIC { background: rgba(255,135,0,.16); color: var(--orange); }
+
+  /* OBS Broadcast Overlay Mode (?overlay=1) */
+  body.overlay-mode { background: transparent !important; padding: 12px; }
+  body.overlay-mode header,
+  body.overlay-mode .seek-bar,
+  body.overlay-mode .lists-grid,
+  body.overlay-mode .energy-panel,
+  body.overlay-mode .sidebar { display: none !important; }
+  body.overlay-mode .page-grid { grid-template-columns: 1fr; }
+  body.overlay-mode .top-row { grid-template-columns: 260px 360px; justify-content: start; gap: 12px; }
+  body.overlay-mode .panel,
+  body.overlay-mode .card { background: rgba(21,21,30,0.88); backdrop-filter: blur(6px); }
+  body.overlay-mode #track-canvas { height: 220px; background: rgba(15,15,22,0.75); }
+
   /* Right Sidebar: Driver Tyre & Stint History (full height, no scroll, bigger) */
   .sidebar { background: var(--card); border: 1px solid var(--border); border-radius: 6px; padding: 14px 16px; }
   .drv-row {
@@ -218,6 +238,7 @@
       <button class="btn" id="btn-pause" title="Pause / Resume replay">⏸ PAUSE</button>
       <button class="btn" id="btn-reset" title="Restart current session from Lap 1">↺ RESET</button>
       <button class="btn" id="btn-sound" title="Beep on high-probability battle">SOUND: OFF</button>
+      <button class="btn" id="btn-obs" title="Open transparent OBS Broadcast Overlay (?overlay=1)">📺 OBS</button>
       <button class="btn" id="btn-settings" title="Live OpenF1 token & live mode">⚙ SETTINGS</button>
       <button class="btn" id="btn-help" title="Guide & legend">? HELP</button>
     </div>
@@ -303,11 +324,15 @@
       </div>
     </div>
 
-    <!-- Right Sidebar: Driver List + Current Tyre + Stint History -->
+    <!-- Right Sidebar: Driver List + Current Tyre + Stint History + Pit Window -->
     <aside class="sidebar">
       <div class="section-title">
-        <span>DRIVERS · TYRE &amp; STINT HISTORY</span>
-        <span id="drv-count">0 cars</span>
+        <span>DRIVERS · TYRE &amp; PIT WINDOW</span>
+        <span style="display:flex;align-items:center;gap:6px">
+          <label for="pit-loss" style="font-size:10px;color:#9A9AB0">PIT</label>
+          <input id="pit-loss" type="number" min="15" max="35" value="22" style="width:46px;background:#15151E;color:#fff;border:1px solid #2E2E3F;padding:2px 5px;border-radius:3px;font-family:ui-monospace,monospace;font-size:11px" title="Pit lane time loss (seconds)">s
+          <span id="drv-count">0</span>
+        </span>
       </div>
       <div id="standings">
         <div class="empty" style="padding:20px">Waiting for standings...</div>
@@ -401,6 +426,14 @@
 </div>
 
 <script>
+const isOverlayMode = new URLSearchParams(window.location.search).get("overlay") === "1";
+if (isOverlayMode) document.body.classList.add("overlay-mode");
+document.getElementById("btn-obs").onclick = () => {
+  const url = new URL(window.location.href);
+  url.searchParams.set("overlay", "1");
+  window.open(url.toString(), "_blank");
+};
+
 const active = new Map();       // "chaser-ahead" -> alert
 const history = [];             // newest first (all alerts)
 const overtakesList = [];       // newest first (all on-track overtakes)
@@ -591,7 +624,7 @@ function openAlertDetail(id) {
     </div>
     <div class="reason">${a.reason}</div>
     <div class="kv-grid">
-      <div class="kv"><span>Predicted Probability</span><strong>${(a.probability * 100).toFixed(1)}%</strong></div>
+      <div class="kv"><span>Battle / Pass Probability</span><strong>${(a.probability * 100).toFixed(1)}%${a.pass_probability != null ? ` · Pass ${(a.pass_probability * 100).toFixed(1)}%` : ""}</strong></div>
       <div class="kv"><span>Model / Threshold</span><strong>${a.model_version} (≥${((f.threshold || 0.59)*100).toFixed(0)}%)</strong></div>
       <div class="kv"><span>Gap Now</span><strong>${fmtOpt(f.gap_s, "s")}</strong></div>
       <div class="kv"><span>Position Fight</span><strong>P${a.chaser_pos} → P${a.chaser_pos - 1}</strong></div>
@@ -797,18 +830,21 @@ function renderAlerts() {
   for (const [k, a] of active.entries()) {
     if (latestRaceTs - a.ts_ms > 75000 || outcomes.has(a.id)) active.delete(k);
   }
-  const top = [...active.values()].sort((a, b) => b.probability - a.probability).slice(0, 3);
+  const top = [...active.values()].sort((a, b) => b.probability - a.probability).slice(0, isOverlayMode ? 2 : 3);
   const grid = document.getElementById("top-grid");
   if (!top.length) {
     grid.innerHTML = `<div class="empty">No imminent battles right now — monitoring stream...</div>`;
   } else {
     grid.innerHTML = top.map(a => {
       const pct = Math.round(a.probability * 100);
+      const passHtml = a.pass_probability != null
+        ? `<span class="prob" style="font-size:12px;margin-left:5px;background:rgba(0,210,106,.14);color:#00D26A">PASS ${Math.round(a.pass_probability * 100)}%</span>`
+        : "";
       const cls = probClass(a.probability);
       return `<div class="card ${cls}" onclick="openAlertDetail(${a.id})">
         <div class="card-head">
-          <span class="pos-tag">FOR P${a.chaser_pos - 1} · ${a.horizon_s}s HORIZON</span>
-          <span class="prob ${cls}">${pct}%</span>
+          <span class="pos-tag">FOR P${a.chaser_pos - 1} · ${a.horizon_s}s</span>
+          <div><span class="prob ${cls}">BATTLE ${pct}%</span>${passHtml}</div>
         </div>
         <div class="matchup">
           <div class="drv"><span class="stripe" style="background:${colorHex(a.chaser_colour)}"></span>${a.chaser_code}</div>
@@ -875,9 +911,14 @@ function renderOvertakes() {
   }).join("");
 }
 
+let latestStandingsRows = [];
+document.getElementById("pit-loss").onchange = () => renderStandings(latestStandingsRows);
+
 function renderStandings(rows) {
   if (!Array.isArray(rows) || !rows.length) return;
-  document.getElementById("drv-count").textContent = `${rows.length} cars`;
+  latestStandingsRows = rows;
+  const pitLoss = Number(document.getElementById("pit-loss").value) || 22;
+  document.getElementById("drv-count").textContent = `${rows.length}`;
   document.getElementById("standings").innerHTML = rows.map(r => {
     const gapTxt = r.pos === 1 ? "LEADER" : (r.interval_s != null ? `+${r.interval_s.toFixed(2)}s` : "--");
     const ageTxt = r.tyre_age != null ? `${r.tyre_age}L` : "";
@@ -885,6 +926,27 @@ function renderStandings(rows) {
       const isCur = idx === r.stints.length - 1;
       return `<span class="stint-chip ${isCur ? "cur" : ""}"><b class="c-${st.compound}">${st.compound}</b> ${st.laps}L · ${fmtDur(st.duration_s)}</span>`;
     }).join("");
+
+    // Undercut / Overcut Pit Window Projection
+    let pitHtml = "";
+    const myGap = r.pos === 1 ? 0 : r.gap_to_leader_s;
+    if (myGap != null) {
+      const proj = myGap + pitLoss;
+      const others = rows.filter(o => o.driver !== r.driver && (o.pos === 1 || o.gap_to_leader_s != null));
+      const aheadAfter = others.filter(o => (o.pos === 1 ? 0 : o.gap_to_leader_s) < proj);
+      const rejoinPos = aheadAfter.length + 1;
+      const carAhead = aheadAfter.length ? aheadAfter[aheadAfter.length - 1] : null;
+      const gapToRejoinAhead = carAhead ? proj - (carAhead.pos === 1 ? 0 : carAhead.gap_to_leader_s) : 99;
+      const inUndercutRange = r.pos > 1 && r.interval_s != null && r.interval_s <= 2.8 && (r.tyre_age || 0) >= 10;
+      const tag = inUndercutRange
+        ? `<span class="pit-tag pit-UNDERCUT">UNDERCUT</span>`
+        : gapToRejoinAhead < 1.8
+          ? `<span class="pit-tag pit-TRAFFIC">TRAFFIC</span>`
+          : `<span class="pit-tag pit-CLEAR">CLEAR</span>`;
+      const refCar = carAhead ? `behind ${carAhead.code} (+${gapToRejoinAhead.toFixed(1)}s)` : "clean air";
+      pitHtml = `<div class="pit-line"><span>Pit→<strong>P${rejoinPos}</strong> (${refCar})</span>${tag}</div>`;
+    }
+
     return `<div class="drv-row">
       <div class="drv-top">
         <div class="drv-left">
@@ -899,6 +961,7 @@ function renderStandings(rows) {
         </div>
       </div>
       <div class="stint-list">${stintsHtml || '<span class="stint-chip">no stint data</span>'}</div>
+      ${pitHtml}
     </div>`;
   }).join("");
 }

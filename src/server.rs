@@ -103,6 +103,7 @@ struct AlertPayload {
     ahead_colour: Option<String>,
     chaser_pos: u8,
     probability: f64,
+    pass_probability: Option<f64>,
     reason: String,
     features: AlertFeatures,
 }
@@ -159,6 +160,7 @@ struct ActiveStream {
 struct AppState {
     tx: broadcast::Sender<WireMsg>,
     model: Option<BattleModel>,
+    pass_model: Option<BattleModel>,
     active: Mutex<ActiveStream>,
     settings: Mutex<UserSettings>,
     sessions_list: Vec<SessionMeta>,
@@ -287,6 +289,7 @@ fn enrich_alert(p: &Prediction, lap: u16, drivers: &HashMap<u16, DriverInfo>) ->
         ahead_colour: ahead_d.and_then(|d| d.team_colour.clone()),
         chaser_pos: p.chaser_pos,
         probability: p.probability,
+        pass_probability: p.pass_probability,
         reason: p.reason.clone(),
         features: p.features.clone(),
     };
@@ -321,6 +324,7 @@ fn spawn_replay_task(
     speed: f64,
     start_lap: u16,
     model: Option<BattleModel>,
+    pass_model: Option<BattleModel>,
     paused: Arc<AtomicBool>,
     tx: broadcast::Sender<WireMsg>,
 ) -> Result<JoinHandle<()>, String> {
@@ -352,10 +356,7 @@ fn spawn_replay_task(
             })
             .to_string(),
         ));
-        let mut engine = match model {
-            Some(m) => StreamEngine::with_model(m),
-            None => StreamEngine::new(),
-        };
+        let mut engine = StreamEngine::with_models(model, pass_model);
         let mut prev_ts: Option<i64> = None;
         let mut last_status_sent = Instant::now() - Duration::from_secs(10);
         let mut fast_forwarding = start_lap > 1;
@@ -433,6 +434,7 @@ fn spawn_replay_task(
 fn spawn_live_task(
     session_key: u32,
     model: Option<BattleModel>,
+    pass_model: Option<BattleModel>,
     token: Option<String>,
     tx: broadcast::Sender<WireMsg>,
 ) -> JoinHandle<()> {
@@ -446,10 +448,7 @@ fn spawn_live_task(
         let _ = tx.send(WireMsg::Reset(
             serde_json::json!({ "session_key": session_key, "speed": 1.0, "total_laps": null }).to_string(),
         ));
-        let mut engine = match model {
-            Some(m) => StreamEngine::with_model(m),
-            None => StreamEngine::new(),
-        };
+        let mut engine = StreamEngine::with_models(model, pass_model);
         let mut last_seen_ts: i64 = 0;
         let mut last_ok = Instant::now();
 
@@ -665,6 +664,7 @@ async fn post_replay(
         speed,
         start_lap,
         state.model.clone(),
+        state.pass_model.clone(),
         paused.clone(),
         state.tx.clone(),
     )
@@ -695,7 +695,13 @@ async fn post_live(
 ) -> Json<serde_json::Value> {
     let tok = state.settings.lock().unwrap().openf1_token.clone();
     let tok_opt = if tok.trim().is_empty() { None } else { Some(tok) };
-    let new_handle = spawn_live_task(q.session, state.model.clone(), tok_opt, state.tx.clone());
+    let new_handle = spawn_live_task(
+        q.session,
+        state.model.clone(),
+        state.pass_model.clone(),
+        tok_opt,
+        state.tx.clone(),
+    );
 
     let mut active = state.active.lock().unwrap();
     if let Some(old) = active.handle.take() {
@@ -778,6 +784,12 @@ pub fn run_server(mode: ServeMode, model_path: &Path, port: u16) -> Result<(), S
         );
         None
     };
+    let pass_path = Path::new("models/pass_model.json");
+    let pass_model = if pass_path.exists() {
+        BattleModel::load(pass_path).ok()
+    } else {
+        None
+    };
     let sessions_list = load_sessions_index();
     let settings = load_settings();
 
@@ -797,6 +809,7 @@ pub fn run_server(mode: ServeMode, model_path: &Path, port: u16) -> Result<(), S
                     speed,
                     1,
                     model.clone(),
+                    pass_model.clone(),
                     paused.clone(),
                     tx.clone(),
                 )?;
@@ -814,7 +827,8 @@ pub fn run_server(mode: ServeMode, model_path: &Path, port: u16) -> Result<(), S
                 } else {
                     Some(settings.openf1_token.clone())
                 };
-                let handle = spawn_live_task(session_key, model.clone(), tok, tx.clone());
+                let handle =
+                    spawn_live_task(session_key, model.clone(), pass_model.clone(), tok, tx.clone());
                 ActiveStream {
                     session_key,
                     speed: 1.0,
@@ -828,6 +842,7 @@ pub fn run_server(mode: ServeMode, model_path: &Path, port: u16) -> Result<(), S
         let state = Arc::new(AppState {
             tx,
             model,
+            pass_model,
             active: Mutex::new(active_stream),
             settings: Mutex::new(settings),
             sessions_list,
@@ -861,7 +876,11 @@ pub fn run_server(mode: ServeMode, model_path: &Path, port: u16) -> Result<(), S
 /// - `docs/demos/sessions.json`
 /// - `docs/demos/track_<key>.json`
 /// - `docs/demos/race_<key>.json` (pre-computed causal status/alert/outcome/overtake frames)
-pub fn export_static_site(session_keys: &[u32], model: Option<&BattleModel>) -> Result<(), String> {
+pub fn export_static_site(
+    session_keys: &[u32],
+    model: Option<&BattleModel>,
+    pass_model: Option<&BattleModel>,
+) -> Result<(), String> {
     let demos_dir = Path::new("docs/demos");
     fs::create_dir_all(demos_dir).map_err(|e| format!("create docs/demos: {e}"))?;
     fs::write("docs/index.html", INDEX_HTML).map_err(|e| format!("write docs/index.html: {e}"))?;
@@ -898,10 +917,7 @@ pub fn export_static_site(session_keys: &[u32], model: Option<&BattleModel>) -> 
         fs::write(demos_dir.join(format!("track_{key}.json")), track_json)
             .map_err(|e| format!("write track_{key}: {e}"))?;
 
-        let mut engine = match model {
-            Some(m) => StreamEngine::with_model(m.clone()),
-            None => StreamEngine::new(),
-        };
+        let mut engine = StreamEngine::with_models(model.cloned(), pass_model.cloned());
         let mut frames: Vec<serde_json::Value> = Vec::new();
         let mut last_status_ts: i64 = 0;
         let mut last_standings_lap: u16 = 0;

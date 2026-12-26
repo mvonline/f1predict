@@ -25,14 +25,14 @@ FEATURE_NAMES = [
 ]
 
 
-def load_dataset(path):
+def load_dataset(path, target_col=HORIZON_COL):
     sessions, X, y = [], [], []
     with open(path, newline="") as f:
         reader = csv.DictReader(f)
         for row in reader:
             sessions.append(int(row["session_key"]))
             X.append([float(row[k]) for k in FEATURE_NAMES])
-            y.append(int(row[HORIZON_COL]))
+            y.append(int(row[target_col]))
     return np.array(sessions), np.array(X, dtype=np.float64), np.array(y, dtype=np.int32)
 
 
@@ -52,8 +52,8 @@ def export_tree(tree_):
     return nodes
 
 
-def main():
-    sessions, X, y = load_dataset(DATASET_PATH)
+def train_head(target_col, horizon_s, version, out_path, target_prec=0.65):
+    sessions, X, y = load_dataset(DATASET_PATH, target_col)
     unique_races = sorted(set(sessions.tolist()))
     if len(unique_races) < 12:
         sys.exit(f"Need at least 12 races, found {len(unique_races)}")
@@ -72,6 +72,7 @@ def main():
     X_train, y_train = X[train_mask], y[train_mask]
     X_val, y_val = X[val_mask], y[val_mask]
 
+    print(f"\n=== Training {version} ({target_col}) ===")
     print(f"Races: train={len(train_races)}, val={len(val_races)}, holdout={len(holdout_races)} (untouched)")
     print(f"Rows:  train={len(y_train)} (pos={y_train.mean():.3f}), val={len(y_val)} (pos={y_val.mean():.3f})")
 
@@ -85,7 +86,6 @@ def main():
     )
     clf.fit(X_train, y_train)
 
-    # Platt calibration on validation races only (no leakage into train or holdout).
     val_raw = clf.decision_function(X_val).reshape(-1, 1)
     cal = LogisticRegression()
     cal.fit(val_raw, y_val)
@@ -95,29 +95,27 @@ def main():
 
     print(f"Val Brier (calibrated): {brier_score_loss(y_val, val_prob):.4f}")
 
-    # Pick threshold on validation races targeting >=65% row precision (tighter FP/race).
     best_thr = None
-    for thr in np.arange(0.45, 0.80, 0.02):
+    for thr in np.arange(0.35, 0.80, 0.05):
         preds = (val_prob >= thr).astype(int)
         if preds.sum() == 0:
             continue
         p = precision_score(y_val, preds, zero_division=0)
         r = recall_score(y_val, preds, zero_division=0)
         print(f"  val thr={thr:.2f} -> prec={p:.3f}, rec={r:.3f}, alerts={preds.sum()}")
-        if p >= 0.65 and best_thr is None:
+        if p >= target_prec and best_thr is None:
             best_thr = float(round(thr, 2))
     if best_thr is None:
-        best_thr = 0.65
+        best_thr = 0.59
 
-    # Extract init_score (log-odds of class prior in GradientBoostingClassifier)
     prior = float(clf.init_.class_prior_[1])
     init_score = float(np.log(prior / (1.0 - prior)))
     trees = [export_tree(est[0].tree_) for est in clf.estimators_]
 
-    os.makedirs(os.path.dirname(MODEL_OUT), exist_ok=True)
+    os.makedirs(os.path.dirname(out_path), exist_ok=True)
     model_json = {
-        "version": "gbdt-v0.3-stints",
-        "horizon_s": HORIZON_S,
+        "version": version,
+        "horizon_s": horizon_s,
         "threshold": best_thr,
         "init_score": init_score,
         "learning_rate": float(clf.learning_rate),
@@ -125,9 +123,16 @@ def main():
         "platt_b": platt_b,
         "trees": trees,
     }
-    with open(MODEL_OUT, "w") as f:
+    with open(out_path, "w") as f:
         json.dump(model_json, f)
-    print(f"Saved {MODEL_OUT} (trees={len(trees)}, thr={best_thr:.2f}, platt=({platt_a:.3f}, {platt_b:.3f}))")
+    print(f"Saved {out_path} (trees={len(trees)}, thr={best_thr:.2f}, platt=({platt_a:.3f}, {platt_b:.3f}))")
+
+
+def main():
+    # Head 1: Battle probability (60s)
+    train_head("y_60", 60, "gbdt-v0.3-stints", MODEL_OUT, target_prec=0.65)
+    # Head 2: Pure completed OVERTAKE probability (90s)
+    train_head("y_pass_90", 90, "gbdt-pass-v0.1", "models/pass_model.json", target_prec=0.55)
 
 
 if __name__ == "__main__":
