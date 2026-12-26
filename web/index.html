@@ -287,10 +287,14 @@
           </span>
         </div>
         <div class="energy-bar">
-          <select id="en-driver" title="Select driver"></select>
+          <select id="en-driver" title="Primary driver"></select>
+          <span style="color:#6e6e86">vs</span>
+          <select id="en-driver2" title="Compare second driver (dashed overlay)">
+            <option value="">Compare: None</option>
+          </select>
           <input id="en-lap" type="number" min="2" max="78" value="5" style="width:68px;background:#15151E;color:#fff;border:1px solid #2E2E3F;padding:5px 8px;border-radius:4px;font-family:ui-monospace,monospace;font-size:12px" title="Lap number">
-          <button class="btn" id="btn-energy" style="border-color:var(--yellow);color:var(--yellow)">⚡ ANALYZE LAP</button>
-          <span id="en-status" style="color:#9A9AB0">Pick a driver &amp; lap to inspect 2026 MGU-K clipping</span>
+          <button class="btn" id="btn-energy" style="border-color:var(--yellow);color:var(--yellow)">⚡ ANALYZE</button>
+          <span id="en-status" style="color:#9A9AB0">Pick drivers &amp; lap to compare clipping</span>
         </div>
         <div class="energy-stats" id="en-stats"></div>
         <canvas id="energy-canvas"></canvas>
@@ -899,6 +903,7 @@ function renderStandings(rows) {
 }
 
 let energyData = null;
+let energyData2 = null;
 let staticEnergyIndex = [];
 
 const STATE_COLOR = {
@@ -945,7 +950,23 @@ function drawEnergyTrace() {
     g.fillText(String(v), 4, y + 3);
   });
 
-  // Draw speed trace segments colored by qualitative energy state
+  // Optional Driver 2 comparison trace (dashed overlay)
+  if (energyData2 && energyData2.trace && energyData2.trace.length > 1) {
+    const tr2 = energyData2.trace;
+    g.save();
+    g.setLineDash([5, 4]);
+    g.strokeStyle = colorHex(energyData2.driver_colour) || "#FFFFFF";
+    g.lineWidth = 1.8;
+    g.beginPath();
+    tr2.forEach((p, i) => {
+      const x = xOf(p.frac), y = yOf(p.speed);
+      if (i === 0) g.moveTo(x, y); else g.lineTo(x, y);
+    });
+    g.stroke();
+    g.restore();
+  }
+
+  // Draw Driver 1 speed trace segments colored by qualitative energy state
   const tr = energyData.trace;
   g.lineWidth = 2.4;
   for (let i = 1; i < tr.length; i++) {
@@ -983,22 +1004,28 @@ function drawEnergyTrace() {
   }
 }
 
-function renderEnergyPanel(d) {
+function renderEnergyPanel(d, d2 = null) {
   energyData = d;
+  energyData2 = d2;
+  const cmpTxt = d2 ? ` vs ${d2.driver_code} (dashed, max ${d2.max_speed} km/h, clip ${d2.clip_pct}%)` : "";
   document.getElementById("en-status").textContent =
-    `${d.driver_code} · Lap ${d.lap} · Peak ${d.max_speed} km/h (${d.clips.length} clip zones)`;
+    `${d.driver_code} · Lap ${d.lap} · Peak ${d.max_speed} km/h (${d.clips.length} clip zones)${cmpTxt}`;
+  const deltaPill = d2
+    ? `<span class="pill" style="border-color:${colorHex(d2.driver_colour)}">VS <strong>${d2.driver_code} ${d.max_speed - d2.max_speed >= 0 ? "+" : ""}${d.max_speed - d2.max_speed} km/h</strong></span>`
+    : "";
   document.getElementById("en-stats").innerHTML = `
     <span class="pill">MAX <strong>${d.max_speed} km/h</strong></span>
     <span class="pill" style="border-color:#00D2BE;color:#00D2BE">DEPLOY <strong>${d.deploy_pct}%</strong></span>
     <span class="pill" style="border-color:#FFD600;color:#FFD600">CLIP <strong>${d.clip_pct}%</strong></span>
     <span class="pill" style="border-color:#00D26A;color:#00D26A">HARVEST <strong>${d.harvest_pct}%</strong></span>
     <span class="pill">FULL THR <strong>${d.full_throttle_pct}%</strong></span>
+    ${deltaPill}
   `;
   document.getElementById("en-clips").innerHTML = d.clips.length
     ? d.clips.map(c =>
-        `<span class="clip-chip ${c.kind === "CLIP" ? "hard" : ""}">⚡ ${c.kind} (${c.confidence}): ${c.peak_speed}→${c.min_speed} km/h (-${c.speed_drop} km/h · ${c.duration_s}s · track ${Math.round(c.start_frac*100)}%–${Math.round(c.end_frac*100)}%)</span>`
+        `<span class="clip-chip ${c.kind === "CLIP" ? "hard" : ""}">⚡ ${d.driver_code} ${c.kind} (${c.confidence}): ${c.peak_speed}→${c.min_speed} km/h (-${c.speed_drop} km/h · ${c.duration_s}s · track ${Math.round(c.start_frac*100)}%–${Math.round(c.end_frac*100)}%)</span>`
       ).join("")
-    : `<span style="color:#9A9AB0">No sustained full-throttle clipping detected on this lap.</span>`;
+    : `<span style="color:#9A9AB0">No sustained full-throttle clipping detected on this lap for ${d.driver_code}.</span>`;
   drawEnergyTrace();
 }
 
@@ -1008,10 +1035,6 @@ async function initEnergyStaticIndex() {
     const r = await fetch("./demos/energy_index.json");
     if (r.ok) {
       staticEnergyIndex = await r.json();
-      const sel = document.getElementById("en-driver");
-      sel.innerHTML = staticEnergyIndex.map((e, i) =>
-        `<option value="${i}">${e.year || ""} ${e.circuit || "#" + e.session_key} · ${e.code} L${e.lap}</option>`
-      ).join("");
       syncStaticEnergyToSession(desiredSessionKey);
     }
   } catch {}
@@ -1019,50 +1042,85 @@ async function initEnergyStaticIndex() {
 
 function syncStaticEnergyToSession(sessionKey) {
   if (!staticMode || !staticEnergyIndex.length) return;
-  const idx = staticEnergyIndex.findIndex(e => e.session_key === sessionKey);
-  const pick = idx >= 0 ? idx : 0;
-  document.getElementById("en-driver").value = String(pick);
-  loadStaticEnergy(pick);
+  const sel1 = document.getElementById("en-driver");
+  const sel2 = document.getElementById("en-driver2");
+  // Prefer drivers from the currently selected race; fallback to full list if this race had none
+  let pool = staticEnergyIndex
+    .map((e, i) => ({ ...e, _idx: i }))
+    .filter(e => e.session_key === sessionKey);
+  if (!pool.length) {
+    pool = staticEnergyIndex.map((e, i) => ({ ...e, _idx: i }));
+  }
+  sel1.innerHTML = pool.map(e =>
+    `<option value="${e._idx}">${e.code} (#${e.driver}) · ${e.year || ""} ${e.circuit || "#" + e.session_key} L${e.lap}</option>`
+  ).join("");
+  sel2.innerHTML = `<option value="">Compare: None</option>` + pool.map(e =>
+    `<option value="${e._idx}">${e.code} (#${e.driver}) · ${e.year || ""} ${e.circuit || "#" + e.session_key} L${e.lap}</option>`
+  ).join("");
+  if (pool.length >= 2) sel2.value = String(pool[1]._idx);
+  loadStaticEnergyPair();
 }
 
-async function loadStaticEnergy(idx) {
-  const item = staticEnergyIndex[idx];
-  if (!item) return;
-  document.getElementById("en-lap").value = String(item.lap);
-  document.getElementById("en-status").textContent = "Loading 2026 energy trace...";
+async function loadStaticEnergyPair() {
+  const idx1 = Number(document.getElementById("en-driver").value);
+  const v2 = document.getElementById("en-driver2").value;
+  const item1 = staticEnergyIndex[idx1];
+  const item2 = v2 !== "" ? staticEnergyIndex[Number(v2)] : null;
+  if (!item1) return;
+  document.getElementById("en-lap").value = String(item1.lap);
+  document.getElementById("en-status").textContent = "Loading energy trace...";
   try {
-    const r = await fetch(`./demos/energy_${item.session_key}_${item.driver}_${item.lap}.json`);
-    if (r.ok) renderEnergyPanel(await r.json());
+    const r1 = await fetch(`./demos/energy_${item1.session_key}_${item1.driver}_${item1.lap}.json`);
+    const d1 = r1.ok ? await r1.json() : null;
+    let d2 = null;
+    if (item2 && item2 !== item1) {
+      const r2 = await fetch(`./demos/energy_${item2.session_key}_${item2.driver}_${item2.lap}.json`);
+      if (r2.ok) d2 = await r2.json();
+    }
+    if (d1) renderEnergyPanel(d1, d2);
   } catch {}
 }
 
 document.getElementById("btn-energy").onclick = async () => {
-  const sel = document.getElementById("en-driver");
   if (staticMode) {
-    loadStaticEnergy(Number(sel.value));
+    loadStaticEnergyPair();
     return;
   }
   const sKey = Number(document.getElementById("sel-circuit").value);
-  const drv = Number(sel.value);
+  const drv1 = Number(document.getElementById("en-driver").value);
+  const drv2Str = document.getElementById("en-driver2").value;
+  const drv2 = drv2Str ? Number(drv2Str) : null;
   const lap = Number(document.getElementById("en-lap").value) || 5;
-  if (!sKey || !drv) return;
-  document.getElementById("en-status").textContent = `Fetching 3.7Hz car_data for #${drv} Lap ${lap}...`;
+  if (!sKey || !drv1) return;
+  document.getElementById("en-status").textContent = `Fetching 3.7Hz car_data for #${drv1}${drv2 ? " vs #" + drv2 : ""} Lap ${lap}...`;
   try {
-    const r = await fetch(`/api/energy/${sKey}/${drv}/${lap}`);
-    if (!r.ok) throw new Error(await r.text());
-    renderEnergyPanel(await r.json());
+    const r1 = await fetch(`/api/energy/${sKey}/${drv1}/${lap}`);
+    if (!r1.ok) throw new Error(await r1.text());
+    const d1 = await r1.json();
+    let d2 = null;
+    if (drv2 && drv2 !== drv1) {
+      const r2 = await fetch(`/api/energy/${sKey}/${drv2}/${lap}`);
+      if (r2.ok) d2 = await r2.json();
+    }
+    renderEnergyPanel(d1, d2);
   } catch (e) {
     document.getElementById("en-status").textContent = `Energy unavailable: ${e.message}`;
   }
 };
+document.getElementById("en-driver").onchange = () => { if (staticMode) loadStaticEnergyPair(); };
+document.getElementById("en-driver2").onchange = () => { if (staticMode) loadStaticEnergyPair(); };
 
 function syncEnergyDriverDropdown(rows) {
   if (staticMode || !Array.isArray(rows) || !rows.length) return;
-  const sel = document.getElementById("en-driver");
-  if (sel.options.length === rows.length) return;
-  const prev = sel.value;
-  sel.innerHTML = rows.map(r => `<option value="${r.driver}">P${r.pos} ${r.code} (#${r.driver})</option>`).join("");
-  if (prev) sel.value = prev;
+  const sel1 = document.getElementById("en-driver");
+  const sel2 = document.getElementById("en-driver2");
+  if (sel1.options.length === rows.length) return;
+  const prev1 = sel1.value, prev2 = sel2.value;
+  const opts = rows.map(r => `<option value="${r.driver}">P${r.pos} ${r.code} (#${r.driver})</option>`).join("");
+  sel1.innerHTML = opts;
+  sel2.innerHTML = `<option value="">Compare: None</option>` + opts;
+  if (prev1) sel1.value = prev1;
+  if (prev2) sel2.value = prev2;
 }
 
 // Track Canvas 60fps animation

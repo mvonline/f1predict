@@ -437,51 +437,56 @@ fn main() {
                 };
                 let drivers: Vec<openf1::DriverInfo> =
                     serde_json::from_str(&d_txt).unwrap_or_default();
-                let Some(d_info) = drivers.first() else {
-                    continue;
-                };
-                let drv = d_info.driver_number;
-                let code = d_info.name_acronym.clone();
-                let colour = d_info.team_colour.clone();
                 let lap = 5u16;
+                // Export up to 3 drivers per flagship race (or 1st driver for others) so Driver 1 vs Driver 2 comparison works across 2023-2026.
+                let flagship = matches!(
+                    sk,
+                    7953 | 7779 | 9070 | 9126 | 9141 | 9472 | 9558 | 9598 | 9662 | 9693 | 10014 | 9912 | 9839 | 11234 | 11280 | 11326 | 11361 | 11377 | 11436
+                );
+                let take_n = if flagship { 3 } else { 1 };
+                for d_info in drivers.iter().take(take_n) {
+                    let drv = d_info.driver_number;
+                    let code = d_info.name_acronym.clone();
+                    let colour = d_info.team_colour.clone();
 
-                let out_file = demos_dir.join(format!("energy_{sk}_{drv}_{lap}.json"));
-                if out_file.exists() {
-                    exported.push(serde_json::json!({
-                        "session_key": sk, "year": year, "circuit": circuit,
-                        "driver": drv, "code": code, "lap": lap
-                    }));
-                    continue;
-                }
-                match openf1::load_or_fetch_lap_car_data(sk, drv, lap, None) {
-                    Ok((s_ms, e_ms, samples)) if samples.len() >= 20 => {
-                        let analysis = energy::analyze_lap(
-                            sk, drv, code.clone(), colour, lap, s_ms, e_ms, &samples,
-                        );
-                        println!(
-                            "[{:>2}/{}] {} {} {} L{}: max={} km/h | clip={:.1}% | clips={}",
-                            i + 1,
-                            list.len(),
-                            year,
-                            circuit,
-                            code,
-                            lap,
-                            analysis.max_speed,
-                            analysis.clip_pct,
-                            analysis.clips.len()
-                        );
-                        if let Ok(j) = serde_json::to_string(&analysis) {
-                            let _ = fs::write(&out_file, j);
-                            exported.push(serde_json::json!({
-                                "session_key": sk, "year": year, "circuit": circuit,
-                                "driver": drv, "code": code, "lap": lap
-                            }));
-                        }
+                    let out_file = demos_dir.join(format!("energy_{sk}_{drv}_{lap}.json"));
+                    if out_file.exists() {
+                        exported.push(serde_json::json!({
+                            "session_key": sk, "year": year, "circuit": circuit,
+                            "driver": drv, "code": code, "lap": lap
+                        }));
+                        continue;
                     }
-                    Ok(_) => eprintln!("[{:>2}/{}] {year} {circuit} ({sk}): too few samples", i + 1, list.len()),
-                    Err(e) => eprintln!("[{:>2}/{}] {year} {circuit} ({sk}): SKIP ({e})", i + 1, list.len()),
+                    match openf1::load_or_fetch_lap_car_data(sk, drv, lap, None) {
+                        Ok((s_ms, e_ms, samples)) if samples.len() >= 20 => {
+                            let analysis = energy::analyze_lap(
+                                sk, drv, code.clone(), colour, lap, s_ms, e_ms, &samples,
+                            );
+                            println!(
+                                "[{:>2}/{}] {} {} {} L{}: max={} km/h | clip={:.1}% | clips={}",
+                                i + 1,
+                                list.len(),
+                                year,
+                                circuit,
+                                code,
+                                lap,
+                                analysis.max_speed,
+                                analysis.clip_pct,
+                                analysis.clips.len()
+                            );
+                            if let Ok(j) = serde_json::to_string(&analysis) {
+                                let _ = fs::write(&out_file, j);
+                                exported.push(serde_json::json!({
+                                    "session_key": sk, "year": year, "circuit": circuit,
+                                    "driver": drv, "code": code, "lap": lap
+                                }));
+                            }
+                        }
+                        Ok(_) => eprintln!("[{:>2}/{}] {year} {circuit} {code}: too few samples", i + 1, list.len()),
+                        Err(e) => eprintln!("[{:>2}/{}] {year} {circuit} {code}: SKIP ({e})", i + 1, list.len()),
+                    }
+                    std::thread::sleep(std::time::Duration::from_millis(350));
                 }
-                std::thread::sleep(std::time::Duration::from_millis(300));
             }
             if let Ok(j) = serde_json::to_string_pretty(&exported) {
                 let _ = fs::write(demos_dir.join("energy_index.json"), j);

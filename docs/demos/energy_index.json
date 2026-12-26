@@ -8,9 +8,41 @@
     "year": 2023
   },
   {
+    "circuit": "Sakhir",
+    "code": "SAR",
+    "driver": 2,
+    "lap": 5,
+    "session_key": 7953,
+    "year": 2023
+  },
+  {
+    "circuit": "Sakhir",
+    "code": "NOR",
+    "driver": 4,
+    "lap": 5,
+    "session_key": 7953,
+    "year": 2023
+  },
+  {
     "circuit": "Jeddah",
     "code": "VER",
     "driver": 1,
+    "lap": 5,
+    "session_key": 7779,
+    "year": 2023
+  },
+  {
+    "circuit": "Jeddah",
+    "code": "SAR",
+    "driver": 2,
+    "lap": 5,
+    "session_key": 7779,
+    "year": 2023
+  },
+  {
+    "circuit": "Jeddah",
+    "code": "NOR",
+    "driver": 4,
     "lap": 5,
     "session_key": 7779,
     "year": 2023
@@ -27,6 +59,22 @@
     "circuit": "Baku",
     "code": "VER",
     "driver": 1,
+    "lap": 5,
+    "session_key": 9070,
+    "year": 2023
+  },
+  {
+    "circuit": "Baku",
+    "code": "SAR",
+    "driver": 2,
+    "lap": 5,
+    "session_key": 9070,
+    "year": 2023
+  },
+  {
+    "circuit": "Baku",
+    "code": "NOR",
+    "driver": 4,
     "lap": 5,
     "session_key": 9070,
     "year": 2023
@@ -80,6 +128,22 @@
     "year": 2023
   },
   {
+    "circuit": "Silverstone",
+    "code": "SAR",
+    "driver": 2,
+    "lap": 5,
+    "session_key": 9126,
+    "year": 2023
+  },
+  {
+    "circuit": "Silverstone",
+    "code": "NOR",
+    "driver": 4,
+    "lap": 5,
+    "session_key": 9126,
+    "year": 2023
+  },
+  {
     "circuit": "Hungaroring",
     "code": "VER",
     "driver": 1,
@@ -91,6 +155,22 @@
     "circuit": "Spa-Francorchamps",
     "code": "VER",
     "driver": 1,
+    "lap": 5,
+    "session_key": 9141,
+    "year": 2023
+  },
+  {
+    "circuit": "Spa-Francorchamps",
+    "code": "SAR",
+    "driver": 2,
+    "lap": 5,
+    "session_key": 9141,
+    "year": 2023
+  },
+  {
+    "circuit": "Spa-Francorchamps",
+    "code": "RIC",
+    "driver": 3,
     "lap": 5,
     "session_key": 9141,
     "year": 2023
@@ -184,6 +264,22 @@
     "year": 2024
   },
   {
+    "circuit": "Sakhir",
+    "code": "SAR",
+    "driver": 2,
+    "lap": 5,
+    "session_key": 9472,
+    "year": 2024
+  },
+  {
+    "circuit": "Sakhir",
+    "code": "RIC",
+    "driver": 3,
+    "lap": 5,
+    "session_key": 9472,
+    "year": 2024
+  },
+  {
     "circuit": "Jeddah",
     "code": "VER",
     "driver": 1,
@@ -256,6 +352,22 @@
     "year": 2024
   },
   {
+    "circuit": "Silverstone",
+    "code": "SAR",
+    "driver": 2,
+    "lap": 5,
+    "session_key": 9558,
+    "year": 2024
+  },
+  {
+    "circuit": "Silverstone",
+    "code": "RIC",
+    "driver": 3,
+    "lap": 5,
+    "session_key": 9558,
+    "year": 2024
+  },
+  {
     "circuit": "Hungaroring",
     "code": "VER",
     "driver": 1,
@@ -291,6 +403,22 @@
     "circuit": "Baku",
     "code": "VER",
     "driver": 1,
+    "lap": 5,
+    "session_key": 9598,
+    "year": 2024
+  },
+  {
+    "circuit": "Baku",
+    "code": "RIC",
+    "driver": 3,
+    "lap": 5,
+    "session_key": 9598,
+    "year": 2024
+  },
+  {
+    "circuit": "Baku",
+    "code": "NOR",
+    "driver": 4,
     "lap": 5,
     "session_key": 9598,
     "year": 2024
@@ -352,6 +480,22 @@
     "year": 2024
   },
   {
+    "circuit": "Yas Marina Circuit",
+    "code": "NOR",
+    "driver": 4,
+    "lap": 5,
+    "session_key": 9662,
+    "year": 2024
+  },
+  {
+    "circuit": "Yas Marina Circuit",
+    "code": "GAS",
+    "driver": 10,
+    "lap": 5,
+    "session_key": 9662,
+    "year": 2024
+  },
+  {
     "circuit": "Melbourne",
     "code": "VER",
     "driver": 1,
@@ -360,9 +504,57 @@
     "year": 2025
   },
   {
+    "circuit": "Melbourne",
+    "code": "NOR",
+    "driver": 4,
+    "lap": 5,
+    "session_key": 9693,
+    "year": 2025
+  },
+  {
+    "circuit": "Melbourne",
+    "code": "BOR",
+    "driver": 5,
+    "lap": 5,
+    "session_key": 9693,
+    "year": 2025
+  },
+  {
+    "circuit": "Shanghai",
+    "code": "VER",
+    "driver": 1,
+    "lap": 5,
+    "session_key": 9998,
+    "year": 2025
+  },
+  {
+    "circuit": "Suzuka",
+    "code": "VER",
+    "driver": 1,
+    "lap": 5,
+    "session_key": 10006,
+    "year": 2025
+  },
+  {
     "circuit": "Sakhir",
     "code": "VER",
     "driver": 1,
+    "lap": 5,
+    "session_key": 10014,
+    "year": 2025
+  },
+  {
+    "circuit": "Sakhir",
+    "code": "NOR",
+    "driver": 4,
+    "lap": 5,
+    "session_key": 10014,
+    "year": 2025
+  },
+  {
+    "circuit": "Sakhir",
+    "code": "BOR",
+    "driver": 5,
     "lap": 5,
     "session_key": 10014,
     "year": 2025
@@ -440,6 +632,22 @@
     "year": 2025
   },
   {
+    "circuit": "Monza",
+    "code": "NOR",
+    "driver": 4,
+    "lap": 5,
+    "session_key": 9912,
+    "year": 2025
+  },
+  {
+    "circuit": "Monza",
+    "code": "BOR",
+    "driver": 5,
+    "lap": 5,
+    "session_key": 9912,
+    "year": 2025
+  },
+  {
     "circuit": "Baku",
     "code": "VER",
     "driver": 1,
@@ -496,9 +704,41 @@
     "year": 2025
   },
   {
+    "circuit": "Yas Marina Circuit",
+    "code": "NOR",
+    "driver": 4,
+    "lap": 5,
+    "session_key": 9839,
+    "year": 2025
+  },
+  {
+    "circuit": "Yas Marina Circuit",
+    "code": "BOR",
+    "driver": 5,
+    "lap": 5,
+    "session_key": 9839,
+    "year": 2025
+  },
+  {
     "circuit": "Melbourne",
     "code": "NOR",
     "driver": 1,
+    "lap": 5,
+    "session_key": 11234,
+    "year": 2026
+  },
+  {
+    "circuit": "Melbourne",
+    "code": "VER",
+    "driver": 3,
+    "lap": 5,
+    "session_key": 11234,
+    "year": 2026
+  },
+  {
+    "circuit": "Melbourne",
+    "code": "BOR",
+    "driver": 5,
     "lap": 5,
     "session_key": 11234,
     "year": 2026
@@ -560,6 +800,22 @@
     "year": 2026
   },
   {
+    "circuit": "Silverstone",
+    "code": "VER",
+    "driver": 3,
+    "lap": 5,
+    "session_key": 11326,
+    "year": 2026
+  },
+  {
+    "circuit": "Silverstone",
+    "code": "BOR",
+    "driver": 5,
+    "lap": 5,
+    "session_key": 11326,
+    "year": 2026
+  },
+  {
     "circuit": "Spa-Francorchamps",
     "code": "NOR",
     "driver": 1,
@@ -592,6 +848,22 @@
     "year": 2026
   },
   {
+    "circuit": "Monza",
+    "code": "VER",
+    "driver": 3,
+    "lap": 5,
+    "session_key": 11361,
+    "year": 2026
+  },
+  {
+    "circuit": "Monza",
+    "code": "BOR",
+    "driver": 5,
+    "lap": 5,
+    "session_key": 11361,
+    "year": 2026
+  },
+  {
     "circuit": "Madring",
     "code": "NOR",
     "driver": 1,
@@ -603,6 +875,22 @@
     "circuit": "Baku",
     "code": "NOR",
     "driver": 1,
+    "lap": 5,
+    "session_key": 11377,
+    "year": 2026
+  },
+  {
+    "circuit": "Baku",
+    "code": "VER",
+    "driver": 3,
+    "lap": 5,
+    "session_key": 11377,
+    "year": 2026
+  },
+  {
+    "circuit": "Baku",
+    "code": "BOR",
+    "driver": 5,
     "lap": 5,
     "session_key": 11377,
     "year": 2026
@@ -667,6 +955,22 @@
     "circuit": "Yas Marina Circuit",
     "code": "NOR",
     "driver": 1,
+    "lap": 5,
+    "session_key": 11436,
+    "year": 2026
+  },
+  {
+    "circuit": "Yas Marina Circuit",
+    "code": "VER",
+    "driver": 3,
+    "lap": 5,
+    "session_key": 11436,
+    "year": 2026
+  },
+  {
+    "circuit": "Yas Marina Circuit",
+    "code": "BOR",
+    "driver": 5,
     "lap": 5,
     "session_key": 11436,
     "year": 2026
