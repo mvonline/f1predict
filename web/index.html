@@ -829,7 +829,6 @@ async function initSessions() {
       syncStaticEnergyToSession(sKey);
       return;
     }
-    const sObj = allSessions.find(s => s.session_key === sKey);
     if (sObj && !sObj.cached) {
       document.getElementById("top-grid").innerHTML =
         `<div class="empty">Downloading ${sObj.year} ${sObj.circuit} from OpenF1 (~5s)...</div>`;
