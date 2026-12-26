@@ -275,10 +275,10 @@
         </div>
       </div>
 
-      <!-- Phase 2: 2026 Energy & Clipping Radar -->
+      <!-- Phase 2: Energy & Clipping Radar (2023-2026) -->
       <div class="energy-panel">
         <div class="section-title">
-          <span>⚡ 2026 ENERGY &amp; CLIPPING RADAR (QUALITATIVE · 3.7HZ SPEED TRACE)</span>
+          <span>⚡ ENERGY &amp; CLIPPING RADAR (2023–2026 · QUALITATIVE · 3.7HZ SPEED TRACE)</span>
           <span id="en-legend" style="font-size:10px">
             <b style="color:#00D2BE">■ DEPLOY</b> ·
             <b style="color:#FFD600">■ SUPERCLIP</b> ·
@@ -380,7 +380,17 @@
         <li>Chips below each driver = full stint history with laps and stint duration (<code>S 12L · 19:20</code>), measured causally from each stint's start lap timestamp.</li>
       </ul>
       <h3>Circuit Radar</h3>
-      <p>Real circuit outline (1 clean lap of OpenF1 GPS) with 60fps car positions interpolated from <code>gap_to_leader</code> and leader lap clock. A <strong>pulsing red ring</strong> marks cars currently in an active battle alert.</p>
+      <p>Real circuit outline (1 clean lap of OpenF1 GPS) with 60fps car positions interpolated from <code>gap_to_leader</code> and leader lap clock. A <strong>pulsing red ring</strong> marks cars currently in an active battle alert; <strong>amber/red track segments</strong> highlight detected clipping zones.</p>
+      <h3>Energy &amp; Clipping Radar (2023–2026)</h3>
+      <ul>
+        <li><strong>Data Source:</strong> 3.7 Hz OpenF1 <code>car_data</code> (<code>speed</code>, <code>throttle</code>, <code>brake</code>) for a single lap.</li>
+        <li><strong>Why Qualitative (No Battery %):</strong> Teams never publish real battery SoC, and integrating 3.7 Hz speed traces over many laps causes cumulative drift. We report honest qualitative states instead:</li>
+        <li><b style="color:#00D2BE">DEPLOYING</b>: Full throttle (<code>≥98%</code>, <code>brake=0</code>) with strong positive acceleration (<code>≥2.5 km/h/s</code> above 240 km/h).</li>
+        <li><b style="color:#FFD600">SUPERCLIP</b>: Speed drops <code>≥4 km/h</code> below the straight's peak while still at <strong>100% throttle &amp; 0% brake</strong> at a controlled rate (<code>&lt;3.5 km/h/s</code>) — classic 2026 MGU-K harvesting at the end of long straights.</li>
+        <li><b style="color:#E10600">CLIP</b>: Sharp speed drop (<code>≥3.5 km/h/s</code>) at 100% throttle &amp; 0% brake (forced electrical cut-off).</li>
+        <li><b style="color:#00D26A">HARVESTING</b>: Braking or off-throttle regen (<code>brake &gt; 0</code> or <code>throttle &lt; 50%</code>).</li>
+        <li><b style="color:#8888A4">DERATING</b>: Flat speed plateau at full throttle above 260 km/h (electrical ramp-down).</li>
+      </ul>
     </div>
   </div>
 </div>
@@ -753,6 +763,7 @@ async function initSessions() {
     if (staticMode) {
       loadTrack(sKey);
       startStaticPlayback(sKey, speed, 1, true);
+      syncStaticEnergyToSession(sKey);
       return;
     }
     const sObj = allSessions.find(s => s.session_key === sKey);
@@ -945,6 +956,31 @@ function drawEnergyTrace() {
     g.lineTo(xOf(p1.frac), yOf(p1.speed));
     g.stroke();
   }
+
+  // Live 60fps playhead synced with the selected driver's position on Circuit Radar
+  const liveCar = cars.get(energyData.driver) || [...cars.values()][0];
+  if (liveCar && tr.length) {
+    const f = ((liveCar.frac % 1) + 1) % 1;
+    const pt = tr.reduce((best, p) => Math.abs(p.frac - f) < Math.abs(best.frac - f) ? p : best, tr[0]);
+    const px = xOf(f), py = yOf(pt.speed);
+    const col = STATE_COLOR[pt.state] || "#FFFFFF";
+
+    g.strokeStyle = "rgba(255,255,255,0.28)";
+    g.lineWidth = 1;
+    g.beginPath(); g.moveTo(px, padT); g.lineTo(px, h - padB); g.stroke();
+
+    g.beginPath(); g.arc(px, py, 5, 0, Math.PI * 2);
+    g.fillStyle = col; g.fill();
+    g.strokeStyle = "#15151E"; g.lineWidth = 1.5; g.stroke();
+
+    const lbl = `${pt.speed} km/h · ${pt.state}`;
+    const lx = px + 8 > w - 130 ? px - 125 : px + 8;
+    g.fillStyle = "rgba(21,21,30,0.85)";
+    g.fillRect(lx - 3, padT, 122, 16);
+    g.fillStyle = col;
+    g.font = "bold 10.5px ui-monospace, monospace";
+    g.fillText(lbl, lx, padT + 11);
+  }
 }
 
 function renderEnergyPanel(d) {
@@ -974,11 +1010,19 @@ async function initEnergyStaticIndex() {
       staticEnergyIndex = await r.json();
       const sel = document.getElementById("en-driver");
       sel.innerHTML = staticEnergyIndex.map((e, i) =>
-        `<option value="${i}">${e.code} (#${e.driver}) · Session #${e.session_key} L${e.lap}</option>`
+        `<option value="${i}">${e.year || ""} ${e.circuit || "#" + e.session_key} · ${e.code} L${e.lap}</option>`
       ).join("");
-      if (staticEnergyIndex.length) loadStaticEnergy(0);
+      syncStaticEnergyToSession(desiredSessionKey);
     }
   } catch {}
+}
+
+function syncStaticEnergyToSession(sessionKey) {
+  if (!staticMode || !staticEnergyIndex.length) return;
+  const idx = staticEnergyIndex.findIndex(e => e.session_key === sessionKey);
+  const pick = idx >= 0 ? idx : 0;
+  document.getElementById("en-driver").value = String(pick);
+  loadStaticEnergy(pick);
 }
 
 async function loadStaticEnergy(idx) {
@@ -1120,6 +1164,7 @@ function drawTrack(now) {
       }
     }
   }
+  if (energyData) drawEnergyTrace();
   requestAnimationFrame(drawTrack);
 }
 requestAnimationFrame(drawTrack);

@@ -411,74 +411,82 @@ fn main() {
             }
         }
         "energy-demo" => {
-            // Export real 2026 Energy & Clipping analysis for static GitHub Pages demos
-            // (e.g. Baku 2026 Lap 5 RUS #63 vs VER #1, Yas Marina 2026 Lap 5 ANT #12 vs HAD #6).
-            let pairs: &[(u32, u16, u16)] = &[
-                (11377, 63, 5),
-                (11377, 1, 5),
-                (11436, 6, 5),
-                (11436, 12, 5),
-            ];
+            // Export 1 clean Lap 5 energy/clipping trace for EVERY exported race (2023-2026)
+            // so GitHub Pages has Energy & Clipping Radar for all 89 races (~500KB total).
             let demos_dir = Path::new("docs/demos");
             let _ = fs::create_dir_all(demos_dir);
+            let sessions_txt = fs::read_to_string(demos_dir.join("sessions.json")).unwrap_or_default();
+            let sessions_val: serde_json::Value =
+                serde_json::from_str(&sessions_txt).unwrap_or_default();
+            let list = sessions_val
+                .get("sessions")
+                .and_then(|v| v.as_array())
+                .cloned()
+                .unwrap_or_default();
+
             let mut exported = Vec::new();
-            for &(sk, drv, lap) in pairs {
+            for (i, item) in list.iter().enumerate() {
+                let Some(sk) = item.get("session_key").and_then(|v| v.as_u64()).map(|v| v as u32) else {
+                    continue;
+                };
+                let year = item.get("year").and_then(|v| v.as_u64()).unwrap_or(0);
+                let circuit = item.get("circuit").and_then(|v| v.as_str()).unwrap_or("");
                 let dir = openf1::session_dir(sk);
                 let Ok(d_txt) = fs::read_to_string(dir.join("drivers.json")) else {
                     continue;
                 };
                 let drivers: Vec<openf1::DriverInfo> =
                     serde_json::from_str(&d_txt).unwrap_or_default();
-                let d_info = drivers.into_iter().find(|d| d.driver_number == drv);
-                let code = d_info
-                    .as_ref()
-                    .map(|d| d.name_acronym.clone())
-                    .unwrap_or_else(|| format!("#{drv}"));
-                let colour = d_info.and_then(|d| d.team_colour);
+                let Some(d_info) = drivers.first() else {
+                    continue;
+                };
+                let drv = d_info.driver_number;
+                let code = d_info.name_acronym.clone();
+                let colour = d_info.team_colour.clone();
+                let lap = 5u16;
+
+                let out_file = demos_dir.join(format!("energy_{sk}_{drv}_{lap}.json"));
+                if out_file.exists() {
+                    exported.push(serde_json::json!({
+                        "session_key": sk, "year": year, "circuit": circuit,
+                        "driver": drv, "code": code, "lap": lap
+                    }));
+                    continue;
+                }
                 match openf1::load_or_fetch_lap_car_data(sk, drv, lap, None) {
-                    Ok((s_ms, e_ms, samples)) => {
+                    Ok((s_ms, e_ms, samples)) if samples.len() >= 20 => {
                         let analysis = energy::analyze_lap(
                             sk, drv, code.clone(), colour, lap, s_ms, e_ms, &samples,
                         );
                         println!(
-                            "Energy {} {} L{}: max={} km/h | deploy={:.1}% | clip={:.1}% | clips={}",
-                            sk,
+                            "[{:>2}/{}] {} {} {} L{}: max={} km/h | clip={:.1}% | clips={}",
+                            i + 1,
+                            list.len(),
+                            year,
+                            circuit,
                             code,
                             lap,
                             analysis.max_speed,
-                            analysis.deploy_pct,
                             analysis.clip_pct,
                             analysis.clips.len()
                         );
-                        for c in &analysis.clips {
-                            println!(
-                                "   -> {} ({}): {} -> {} km/h (-{} km/h over {:.1}s, track {:.0}%..{:.0}%)",
-                                c.kind,
-                                c.confidence,
-                                c.peak_speed,
-                                c.min_speed,
-                                c.speed_drop,
-                                c.duration_s,
-                                c.start_frac * 100.0,
-                                c.end_frac * 100.0
-                            );
-                        }
                         if let Ok(j) = serde_json::to_string(&analysis) {
-                            let _ = fs::write(
-                                demos_dir.join(format!("energy_{sk}_{drv}_{lap}.json")),
-                                j,
-                            );
+                            let _ = fs::write(&out_file, j);
                             exported.push(serde_json::json!({
-                                "session_key": sk, "driver": drv, "code": code, "lap": lap
+                                "session_key": sk, "year": year, "circuit": circuit,
+                                "driver": drv, "code": code, "lap": lap
                             }));
                         }
                     }
-                    Err(e) => eprintln!("Energy {sk} #{drv} L{lap} failed: {e}"),
+                    Ok(_) => eprintln!("[{:>2}/{}] {year} {circuit} ({sk}): too few samples", i + 1, list.len()),
+                    Err(e) => eprintln!("[{:>2}/{}] {year} {circuit} ({sk}): SKIP ({e})", i + 1, list.len()),
                 }
+                std::thread::sleep(std::time::Duration::from_millis(300));
             }
             if let Ok(j) = serde_json::to_string_pretty(&exported) {
                 let _ = fs::write(demos_dir.join("energy_index.json"), j);
             }
+            println!("Exported {} static energy traces (2023-2026)", exported.len());
         }
         "serve" => {
             let mut replay_key: Option<u32> = None;
