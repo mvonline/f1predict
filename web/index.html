@@ -230,6 +230,12 @@
     letter-spacing: 0.6px; cursor: pointer; text-transform: uppercase;
   }
   .tab-btn.active { background: rgba(225,6,0,0.16); color: var(--text); border-color: var(--f1-red); }
+  .scope-bar { display: flex; gap: 4px; margin-bottom: 8px; }
+  .scope-btn {
+    flex: 1; background: #12121a; color: var(--muted); border: 1px solid #252536;
+    border-radius: 4px; padding: 3px 6px; font-size: 10px; font-weight: 700; cursor: pointer;
+  }
+  .scope-btn.active { background: rgba(0,210,190,0.14); color: var(--cyan); border-color: var(--cyan); }
   .team-row {
     background: #171722; border: 1px solid #262636; border-radius: 5px;
     padding: 8px 10px; margin-bottom: 6px; display: flex; justify-content: space-between; align-items: center;
@@ -425,6 +431,10 @@
         <button class="tab-btn active" id="tab-drivers" onclick="setSidebarTab('drivers')">🏎 Live Drivers</button>
         <button class="tab-btn" id="tab-teams" onclick="setSidebarTab('teams')">🏆 Teams</button>
         <button class="tab-btn" id="tab-result" onclick="setSidebarTab('result')">🏁 Result</button>
+      </div>
+      <div class="scope-bar" id="scope-bar">
+        <button class="scope-btn active" id="scope-race" onclick="setSidebarScope('race')">📍 This Race</button>
+        <button class="scope-btn" id="scope-season" onclick="setSidebarScope('season')">🌍 Full Season (Live)</button>
       </div>
       <div id="standings">
         <div class="empty" style="padding:20px">Waiting for standings...</div>
@@ -2244,12 +2254,161 @@ function renderUndercutCards(rows, basePitLoss) {
 }
 
 let sidebarTab = "drivers";
+let sidebarScope = "race"; // "race" | "season"
+let championshipData = null;
+
+(function loadChampionshipData() {
+  fetch("./demos/championship.json").then(r => r.ok ? r.json() : null).then(d => {
+    championshipData = d;
+    if (sidebarScope === "season" && latestStandingsRows.length) renderStandings(latestStandingsRows);
+  }).catch(() => {});
+})();
+
 function setSidebarTab(tab) {
   sidebarTab = tab;
   document.getElementById("tab-drivers").classList.toggle("active", tab === "drivers");
   document.getElementById("tab-teams").classList.toggle("active", tab === "teams");
   document.getElementById("tab-result").classList.toggle("active", tab === "result");
+  document.getElementById("scope-bar").style.display = tab === "result" ? "none" : "flex";
   if (latestStandingsRows.length) renderStandings(latestStandingsRows);
+}
+
+function setSidebarScope(scope) {
+  sidebarScope = scope;
+  document.getElementById("scope-race").classList.toggle("active", scope === "race");
+  document.getElementById("scope-season").classList.toggle("active", scope === "season");
+  if (latestStandingsRows.length) renderStandings(latestStandingsRows);
+}
+
+function computeLiveSeasonStandings(rows) {
+  const sKey = Number(document.getElementById("sel-circuit").value) || desiredSessionKey;
+  const sObj = allSessions.find(s => s.session_key === sKey);
+  const yr = String(sObj ? sObj.year : (document.getElementById("sel-year").value || "2026"));
+  const races = (championshipData && championshipData[yr]) ? championshipData[yr] : [];
+  const curIdx = races.findIndex(r => r.sk === sKey);
+  const priorRaces = curIdx >= 0 ? races.slice(0, curIdx) : races;
+  const roundNum = curIdx >= 0 ? curIdx + 1 : races.length;
+
+  const drvMap = new Map();
+  const teamMap = new Map();
+  const ensureDrv = (code, drv, hex) => {
+    let d = drvMap.get(code);
+    if (!d) { d = { code, drv, hex, priorPts: 0, livePts: 0, wins: 0, podiums: 0, livePos: null }; drvMap.set(code, d); }
+    if (hex && hex !== "888888") d.hex = hex;
+    if (drv) d.drv = drv;
+    return d;
+  };
+  const teamKeyOf = (hex) => {
+    const h = (hex || "888888").replace("#", "").toUpperCase();
+    const name = TEAM_NAME_BY_HEX[h] || `Team #${h}`;
+    return { key: TEAM_NAME_BY_HEX[h] ? name : h, name, hex: h };
+  };
+  const ensureTeam = (hex) => {
+    const { key, name, hex: h } = teamKeyOf(hex);
+    let t = teamMap.get(key);
+    if (!t) { t = { name, hex: h, priorPts: 0, livePts: 0, wins: 0, liveDrivers: [] }; teamMap.set(key, t); }
+    return t;
+  };
+
+  for (const rc of priorRaces) {
+    for (const r of rc.res) {
+      const d = ensureDrv(r.c, r.d, r.k);
+      d.priorPts += r.pts;
+      if (r.p === 1) d.wins++;
+      if (r.p <= 3) d.podiums++;
+      const t = ensureTeam(r.k);
+      t.priorPts += r.pts;
+      if (r.p === 1) t.wins++;
+    }
+  }
+  for (const r of rows) {
+    const hex = (r.colour || "888888").replace("#", "").toUpperCase();
+    const p = r.pos >= 1 && r.pos <= 10 ? F1_PTS[r.pos - 1] : 0;
+    const d = ensureDrv(r.code, r.driver, hex);
+    d.livePts = p;
+    d.livePos = r.pos;
+    if (r.pos === 1) d.wins++;
+    if (r.pos <= 3) d.podiums++;
+    const t = ensureTeam(hex);
+    t.livePts += p;
+    t.liveDrivers.push({ code: r.code, pos: r.pos, pts: p, drv: r.driver });
+    if (r.pos === 1) t.wins++;
+  }
+  const drivers = [...drvMap.values()].sort((a, b) => (b.priorPts + b.livePts) - (a.priorPts + a.livePts) || b.wins - a.wins);
+  const teams = [...teamMap.values()].sort((a, b) => (b.priorPts + b.livePts) - (a.priorPts + a.livePts) || b.wins - a.wins);
+  return { yr, roundNum, totalRounds: races.length, drivers, teams };
+}
+
+function renderSeasonDrivers(rows) {
+  if (!championshipData) {
+    document.getElementById("standings").innerHTML = `<div class="empty" style="padding:18px">Loading season championship data...</div>`;
+    return;
+  }
+  const { yr, roundNum, totalRounds, drivers } = computeLiveSeasonStandings(rows);
+  const leaderPts = Math.max(1, (drivers[0]?.priorPts || 0) + (drivers[0]?.livePts || 0));
+  document.getElementById("standings").innerHTML = `
+    <div style="font-size:10.5px;color:var(--cyan);font-family:ui-monospace,monospace;margin-bottom:7px">
+      🌍 ${yr} WDC Standings · Round ${roundNum}/${totalRounds} (Prior + Live Race)
+    </div>
+    ${drivers.map((d, idx) => {
+      const tot = d.priorPts + d.livePts;
+      const diff = idx === 0 ? "LEADER" : `-${leaderPts - tot}`;
+      const isFoc = focusedDriver != null && focusedDriver === d.drv;
+      return `<div class="drv-row${isFoc ? " focused" : ""}" onclick="${d.drv ? `setFocusedDriver(${d.drv})` : ""}" style="padding:7px 9px">
+        <div class="drv-top">
+          <div class="drv-left">
+            <span class="drv-pos">${idx + 1}</span>
+            <span class="stripe" style="height:14px;background:#${d.hex}"></span>
+            <span class="drv-code">${d.code}</span>
+            ${d.livePos ? `<span style="font-size:10px;color:#9A9AB0">P${d.livePos}</span>` : ""}
+            ${d.livePts ? `<span class="pts-pill">+${d.livePts}</span>` : ""}
+            ${d.wins ? `<span style="font-size:10px;color:var(--yellow)">🏆${d.wins}</span>` : ""}
+          </div>
+          <div style="font-family:ui-monospace,monospace;text-align:right">
+            <strong style="font-size:13.5px;color:#fff">${tot}</strong>
+            <span style="font-size:10px;color:#9A9AB0;margin-left:4px">${diff}</span>
+          </div>
+        </div>
+      </div>`;
+    }).join("")}`;
+}
+
+function renderSeasonTeams(rows) {
+  if (!championshipData) {
+    document.getElementById("standings").innerHTML = `<div class="empty" style="padding:18px">Loading season championship data...</div>`;
+    return;
+  }
+  const { yr, roundNum, totalRounds, teams } = computeLiveSeasonStandings(rows);
+  const maxPts = Math.max(1, (teams[0]?.priorPts || 0) + (teams[0]?.livePts || 0));
+  document.getElementById("standings").innerHTML = `
+    <div style="font-size:10.5px;color:var(--cyan);font-family:ui-monospace,monospace;margin-bottom:7px">
+      🌍 ${yr} WCC Standings · Round ${roundNum}/${totalRounds} (Prior + Live Race)
+    </div>
+    ${teams.map((t, idx) => {
+      const tot = t.priorPts + t.livePts;
+      const pct = Math.round((tot / maxPts) * 100);
+      const drvsHtml = t.liveDrivers.map(d =>
+        `<span onclick="setFocusedDriver(${d.drv})" style="cursor:pointer;margin-right:8px;color:${d.pts ? "#fff" : "#9A9AB0"}">P${d.pos} <b>${d.code}</b>${d.pts ? ` (+${d.pts})` : ""}</span>`
+      ).join("");
+      return `<div class="team-row">
+        <div style="flex:1;min-width:0">
+          <div style="display:flex;align-items:center;gap:7px;margin-bottom:4px">
+            <span style="color:var(--muted);font-weight:800;width:18px;font-family:ui-monospace,monospace">${idx + 1}</span>
+            <span class="stripe" style="height:14px;background:#${t.hex}"></span>
+            <strong style="font-size:12.5px">${t.name}</strong>
+            ${t.wins ? `<span style="font-size:10px;color:var(--yellow)">🏆${t.wins}</span>` : ""}
+          </div>
+          <div style="font-size:11px;font-family:ui-monospace,monospace;margin-left:25px">${drvsHtml || '<span style="color:#6e6e86">Not in current race</span>'}</div>
+          <div style="height:3px;background:#232333;border-radius:2px;margin:6px 0 0 25px;overflow:hidden">
+            <div style="height:100%;width:${pct}%;background:#${t.hex}"></div>
+          </div>
+        </div>
+        <div style="text-align:right;margin-left:10px;font-family:ui-monospace,monospace">
+          <div style="font-size:16px;font-weight:800;color:#fff">${tot}</div>
+          <div style="font-size:10px;color:${t.livePts ? "#00D26A" : "#6e6e86"}">${t.livePts ? `+${t.livePts} live` : "0 live"}</div>
+        </div>
+      </div>`;
+    }).join("")}`;
 }
 
 function computeRaceSummaryData() {
@@ -2478,8 +2637,13 @@ function renderStandings(rows) {
   renderUndercutCards(rows, pitLoss);
   renderScFreeStop(rows, pitLoss);
   document.getElementById("drv-count").textContent = `${rows.length}`;
-  if (sidebarTab === "teams") { renderTeamsStandings(rows); return; }
+  if (sidebarTab === "teams") {
+    if (sidebarScope === "season") renderSeasonTeams(rows);
+    else renderTeamsStandings(rows);
+    return;
+  }
   if (sidebarTab === "result") { renderResultSidebar(); return; }
+  if (sidebarScope === "season") { renderSeasonDrivers(rows); return; }
   document.getElementById("standings").innerHTML = rows.map(r => {
     const gapTxt = r.pos === 1 ? "LEADER" : (r.interval_s != null ? `+${r.interval_s.toFixed(2)}s` : "--");
     const ageTxt = r.tyre_age != null ? `${r.tyre_age}L` : "";
