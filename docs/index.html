@@ -142,12 +142,22 @@
   .clip-chip { padding: 4px 8px; border-radius: 4px; background: rgba(255,214,0,.12); border: 1px solid rgba(255,214,0,.4); color: var(--yellow); }
   .clip-chip.hard { background: rgba(225,6,0,.18); border-color: rgba(225,6,0,.5); color: #ff6b66; }
 
-  /* Pit Window / Undercut badges */
+  /* Pit Window / Undercut badges & Threat Cards */
   .pit-line { display: flex; align-items: center; gap: 6px; padding-left: 32px; margin-top: 3px; font-size: 10.5px; color: var(--muted); }
   .pit-tag { font-size: 9.5px; font-weight: 800; padding: 1px 5px; border-radius: 3px; letter-spacing: .4px; }
   .pit-UNDERCUT { background: rgba(0,210,106,.18); color: var(--green); border: 1px solid rgba(0,210,106,.45); }
+  .pit-MARGINAL { background: rgba(255,214,0,.16); color: var(--yellow); border: 1px solid rgba(255,214,0,.4); }
+  .pit-OVERCUT { background: rgba(0,210,190,.16); color: var(--cyan); border: 1px solid rgba(0,210,190,.4); }
   .pit-CLEAR { background: rgba(0,210,190,.12); color: var(--cyan); }
   .pit-TRAFFIC { background: rgba(255,135,0,.16); color: var(--orange); }
+  .uc-panel { margin-top: 16px; background: var(--card); border: 1px solid var(--border); border-radius: 6px; padding: 14px; }
+  .uc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 10px; }
+  .uc-card { background: #181824; border: 1px solid var(--border); border-radius: 6px; padding: 11px 13px; font-family: ui-monospace, monospace; font-size: 11.5px; }
+  .uc-card.on { border-color: var(--green); }
+  .uc-card.marginal { border-color: var(--yellow); }
+  .uc-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; font-weight: 800; }
+  .uc-why { color: var(--muted); font-size: 11px; margin-top: 4px; }
+  .uc-risk { color: var(--orange); font-size: 10.5px; margin-top: 3px; }
 
   /* OBS Broadcast Overlay Mode (?overlay=1) */
   body.overlay-mode { background: transparent !important; padding: 12px; }
@@ -293,6 +303,17 @@
             <span id="p-ov-count">0 overtakes</span>
           </div>
           <div class="feed" id="overtakes-feed"></div>
+        </div>
+      </div>
+
+      <!-- Undercut / Overcut Radar Cards (Section 4) -->
+      <div class="uc-panel">
+        <div class="section-title">
+          <span>🔧 UNDERCUT / OVERCUT RADAR (CAUSAL ΔT MODEL · ±0.5S MARGIN)</span>
+          <span id="uc-meta">Pit loss: 22.0s</span>
+        </div>
+        <div class="uc-grid" id="uc-grid">
+          <div class="empty" style="padding:18px;grid-column:1/-1">Monitoring pit windows (activates when tyre age ≥ 8 laps &amp; gap ≤ 4.0s)...</div>
         </div>
       </div>
 
@@ -662,6 +683,7 @@ function clearSessionState(clearTrack = true) {
   updatePauseBtn();
   detailModal.classList.remove("open");
   document.getElementById("p-lap").innerHTML = `LAP <strong>-- / ${totalLaps || "--"}</strong>`;
+  latestFlag = s.flag || "GREEN";
   const f = document.getElementById("p-flag");
   f.textContent = "GREEN"; f.className = "pill flag-GREEN";
   lapSlider.value = "1";
@@ -786,6 +808,7 @@ async function initSessions() {
     document.getElementById("btn-reset").disabled = true;
     lapSlider.disabled = true;
   }
+  if (curObj) syncCircuitPitLoss(curObj.circuit);
   desiredSessionKey = data.current_session;
   loadTrack(data.current_session);
   if (staticMode) {
@@ -798,6 +821,8 @@ async function initSessions() {
     if (!sKey) return;
     desiredSessionKey = sKey;
     clearSessionState(true);
+    const sObj = allSessions.find(s => s.session_key === sKey);
+    if (sObj) syncCircuitPitLoss(sObj.circuit);
     if (staticMode) {
       loadTrack(sKey);
       startStaticPlayback(sKey, speed, 1, true);
@@ -911,13 +936,92 @@ function renderOvertakes() {
   }).join("");
 }
 
+const CIRCUIT_PIT_LOSS = {
+  "Austin": 21.3, "Baku": 22.5, "Catalunya": 22.6, "Hungaroring": 20.9, "Imola": 28.1,
+  "Interlagos": 22.0, "Jeddah": 20.7, "Las Vegas": 22.9, "Lusail": 24.5, "Melbourne": 20.5,
+  "Mexico City": 22.3, "Miami": 21.6, "Monte Carlo": 20.5, "Montreal": 19.6, "Monza": 24.2,
+  "Sakhir": 22.8, "Shanghai": 22.5, "Silverstone": 23.5, "Singapore": 25.0,
+  "Spa-Francorchamps": 21.5, "Spielberg": 20.4, "Suzuka": 22.6, "Yas Marina Circuit": 21.8, "Zandvoort": 21.1
+};
+let latestFlag = "GREEN";
 let latestStandingsRows = [];
 document.getElementById("pit-loss").onchange = () => renderStandings(latestStandingsRows);
+
+function syncCircuitPitLoss(circuitName) {
+  if (circuitName && CIRCUIT_PIT_LOSS[circuitName]) {
+    document.getElementById("pit-loss").value = String(CIRCUIT_PIT_LOSS[circuitName]);
+  }
+}
+
+function renderUndercutCards(rows, basePitLoss) {
+  const grid = document.getElementById("uc-grid");
+  const isSc = latestFlag === "SC" || latestFlag === "RED";
+  const effPitLoss = isSc ? +(basePitLoss * 0.55).toFixed(1) : basePitLoss;
+  document.getElementById("uc-meta").textContent =
+    `Pit loss: ${effPitLoss.toFixed(1)}s${isSc ? " (SC/VSC ~50% discount!)" : ""}`;
+
+  const cards = [];
+  for (let i = 1; i < rows.length; i++) {
+    const chaser = rows[i], defender = rows[i - 1];
+    const gap = chaser.interval_s;
+    const cAge = chaser.tyre_age || 0;
+    if (gap == null || gap < 0.2 || gap > 4.0 || cAge < 8) continue;
+
+    const newTyreGain = Math.min(3.2, Math.max(1.2, 1.3 + 0.08 * cAge));
+    const warmup = chaser.compound === "H" ? 0.45 : 0.20;
+    const myGapLeader = chaser.gap_to_leader_s;
+    let trafficCost = 0.0, trafficRisk = "clean air on exit";
+    if (myGapLeader != null) {
+      const proj = myGapLeader + effPitLoss;
+      const blocker = rows.find(o => o.driver !== chaser.driver && o.driver !== defender.driver &&
+        o.gap_to_leader_s != null && proj >= o.gap_to_leader_s && (proj - o.gap_to_leader_s) <= 2.0);
+      if (blocker) {
+        trafficCost = 1.0;
+        trafficRisk = `traffic behind ${blocker.code} (P${blocker.pos}) on out-lap`;
+      }
+    }
+    const paceDiff = (chaser.last_lap_s && defender.last_lap_s && Math.abs(chaser.last_lap_s - defender.last_lap_s) < 3.0)
+      ? (chaser.last_lap_s - defender.last_lap_s) : 0.0;
+
+    // Section 2 equation: dT < 0 => undercut works
+    const dT = gap - newTyreGain + trafficCost + warmup + 0.6 * paceDiff;
+    const prob = 1 / (1 + Math.exp(dT / 1.0));
+    const status = dT < -0.5 ? "UNDERCUT ON" : dT <= 0.5 ? "MARGINAL" : "OVERCUT ON";
+    if (prob < 0.35 && status === "OVERCUT ON") continue;
+
+    cards.push({ chaser, defender, gap, dT, prob, status, newTyreGain, trafficRisk, effPitLoss });
+  }
+
+  cards.sort((a, b) => b.prob - a.prob);
+  const top = cards.slice(0, 3);
+  if (!top.length) {
+    grid.innerHTML = `<div class="empty" style="padding:18px;grid-column:1/-1">No active undercut/overcut threats right now (waiting for tyre age ≥ 8L &amp; gap ≤ 4s).</div>`;
+    return;
+  }
+  grid.innerHTML = top.map(c => {
+    const pct = Math.round(c.prob * 100);
+    const cls = c.status === "UNDERCUT ON" ? "on" : c.status === "MARGINAL" ? "marginal" : "";
+    const tagCls = c.status === "UNDERCUT ON" ? "pit-UNDERCUT" : c.status === "MARGINAL" ? "pit-MARGINAL" : "pit-OVERCUT";
+    const projTxt = c.dT < 0
+      ? `projected ahead by ${Math.abs(c.dT).toFixed(1)}s (±0.5s)`
+      : `projected behind by ${c.dT.toFixed(1)}s (±0.5s)`;
+    return `<div class="uc-card ${cls}">
+      <div class="uc-head">
+        <span><span class="pit-tag ${tagCls}">${c.status}</span> ${pct}%</span>
+        <span>${c.chaser.code} (P${c.chaser.pos}) → ${c.defender.code} (P${c.defender.pos})</span>
+      </div>
+      <div>${c.chaser.code} pits now → <strong>${projTxt}</strong></div>
+      <div class="uc-why">Why: gap ${c.gap.toFixed(2)}s · new-tyre gain ~${c.newTyreGain.toFixed(1)}s · pit loss ${c.effPitLoss.toFixed(1)}s</div>
+      <div class="uc-risk">Exit: ${c.trafficRisk}</div>
+    </div>`;
+  }).join("");
+}
 
 function renderStandings(rows) {
   if (!Array.isArray(rows) || !rows.length) return;
   latestStandingsRows = rows;
   const pitLoss = Number(document.getElementById("pit-loss").value) || 22;
+  renderUndercutCards(rows, pitLoss);
   document.getElementById("drv-count").textContent = `${rows.length}`;
   document.getElementById("standings").innerHTML = rows.map(r => {
     const gapTxt = r.pos === 1 ? "LEADER" : (r.interval_s != null ? `+${r.interval_s.toFixed(2)}s` : "--");
@@ -1261,6 +1365,8 @@ async function analyzeSelectedEnergy() {
     `Loading 3.7Hz telemetry for ${infoOf(drv1).code}${drv2 ? " vs " + infoOf(drv2).code : ""} (Lap ${lap})...`;
   try {
     let d1, d2 = null;
+    const sObj = allSessions.find(s => s.session_key === sKey);
+    if (sObj) syncCircuitPitLoss(sObj.circuit);
     if (staticMode) {
       d1 = await fetchEnergyStaticOrOpenF1(sKey, infoOf(drv1), lap);
       if (drv2 && drv2 !== drv1) d2 = await fetchEnergyStaticOrOpenF1(sKey, infoOf(drv2), lap);
@@ -1426,6 +1532,7 @@ function handleStatus(s) {
     lapSlider.value = String(Math.max(1, s.lap || 1));
     seekVal.textContent = `Lap ${lapStr}`;
   }
+  latestFlag = s.flag || "GREEN";
   const f = document.getElementById("p-flag");
   f.textContent = s.flag;
   f.className = "pill flag-" + (s.flag === "GREEN" ? "GREEN" : s.flag === "RED" ? "RED" : "SC");
