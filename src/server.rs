@@ -862,7 +862,8 @@ pub fn export_static_site(session_keys: &[u32], model: Option<&BattleModel>) -> 
             None => StreamEngine::new(),
         };
         let mut frames: Vec<serde_json::Value> = Vec::new();
-        let mut last_status_ts: i64 = i64::MIN;
+        let mut last_status_ts: i64 = 0;
+        let mut last_standings_lap: u16 = 0;
 
         for ev in &events {
             let (_, pred) = engine.step(ev);
@@ -884,9 +885,16 @@ pub fn export_static_site(session_keys: &[u32], model: Option<&BattleModel>) -> 
                 }
             }
 
-            // Sample status frames every 4s of race time once race starts (keeps file ~200-400KB).
-            if lap >= 1 && ev.ts_ms - last_status_ts >= 4_000 {
+            // Sample car positions every 15s; include full tyre/stint standings once per lap
+            // (UI preserves standings when empty) to keep the static GitHub Pages bundle compact.
+            if lap >= 1 && (last_status_ts == 0 || ev.ts_ms - last_status_ts >= 15_000) {
                 last_status_ts = ev.ts_ms;
+                let standings = if lap != last_standings_lap {
+                    last_standings_lap = lap;
+                    build_standings(&engine, ev.ts_ms, &drivers)
+                } else {
+                    Vec::new()
+                };
                 let st = StatusPayload {
                     mode: "STATIC DEMO",
                     session_key: key,
@@ -899,7 +907,7 @@ pub fn export_static_site(session_keys: &[u32], model: Option<&BattleModel>) -> 
                     engine_ms: 0,
                     model_version: &model_ver,
                     cars: build_car_dots(&engine, ev.ts_ms, &drivers),
-                    standings: build_standings(&engine, ev.ts_ms, &drivers),
+                    standings,
                 };
                 frames.push(serde_json::json!({ "t": ev.ts_ms, "k": "status", "d": st }));
             }
