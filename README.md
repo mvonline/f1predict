@@ -153,6 +153,13 @@ cargo test
 
 ---
 
+## Support & Contact
+
+- **Support / Feedback:** [f1predict@vafa.one](mailto:f1predict@vafa.one)
+- **Support the project:** [Buy Me a Coffee](https://buymeacoffee.com/vafaone)
+
+---
+
 ## Data & License Notice
 
 Telemetry and timing data is sourced from [OpenF1](https://openf1.org/) (unofficial, independent of Formula 1). OpenF1 is intended for educational, personal, and non-commercial research use; commercial deployment requires explicit data licensing. This project is not affiliated with Formula 1, FIA, or any F1 team.

@@ -150,6 +150,26 @@
   .pit-OVERCUT { background: rgba(0,210,190,.16); color: var(--cyan); border: 1px solid rgba(0,210,190,.4); }
   .pit-CLEAR { background: rgba(0,210,190,.12); color: var(--cyan); }
   .pit-TRAFFIC { background: rgba(255,135,0,.16); color: var(--orange); }
+  .pit-CLIFF { background: rgba(225,6,0,.22); color: #ff524d; border: 1px solid rgba(225,6,0,.55); }
+  .radio-panel { margin-top: 16px; background: var(--card); border: 1px solid var(--border); border-radius: 6px; padding: 14px; }
+  .radio-feed { max-height: 210px; overflow-y: auto; border: 1px solid var(--border); border-radius: 4px; background: #181824; }
+  .radio-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 7px 10px; border-bottom: 1px solid var(--border); font-family: ui-monospace, monospace; font-size: 11.5px; }
+  .radio-row:last-child { border-bottom: none; }
+  .radio-btn { background: rgba(0,210,190,.14); color: var(--cyan); border: 1px solid rgba(0,210,190,.4); padding: 2px 8px; border-radius: 4px; cursor: pointer; font-size: 11px; font-family: ui-monospace, monospace; }
+  .radio-btn:hover { background: rgba(0,210,190,.28); }
+  footer.site-footer {
+    margin-top: 22px; padding-top: 14px; border-top: 1px solid var(--border);
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    font-size: 12px; color: var(--muted); font-family: ui-monospace, monospace;
+  }
+  .footer-links { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  a.coffee-btn {
+    display: inline-flex; align-items: center; gap: 6px; text-decoration: none;
+    background: #FFDD00; color: #15151E; font-weight: 800; padding: 6px 12px; border-radius: 5px; font-size: 12px;
+  }
+  a.coffee-btn:hover { filter: brightness(1.06); }
+  a.support-link { color: var(--cyan); text-decoration: none; border: 1px solid var(--border); padding: 5px 10px; border-radius: 5px; background: var(--card); }
+  a.support-link:hover { border-color: var(--cyan); }
   .uc-panel { margin-top: 16px; background: var(--card); border: 1px solid var(--border); border-radius: 6px; padding: 14px; }
   .uc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 10px; }
   .uc-card { background: #181824; border: 1px solid var(--border); border-radius: 6px; padding: 11px 13px; font-family: ui-monospace, monospace; font-size: 11.5px; }
@@ -164,8 +184,11 @@
   body.overlay-mode header,
   body.overlay-mode .seek-bar,
   body.overlay-mode .lists-grid,
+  body.overlay-mode .uc-panel,
+  body.overlay-mode .radio-panel,
   body.overlay-mode .energy-panel,
-  body.overlay-mode .sidebar { display: none !important; }
+  body.overlay-mode .sidebar,
+  body.overlay-mode footer.site-footer { display: none !important; }
   body.overlay-mode .page-grid { grid-template-columns: 1fr; }
   body.overlay-mode .top-row { grid-template-columns: 260px 360px; justify-content: start; gap: 12px; }
   body.overlay-mode .panel,
@@ -317,6 +340,18 @@
         </div>
       </div>
 
+      <!-- Team Radio Synced Timeline -->
+      <div class="radio-panel">
+        <div class="section-title">
+          <span>🎧 TEAM RADIO (SYNCED TO RACE TIME · REAL F1 AUDIO)</span>
+          <span id="radio-status">loading radio...</span>
+        </div>
+        <audio id="radio-player" controls style="width:100%;height:32px;margin-bottom:8px;display:none"></audio>
+        <div class="radio-feed" id="radio-feed">
+          <div class="empty" style="padding:16px">Waiting for team radio transmissions...</div>
+        </div>
+      </div>
+
       <!-- Phase 2: Energy & Clipping Radar (2023-2026) -->
       <div class="energy-panel">
         <div class="section-title">
@@ -360,6 +395,14 @@
       </div>
     </aside>
   </div>
+
+  <footer class="site-footer">
+    <span>F1 Battle Radar · Unofficial telemetry analytics powered by OpenF1</span>
+    <div class="footer-links">
+      <a class="support-link" href="mailto:f1predict@vafa.one">✉ Support: f1predict@vafa.one</a>
+      <a class="coffee-btn" href="https://buymeacoffee.com/vafaone" target="_blank" rel="noopener">☕ Buy Me a Coffee</a>
+    </div>
+  </footer>
 </div>
 
 <!-- Alert Detail Modal -->
@@ -442,6 +485,12 @@
         <li><b style="color:#00D26A">HARVESTING</b>: Braking or off-throttle regen (<code>brake &gt; 0</code> or <code>throttle &lt; 50%</code>).</li>
         <li><b style="color:#8888A4">DERATING</b>: Flat speed plateau at full throttle above 260 km/h (electrical ramp-down).</li>
       </ul>
+      <h3>Team Radio &amp; Tyre Cliff</h3>
+      <ul>
+        <li><strong>🎧 Team Radio:</strong> Real F1 driver/engineer MP3 clips from OpenF1 synced to the current race clock. Click <code>▶ Play</code> in the Radio panel or the <code>🎧</code> badge on a Battle Alert.</li>
+        <li><strong>🔥 Tyre Cliff &amp; Deg:</strong> Tracks each driver's fuel-corrected lap degradation (<code>s/L</code>) per stint and flags <code>🔥 CLIFF</code> when pace drops <code>≥0.55s/lap</code> over 2 consecutive laps on tyres <code>≥10L</code> old.</li>
+      </ul>
+      <p style="margin-top:12px;font-size:12px;color:#9A9AB0">Support: <a href="mailto:f1predict@vafa.one" style="color:#00D2BE">f1predict@vafa.one</a> · <a href="https://buymeacoffee.com/vafaone" target="_blank" rel="noopener" style="color:#FFDD00">☕ Buy Me a Coffee</a></p>
     </div>
   </div>
 </div>
@@ -676,8 +725,112 @@ async function loadTrack(sessionKey) {
   }
 }
 
+const radioCache = new Map();   // sessionKey -> [{ ts_ms, driver, url }]
+let sessionRadios = [];
+const driverLapHist = new Map(); // driver -> { stintKey, laps: [{ age, lap_s }] }
+
+async function loadTeamRadio(sessionKey) {
+  if (!sessionKey) return;
+  document.getElementById("radio-status").textContent = "loading radio...";
+  if (radioCache.has(sessionKey)) {
+    sessionRadios = radioCache.get(sessionKey);
+    renderTeamRadio();
+    return;
+  }
+  try {
+    const res = await fetch(`https://api.openf1.org/v1/team_radio?session_key=${sessionKey}`);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const raw = await res.json();
+    sessionRadios = raw
+      .filter(r => r.date && r.recording_url)
+      .map(r => ({ ts_ms: Date.parse(r.date), driver: r.driver_number, url: r.recording_url }))
+      .filter(r => Number.isFinite(r.ts_ms))
+      .sort((a, b) => a.ts_ms - b.ts_ms);
+    radioCache.set(sessionKey, sessionRadios);
+    renderTeamRadio();
+  } catch {
+    sessionRadios = [];
+    document.getElementById("radio-status").textContent = "radio unavailable";
+  }
+}
+
+function playRadioUrl(url, label) {
+  const player = document.getElementById("radio-player");
+  player.style.display = "block";
+  player.src = url;
+  player.play().catch(() => {});
+  document.getElementById("radio-status").textContent = `▶ Playing: ${label}`;
+}
+
+function findNearbyRadio(chaser, ahead, tsMs) {
+  return sessionRadios.find(r =>
+    (r.driver === chaser || r.driver === ahead) && Math.abs(r.ts_ms - tsMs) <= 60000
+  );
+}
+
+function renderTeamRadio() {
+  const feed = document.getElementById("radio-feed");
+  if (!sessionRadios.length) {
+    document.getElementById("radio-status").textContent = "0 clips";
+    feed.innerHTML = `<div class="empty" style="padding:14px">No team radio clips for this session.</div>`;
+    return;
+  }
+  const visible = latestRaceTs > 0
+    ? sessionRadios.filter(r => r.ts_ms <= latestRaceTs)
+    : sessionRadios.slice(0, 8);
+  document.getElementById("radio-status").textContent = `${visible.length} / ${sessionRadios.length} clips`;
+  if (!visible.length) {
+    feed.innerHTML = `<div class="empty" style="padding:14px">Waiting for race start radio...</div>`;
+    return;
+  }
+  const newest = visible.slice(-20).reverse();
+  feed.innerHTML = newest.map(r => {
+    const c = cars.get(r.driver);
+    const code = c ? c.code : `#${r.driver}`;
+    const col = c ? colorHex(c.colour) : "#888";
+    const tStr = new Date(r.ts_ms).toISOString().slice(11, 19);
+    const safeUrl = r.url.replace(/'/g, "%27");
+    return `<div class="radio-row">
+      <span style="display:flex;align-items:center;gap:6px">
+        <span class="stripe" style="height:12px;background:${col}"></span>
+        <strong>${code}</strong>
+        <span style="color:#75758d">${tStr} UTC</span>
+      </span>
+      <button class="radio-btn" onclick="playRadioUrl('${safeUrl}', '${code} @ ${tStr}')">▶ PLAY</button>
+    </div>`;
+  }).join("");
+}
+
+function updateTyreCliff(r) {
+  if (!r.last_lap_s || r.last_lap_s < 55 || r.last_lap_s > 140 || latestFlag !== "GREEN") {
+    return driverLapHist.get(r.driver) || { deg: null, cliff: false };
+  }
+  const stintKey = `${r.compound}-${(r.stints || []).length}`;
+  let rec = driverLapHist.get(r.driver);
+  if (!rec || rec.stintKey !== stintKey) {
+    rec = { stintKey, laps: [], deg: null, cliff: false };
+    driverLapHist.set(r.driver, rec);
+  }
+  const age = r.tyre_age || 0;
+  if (!rec.laps.length || rec.laps[rec.laps.length - 1].age !== age) {
+    // Fuel-adjusted lap time (~0.055s faster per lap burned)
+    rec.laps.push({ age, lap_s: r.last_lap_s + age * 0.055 });
+    if (rec.laps.length > 25) rec.laps.shift();
+  }
+  if (rec.laps.length >= 4) {
+    const first = rec.laps[0], last = rec.laps[rec.laps.length - 1];
+    const dAge = Math.max(1, last.age - first.age);
+    rec.deg = (last.lap_s - first.lap_s) / dAge;
+    const best = Math.min(...rec.laps.slice(0, -2).map(x => x.lap_s));
+    const l1 = rec.laps[rec.laps.length - 1].lap_s;
+    const l2 = rec.laps[rec.laps.length - 2].lap_s;
+    rec.cliff = age >= 10 && (l1 - best >= 0.55) && (l2 - best >= 0.55);
+  }
+  return rec;
+}
+
 function clearSessionState(clearTrack = true) {
-  active.clear(); history.length = 0; overtakesList.length = 0; alertById.clear(); outcomes.clear(); cars.clear();
+  active.clear(); history.length = 0; overtakesList.length = 0; alertById.clear(); outcomes.clear(); cars.clear(); driverLapHist.clear();
   latestRaceTs = 0; selectedAlertId = null; isPaused = false;
   if (clearTrack) { trackPts = []; currentTrackSession = null; totalLaps = null; }
   updatePauseBtn();
@@ -811,6 +964,7 @@ async function initSessions() {
   if (curObj) syncCircuitPitLoss(curObj.circuit);
   desiredSessionKey = data.current_session;
   loadTrack(data.current_session);
+  loadTeamRadio(data.current_session);
   if (staticMode) {
     startStaticPlayback(data.current_session, Number(spd.value), 1, true);
     initEnergyStaticIndex();
@@ -825,6 +979,7 @@ async function initSessions() {
     if (sObj) syncCircuitPitLoss(sObj.circuit);
     if (staticMode) {
       loadTrack(sKey);
+      loadTeamRadio(sKey);
       startStaticPlayback(sKey, speed, 1, true);
       syncStaticEnergyToSession(sKey);
       return;
@@ -836,6 +991,7 @@ async function initSessions() {
     const r = await fetch(`/api/replay?session=${sKey}&speed=${speed}&start_lap=1`, { method: "POST" });
     if (r.ok && sObj) { sObj.cached = true; populateCircuits(Number(selYear.value), sKey); }
     loadTrack(sKey);
+    loadTeamRadio(sKey);
   };
 
   selYear.onchange = () => {
@@ -895,6 +1051,10 @@ function renderAlerts() {
     const pct = Math.round(a.probability * 100);
     const o = outcomes.get(a.id);
     const st = o ? o.status : "PENDING";
+    const rad = findNearbyRadio(a.chaser, a.ahead, a.ts_ms);
+    const radIcon = rad
+      ? `<button class="radio-btn" style="padding:1px 5px;margin-right:4px" onclick="event.stopPropagation();playRadioUrl('${rad.url.replace(/'/g, "%27")}','${a.chaser_code}/${a.ahead_code} L${a.lap}')" title="Play nearby team radio">🎧</button>`
+      : "";
     return `<div class="feed-row" onclick="openAlertDetail(${a.id})">
       <span class="row-no">#${a.id}</span>
       <span style="color:#75758d">L${a.lap}</span>
@@ -902,7 +1062,7 @@ function renderAlerts() {
       <span><strong>${a.chaser_code}</strong>→<strong>${a.ahead_code}</strong></span>
       <span style="color:${pct >= 72 ? '#ff524d' : '#00D2BE'}">${pct}%</span>
       <span><span class="badge b-${st}">${st}</span></span>
-      <span style="color:#9A9AB0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${a.reason}</span>
+      <span style="color:#9A9AB0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${radIcon}${a.reason}</span>
     </div>`;
   }).join("");
 
@@ -1047,7 +1207,10 @@ function renderStandings(rows) {
           ? `<span class="pit-tag pit-TRAFFIC">TRAFFIC</span>`
           : `<span class="pit-tag pit-CLEAR">CLEAR</span>`;
       const refCar = carAhead ? `behind ${carAhead.code} (+${gapToRejoinAhead.toFixed(1)}s)` : "clean air";
-      pitHtml = `<div class="pit-line"><span>Pit→<strong>P${rejoinPos}</strong> (${refCar})</span>${tag}</div>`;
+      const degInfo = updateTyreCliff(r);
+      const degTxt = degInfo.deg != null ? ` · deg ${degInfo.deg >= 0 ? "+" : ""}${degInfo.deg.toFixed(2)}s/L` : "";
+      const cliffBadge = degInfo.cliff ? `<span class="pit-tag pit-CLIFF">🔥 CLIFF</span>` : "";
+      pitHtml = `<div class="pit-line"><span>Pit→<strong>P${rejoinPos}</strong> (${refCar})${degTxt}</span>${tag}${cliffBadge}</div>`;
     }
 
     return `<div class="drv-row">
@@ -1549,6 +1712,7 @@ function handleStatus(s) {
     }
   }
   renderStandings(s.standings);
+  renderTeamRadio();
   syncEnergyDriverDropdown(s.standings);
   if (energyAutoLap && s.lap >= 2 && s.lap !== lastAutoEnergyLap) {
     lastAutoEnergyLap = s.lap;
