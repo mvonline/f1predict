@@ -267,6 +267,105 @@ def evaluate():
     run_bucket("LOW-OVERTAKE CIRCUITS (Monaco/Singapore/Hungary/Imola/Zandvoort)", [r for r in races if r["circuit"] in LOW_OVERTAKE_CIRCUITS])
     run_bucket("HIGH-OVERTAKE CIRCUITS", [r for r in races if r["circuit"] not in LOW_OVERTAKE_CIRCUITS])
 
+    # Stage 4: Train lightweight calibrated Logistic Regression on strict race-level split
+    # (first N-15 races train, last 15 races untouched holdout) + defender cover rate.
+    try:
+        import numpy as np
+        from sklearn.linear_model import LogisticRegression
+        from sklearn.metrics import brier_score_loss
+    except ImportError:
+        return
+
+    duels = []  # (race_idx, X_row, y_undercut, y_covered)
+    for r_idx, r in enumerate(races):
+        by_drv, sc_laps, slow_stops, tyre_at = r["by_drv"], r["sc_laps"], r["slow_stops"], r["tyre_at"]
+        pit_loss = statistics.median(circuit_losses[r["circuit"]])
+        lap_order = defaultdict(list)
+        for drv, dmap in by_drv.items():
+            for ln, l in dmap.items():
+                if l.get("date_start"):
+                    lap_order[ln].append((iso_to_s(l["date_start"]), drv))
+        for ln in lap_order:
+            lap_order[ln].sort()
+        pit_outs = defaultdict(list)
+        for drv, dmap in by_drv.items():
+            for ln, l in dmap.items():
+                if l.get("is_pit_out_lap") and ln >= 5:
+                    pit_outs[drv].append(ln)
+        for chaser, c_outs in pit_outs.items():
+            for l_c_out in c_outs:
+                l_c = l_c_out - 1
+                eval_lap = l_c - 1
+                if eval_lap < 3 or l_c in sc_laps or l_c_out in sc_laps:
+                    continue
+                if (chaser, l_c) in slow_stops or (chaser, l_c_out) in slow_stops:
+                    continue
+                order = lap_order.get(eval_lap, [])
+                idx = next((i for i, (_, d) in enumerate(order) if d == chaser), None)
+                if idx is None or idx == 0:
+                    continue
+                ts_def, defender = order[idx - 1]
+                ts_cha, _ = order[idx]
+                gap_now = ts_cha - ts_def
+                if not (0.2 <= gap_now <= 4.5):
+                    continue
+                d_out = next((lo for lo in pit_outs.get(defender, []) if 1 <= (lo - l_c_out) <= 4), None)
+                if d_out is None:
+                    continue
+                l_d = d_out - 1
+                if any(ln in sc_laps for ln in range(l_c, d_out + 2)):
+                    continue
+                if (defender, l_d) in slow_stops or (defender, d_out) in slow_stops:
+                    continue
+                c_chk = by_drv.get(chaser, {}).get(d_out + 1)
+                d_chk = by_drv.get(defender, {}).get(d_out + 1)
+                if not c_chk or not d_chk or not c_chk.get("date_start") or not d_chk.get("date_start"):
+                    continue
+                actual_dt = iso_to_s(c_chk["date_start"]) - iso_to_s(d_chk["date_start"])
+                y_u = 1 if actual_dt < 0 else 0
+                y_cov = 1 if (d_out - l_c_out) == 1 else 0  # Defender pitted next lap to cover
+                c_comp, c_age = tyre_at.get((chaser, eval_lap), ("MEDIUM", 15))
+                _, d_age = tyre_at.get((defender, eval_lap), ("MEDIUM", 15))
+                proj_exit_ts = ts_cha + pit_loss
+                traffic = 1.0 if any(
+                    other not in (chaser, defender) and 0.0 <= (proj_exit_ts - ts_o) <= 2.0
+                    for ts_o, other in order
+                ) else 0.0
+                c_prev = by_drv.get(chaser, {}).get(eval_lap - 1, {}).get("lap_duration")
+                d_prev = by_drv.get(defender, {}).get(eval_lap - 1, {}).get("lap_duration")
+                pace_diff = (c_prev - d_prev) if (c_prev and d_prev and abs(c_prev - d_prev) < 3.0) else 0.0
+                low_ov = 1.0 if r["circuit"] in LOW_OVERTAKE_CIRCUITS else 0.0
+                duels.append((r_idx, [gap_now, c_age, d_age, traffic, pace_diff, low_ov], y_u, y_cov))
+
+    split_idx = max(1, len(races) - 15)
+    tr = [d for d in duels if d[0] < split_idx]
+    te = [d for d in duels if d[0] >= split_idx]
+    X_tr = np.array([d[1] for d in tr]); y_tr = np.array([d[2] for d in tr])
+    X_te = np.array([d[1] for d in te]); y_te = np.array([d[2] for d in te])
+    y_cov_tr = np.array([d[3] for d in tr])
+
+    clf = LogisticRegression(max_iter=500).fit(X_tr, y_tr)
+    cov_clf = LogisticRegression(max_iter=500).fit(X_tr, y_cov_tr)
+    p_te = clf.predict_proba(X_te)[:, 1]
+    preds = (p_te >= 0.55).astype(int)
+    tp = int(((preds == 1) & (y_te == 1)).sum())
+    fp = int(((preds == 1) & (y_te == 0)).sum())
+    fn = int(((preds == 0) & (y_te == 1)).sum())
+    prec = tp / max(1, tp + fp)
+    rec = tp / max(1, tp + fn)
+    print(f"\n=== Stage 4 Undercut ML (15 untouched holdout races, n={len(te)}) ===")
+    print(f"  Precision: {100*prec:.1f}% | Recall: {100*rec:.1f}% | FP/race: {fp/15:.2f} | Brier: {brier_score_loss(y_te, p_te):.3f}")
+    model_out = {
+        "features": ["gap_now", "c_age", "d_age", "traffic", "pace_diff", "low_overtake"],
+        "undercut_coef": [round(float(x), 4) for x in clf.coef_[0]],
+        "undercut_intercept": round(float(clf.intercept_[0]), 4),
+        "cover_coef": [round(float(x), 4) for x in cov_clf.coef_[0]],
+        "cover_intercept": round(float(cov_clf.intercept_[0]), 4),
+    }
+    with open("models/undercut_model.json", "w") as f:
+        json.dump(model_out, f, indent=2)
+    print("Saved models/undercut_model.json:", model_out)
+
 
 if __name__ == "__main__":
     evaluate()

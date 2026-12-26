@@ -178,13 +178,26 @@
   .uc-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; font-weight: 800; }
   .uc-why { color: var(--muted); font-size: 11px; margin-top: 4px; }
   .uc-risk { color: var(--orange); font-size: 10.5px; margin-top: 3px; }
+  .sc-banner {
+    display: none; margin-bottom: 14px; padding: 12px 15px; border-radius: 6px;
+    background: rgba(255,214,0,.12); border: 1.5px solid var(--yellow);
+    font-family: ui-monospace, monospace; font-size: 12px;
+  }
+  .sc-banner.open { display: block; }
+  .sc-banner h3 { color: var(--yellow); font-size: 12px; letter-spacing: 1px; margin-bottom: 6px; text-transform: uppercase; }
+  .sc-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .sc-chip { background: #181824; border: 1px solid rgba(255,214,0,.4); padding: 5px 9px; border-radius: 4px; color: var(--text); }
+  .worm-panel { margin-top: 16px; background: var(--card); border: 1px solid var(--border); border-radius: 6px; padding: 14px; }
+  #worm-canvas { width: 100%; height: 155px; display: block; border-radius: 4px; background: #12121a; }
 
   /* OBS Broadcast Overlay Mode (?overlay=1) */
   body.overlay-mode { background: transparent !important; padding: 12px; }
   body.overlay-mode header,
   body.overlay-mode .seek-bar,
   body.overlay-mode .lists-grid,
+  body.overlay-mode .sc-banner,
   body.overlay-mode .uc-panel,
+  body.overlay-mode .worm-panel,
   body.overlay-mode .radio-panel,
   body.overlay-mode .energy-panel,
   body.overlay-mode .sidebar,
@@ -271,6 +284,7 @@
       <button class="btn" id="btn-pause" title="Pause / Resume replay">⏸ PAUSE</button>
       <button class="btn" id="btn-reset" title="Restart current session from Lap 1">↺ RESET</button>
       <button class="btn" id="btn-sound" title="Beep on high-probability battle">SOUND: OFF</button>
+      <button class="btn" id="btn-share" title="Export 1200x675 shareable Race Story PNG">📸 SHARE</button>
       <button class="btn" id="btn-obs" title="Open transparent OBS Broadcast Overlay (?overlay=1)">📺 OBS</button>
       <button class="btn" id="btn-settings" title="Live OpenF1 token & live mode">⚙ SETTINGS</button>
       <button class="btn" id="btn-help" title="Guide & legend">? HELP</button>
@@ -287,6 +301,12 @@
     <label for="lap-slider">LAP SEEK</label>
     <input type="range" id="lap-slider" min="1" max="60" value="1" step="1">
     <span class="seek-val" id="seek-val">Lap 1 / --</span>
+  </div>
+
+  <!-- Safety Car / VSC Free-Stop Advisor Banner -->
+  <div class="sc-banner" id="sc-banner">
+    <h3>🚨 SAFETY CAR / VSC · FREE STOP ADVISOR (~50% PIT LOSS)</h3>
+    <div class="sc-chips" id="sc-chips"></div>
   </div>
 
   <div class="page-grid">
@@ -332,12 +352,21 @@
       <!-- Undercut / Overcut Radar Cards (Section 4) -->
       <div class="uc-panel">
         <div class="section-title">
-          <span>🔧 UNDERCUT / OVERCUT RADAR (CAUSAL ΔT MODEL · ±0.5S MARGIN)</span>
+          <span>🔧 UNDERCUT / OVERCUT RADAR (ML + CAUSAL ΔT · ±0.5S MARGIN)</span>
           <span id="uc-meta">Pit loss: 22.0s</span>
         </div>
         <div class="uc-grid" id="uc-grid">
           <div class="empty" style="padding:18px;grid-column:1/-1">Monitoring pit windows (activates when tyre age ≥ 8 laps &amp; gap ≤ 4.0s)...</div>
         </div>
+      </div>
+
+      <!-- Race Pace & Gap-to-Leader Worm Chart -->
+      <div class="worm-panel">
+        <div class="section-title">
+          <span>📊 GAP-TO-LEADER WORM CHART (TOP 6 CARS · LAP BY LAP)</span>
+          <span id="worm-legend" style="font-size:10.5px"></span>
+        </div>
+        <canvas id="worm-canvas"></canvas>
       </div>
 
       <!-- Team Radio Synced Timeline -->
@@ -728,6 +757,195 @@ async function loadTrack(sessionKey) {
 const radioCache = new Map();   // sessionKey -> [{ ts_ms, driver, url }]
 let sessionRadios = [];
 const driverLapHist = new Map(); // driver -> { stintKey, laps: [{ age, lap_s }] }
+const wormHist = new Map();      // driver -> { code, colour, pts: [{ lap, gap }] }
+let latestUndercutTop = [];
+
+// Trained Stage 4 Undercut & Defender-Cover ML weights (from ml/undercut_eval.py, Brier 0.181)
+const UC_ML = {
+  uCoef: [-1.0569, -0.1652, 0.1041, -0.1571, -1.0596, 0.8005],
+  uInt: 2.5523,
+  cCoef: [0.0709, -0.0389, 0.0472, 0.2417, -0.5102, 0.1138],
+  cInt: -0.0973,
+  lowOv: new Set(["Monte Carlo", "Singapore", "Hungaroring", "Imola", "Zandvoort"]),
+};
+function sigmoid(z) { return 1 / (1 + Math.exp(-Math.max(-20, Math.min(20, z)))); }
+
+function updateWormChart(rows, curLap) {
+  if (!Array.isArray(rows) || !rows.length || !curLap) return;
+  for (const r of rows.slice(0, 8)) {
+    const gap = r.pos === 1 ? 0 : r.gap_to_leader_s;
+    if (gap == null || gap > 90) continue;
+    let rec = wormHist.get(r.driver);
+    if (!rec) { rec = { code: r.code, colour: r.colour, pts: [] }; wormHist.set(r.driver, rec); }
+    const last = rec.pts[rec.pts.length - 1];
+    if (!last || last.lap !== curLap) rec.pts.push({ lap: curLap, gap });
+    else last.gap = gap;
+  }
+  drawWormChart(rows.slice(0, 6));
+}
+
+function drawWormChart(topRows) {
+  const c = document.getElementById("worm-canvas");
+  if (!c) return;
+  const g = c.getContext("2d");
+  const dpr = window.devicePixelRatio || 1;
+  const rect = c.getBoundingClientRect();
+  c.width = Math.round(rect.width * dpr);
+  c.height = Math.round(rect.height * dpr);
+  g.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const w = rect.width, h = rect.height, padL = 34, padR = 12, padT = 12, padB = 18;
+  g.clearRect(0, 0, w, h);
+
+  const series = topRows.map(r => wormHist.get(r.driver)).filter(s => s && s.pts.length >= 2);
+  document.getElementById("worm-legend").innerHTML = series
+    .map(s => `<span style="color:${colorHex(s.colour)};margin-left:8px;font-weight:700">● ${s.code}</span>`).join("");
+  if (!series.length) {
+    g.fillStyle = "#6e6e86"; g.font = "11px ui-monospace, monospace";
+    g.fillText("Collecting lap-by-lap gap-to-leader trajectories...", 14, h / 2);
+    return;
+  }
+  let maxLap = 5, maxGap = 15;
+  for (const s of series) for (const p of s.pts) {
+    if (p.lap > maxLap) maxLap = p.lap;
+    if (p.gap > maxGap) maxGap = Math.min(60, p.gap + 2);
+  }
+  const xOf = (l) => padL + ((l - 1) / Math.max(1, maxLap - 1)) * (w - padL - padR);
+  const yOf = (gp) => padT + (Math.min(maxGap, gp) / maxGap) * (h - padT - padB);
+
+  [0, Math.round(maxGap / 2), Math.round(maxGap)].forEach(gv => {
+    const y = yOf(gv);
+    g.strokeStyle = "#232333"; g.lineWidth = 1;
+    g.beginPath(); g.moveTo(padL, y); g.lineTo(w - padR, y); g.stroke();
+    g.fillStyle = "#6e6e86"; g.font = "10px ui-monospace, monospace";
+    g.fillText(`+${gv}s`, 2, y + 3);
+  });
+  for (const s of series) {
+    g.strokeStyle = colorHex(s.colour); g.lineWidth = 2;
+    g.beginPath();
+    s.pts.forEach((p, i) => {
+      const x = xOf(p.lap), y = yOf(p.gap);
+      if (i === 0) g.moveTo(x, y); else g.lineTo(x, y);
+    });
+    g.stroke();
+  }
+}
+
+function renderScFreeStop(rows, basePitLoss) {
+  const banner = document.getElementById("sc-banner");
+  const isSc = latestFlag === "SC";
+  banner.classList.toggle("open", isSc && Array.isArray(rows) && rows.length > 0);
+  if (!isSc || !rows.length) return;
+  const scPitLoss = +(basePitLoss * 0.55).toFixed(1);
+  const candidates = [];
+  for (const r of rows) {
+    const myGap = r.pos === 1 ? 0 : r.gap_to_leader_s;
+    if (myGap == null || (r.tyre_age || 0) < 6) continue;
+    const proj = myGap + scPitLoss;
+    const aheadAfter = rows.filter(o => o.driver !== r.driver && (o.pos === 1 ? 0 : o.gap_to_leader_s) < proj).length;
+    const rejoinPos = aheadAfter + 1;
+    const posLost = rejoinPos - r.pos;
+    candidates.push({ r, rejoinPos, posLost });
+  }
+  candidates.sort((a, b) => a.posLost - b.posLost || (b.r.tyre_age || 0) - (a.r.tyre_age || 0));
+  document.getElementById("sc-chips").innerHTML = candidates.slice(0, 4).map(c => {
+    const label = c.posLost <= 0 ? `FREE STOP (stays P${c.rejoinPos}!)` : `loses ${c.posLost} → P${c.rejoinPos}`;
+    return `<span class="sc-chip"><strong>${c.r.code}</strong> (P${c.r.pos}, ${c.r.compound} ${c.r.tyre_age}L) · ${label}</span>`;
+  }).join("");
+}
+
+function exportShareCardPng() {
+  const c = document.createElement("canvas");
+  c.width = 1200; c.height = 675;
+  const g = c.getContext("2d");
+  // F1 Carbon background + red stripe
+  g.fillStyle = "#15151E"; g.fillRect(0, 0, 1200, 675);
+  g.fillStyle = "#E10600"; g.fillRect(0, 0, 1200, 8);
+  g.beginPath(); g.moveTo(42, 34); g.lineTo(58, 34); g.lineTo(50, 74); g.lineTo(34, 74); g.closePath(); g.fill();
+
+  const selY = document.getElementById("sel-year");
+  const selC = document.getElementById("sel-circuit");
+  const raceTitle = `${selY.value || ""} ${selC.options[selC.selectedIndex]?.text || "F1 Race"}`.replace(/[●↓]\s*/g, "").trim();
+  const lapTxt = document.getElementById("p-lap").textContent || "LAP --";
+
+  g.fillStyle = "#F4F4F8"; g.font = "800 32px sans-serif";
+  g.fillText("F1 BATTLE RADAR · RACE STORY", 74, 66);
+  g.fillStyle = "#9A9AB0"; g.font = "600 20px ui-monospace, monospace";
+  g.fillText(`${raceTitle}   ·   ${lapTxt}`, 74, 102);
+
+  // Outcome summary strip
+  let nPass = 0, nDef = 0, nFail = 0;
+  for (const o of outcomes.values()) {
+    if (o.status === "OVERTAKE") nPass++;
+    else if (o.status === "DEFENDED") nDef++;
+    else nFail++;
+  }
+  const boxes = [
+    ["ALERTS", String(history.length), "#00D2BE"],
+    ["OVERTAKES", `✓ ${nPass}`, "#00D26A"],
+    ["DEFENDED", `🛡 ${nDef}`, "#FFD600"],
+    ["ALL PASSES", String(overtakesList.length), "#F4F4F8"],
+  ];
+  boxes.forEach(([lbl, val, col], idx) => {
+    const x = 42 + idx * 284;
+    g.fillStyle = "#1F1F2B"; g.fillRect(x, 128, 264, 86);
+    g.strokeStyle = "#2E2E3F"; g.strokeRect(x, 128, 264, 86);
+    g.fillStyle = "#9A9AB0"; g.font = "700 13px ui-monospace, monospace"; g.fillText(lbl, x + 16, 154);
+    g.fillStyle = col; g.font = "800 30px ui-monospace, monospace"; g.fillText(val, x + 16, 196);
+  });
+
+  // Top 3 Predicted Battles
+  g.fillStyle = "#9A9AB0"; g.font = "700 14px ui-monospace, monospace";
+  g.fillText("TOP PREDICTED BATTLES", 42, 250);
+  const topB = [...history].sort((a, b) => b.probability - a.probability).slice(0, 3);
+  topB.forEach((a, idx) => {
+    const y = 266 + idx * 82;
+    g.fillStyle = "#1F1F2B"; g.fillRect(42, y, 560, 70);
+    g.strokeStyle = "#E10600"; g.strokeRect(42, y, 560, 70);
+    g.fillStyle = "#F4F4F8"; g.font = "800 22px ui-monospace, monospace";
+    g.fillText(`L${a.lap}  ${a.chaser_code} → ${a.ahead_code} (P${a.chaser_pos - 1})`, 60, y + 30);
+    g.fillStyle = "#00D2BE"; g.font = "800 18px ui-monospace, monospace";
+    const passStr = a.pass_probability != null ? ` · PASS ${Math.round(a.pass_probability*100)}%` : "";
+    g.fillText(`BATTLE ${Math.round(a.probability*100)}%${passStr}`, 60, y + 56);
+    const o = outcomes.get(a.id);
+    if (o) {
+      g.fillStyle = o.status === "OVERTAKE" ? "#00D26A" : o.status === "DEFENDED" ? "#FFD600" : "#ff6b66";
+      g.fillText(o.status, 460, y + 42);
+    }
+  });
+
+  // Right column: Top Undercut + Energy Clipping
+  g.fillStyle = "#9A9AB0"; g.font = "700 14px ui-monospace, monospace";
+  g.fillText("STRATEGY & ENERGY HIGHLIGHTS", 630, 250);
+  g.fillStyle = "#1F1F2B"; g.fillRect(630, 266, 528, 112);
+  g.strokeStyle = "#00D26A"; g.strokeRect(630, 266, 528, 112);
+  const uc = latestUndercutTop[0];
+  g.fillStyle = "#00D26A"; g.font = "800 16px ui-monospace, monospace";
+  g.fillText(uc ? `🔧 ${uc.status} ${Math.round(uc.prob*100)}% · ${uc.chaser.code} → ${uc.defender.code}` : "🔧 UNDERCUT RADAR ACTIVE", 648, 298);
+  g.fillStyle = "#F4F4F8"; g.font = "600 15px ui-monospace, monospace";
+  g.fillText(uc ? `ΔT: ${uc.dT.toFixed(1)}s (±0.5s) · Cover risk ${Math.round(uc.coverProb*100)}%` : "Empirical pit-loss model across 24 circuits", 648, 330);
+  g.fillStyle = "#9A9AB0"; g.font = "500 13px ui-monospace, monospace";
+  g.fillText(uc ? `Exit: ${uc.trafficRisk}` : "", 648, 358);
+
+  g.fillStyle = "#1F1F2B"; g.fillRect(630, 396, 528, 112);
+  g.strokeStyle = "#FFD600"; g.strokeRect(630, 396, 528, 112);
+  g.fillStyle = "#FFD600"; g.font = "800 16px ui-monospace, monospace";
+  g.fillText(energyData ? `⚡ ENERGY · ${energyData.driver_code} L${energyData.lap} · Peak ${energyData.max_speed} km/h` : "⚡ ENERGY & CLIPPING RADAR", 648, 428);
+  g.fillStyle = "#F4F4F8"; g.font = "600 15px ui-monospace, monospace";
+  const cl0 = energyData && energyData.clips && energyData.clips[0];
+  g.fillText(cl0 ? `${cl0.kind}: ${cl0.peak_speed}→${cl0.min_speed} km/h (-${cl0.speed_drop} km/h · ${cl0.duration_s}s)` : (energyData ? `Deploy ${energyData.deploy_pct}% · Clip ${energyData.clip_pct}% · Harvest ${energyData.harvest_pct}%` : "3.7Hz MGU-K Superclipping & Deployment"), 648, 460);
+
+  // Watermark footer
+  g.fillStyle = "#E10600"; g.font = "800 22px ui-monospace, monospace";
+  g.fillText("f1predict.vafa.one", 42, 636);
+  g.fillStyle = "#9A9AB0"; g.font = "500 15px ui-monospace, monospace";
+  g.fillText("Open-source Rust + GBDT F1 Battle, Undercut & Energy Radar", 300, 636);
+
+  const a = document.createElement("a");
+  a.download = `f1predict-${raceTitle.toLowerCase().replace(/[^a-z0-9]+/g, "-")}.png`;
+  a.href = c.toDataURL("image/png");
+  a.click();
+}
+document.getElementById("btn-share").onclick = exportShareCardPng;
 
 async function loadTeamRadio(sessionKey) {
   if (!sessionKey) return;
@@ -830,7 +1048,7 @@ function updateTyreCliff(r) {
 }
 
 function clearSessionState(clearTrack = true) {
-  active.clear(); history.length = 0; overtakesList.length = 0; alertById.clear(); outcomes.clear(); cars.clear(); driverLapHist.clear();
+  active.clear(); history.length = 0; overtakesList.length = 0; alertById.clear(); outcomes.clear(); cars.clear(); driverLapHist.clear(); wormHist.clear(); latestUndercutTop = [];
   latestRaceTs = 0; selectedAlertId = null; isPaused = false;
   if (clearTrack) { trackPts = []; currentTrackSession = null; totalLaps = null; }
   updatePauseBtn();
@@ -1142,25 +1360,35 @@ function renderUndercutCards(rows, basePitLoss) {
     const paceDiff = (chaser.last_lap_s && defender.last_lap_s && Math.abs(chaser.last_lap_s - defender.last_lap_s) < 3.0)
       ? (chaser.last_lap_s - defender.last_lap_s) : 0.0;
 
-    // Section 2 equation: dT < 0 => undercut works
+    // Section 2 causal dT + Stage 4 trained Undercut ML + Defender Cover probability
     const dT = gap - newTyreGain + trafficCost + warmup + 0.6 * paceDiff;
-    const prob = 1 / (1 + Math.exp(dT / 1.0));
-    const status = dT < -0.5 ? "UNDERCUT ON" : dT <= 0.5 ? "MARGINAL" : "OVERCUT ON";
+    const selC = document.getElementById("sel-circuit");
+    const curCircuit = (allSessions.find(s => s.session_key === desiredSessionKey) || {}).circuit || "";
+    const feats = [gap, cAge, defender.tyre_age || 12, trafficCost > 0 ? 1 : 0, paceDiff, UC_ML.lowOv.has(curCircuit) ? 1 : 0];
+    const zU = UC_ML.uInt + feats.reduce((acc, v, idx) => acc + v * UC_ML.uCoef[idx], 0);
+    const zC = UC_ML.cInt + feats.reduce((acc, v, idx) => acc + v * UC_ML.cCoef[idx], 0);
+    const prob = 0.5 * sigmoid(zU) + 0.5 * (1 / (1 + Math.exp(dT / 1.0)));
+    const coverProb = sigmoid(zC);
+    const status = (prob >= 0.52 && coverProb >= 0.58)
+      ? "COVERED"
+      : dT < -0.5 ? "UNDERCUT ON" : dT <= 0.5 ? "MARGINAL" : "OVERCUT ON";
     if (prob < 0.35 && status === "OVERCUT ON") continue;
 
-    cards.push({ chaser, defender, gap, dT, prob, status, newTyreGain, trafficRisk, effPitLoss });
+    cards.push({ chaser, defender, gap, dT, prob, coverProb, status, newTyreGain, trafficRisk, effPitLoss });
   }
 
   cards.sort((a, b) => b.prob - a.prob);
   const top = cards.slice(0, 3);
+  latestUndercutTop = top;
   if (!top.length) {
     grid.innerHTML = `<div class="empty" style="padding:18px;grid-column:1/-1">No active undercut/overcut threats right now (waiting for tyre age ≥ 8L &amp; gap ≤ 4s).</div>`;
     return;
   }
   grid.innerHTML = top.map(c => {
     const pct = Math.round(c.prob * 100);
-    const cls = c.status === "UNDERCUT ON" ? "on" : c.status === "MARGINAL" ? "marginal" : "";
-    const tagCls = c.status === "UNDERCUT ON" ? "pit-UNDERCUT" : c.status === "MARGINAL" ? "pit-MARGINAL" : "pit-OVERCUT";
+    const covPct = Math.round(c.coverProb * 100);
+    const cls = c.status === "UNDERCUT ON" ? "on" : (c.status === "MARGINAL" || c.status === "COVERED") ? "marginal" : "";
+    const tagCls = c.status === "UNDERCUT ON" ? "pit-UNDERCUT" : (c.status === "MARGINAL" || c.status === "COVERED") ? "pit-MARGINAL" : "pit-OVERCUT";
     const projTxt = c.dT < 0
       ? `projected ahead by ${Math.abs(c.dT).toFixed(1)}s (±0.5s)`
       : `projected behind by ${c.dT.toFixed(1)}s (±0.5s)`;
@@ -1170,7 +1398,7 @@ function renderUndercutCards(rows, basePitLoss) {
         <span>${c.chaser.code} (P${c.chaser.pos}) → ${c.defender.code} (P${c.defender.pos})</span>
       </div>
       <div>${c.chaser.code} pits now → <strong>${projTxt}</strong></div>
-      <div class="uc-why">Why: gap ${c.gap.toFixed(2)}s · new-tyre gain ~${c.newTyreGain.toFixed(1)}s · pit loss ${c.effPitLoss.toFixed(1)}s</div>
+      <div class="uc-why">Why: gap ${c.gap.toFixed(2)}s · new-tyre gain ~${c.newTyreGain.toFixed(1)}s · cover risk ${covPct}%</div>
       <div class="uc-risk">Exit: ${c.trafficRisk}</div>
     </div>`;
   }).join("");
@@ -1181,6 +1409,7 @@ function renderStandings(rows) {
   latestStandingsRows = rows;
   const pitLoss = Number(document.getElementById("pit-loss").value) || 22;
   renderUndercutCards(rows, pitLoss);
+  renderScFreeStop(rows, pitLoss);
   document.getElementById("drv-count").textContent = `${rows.length}`;
   document.getElementById("standings").innerHTML = rows.map(r => {
     const gapTxt = r.pos === 1 ? "LEADER" : (r.interval_s != null ? `+${r.interval_s.toFixed(2)}s` : "--");
@@ -1712,6 +1941,7 @@ function handleStatus(s) {
     }
   }
   renderStandings(s.standings);
+  updateWormChart(s.standings, s.lap);
   renderTeamRadio();
   syncEnergyDriverDropdown(s.standings);
   if (energyAutoLap && s.lap >= 2 && s.lap !== lastAutoEnergyLap) {

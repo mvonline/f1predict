@@ -1,0 +1,28 @@
+{
+  "features": [
+    "gap_now",
+    "c_age",
+    "d_age",
+    "traffic",
+    "pace_diff",
+    "low_overtake"
+  ],
+  "undercut_coef": [
+    -1.0569,
+    -0.1652,
+    0.1041,
+    -0.1571,
+    -1.0596,
+    0.8005
+  ],
+  "undercut_intercept": 2.5523,
+  "cover_coef": [
+    0.0709,
+    -0.0389,
+    0.0472,
+    0.2417,
+    -0.5102,
+    0.1138
+  ],
+  "cover_intercept": -0.0973
+}
