@@ -63,19 +63,42 @@
   .seek-bar input[type=range] { flex: 1; accent-color: var(--f1-red); cursor: pointer; }
   .seek-bar .seek-val { min-width: 96px; text-align: right; font-weight: 700; color: var(--text); }
 
-  /* Customizable Dashboard Layouts & Draggable Widgets */
-  .dashboard { display: grid; gap: 16px; align-items: start; }
-  .dashboard.layout-default { grid-template-columns: 1.55fr 460px; }
-  .dashboard.layout-wide { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .dashboard.layout-wall { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .dashboard.layout-focus { grid-template-columns: 1fr; max-width: 960px; margin: 0 auto; }
+  /* Customizable Dashboard Layouts (12-col CSS Grid) & Draggable Widgets */
+  .dashboard { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 16px; align-items: start; }
+
+  /* 1. Classic (Default) — exact original layout: Left 8 cols (Track|Battles, Alerts|Overtakes, full-width panels) + Right 4 cols (Drivers) */
+  .dashboard.layout-default .widget[data-widget="track"]     { grid-column: 1 / 5; grid-row: 1; }
+  .dashboard.layout-default .widget[data-widget="battles"]   { grid-column: 5 / 9; grid-row: 1; }
+  .dashboard.layout-default .widget[data-widget="alerts"]    { grid-column: 1 / 6; grid-row: 2; }
+  .dashboard.layout-default .widget[data-widget="overtakes"] { grid-column: 6 / 9; grid-row: 2; }
+  .dashboard.layout-default .widget[data-widget="undercut"]  { grid-column: 1 / 9; grid-row: 3; }
+  .dashboard.layout-default .widget[data-widget="worm"]      { grid-column: 1 / 9; grid-row: 4; }
+  .dashboard.layout-default .widget[data-widget="radio"]     { grid-column: 1 / 9; grid-row: 5; }
+  .dashboard.layout-default .widget[data-widget="energy"]    { grid-column: 1 / 9; grid-row: 6; }
+  .dashboard.layout-default .widget[data-widget="drivers"]   { grid-column: 9 / 13; grid-row: 1 / 7; }
+
+  /* When user custom-drags widgets in default layout, flow cleanly in 2-col spans respecting DOM order */
+  .dashboard.layout-default.custom-order .widget { grid-column: span 6 !important; grid-row: auto !important; }
+  .dashboard.layout-default.custom-order .widget[data-widget="energy"],
+  .dashboard.layout-default.custom-order .widget[data-widget="undercut"] { grid-column: span 12 !important; }
+
+  /* 2. Broadcast Hero — Big Track + Battles on top, 2-col analytics below */
+  .dashboard.layout-broadcast .widget { grid-column: span 6; }
+  .dashboard.layout-broadcast .widget[data-widget="track"]   { grid-column: span 5; }
+  .dashboard.layout-broadcast .widget[data-widget="battles"] { grid-column: span 7; }
+  .dashboard.layout-broadcast .widget[data-widget="energy"]  { grid-column: span 12; }
+  .dashboard.layout-broadcast .widget[data-widget="drivers"] { grid-column: span 12; }
+
+  /* 3. Pit Wall (3-Col) — Dense 3-column command center */
+  .dashboard.layout-wall .widget { grid-column: span 4; }
+  .dashboard.layout-wall .widget[data-widget="energy"] { grid-column: span 8; }
+
+  /* 4. Compact 2-Col — Equal half-width blocks */
+  .dashboard.layout-wide .widget { grid-column: span 6; }
+
   @media (max-width: 1180px) {
-    .dashboard.layout-default, .dashboard.layout-wall { grid-template-columns: 1fr; }
+    .dashboard .widget { grid-column: 1 / -1 !important; grid-row: auto !important; }
   }
-  @media (max-width: 820px) {
-    .dashboard.layout-wide { grid-template-columns: 1fr; }
-  }
-  .dashboard.layout-default .widget[data-widget="drivers"] { grid-row: span 5; }
   .widget {
     background: var(--card); border: 1px solid var(--border); border-radius: 6px; padding: 14px;
     transition: border-color .15s, opacity .15s, transform .12s;
@@ -289,10 +312,10 @@
       <button class="btn" id="btn-reset" title="Restart current session from Lap 1">↺ RESET</button>
       <button class="btn" id="btn-sound" title="Beep on high-probability battle">SOUND: OFF</button>
       <select id="sel-layout" title="Dashboard preset layout">
-        <option value="layout-default">Layout: Default</option>
-        <option value="layout-wide">Layout: Wide 2-Col</option>
+        <option value="layout-default">Layout: Classic (Default)</option>
+        <option value="layout-broadcast">Layout: Broadcast Hero</option>
         <option value="layout-wall">Layout: Pit Wall 3-Col</option>
-        <option value="layout-focus">Layout: Focus 1-Col</option>
+        <option value="layout-wide">Layout: Compact 2-Col</option>
       </select>
       <button class="btn" id="btn-reset-layout" title="Restore default widget order">⊞ RESET UI</button>
       <button class="btn" id="btn-share" title="Export 1200x675 shareable Race Story PNG">📸 SHARE</button>
@@ -754,10 +777,12 @@ const DEFAULT_WIDGET_ORDER = ["track", "drivers", "battles", "alerts", "overtake
 const dashboardEl = document.getElementById("dashboard");
 const selLayout = document.getElementById("sel-layout");
 
-function applyLayoutClass(cls) {
-  dashboardEl.className = "dashboard " + (cls || "layout-default");
-  selLayout.value = cls || "layout-default";
-  try { localStorage.setItem("f1predict_layout_preset", selLayout.value); } catch {}
+function applyLayoutClass(cls, isCustomOrder = false) {
+  const valid = ["layout-default", "layout-broadcast", "layout-wall", "layout-wide"];
+  const pick = valid.includes(cls) ? cls : "layout-default";
+  dashboardEl.className = "dashboard " + pick + (isCustomOrder ? " custom-order" : "");
+  selLayout.value = pick;
+  try { localStorage.setItem("f1predict_layout_preset", pick); } catch {}
   setTimeout(() => { if (energyData) drawEnergyTrace(); if (latestStandingsRows.length) drawWormChart(latestStandingsRows.slice(0, 6)); }, 50);
 }
 
@@ -772,25 +797,30 @@ function applyWidgetOrder(order) {
 
 function saveWidgetOrder() {
   const order = [...dashboardEl.querySelectorAll(".widget")].map(el => el.dataset.widget);
+  dashboardEl.classList.add("custom-order");
   try { localStorage.setItem("f1predict_widget_order", JSON.stringify(order)); } catch {}
 }
 
 (function initDashboardCustomization() {
   try {
     const savedLayout = localStorage.getItem("f1predict_layout_preset");
-    if (savedLayout) applyLayoutClass(savedLayout);
     const savedOrder = JSON.parse(localStorage.getItem("f1predict_widget_order") || "null");
-    if (Array.isArray(savedOrder) && savedOrder.length) applyWidgetOrder(savedOrder);
+    const hasCustom = Array.isArray(savedOrder) && savedOrder.length > 0;
+    if (hasCustom) applyWidgetOrder(savedOrder);
+    applyLayoutClass(savedLayout || "layout-default", hasCustom);
   } catch {}
 
-  selLayout.onchange = () => applyLayoutClass(selLayout.value);
+  selLayout.onchange = () => {
+    const hasCustom = dashboardEl.classList.contains("custom-order");
+    applyLayoutClass(selLayout.value, hasCustom);
+  };
   document.getElementById("btn-reset-layout").onclick = () => {
     try {
       localStorage.removeItem("f1predict_layout_preset");
       localStorage.removeItem("f1predict_widget_order");
     } catch {}
     applyWidgetOrder(DEFAULT_WIDGET_ORDER);
-    applyLayoutClass("layout-default");
+    applyLayoutClass("layout-default", false);
   };
 
   let draggedEl = null;
