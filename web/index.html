@@ -95,14 +95,18 @@
   .dashboard.layout-default .widget[data-widget="alerts"]    { grid-column: 1 / 6; grid-row: 2; }
   .dashboard.layout-default .widget[data-widget="overtakes"] { grid-column: 6 / 9; grid-row: 2; }
   .dashboard.layout-default .widget[data-widget="undercut"]  { grid-column: 1 / 9; grid-row: 3; }
-  .dashboard.layout-default .widget[data-widget="worm"]      { grid-column: 1 / 9; grid-row: 4; }
-  .dashboard.layout-default .widget[data-widget="radio"]     { grid-column: 1 / 9; grid-row: 5; }
-  .dashboard.layout-default .widget[data-widget="energy"]    { grid-column: 1 / 9; grid-row: 6; }
-  .dashboard.layout-default .widget[data-widget="drivers"]   { grid-column: 9 / 13; grid-row: 1 / 7; }
+  .dashboard.layout-default .widget[data-widget="timeline"]  { grid-column: 1 / 9; grid-row: 4; }
+  .dashboard.layout-default .widget[data-widget="worm"]      { grid-column: 1 / 9; grid-row: 5; }
+  .dashboard.layout-default .widget[data-widget="poschart"]  { grid-column: 1 / 9; grid-row: 6; }
+  .dashboard.layout-default .widget[data-widget="tyredeg"]   { grid-column: 1 / 9; grid-row: 7; }
+  .dashboard.layout-default .widget[data-widget="radio"]     { grid-column: 1 / 9; grid-row: 8; }
+  .dashboard.layout-default .widget[data-widget="energy"]    { grid-column: 1 / 9; grid-row: 9; }
+  .dashboard.layout-default .widget[data-widget="drivers"]   { grid-column: 9 / 13; grid-row: 1 / 10; }
 
   /* When user custom-drags widgets in default layout, flow cleanly in 2-col spans respecting DOM order */
   .dashboard.layout-default.custom-order .widget { grid-column: span 6 !important; grid-row: auto !important; }
   .dashboard.layout-default.custom-order .widget[data-widget="energy"],
+  .dashboard.layout-default.custom-order .widget[data-widget="timeline"],
   .dashboard.layout-default.custom-order .widget[data-widget="undercut"] { grid-column: span 12 !important; }
 
   /* 2. Broadcast Hero — Big Track + Battles on top, 2-col analytics below */
@@ -257,6 +261,10 @@
   .sc-chip { background: #181824; border: 1px solid rgba(255,214,0,.4); padding: 5px 9px; border-radius: 4px; color: var(--text); }
   .worm-panel { margin-top: 16px; background: var(--card); border: 1px solid var(--border); border-radius: 6px; padding: 14px; }
   #worm-canvas { width: 100%; height: 155px; display: block; border-radius: 4px; background: #12121a; }
+  #timeline-canvas { width: 100%; height: 92px; display: block; border-radius: 4px; background: #12121a; cursor: pointer; }
+  #pos-canvas { width: 100%; height: 185px; display: block; border-radius: 4px; background: #12121a; }
+  #tyredeg-canvas { width: 100%; height: 160px; display: block; border-radius: 4px; background: #12121a; }
+  #energy-delta-canvas { width: 100%; height: 94px; display: block; border-radius: 4px; background: #12121a; margin-top: 6px; }
 
   /* Right Sidebar: Driver Tyre & Stint History (full height, no scroll, bigger) */
   .sidebar { background: var(--card); border: 1px solid var(--border); border-radius: 6px; padding: 14px 16px; }
@@ -431,6 +439,15 @@
       </div>
     </section>
 
+    <!-- Widget: Action & Safety Car Timeline -->
+    <section class="widget" data-widget="timeline" draggable="true">
+      <div class="section-title">
+        <span class="title-left"><span class="drag-handle" title="Drag to reorder">⋮⋮</span><span>🔥 RACE ACTION &amp; SAFETY CAR TIMELINE</span><button class="q-btn" onclick="openBlockHelp('timeline')" title="About Race Action Timeline">?</button></span>
+        <span id="timeline-meta" style="font-size:10.5px">Click any lap bar to jump directly to that lap</span>
+      </div>
+      <canvas id="timeline-canvas"></canvas>
+    </section>
+
     <!-- Widget: Gap-to-Leader Worm Chart -->
     <section class="widget" data-widget="worm" draggable="true">
       <div class="section-title">
@@ -438,6 +455,26 @@
         <span id="worm-legend" style="font-size:10.5px"></span>
       </div>
       <canvas id="worm-canvas"></canvas>
+    </section>
+
+    <!-- Widget: Lap-by-Lap Position Chart -->
+    <section class="widget" data-widget="poschart" draggable="true">
+      <div class="section-title">
+        <span class="title-left"><span class="drag-handle" title="Drag to reorder">⋮⋮</span><span>📈 LAP-BY-LAP POSITION CHART (P1–P20)</span><button class="q-btn" onclick="openBlockHelp('poschart')" title="About Position Chart">?</button></span>
+        <span id="pos-legend" style="font-size:10.5px">Click any driver in sidebar to spotlight</span>
+      </div>
+      <canvas id="pos-canvas"></canvas>
+    </section>
+
+    <!-- Widget: Tyre Degradation Curve -->
+    <section class="widget" data-widget="tyredeg" draggable="true">
+      <div class="section-title">
+        <span class="title-left"><span class="drag-handle" title="Drag to reorder">⋮⋮</span><span>🛞 TYRE DEGRADATION CURVE BY COMPOUND</span><button class="q-btn" onclick="openBlockHelp('tyredeg')" title="About Tyre Degradation Curve">?</button></span>
+        <span id="tyredeg-legend" style="font-size:10.5px">
+          <b style="color:#E10600">● SOFT</b> · <b style="color:#FFD600">● MEDIUM</b> · <b style="color:#E5E7EB">● HARD</b>
+        </span>
+      </div>
+      <canvas id="tyredeg-canvas"></canvas>
     </section>
 
     <!-- Widget: Team Radio -->
@@ -476,6 +513,7 @@
       </div>
       <div class="energy-stats" id="en-stats"></div>
       <canvas id="energy-canvas"></canvas>
+      <canvas id="energy-delta-canvas"></canvas>
       <div class="clip-list" id="en-clips"></div>
     </section>
   </div>
@@ -646,7 +684,7 @@ function setFocusedDriver(drvNum) {
   renderAlerts();
   renderOvertakes();
   renderTeamRadio();
-  if (latestStandingsRows.length) drawWormChart(pickWormRows(latestStandingsRows));
+  if (latestStandingsRows.length) redrawAllCharts();
 }
 
 function openStrategySim(drvNum) {
@@ -824,6 +862,33 @@ const BLOCK_HELP = {
         <li><strong>Auto Pit Loss &amp; SC Discount:</strong> Uses empirical pit loss for all 24 circuits (e.g. Jeddah 20.7s, Imola 28.1s) and automatically halves it (~55%) during Safety Car / VSC.</li>
       </ul>`
   },
+  timeline: {
+    title: "Race Action & Safety Car Timeline · Guide",
+    html: `<p>Full-race lap-by-lap action map showing where overtakes, battle alerts, and Safety Cars occurred.</p>
+      <ul>
+        <li><strong>Red bars:</strong> Confirmed overtakes on that lap.</li>
+        <li><strong>Amber bars:</strong> ML Battle Radar alerts triggered on that lap.</li>
+        <li><strong>Yellow / Red background bands:</strong> Safety Car / VSC or Red Flag periods.</li>
+        <li><strong>Click any lap bar:</strong> Immediately jumps the replay to that exact lap!</li>
+      </ul>`
+  },
+  poschart: {
+    title: "Lap-by-Lap Position Chart (P1–P20) · Guide",
+    html: `<p>Classic Formula 1 lap chart tracking every driver's running position from <code>P1</code> (top) to <code>P20</code> (bottom) across the race.</p>
+      <ul>
+        <li><strong>Driver Spotlight sync:</strong> Click any driver in the right sidebar to highlight their full trajectory while dimming the rest of the field.</li>
+        <li><strong>Instant lap seek:</strong> Pre-populated from Lap 1 whenever you jump to a later lap.</li>
+      </ul>`
+  },
+  tyredeg: {
+    title: "Tyre Degradation Curve by Compound · Guide",
+    html: `<p>Plots fuel-adjusted pace drop-off (<code>+Δs/lap</code> vs each stint's opening baseline) against <strong>Tyre Age</strong> for every compound run in this race.</p>
+      <ul>
+        <li><strong>Flat curve:</strong> Consistent tyre life (strong overcut potential).</li>
+        <li><strong>Sharp upward bend:</strong> The <strong>Tyre Cliff</strong> — explains why the Undercut Radar triggers!</li>
+        <li>Filters out Safety Car, Red Flag, and pit in/out outlier laps automatically.</li>
+      </ul>`
+  },
   worm: {
     title: "Gap-to-Leader Worm Chart · Guide",
     html: `<p>Plots the <strong>Top 5</strong> drivers plus <strong>P10</strong>, <strong>P15</strong>, and <strong>Last</strong> (plus any spotlighted driver) — tracking <code>gap_to_leader</code> lap by lap in official team colors.</p>
@@ -897,9 +962,20 @@ document.onkeydown = (e) => {
 };
 
 // Customizable Preset Layouts + Drag & Drop Widget Ordering (persisted in localStorage)
-const DEFAULT_WIDGET_ORDER = ["track", "drivers", "battles", "alerts", "overtakes", "undercut", "worm", "radio", "energy"];
+const DEFAULT_WIDGET_ORDER = ["track", "drivers", "battles", "alerts", "overtakes", "undercut", "timeline", "worm", "poschart", "tyredeg", "radio", "energy"];
 const dashboardEl = document.getElementById("dashboard");
 const selLayout = document.getElementById("sel-layout");
+
+function redrawAllCharts() {
+  drawTimelineChart();
+  if (latestStandingsRows.length) {
+    drawWormChart(pickWormRows(latestStandingsRows));
+    drawPositionChart(latestStandingsRows);
+  }
+  drawTyreDegChart();
+  if (energyData) drawEnergyTrace();
+}
+window.addEventListener("resize", () => setTimeout(redrawAllCharts, 60));
 
 function applyLayoutClass(cls, isCustomOrder = false) {
   const valid = ["layout-default", "layout-broadcast", "layout-wall", "layout-wide"];
@@ -907,7 +983,7 @@ function applyLayoutClass(cls, isCustomOrder = false) {
   dashboardEl.className = "dashboard " + pick + (isCustomOrder ? " custom-order" : "");
   selLayout.value = pick;
   try { localStorage.setItem("f1predict_layout_preset", pick); } catch {}
-  setTimeout(() => { if (energyData) drawEnergyTrace(); if (latestStandingsRows.length) drawWormChart(pickWormRows(latestStandingsRows)); }, 50);
+  setTimeout(redrawAllCharts, 50);
 }
 
 function applyWidgetOrder(order) {
@@ -980,7 +1056,7 @@ function saveWidgetOrder() {
       if (fromIdx < toIdx) dashboardEl.insertBefore(draggedEl, w.nextSibling);
       else dashboardEl.insertBefore(draggedEl, w);
       saveWidgetOrder();
-      setTimeout(() => { if (energyData) drawEnergyTrace(); if (latestStandingsRows.length) drawWormChart(pickWormRows(latestStandingsRows)); }, 50);
+      setTimeout(redrawAllCharts, 50);
     });
   });
 })();
@@ -1107,6 +1183,10 @@ const radioCache = new Map();   // sessionKey -> [{ ts_ms, driver, url }]
 let sessionRadios = [];
 const driverLapHist = new Map(); // driver -> { stintKey, laps: [{ age, lap_s }] }
 const wormHist = new Map();      // driver -> { code, colour, pts: [{ lap, gap }] }
+const posHist = new Map();       // driver -> { code, colour, pts: [{ lap, pos }] }
+const tyreDegByComp = new Map(); // compound -> Map(age -> [delta_s])
+const stintBaseMap = new Map();  // driver -> { stintKey, baseLap, lastAge }
+const timelineByLap = new Map(); // lap -> { overtakes, alerts, flag }
 let latestUndercutTop = [];
 
 // Trained Stage 4 Undercut & Defender-Cover ML weights (from ml/undercut_eval.py, Brier 0.181)
@@ -1119,17 +1199,301 @@ const UC_ML = {
 };
 function sigmoid(z) { return 1 / (1 + Math.exp(-Math.max(-20, Math.min(20, z)))); }
 
-function recordWormPoint(rows, curLap) {
+function recordWormPoint(rows, curLap, flag = "GREEN") {
   if (!Array.isArray(rows) || !rows.length || !curLap) return;
+  const isGreen = !flag || flag === "GREEN";
   for (const r of rows) {
+    // 1. Gap-to-leader history
     const gap = r.pos === 1 ? 0 : r.gap_to_leader_s;
-    if (gap == null || !isFinite(gap) || gap < 0 || gap > 300) continue;
-    let rec = wormHist.get(r.driver);
-    if (!rec) { rec = { code: r.code, colour: r.colour, pts: [] }; wormHist.set(r.driver, rec); }
-    const last = rec.pts[rec.pts.length - 1];
-    if (!last || last.lap !== curLap) rec.pts.push({ lap: curLap, gap });
-    else last.gap = gap;
+    if (gap != null && isFinite(gap) && gap >= 0 && gap <= 300) {
+      let rec = wormHist.get(r.driver);
+      if (!rec) { rec = { code: r.code, colour: r.colour, pts: [] }; wormHist.set(r.driver, rec); }
+      const last = rec.pts[rec.pts.length - 1];
+      if (!last || last.lap !== curLap) rec.pts.push({ lap: curLap, gap });
+      else last.gap = gap;
+    }
+    // 2. Lap-by-lap Position history (P1..P20)
+    if (r.pos >= 1 && r.pos <= 22) {
+      let prec = posHist.get(r.driver);
+      if (!prec) { prec = { code: r.code, colour: r.colour, pts: [] }; posHist.set(r.driver, prec); }
+      const plast = prec.pts[prec.pts.length - 1];
+      if (!plast || plast.lap !== curLap) prec.pts.push({ lap: curLap, pos: r.pos });
+      else plast.pos = r.pos;
+    }
+    // 3. Compound Tyre Degradation samples (fuel-adjusted delta vs stint baseline)
+    const comp = (r.compound || "").toUpperCase();
+    const age = r.tyre_age || 0;
+    if (isGreen && comp && comp !== "UNKNOWN" && r.last_lap_s && r.last_lap_s >= 55 && r.last_lap_s <= 140 && age >= 2 && age <= 45) {
+      const sk = `${comp}-${(r.stints || []).length}`;
+      const fuelAdj = r.last_lap_s + age * 0.055;
+      let sb = stintBaseMap.get(r.driver);
+      if (!sb || sb.stintKey !== sk) {
+        sb = { stintKey: sk, baseLap: fuelAdj, lastAge: age };
+        stintBaseMap.set(r.driver, sb);
+      } else if (sb.lastAge !== age) {
+        sb.lastAge = age;
+        if (age <= 4 && fuelAdj < sb.baseLap) sb.baseLap = fuelAdj;
+        const delta = fuelAdj - sb.baseLap;
+        if (delta >= -1.5 && delta <= 6.0) {
+          if (!tyreDegByComp.has(comp)) tyreDegByComp.set(comp, new Map());
+          const byAge = tyreDegByComp.get(comp);
+          if (!byAge.has(age)) byAge.set(age, []);
+          byAge.get(age).push(delta);
+        }
+      }
+    }
   }
+}
+
+function buildTimelineFromStatic(frames) {
+  timelineByLap.clear();
+  let curL = 1;
+  for (const fr of frames) {
+    if (fr.k === "status") {
+      curL = fr.d.lap || curL;
+      let rec = timelineByLap.get(curL);
+      if (!rec) { rec = { overtakes: 0, alerts: 0, flag: "GREEN" }; timelineByLap.set(curL, rec); }
+      if (fr.d.flag === "RED") rec.flag = "RED";
+      else if (fr.d.flag === "SC" && rec.flag !== "RED") rec.flag = "SC";
+    } else if (fr.k === "overtake") {
+      const l = fr.d.lap || curL;
+      let rec = timelineByLap.get(l);
+      if (!rec) { rec = { overtakes: 0, alerts: 0, flag: "GREEN" }; timelineByLap.set(l, rec); }
+      rec.overtakes++;
+    } else if (fr.k === "alert") {
+      const l = fr.d.lap || curL;
+      let rec = timelineByLap.get(l);
+      if (!rec) { rec = { overtakes: 0, alerts: 0, flag: "GREEN" }; timelineByLap.set(l, rec); }
+      rec.alerts++;
+    }
+  }
+  drawTimelineChart();
+}
+
+function drawTimelineChart() {
+  const c = document.getElementById("timeline-canvas");
+  if (!c) return;
+  const g = c.getContext("2d");
+  const dpr = window.devicePixelRatio || 1;
+  const rect = c.getBoundingClientRect();
+  c.width = Math.round(rect.width * dpr);
+  c.height = Math.round(rect.height * dpr);
+  g.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const w = rect.width, h = rect.height, padL = 24, padR = 10, padT = 10, padB = 18;
+  g.clearRect(0, 0, w, h);
+
+  let maxLap = totalLaps || 1;
+  for (const l of timelineByLap.keys()) if (l > maxLap) maxLap = l;
+  if (maxLap < 2) {
+    g.fillStyle = "#6e6e86"; g.font = "11px ui-monospace, monospace";
+    g.fillText("Scanning race timeline...", 14, h / 2);
+    return;
+  }
+  let maxAct = 3;
+  for (const r of timelineByLap.values()) {
+    const tot = r.overtakes + r.alerts * 0.6;
+    if (tot > maxAct) maxAct = tot;
+  }
+  const plotW = w - padL - padR, plotH = h - padT - padB;
+  const barW = Math.max(2, plotW / maxLap);
+
+  for (let l = 1; l <= maxLap; l++) {
+    const x = padL + ((l - 1) / maxLap) * plotW;
+    const rec = timelineByLap.get(l);
+    if (rec && rec.flag === "RED") {
+      g.fillStyle = "rgba(225, 6, 0, 0.25)";
+      g.fillRect(x, padT, barW + 0.5, plotH);
+    } else if (rec && rec.flag === "SC") {
+      g.fillStyle = "rgba(245, 158, 11, 0.22)";
+      g.fillRect(x, padT, barW + 0.5, plotH);
+    }
+    if (rec && (rec.overtakes || rec.alerts)) {
+      const ovH = (rec.overtakes / maxAct) * plotH;
+      const alH = ((rec.alerts * 0.6) / maxAct) * plotH;
+      if (alH > 0) {
+        g.fillStyle = "rgba(245, 158, 11, 0.72)";
+        g.fillRect(x + 0.5, padT + plotH - ovH - alH, Math.max(1.5, barW - 1), alH);
+      }
+      if (ovH > 0) {
+        g.fillStyle = "#E10600";
+        g.fillRect(x + 0.5, padT + plotH - ovH, Math.max(1.5, barW - 1), ovH);
+      }
+    }
+  }
+  const curX = padL + ((Math.max(1, currentLapNum) - 0.5) / maxLap) * plotW;
+  g.strokeStyle = "#FFFFFF"; g.lineWidth = 1.5;
+  g.beginPath(); g.moveTo(curX, padT); g.lineTo(curX, padT + plotH); g.stroke();
+
+  [1, Math.round(maxLap * 0.25), Math.round(maxLap * 0.5), Math.round(maxLap * 0.75), maxLap].forEach((lv, i) => {
+    const x = padL + ((lv - 1) / maxLap) * plotW;
+    g.fillStyle = "#6e6e86"; g.font = "9.5px ui-monospace, monospace";
+    g.fillText(`L${lv}`, i === 4 ? Math.max(padL, x - 20) : x, h - 4);
+  });
+  g.fillStyle = "#6e6e86"; g.font = "9px ui-monospace, monospace";
+  g.fillText("ACT", 2, padT + 8);
+}
+
+(function initTimelineClicks() {
+  const c = document.getElementById("timeline-canvas");
+  if (!c) return;
+  const lapFromEvent = (e) => {
+    const rect = c.getBoundingClientRect();
+    const padL = 24, padR = 10, plotW = Math.max(1, rect.width - padL - padR);
+    let maxLap = totalLaps || 1;
+    for (const l of timelineByLap.keys()) if (l > maxLap) maxLap = l;
+    const frac = Math.max(0, Math.min(0.999, (e.clientX - rect.left - padL) / plotW));
+    return Math.max(1, Math.min(maxLap, Math.floor(frac * maxLap) + 1));
+  };
+  c.addEventListener("mousemove", (e) => {
+    const lap = lapFromEvent(e);
+    const rec = timelineByLap.get(lap) || { overtakes: 0, alerts: 0, flag: "GREEN" };
+    const fl = rec.flag !== "GREEN" ? ` · ${rec.flag}` : "";
+    document.getElementById("timeline-meta").textContent =
+      `Lap ${lap}: ${rec.overtakes} overtakes · ${rec.alerts} alerts${fl} (click to jump)`;
+  });
+  c.addEventListener("mouseleave", () => {
+    document.getElementById("timeline-meta").textContent = "Click any lap bar to jump directly to that lap";
+  });
+  c.addEventListener("click", (e) => {
+    const lap = lapFromEvent(e);
+    lapSlider.value = String(lap);
+    lapSlider.onchange();
+  });
+})();
+
+function drawPositionChart(rows) {
+  const c = document.getElementById("pos-canvas");
+  if (!c) return;
+  const g = c.getContext("2d");
+  const dpr = window.devicePixelRatio || 1;
+  const rect = c.getBoundingClientRect();
+  c.width = Math.round(rect.width * dpr);
+  c.height = Math.round(rect.height * dpr);
+  g.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const w = rect.width, h = rect.height, padL = 28, padR = 40, padT = 12, padB = 18;
+  g.clearRect(0, 0, w, h);
+
+  const series = [...posHist.entries()].filter(([, s]) => s.pts.length >= 1);
+  if (!series.length) {
+    g.fillStyle = "#6e6e86"; g.font = "11px ui-monospace, monospace";
+    g.fillText("Collecting lap-by-lap position trajectories...", 14, h / 2);
+    return;
+  }
+  let maxLap = 5, maxPos = 20;
+  for (const [, s] of series) for (const p of s.pts) {
+    if (p.lap > maxLap) maxLap = p.lap;
+    if (p.pos > maxPos) maxPos = p.pos;
+  }
+  const xOf = (l) => padL + ((l - 1) / Math.max(1, maxLap - 1)) * (w - padL - padR);
+  const yOf = (pos) => padT + ((pos - 1) / Math.max(1, maxPos - 1)) * (h - padT - padB);
+
+  [1, 5, 10, 15, maxPos].forEach(pv => {
+    const y = yOf(pv);
+    g.strokeStyle = "#232333"; g.lineWidth = 1;
+    g.beginPath(); g.moveTo(padL, y); g.lineTo(w - padR, y); g.stroke();
+    g.fillStyle = "#6e6e86"; g.font = "9.5px ui-monospace, monospace";
+    g.fillText(`P${pv}`, 3, y + 3);
+  });
+  [1, Math.round(maxLap / 2), maxLap].forEach((lv, i) => {
+    const x = xOf(lv);
+    g.fillStyle = "#6e6e86"; g.font = "9.5px ui-monospace, monospace";
+    g.fillText(`L${lv}`, i === 2 ? Math.max(padL, x - 20) : x, h - 4);
+  });
+
+  series.sort(([a], [b]) => (a === focusedDriver ? 1 : 0) - (b === focusedDriver ? 1 : 0));
+  for (const [drv, s] of series) {
+    const isFoc = focusedDriver != null && drv === focusedDriver;
+    const col = colorHex(s.colour);
+    g.strokeStyle = col; g.fillStyle = col;
+    g.globalAlpha = focusedDriver != null ? (isFoc ? 1.0 : 0.16) : 0.82;
+    g.lineWidth = isFoc ? 3.2 : 1.5;
+    if (s.pts.length >= 2) {
+      g.beginPath();
+      s.pts.forEach((p, i) => {
+        const x = xOf(p.lap), y = yOf(p.pos);
+        if (i === 0) g.moveTo(x, y); else g.lineTo(x, y);
+      });
+      g.stroke();
+    } else {
+      const p = s.pts[0];
+      g.beginPath(); g.arc(xOf(p.lap), yOf(p.pos), 2.5, 0, Math.PI * 2); g.fill();
+    }
+    const last = s.pts[s.pts.length - 1];
+    if (isFoc || last.pos <= 5 || last.pos === 10 || last.pos === 15 || last.pos === maxPos) {
+      g.globalAlpha = focusedDriver != null ? (isFoc ? 1.0 : 0.35) : 0.95;
+      g.font = isFoc ? "bold 10px ui-monospace, monospace" : "9.5px ui-monospace, monospace";
+      g.fillText(s.code, w - padR + 4, yOf(last.pos) + 3);
+    }
+  }
+  g.globalAlpha = 1.0;
+}
+
+const COMP_COLOR = { SOFT: "#E10600", MEDIUM: "#FFD600", HARD: "#E5E7EB", INTERMEDIATE: "#22C55E", WET: "#38BDF8" };
+
+function drawTyreDegChart() {
+  const c = document.getElementById("tyredeg-canvas");
+  if (!c) return;
+  const g = c.getContext("2d");
+  const dpr = window.devicePixelRatio || 1;
+  const rect = c.getBoundingClientRect();
+  c.width = Math.round(rect.width * dpr);
+  c.height = Math.round(rect.height * dpr);
+  g.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const w = rect.width, h = rect.height, padL = 38, padR = 14, padT = 12, padB = 20;
+  g.clearRect(0, 0, w, h);
+
+  const curves = [];
+  let maxAge = 15, minD = -0.5, maxD = 2.0;
+  for (const [comp, byAge] of tyreDegByComp.entries()) {
+    const pts = [];
+    const ages = [...byAge.keys()].sort((a, b) => a - b);
+    for (const age of ages) {
+      const vals = byAge.get(age).slice().sort((a, b) => a - b);
+      if (!vals.length) continue;
+      const med = vals[Math.floor(vals.length / 2)];
+      pts.push({ age, med, vals });
+      if (age > maxAge) maxAge = age;
+      if (med > maxD) maxD = Math.min(5.0, med + 0.4);
+      if (med < minD) minD = Math.max(-1.5, med - 0.2);
+    }
+    if (pts.length >= 2) curves.push({ comp, pts });
+  }
+  if (!curves.length) {
+    g.fillStyle = "#6e6e86"; g.font = "11px ui-monospace, monospace";
+    g.fillText("Collecting clean green-flag stint laps to plot compound degradation...", 14, h / 2);
+    return;
+  }
+  const xOf = (a) => padL + ((a - 2) / Math.max(1, maxAge - 2)) * (w - padL - padR);
+  const yOf = (d) => padT + (1 - (Math.max(minD, Math.min(maxD, d)) - minD) / Math.max(0.5, maxD - minD)) * (h - padT - padB);
+
+  [0, Math.round(maxD * 5) / 10, Math.round(maxD * 10) / 10].forEach(dv => {
+    const y = yOf(dv);
+    g.strokeStyle = dv === 0 ? "#35354b" : "#232333"; g.lineWidth = 1;
+    g.beginPath(); g.moveTo(padL, y); g.lineTo(w - padR, y); g.stroke();
+    g.fillStyle = "#6e6e86"; g.font = "9.5px ui-monospace, monospace";
+    g.fillText(`${dv >= 0 ? "+" : ""}${dv.toFixed(1)}s`, 2, y + 3);
+  });
+  [2, Math.round(maxAge / 2), maxAge].forEach((av, i) => {
+    const x = xOf(av);
+    g.fillStyle = "#6e6e86"; g.font = "9.5px ui-monospace, monospace";
+    g.fillText(`${av}L`, i === 2 ? Math.max(padL, x - 20) : x, h - 4);
+  });
+
+  for (const { comp, pts } of curves) {
+    const col = COMP_COLOR[comp] || "#9A9AB0";
+    g.fillStyle = col; g.globalAlpha = 0.22;
+    for (const p of pts) for (const v of p.vals.slice(0, 6)) {
+      g.beginPath(); g.arc(xOf(p.age), yOf(v), 2, 0, Math.PI * 2); g.fill();
+    }
+    g.globalAlpha = 0.95; g.strokeStyle = col; g.lineWidth = 2.4;
+    g.beginPath();
+    pts.forEach((p, i) => {
+      const x = xOf(p.age), y = yOf(p.med);
+      if (i === 0) g.moveTo(x, y); else g.lineTo(x, y);
+    });
+    g.stroke();
+  }
+  g.globalAlpha = 1.0;
 }
 
 function pickWormRows(rows) {
@@ -1154,9 +1518,14 @@ function pickWormRows(rows) {
   return picked;
 }
 
-function updateWormChart(rows, curLap) {
-  recordWormPoint(rows, curLap);
-  if (Array.isArray(rows) && rows.length) drawWormChart(pickWormRows(rows));
+function updateWormChart(rows, curLap, flag = "GREEN") {
+  recordWormPoint(rows, curLap, flag);
+  if (Array.isArray(rows) && rows.length) {
+    drawWormChart(pickWormRows(rows));
+    drawPositionChart(rows);
+  }
+  drawTyreDegChart();
+  drawTimelineChart();
 }
 
 function drawWormChart(topRows) {
@@ -1457,7 +1826,8 @@ function updateTyreCliff(r) {
 }
 
 function clearSessionState(clearTrack = true) {
-  active.clear(); history.length = 0; overtakesList.length = 0; alertById.clear(); outcomes.clear(); cars.clear(); driverLapHist.clear(); wormHist.clear(); latestUndercutTop = [];
+  active.clear(); history.length = 0; overtakesList.length = 0; alertById.clear(); outcomes.clear(); cars.clear(); driverLapHist.clear(); wormHist.clear(); posHist.clear(); tyreDegByComp.clear(); stintBaseMap.clear(); latestUndercutTop = [];
+  if (clearTrack) timelineByLap.clear();
   latestRaceTs = 0; selectedAlertId = null; isPaused = false;
   if (clearTrack) { trackPts = []; currentTrackSession = null; totalLaps = null; }
   updatePauseBtn();
@@ -1496,6 +1866,7 @@ async function startStaticPlayback(sessionKey, speed, startLap = 1, reloadData =
     totalLaps = bundle.total_laps || null;
     loadedStaticKey = sessionKey;
     if (totalLaps) lapSlider.max = String(totalLaps);
+    buildTimelineFromStatic(staticFrames);
   }
   if (!staticFrames.length) return;
   staticIdx = 0;
@@ -1506,7 +1877,7 @@ async function startStaticPlayback(sessionKey, speed, startLap = 1, reloadData =
     const hasCars = fr.k === "status" && Array.isArray(fr.d.cars) && fr.d.cars.length > 0;
     if (startLap > 1) {
       if (fr.k === "status" && (fr.d.lap || 1) >= startLap) break;
-      if (fr.k === "status") recordWormPoint(fr.d.standings, fr.d.lap);
+      if (fr.k === "status") recordWormPoint(fr.d.standings, fr.d.lap, fr.d.flag);
       else if (fr.k === "alert") handleAlert(fr.d, true);
       else if (fr.k === "outcome") outcomes.set(fr.d.alert_id, fr.d);
       else if (fr.k === "overtake") overtakesList.unshift(fr.d);
@@ -1975,6 +2346,105 @@ function drawEnergyTrace() {
     g.font = "bold 10.5px ui-monospace, monospace";
     g.fillText(lbl, lx, padT + 11);
   }
+  drawEnergyDeltaTrace();
+}
+
+function drawEnergyDeltaTrace() {
+  const c = document.getElementById("energy-delta-canvas");
+  if (!c) return;
+  const g = c.getContext("2d");
+  const dpr = window.devicePixelRatio || 1;
+  const rect = c.getBoundingClientRect();
+  c.width = Math.round(rect.width * dpr);
+  c.height = Math.round(rect.height * dpr);
+  g.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const w = rect.width, h = rect.height, padL = 36, padR = 12, padT = 12, padB = 14;
+  g.clearRect(0, 0, w, h);
+
+  if (!energyData || !energyData.trace || energyData.trace.length < 2) {
+    g.fillStyle = "#6e6e86"; g.font = "10.5px ui-monospace, monospace";
+    g.fillText("Throttle / Brake & Head-to-Head Time Delta (Δt) appear here once telemetry loads", 14, h / 2);
+    return;
+  }
+  const tr1 = energyData.trace;
+  const xOf = (f) => padL + f * (w - padL - padR);
+  const plotH = h - padT - padB;
+
+  for (let i = 1; i < tr1.length; i++) {
+    if (tr1[i].brake > 0) {
+      const x0 = xOf(tr1[i - 1].frac), x1 = xOf(tr1[i].frac);
+      g.fillStyle = "rgba(225, 6, 0, 0.28)";
+      g.fillRect(x0, padT, Math.max(1.5, x1 - x0), plotH);
+    }
+  }
+  g.strokeStyle = "rgba(0, 210, 106, 0.55)"; g.lineWidth = 1.4;
+  g.beginPath();
+  tr1.forEach((p, i) => {
+    const x = xOf(p.frac), y = padT + (1 - Math.max(0, Math.min(100, p.throttle || 0)) / 100) * plotH;
+    if (i === 0) g.moveTo(x, y); else g.lineTo(x, y);
+  });
+  g.stroke();
+
+  const hasD2 = energyData2 && energyData2.trace && energyData2.trace.length > 2;
+  const midY = padT + plotH / 2;
+  let deltaPts = null;
+  if (hasD2) {
+    const tr2 = energyData2.trace;
+    const speedAt = (tr, f) => {
+      let lo = 0, hi = tr.length - 1;
+      while (lo < hi) { const m = (lo + hi) >> 1; if (tr[m].frac < f) lo = m + 1; else hi = m; }
+      return Math.max(40, tr[lo].speed || 150);
+    };
+    const N = 120, lapDistM = 5200, dDist = lapDistM / N;
+    let cum = 0;
+    deltaPts = [];
+    let maxAbs = 0.5;
+    for (let i = 0; i <= N; i++) {
+      const f = i / N;
+      const v1 = speedAt(tr1, f) / 3.6;
+      const v2 = speedAt(tr2, f) / 3.6;
+      if (i > 0) cum += dDist * (1 / v1 - 1 / v2);
+      deltaPts.push({ f, dt: cum });
+      if (Math.abs(cum) > maxAbs) maxAbs = Math.min(5.0, Math.abs(cum) + 0.2);
+    }
+    const yDt = (dt) => midY + (Math.max(-maxAbs, Math.min(maxAbs, dt)) / maxAbs) * (plotH * 0.45);
+    g.strokeStyle = "#35354b"; g.lineWidth = 1;
+    g.beginPath(); g.moveTo(padL, midY); g.lineTo(w - padR, midY); g.stroke();
+
+    for (let i = 1; i < deltaPts.length; i++) {
+      const p0 = deltaPts[i - 1], p1 = deltaPts[i];
+      g.strokeStyle = p1.dt <= 0 ? "#00D2BE" : "#FF4D4D";
+      g.lineWidth = 2.2;
+      g.beginPath(); g.moveTo(xOf(p0.f), yDt(p0.dt)); g.lineTo(xOf(p1.f), yDt(p1.dt)); g.stroke();
+    }
+    g.fillStyle = "#00D2BE"; g.font = "9px ui-monospace, monospace";
+    g.fillText(`-${maxAbs.toFixed(1)}s`, 2, padT + 8);
+    g.fillStyle = "#FF4D4D";
+    g.fillText(`+${maxAbs.toFixed(1)}s`, 2, h - padB);
+  } else {
+    g.fillStyle = "#00D26A"; g.font = "9px ui-monospace, monospace";
+    g.fillText("THR", 4, padT + 8);
+    g.fillStyle = "#E10600";
+    g.fillText("BRK", 4, h - padB);
+  }
+
+  const liveCar = cars.get(energyData.driver) || [...cars.values()][0];
+  if (liveCar) {
+    const f = ((liveCar.frac % 1) + 1) % 1;
+    const px = xOf(f);
+    g.strokeStyle = "rgba(255,255,255,0.28)"; g.lineWidth = 1;
+    g.beginPath(); g.moveTo(px, padT); g.lineTo(px, h - padB); g.stroke();
+    if (deltaPts) {
+      const pt = deltaPts[Math.min(deltaPts.length - 1, Math.round(f * (deltaPts.length - 1)))];
+      const sign = pt.dt <= 0 ? "" : "+";
+      const lbl = `Δt ${sign}${pt.dt.toFixed(2)}s (${pt.dt <= 0 ? energyData.driver_code : energyData2.driver_code} ahead)`;
+      const lx = px + 8 > w - 165 ? px - 162 : px + 8;
+      g.fillStyle = "rgba(21,21,30,0.86)"; g.fillRect(lx - 3, padT, 158, 14);
+      g.fillStyle = pt.dt <= 0 ? "#00D2BE" : "#FF4D4D";
+      g.font = "bold 10px ui-monospace, monospace";
+      g.fillText(lbl, lx, padT + 10);
+    }
+  }
 }
 
 function renderEnergyPanel(d, d2 = null) {
@@ -2363,7 +2833,7 @@ function handleStatus(s) {
     }
   }
   renderStandings(s.standings);
-  updateWormChart(s.standings, s.lap);
+  updateWormChart(s.standings, s.lap, s.flag);
   renderTeamRadio();
   syncEnergyDriverDropdown(s.standings);
   if (energyAutoLap && s.lap >= 2 && s.lap !== lastAutoEnergyLap) {
