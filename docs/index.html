@@ -683,7 +683,7 @@ function clearSessionState(clearTrack = true) {
   updatePauseBtn();
   detailModal.classList.remove("open");
   document.getElementById("p-lap").innerHTML = `LAP <strong>-- / ${totalLaps || "--"}</strong>`;
-  latestFlag = s.flag || "GREEN";
+  latestFlag = "GREEN";
   const f = document.getElementById("p-flag");
   f.textContent = "GREEN"; f.className = "pill flag-GREEN";
   lapSlider.value = "1";
