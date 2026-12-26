@@ -294,6 +294,7 @@
           </select>
           <input id="en-lap" type="number" min="2" max="78" value="5" style="width:68px;background:#15151E;color:#fff;border:1px solid #2E2E3F;padding:5px 8px;border-radius:4px;font-family:ui-monospace,monospace;font-size:12px" title="Lap number">
           <button class="btn" id="btn-energy" style="border-color:var(--yellow);color:var(--yellow)">⚡ ANALYZE</button>
+          <button class="btn" id="btn-energy-auto" title="Auto-update Energy trace as race lap advances">AUTO LAP: OFF</button>
           <span id="en-status" style="color:#9A9AB0">Pick drivers &amp; lap to compare clipping</span>
         </div>
         <div class="energy-stats" id="en-stats"></div>
@@ -1215,9 +1216,20 @@ async function analyzeSelectedEnergy() {
   }
 }
 
+let energyAutoLap = false;
+let lastAutoEnergyLap = 0;
+
+document.getElementById("btn-energy-auto").onclick = (e) => {
+  energyAutoLap = !energyAutoLap;
+  e.target.textContent = energyAutoLap ? "AUTO LAP: ON" : "AUTO LAP: OFF";
+  e.target.classList.toggle("on", energyAutoLap);
+  if (energyAutoLap) lastAutoEnergyLap = 0;
+};
+
 document.getElementById("btn-energy").onclick = analyzeSelectedEnergy;
 document.getElementById("en-driver").onchange = analyzeSelectedEnergy;
 document.getElementById("en-driver2").onchange = analyzeSelectedEnergy;
+document.getElementById("en-lap").onchange = analyzeSelectedEnergy;
 
 function syncEnergyDriverDropdown(rows) {
   if (!Array.isArray(rows) || !rows.length) return;
@@ -1369,6 +1381,11 @@ function handleStatus(s) {
   }
   renderStandings(s.standings);
   syncEnergyDriverDropdown(s.standings);
+  if (energyAutoLap && s.lap >= 2 && s.lap !== lastAutoEnergyLap) {
+    lastAutoEnergyLap = s.lap;
+    document.getElementById("en-lap").value = String(s.lap);
+    analyzeSelectedEnergy();
+  }
   renderAlerts();
 }
 
