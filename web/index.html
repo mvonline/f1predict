@@ -1811,10 +1811,17 @@ function playRadioUrl(url, label) {
   document.getElementById("radio-status").textContent = `▶ Playing: ${label}`;
 }
 
-function findNearbyRadio(chaser, ahead, tsMs) {
-  return sessionRadios.find(r =>
-    (r.driver === chaser || r.driver === ahead) && Math.abs(r.ts_ms - tsMs) <= 60000
-  );
+function findNearbyRadio(drvA, drvB, tsMs) {
+  const a = Number(drvA), b = Number(drvB);
+  if (!a && !b) return null;
+  let best = null, bestDt = 60001;
+  for (const r of sessionRadios) {
+    const rd = Number(r.driver);
+    if (rd !== a && rd !== b) continue;
+    const dt = Math.abs(r.ts_ms - tsMs);
+    if (dt < bestDt) { bestDt = dt; best = r; }
+  }
+  return best;
 }
 
 function renderTeamRadio() {
@@ -2117,8 +2124,9 @@ function renderAlerts() {
     const o = outcomes.get(a.id);
     const st = o ? o.status : "PENDING";
     const rad = findNearbyRadio(a.chaser, a.ahead, a.ts_ms);
+    const radSpeaker = rad ? (Number(rad.driver) === Number(a.chaser) ? a.chaser_code : a.ahead_code) : "";
     const radIcon = rad
-      ? `<button class="radio-btn" style="padding:1px 5px;margin-right:4px" onclick="event.stopPropagation();playRadioUrl('${rad.url.replace(/'/g, "%27")}','${a.chaser_code}/${a.ahead_code} L${a.lap}')" title="Play nearby team radio">🎧</button>`
+      ? `<button class="radio-btn" style="padding:1px 5px;margin-right:4px" onclick="event.stopPropagation();playRadioUrl('${rad.url.replace(/'/g, "%27")}','${radSpeaker} (L${a.lap} ${a.chaser_code}→${a.ahead_code})')" title="Play nearest team radio from ${radSpeaker}">🎧 ${radSpeaker}</button>`
       : "";
     const focCls = (focusedDriver && (a.chaser === focusedDriver || a.ahead === focusedDriver)) ? " row-focused" : "";
     return `<div class="feed-row${focCls}" onclick="openAlertDetail(${a.id})">
@@ -2146,6 +2154,11 @@ function renderOvertakes() {
         ? `<span class="badge b-OVERTAKE">RADAR ✓</span>`
         : `<span class="badge b-PENDING">LIVE</span>`;
     const focCls = (focusedDriver && (o.passer === focusedDriver || o.passed === focusedDriver)) ? " row-focused" : "";
+    const rad = findNearbyRadio(o.passer, o.passed, o.ts_ms);
+    const radSpeaker = rad ? (Number(rad.driver) === Number(o.passer) ? o.passer_code : o.passed_code) : "";
+    const radBtn = rad
+      ? `<button class="radio-btn" style="padding:1px 5px;margin-left:4px" onclick="event.stopPropagation();playRadioUrl('${rad.url.replace(/'/g, "%27")}','${radSpeaker} (L${o.lap} ${o.passer_code}→${o.passed_code})')" title="Play nearest team radio from ${radSpeaker}">🎧 ${radSpeaker}</button>`
+      : "";
     return `<div class="ov-row${focCls}">
       <span class="row-no">#${o.id}</span>
       <span style="color:#75758d">L${o.lap}</span>
@@ -2157,7 +2170,7 @@ function renderOvertakes() {
         <span class="stripe" style="height:12px;background:${colorHex(o.passed_colour)}"></span>
         <span>${o.passed_code}</span>
       </span>
-      <span>${tag}</span>
+      <span style="display:flex;align-items:center;justify-content:flex-end;gap:3px">${tag}${radBtn}</span>
     </div>`;
   }).join("");
 }
