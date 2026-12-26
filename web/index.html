@@ -619,24 +619,38 @@ async function startStaticPlayback(sessionKey, speed, startLap = 1, reloadData =
   if (!staticFrames.length) return;
   staticIdx = 0;
 
-  // Fast-forward frames until startLap so alerts/overtakes/stints are populated immediately.
-  if (startLap > 1) {
-    while (staticIdx < staticFrames.length) {
-      const fr = staticFrames[staticIdx];
+  // Fast-forward frames until startLap (or skip pre-race empty grid before lights out).
+  while (staticIdx < staticFrames.length) {
+    const fr = staticFrames[staticIdx];
+    const hasCars = fr.k === "status" && Array.isArray(fr.d.cars) && fr.d.cars.length > 0;
+    if (startLap > 1) {
       if (fr.k === "status" && (fr.d.lap || 1) >= startLap) break;
       if (fr.k === "alert") handleAlert(fr.d, true);
       else if (fr.k === "outcome") outcomes.set(fr.d.alert_id, fr.d);
       else if (fr.k === "overtake") overtakesList.unshift(fr.d);
-      staticIdx++;
+    } else if (hasCars && (fr.d.standings && fr.d.standings.length > 0)) {
+      break;
     }
-    renderAlerts();
-    renderOvertakes();
+    staticIdx++;
   }
-  staticRaceClockMs = staticFrames[Math.min(staticIdx, staticFrames.length - 1)].t;
+  if (staticIdx >= staticFrames.length) staticIdx = 0;
+  renderAlerts();
+  renderOvertakes();
+
+  // Render initial frame immediately so Track Radar & Standings appear at t=0.
+  const firstFr = staticFrames[staticIdx++];
+  if (firstFr.k === "status") handleStatus(firstFr.d);
+  staticRaceClockMs = firstFr.t;
+
   const tickMs = 200;
   staticTimer = setInterval(() => {
     if (isPaused || staticIdx >= staticFrames.length) return;
     const curSpeed = Number(document.getElementById("sel-speed").value) || speed || 15;
+    // Skip long pre-race or red-flag idle gaps (>30s of race time) cleanly.
+    const nextT = staticFrames[staticIdx].t;
+    if (nextT - staticRaceClockMs > 30_000) {
+      staticRaceClockMs = nextT - 1_000;
+    }
     staticRaceClockMs += tickMs * curSpeed;
     while (staticIdx < staticFrames.length && staticFrames[staticIdx].t <= staticRaceClockMs) {
       const fr = staticFrames[staticIdx++];
