@@ -1,3 +1,4 @@
+use crate::energy::{self, LapEnergyAnalysis};
 use crate::engine::{AlertFeatures, OvertakeEvent, Prediction, StintSummary, StreamEngine};
 use crate::model::BattleModel;
 use crate::openf1::{self, DriverInfo, EventKind, SessionMeta, TrackPoint};
@@ -591,6 +592,45 @@ async fn get_track(AxumPath(session_key): AxumPath<u32>) -> Json<Vec<TrackPoint>
     Json(pts)
 }
 
+async fn get_energy(
+    State(state): State<Arc<AppState>>,
+    AxumPath((session_key, driver, lap)): AxumPath<(u32, u16, u16)>,
+) -> Result<Json<LapEnergyAnalysis>, (StatusCode, String)> {
+    let tok = state.settings.lock().unwrap().openf1_token.clone();
+    let tok_opt = if tok.trim().is_empty() { None } else { Some(tok) };
+    let res = tokio::task::spawn_blocking(move || -> Result<LapEnergyAnalysis, String> {
+        let dir = openf1::session_dir(session_key);
+        let drivers_text = fs::read_to_string(dir.join("drivers.json"))
+            .map_err(|e| format!("read drivers: {e}"))?;
+        let drivers: Vec<DriverInfo> =
+            serde_json::from_str(&drivers_text).map_err(|e| e.to_string())?;
+        let d_info = drivers.into_iter().find(|d| d.driver_number == driver);
+        let code = d_info
+            .as_ref()
+            .map(|d| d.name_acronym.clone())
+            .unwrap_or_else(|| format!("#{driver}"));
+        let colour = d_info.and_then(|d| d.team_colour);
+
+        let (start_ms, end_ms, samples) =
+            openf1::load_or_fetch_lap_car_data(session_key, driver, lap, tok_opt.as_deref())?;
+        Ok(energy::analyze_lap(
+            session_key,
+            driver,
+            code,
+            colour,
+            lap,
+            start_ms,
+            end_ms,
+            &samples,
+        ))
+    })
+    .await
+    .map_err(|e| (StatusCode::INTERNAL_SERVER_ERROR, e.to_string()))?
+    .map_err(|e| (StatusCode::BAD_REQUEST, e))?;
+
+    Ok(Json(res))
+}
+
 async fn post_replay(
     State(state): State<Arc<AppState>>,
     Query(q): Query<ReplayQuery>,
@@ -798,6 +838,7 @@ pub fn run_server(mode: ServeMode, model_path: &Path, port: u16) -> Result<(), S
             .route("/events", get(sse_handler))
             .route("/api/sessions", get(get_sessions))
             .route("/api/track/{session_key}", get(get_track))
+            .route("/api/energy/{session_key}/{driver}/{lap}", get(get_energy))
             .route("/api/replay", post(post_replay))
             .route("/api/live", post(post_live))
             .route("/api/pause", post(post_pause))

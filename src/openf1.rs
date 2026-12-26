@@ -248,6 +248,81 @@ pub fn fetch_session_with_token(
 }
 
 #[derive(Debug, Deserialize)]
+struct RawCarData {
+    date: Option<String>,
+    speed: Option<i32>,
+    throttle: Option<i32>,
+    brake: Option<i32>,
+}
+
+/// Fetch and cache a single driver's single-lap 3.7Hz car_data (~400 rows, ~30KB).
+pub fn load_or_fetch_lap_car_data(
+    session_key: u32,
+    driver: u16,
+    lap: u16,
+    token: Option<&str>,
+) -> Result<(i64, i64, Vec<crate::energy::CarSample>), String> {
+    let dir = session_dir(session_key);
+    let laps: Vec<RawLap> = read_json(&dir.join("laps.json"))?;
+    let mut lap_start_iso: Option<(i64, String)> = None;
+    let mut lap_end_iso: Option<(i64, String)> = None;
+    for l in laps {
+        if l.driver_number != driver {
+            continue;
+        }
+        if let Some(ds) = l.date_start {
+            if let Some(ms) = parse_ts_ms(Some(&ds)) {
+                if l.lap_number == lap {
+                    lap_start_iso = Some((ms, ds));
+                } else if l.lap_number == lap + 1 {
+                    lap_end_iso = Some((ms, ds));
+                }
+            }
+        }
+    }
+    let (start_ms, start_iso) = lap_start_iso
+        .ok_or_else(|| format!("lap {lap} not found for driver #{driver} in session {session_key}"))?;
+    let (end_ms, end_iso) = lap_end_iso.unwrap_or_else(|| {
+        // Last lap fallback: +110s
+        let end = DateTime::from_timestamp_millis(start_ms + 110_000)
+            .map(|dt| dt.to_rfc3339())
+            .unwrap_or_else(|| start_iso.clone());
+        (start_ms + 110_000, end)
+    });
+
+    let cache = dir.join(format!("car_d{driver}_l{lap}.json"));
+    let body = if cache.exists() {
+        fs::read_to_string(&cache).map_err(|e| format!("read {}: {e}", cache.display()))?
+    } else {
+        let s_q = start_iso.split('+').next().unwrap_or(&start_iso);
+        let e_q = end_iso.split('+').next().unwrap_or(&end_iso);
+        let url = format!(
+            "{BASE_URL}/car_data?session_key={session_key}&driver_number={driver}&date>={s_q}&date<={e_q}"
+        );
+        let b = http_get_with_retry_auth(&url, token)?;
+        let _ = fs::write(&cache, &b);
+        b
+    };
+
+    let raw: Vec<RawCarData> =
+        serde_json::from_str(&body).map_err(|e| format!("parse car_data: {e}"))?;
+    let mut samples: Vec<crate::energy::CarSample> = raw
+        .into_iter()
+        .filter_map(|r| {
+            let ts_ms = parse_ts_ms(r.date.as_deref())?;
+            Some(crate::energy::CarSample {
+                ts_ms,
+                speed: r.speed.unwrap_or(0),
+                throttle: r.throttle.unwrap_or(0),
+                brake: r.brake.unwrap_or(0),
+            })
+        })
+        .collect();
+    samples.sort_by_key(|s| s.ts_ms);
+    Ok((start_ms, end_ms, samples))
+}
+
+#[derive(Debug, Deserialize)]
 struct RawLocation {
     x: f64,
     y: f64,

@@ -133,6 +133,15 @@
   .ov-row:hover { background: var(--card-hi); }
   .row-no { color: #6e6e86; font-weight: 700; }
 
+  /* 2026 Energy & Clipping Radar Panel */
+  .energy-panel { margin-top: 16px; background: var(--card); border: 1px solid var(--border); border-radius: 6px; padding: 14px; }
+  .energy-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; font-family: ui-monospace, monospace; font-size: 12px; }
+  .energy-stats { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+  #energy-canvas { width: 100%; height: 170px; display: block; border-radius: 4px; background: #12121a; margin-bottom: 8px; }
+  .clip-list { display: flex; flex-wrap: wrap; gap: 6px; font-family: ui-monospace, monospace; font-size: 11px; }
+  .clip-chip { padding: 4px 8px; border-radius: 4px; background: rgba(255,214,0,.12); border: 1px solid rgba(255,214,0,.4); color: var(--yellow); }
+  .clip-chip.hard { background: rgba(225,6,0,.18); border-color: rgba(225,6,0,.5); color: #ff6b66; }
+
   /* Right Sidebar: Driver Tyre & Stint History (full height, no scroll, bigger) */
   .sidebar { background: var(--card); border: 1px solid var(--border); border-radius: 6px; padding: 14px 16px; }
   .drv-row {
@@ -264,6 +273,28 @@
           </div>
           <div class="feed" id="overtakes-feed"></div>
         </div>
+      </div>
+
+      <!-- Phase 2: 2026 Energy & Clipping Radar -->
+      <div class="energy-panel">
+        <div class="section-title">
+          <span>⚡ 2026 ENERGY &amp; CLIPPING RADAR (QUALITATIVE · 3.7HZ SPEED TRACE)</span>
+          <span id="en-legend" style="font-size:10px">
+            <b style="color:#00D2BE">■ DEPLOY</b> ·
+            <b style="color:#FFD600">■ SUPERCLIP</b> ·
+            <b style="color:#E10600">■ CLIP</b> ·
+            <b style="color:#00D26A">■ HARVEST</b>
+          </span>
+        </div>
+        <div class="energy-bar">
+          <select id="en-driver" title="Select driver"></select>
+          <input id="en-lap" type="number" min="2" max="78" value="5" style="width:68px;background:#15151E;color:#fff;border:1px solid #2E2E3F;padding:5px 8px;border-radius:4px;font-family:ui-monospace,monospace;font-size:12px" title="Lap number">
+          <button class="btn" id="btn-energy" style="border-color:var(--yellow);color:var(--yellow)">⚡ ANALYZE LAP</button>
+          <span id="en-status" style="color:#9A9AB0">Pick a driver &amp; lap to inspect 2026 MGU-K clipping</span>
+        </div>
+        <div class="energy-stats" id="en-stats"></div>
+        <canvas id="energy-canvas"></canvas>
+        <div class="clip-list" id="en-clips"></div>
       </div>
     </div>
 
@@ -709,7 +740,10 @@ async function initSessions() {
   }
   desiredSessionKey = data.current_session;
   loadTrack(data.current_session);
-  if (staticMode) startStaticPlayback(data.current_session, Number(spd.value), 1, true);
+  if (staticMode) {
+    startStaticPlayback(data.current_session, Number(spd.value), 1, true);
+    initEnergyStaticIndex();
+  }
 
   const startSelectedReplay = async () => {
     const sKey = Number(selCircuit.value), speed = Number(spd.value);
@@ -853,6 +887,140 @@ function renderStandings(rows) {
   }).join("");
 }
 
+let energyData = null;
+let staticEnergyIndex = [];
+
+const STATE_COLOR = {
+  DEPLOYING: "#00D2BE",
+  SUPERCLIP: "#FFD600",
+  CLIP: "#E10600",
+  HARVESTING: "#00D26A",
+  DERATING: "#8888A4",
+  NEUTRAL: "#585870",
+  UNKNOWN: "#444",
+};
+
+function drawEnergyTrace() {
+  const c = document.getElementById("energy-canvas");
+  if (!c) return;
+  const g = c.getContext("2d");
+  const dpr = window.devicePixelRatio || 1;
+  const rect = c.getBoundingClientRect();
+  c.width = Math.round(rect.width * dpr);
+  c.height = Math.round(rect.height * dpr);
+  g.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const w = rect.width, h = rect.height, padL = 36, padR = 12, padT = 14, padB = 20;
+  g.clearRect(0, 0, w, h);
+
+  if (!energyData || !energyData.trace || energyData.trace.length < 2) {
+    g.fillStyle = "#6e6e86";
+    g.font = "12px ui-monospace, monospace";
+    g.fillText("Click 'ANALYZE LAP' to inspect full-throttle clipping & deployment trace", 16, h / 2);
+    return;
+  }
+
+  // Horizontal speed grid lines (100, 200, 290, 340 km/h)
+  const maxV = Math.max(340, energyData.max_speed + 10);
+  const yOf = (v) => padT + (1 - Math.min(maxV, Math.max(0, v)) / maxV) * (h - padT - padB);
+  const xOf = (f) => padL + f * (w - padL - padR);
+
+  [100, 200, 290, 340].forEach(v => {
+    const y = yOf(v);
+    g.strokeStyle = v === 290 ? "rgba(255,214,0,.22)" : "#232333";
+    g.lineWidth = 1;
+    g.beginPath(); g.moveTo(padL, y); g.lineTo(w - padR, y); g.stroke();
+    g.fillStyle = v === 290 ? "#FFD600" : "#6e6e86";
+    g.font = "10px ui-monospace, monospace";
+    g.fillText(String(v), 4, y + 3);
+  });
+
+  // Draw speed trace segments colored by qualitative energy state
+  const tr = energyData.trace;
+  g.lineWidth = 2.4;
+  for (let i = 1; i < tr.length; i++) {
+    const p0 = tr[i - 1], p1 = tr[i];
+    g.strokeStyle = STATE_COLOR[p1.state] || "#888";
+    g.beginPath();
+    g.moveTo(xOf(p0.frac), yOf(p0.speed));
+    g.lineTo(xOf(p1.frac), yOf(p1.speed));
+    g.stroke();
+  }
+}
+
+function renderEnergyPanel(d) {
+  energyData = d;
+  document.getElementById("en-status").textContent =
+    `${d.driver_code} · Lap ${d.lap} · Peak ${d.max_speed} km/h (${d.clips.length} clip zones)`;
+  document.getElementById("en-stats").innerHTML = `
+    <span class="pill">MAX <strong>${d.max_speed} km/h</strong></span>
+    <span class="pill" style="border-color:#00D2BE;color:#00D2BE">DEPLOY <strong>${d.deploy_pct}%</strong></span>
+    <span class="pill" style="border-color:#FFD600;color:#FFD600">CLIP <strong>${d.clip_pct}%</strong></span>
+    <span class="pill" style="border-color:#00D26A;color:#00D26A">HARVEST <strong>${d.harvest_pct}%</strong></span>
+    <span class="pill">FULL THR <strong>${d.full_throttle_pct}%</strong></span>
+  `;
+  document.getElementById("en-clips").innerHTML = d.clips.length
+    ? d.clips.map(c =>
+        `<span class="clip-chip ${c.kind === "CLIP" ? "hard" : ""}">⚡ ${c.kind} (${c.confidence}): ${c.peak_speed}→${c.min_speed} km/h (-${c.speed_drop} km/h · ${c.duration_s}s · track ${Math.round(c.start_frac*100)}%–${Math.round(c.end_frac*100)}%)</span>`
+      ).join("")
+    : `<span style="color:#9A9AB0">No sustained full-throttle clipping detected on this lap.</span>`;
+  drawEnergyTrace();
+}
+
+async function initEnergyStaticIndex() {
+  if (!staticMode) return;
+  try {
+    const r = await fetch("./demos/energy_index.json");
+    if (r.ok) {
+      staticEnergyIndex = await r.json();
+      const sel = document.getElementById("en-driver");
+      sel.innerHTML = staticEnergyIndex.map((e, i) =>
+        `<option value="${i}">${e.code} (#${e.driver}) · Session #${e.session_key} L${e.lap}</option>`
+      ).join("");
+      if (staticEnergyIndex.length) loadStaticEnergy(0);
+    }
+  } catch {}
+}
+
+async function loadStaticEnergy(idx) {
+  const item = staticEnergyIndex[idx];
+  if (!item) return;
+  document.getElementById("en-lap").value = String(item.lap);
+  document.getElementById("en-status").textContent = "Loading 2026 energy trace...";
+  try {
+    const r = await fetch(`./demos/energy_${item.session_key}_${item.driver}_${item.lap}.json`);
+    if (r.ok) renderEnergyPanel(await r.json());
+  } catch {}
+}
+
+document.getElementById("btn-energy").onclick = async () => {
+  const sel = document.getElementById("en-driver");
+  if (staticMode) {
+    loadStaticEnergy(Number(sel.value));
+    return;
+  }
+  const sKey = Number(document.getElementById("sel-circuit").value);
+  const drv = Number(sel.value);
+  const lap = Number(document.getElementById("en-lap").value) || 5;
+  if (!sKey || !drv) return;
+  document.getElementById("en-status").textContent = `Fetching 3.7Hz car_data for #${drv} Lap ${lap}...`;
+  try {
+    const r = await fetch(`/api/energy/${sKey}/${drv}/${lap}`);
+    if (!r.ok) throw new Error(await r.text());
+    renderEnergyPanel(await r.json());
+  } catch (e) {
+    document.getElementById("en-status").textContent = `Energy unavailable: ${e.message}`;
+  }
+};
+
+function syncEnergyDriverDropdown(rows) {
+  if (staticMode || !Array.isArray(rows) || !rows.length) return;
+  const sel = document.getElementById("en-driver");
+  if (sel.options.length === rows.length) return;
+  const prev = sel.value;
+  sel.innerHTML = rows.map(r => `<option value="${r.driver}">P${r.pos} ${r.code} (#${r.driver})</option>`).join("");
+  if (prev) sel.value = prev;
+}
+
 // Track Canvas 60fps animation
 const canvas = document.getElementById("track-canvas");
 const ctx = canvas.getContext("2d");
@@ -896,6 +1064,23 @@ function drawTrack(now) {
     ctx.closePath();
     ctx.strokeStyle = "#2E2E42"; ctx.lineWidth = 10; ctx.lineJoin = "round"; ctx.stroke();
     ctx.strokeStyle = "#4B4B66"; ctx.lineWidth = 2; ctx.stroke();
+
+    // Highlight 2026 clipping zones on the circuit outline when Energy Radar is loaded for this session
+    if (energyData && energyData.session_key === currentTrackSession && energyData.clips) {
+      for (const cl of energyData.clips) {
+        ctx.beginPath();
+        const steps = 20;
+        for (let k = 0; k <= steps; k++) {
+          const f = cl.start_frac + (cl.end_frac - cl.start_frac) * (k / steps);
+          const pt = pointAt(f, w, h, pad);
+          if (!pt) continue;
+          if (k === 0) ctx.moveTo(pt.x, pt.y); else ctx.lineTo(pt.x, pt.y);
+        }
+        ctx.strokeStyle = cl.kind === "CLIP" ? "rgba(225,6,0,0.85)" : "rgba(255,214,0,0.85)";
+        ctx.lineWidth = 5;
+        ctx.stroke();
+      }
+    }
 
     const sf = pointAt(0, w, h, pad);
     if (sf) {
@@ -970,6 +1155,7 @@ function handleStatus(s) {
     }
   }
   renderStandings(s.standings);
+  syncEnergyDriverDropdown(s.standings);
   renderAlerts();
 }
 
