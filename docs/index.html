@@ -239,6 +239,14 @@
   .report-kpi .k { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.8px; }
   .report-kpi .v { font-size: 20px; font-weight: 800; font-family: ui-monospace, monospace; margin-top: 3px; }
   .report-kpi .s { font-size: 10.5px; color: #9A9AB0; margin-top: 2px; }
+  .pts-pill { font-size: 10px; font-weight: 800; color: #00D26A; background: rgba(0,210,106,0.12); border: 1px solid rgba(0,210,106,0.35); border-radius: 3px; padding: 0 4px; font-family: ui-monospace, monospace; }
+  .delta-up { color: #00D26A; font-size: 10px; font-weight: 700; font-family: ui-monospace, monospace; }
+  .delta-dn { color: #ff524d; font-size: 10px; font-weight: 700; font-family: ui-monospace, monospace; }
+  .summary-box { background: #15151E; border-left: 3px solid var(--f1-red); border-radius: 4px; padding: 10px 12px; margin-bottom: 12px; font-size: 12.5px; line-height: 1.55; color: #e2e2ee; }
+  .res-table { width: 100%; border-collapse: collapse; font-family: ui-monospace, monospace; font-size: 11px; margin-top: 10px; }
+  .res-table th { text-align: left; color: var(--muted); font-size: 9.5px; text-transform: uppercase; padding: 5px 6px; border-bottom: 1px solid #2b2b3d; }
+  .res-table td { padding: 5px 6px; border-bottom: 1px solid #1e1e2c; vertical-align: middle; }
+  .res-table tr:hover { background: rgba(255,255,255,0.03); }
   @media (max-width: 640px) { .report-grid { grid-template-columns: 1fr 1fr; } }
   .radio-panel { margin-top: 16px; background: var(--card); border: 1px solid var(--border); border-radius: 6px; padding: 14px; }
   .radio-feed { max-height: 210px; overflow-y: auto; border: 1px solid var(--border); border-radius: 4px; background: #181824; }
@@ -366,7 +374,7 @@
         <option value="layout-wide">Layout: Compact 2-Col</option>
       </select>
       <button class="btn icon-btn" id="btn-reset-layout" title="Reset dashboard layout & order">⊞</button>
-      <button class="btn icon-btn" id="btn-report" title="Race Report & Model Scorecard">📊</button>
+      <button class="btn icon-btn" id="btn-report" title="Race Result & Race Summary">📊</button>
       <button class="btn icon-btn" id="btn-link" title="Copy Direct Link to Current Race, Lap & Driver">🔗</button>
       <button class="btn icon-btn" id="btn-share" title="Download 1200x675 Race Story Card PNG">📸</button>
       <button class="btn icon-btn" id="btn-settings" title="Settings · OpenF1 Live Token">⚙</button>
@@ -414,8 +422,9 @@
         </span>
       </div>
       <div class="tab-bar">
-        <button class="tab-btn active" id="tab-drivers" onclick="setSidebarTab('drivers')">🏎 Drivers</button>
-        <button class="tab-btn" id="tab-teams" onclick="setSidebarTab('teams')">🏆 Live Teams Pts</button>
+        <button class="tab-btn active" id="tab-drivers" onclick="setSidebarTab('drivers')">🏎 Live Drivers</button>
+        <button class="tab-btn" id="tab-teams" onclick="setSidebarTab('teams')">🏆 Teams</button>
+        <button class="tab-btn" id="tab-result" onclick="setSidebarTab('result')">🏁 Result</button>
       </div>
       <div id="standings">
         <div class="empty" style="padding:20px">Waiting for standings...</div>
@@ -2239,7 +2248,115 @@ function setSidebarTab(tab) {
   sidebarTab = tab;
   document.getElementById("tab-drivers").classList.toggle("active", tab === "drivers");
   document.getElementById("tab-teams").classList.toggle("active", tab === "teams");
+  document.getElementById("tab-result").classList.toggle("active", tab === "result");
   if (latestStandingsRows.length) renderStandings(latestStandingsRows);
+}
+
+function computeRaceSummaryData() {
+  let ovCount = 0, alCount = 0, outOv = 0, outDef = 0, outFail = 0, scLaps = 0, maxLapSeen = currentLapNum || 1;
+  const pairCounts = new Map();
+  const startPos = new Map(), endPos = new Map(), drvMeta = new Map();
+  let bestStint = { code: "--", comp: "--", laps: 0 };
+  let fastestLap = { code: "--", lap_s: Infinity, lap: 0 };
+  let finalRows = latestStandingsRows;
+
+  if (staticMode && staticFrames.length) {
+    const scSet = new Set();
+    for (const fr of staticFrames) {
+      if (fr.k === "overtake") {
+        ovCount++;
+        const pk = `${fr.d.passer_code} ⚔ ${fr.d.passed_code}`;
+        pairCounts.set(pk, (pairCounts.get(pk) || 0) + 1);
+      } else if (fr.k === "alert") {
+        alCount++;
+      } else if (fr.k === "outcome") {
+        if (fr.d.status === "OVERTAKE") outOv++;
+        else if (fr.d.status === "DEFENDED") outDef++;
+        else outFail++;
+      } else if (fr.k === "status") {
+        if (fr.d.lap && fr.d.lap > maxLapSeen) maxLapSeen = fr.d.lap;
+        if (fr.d.flag === "SC" || fr.d.flag === "RED") scSet.add(fr.d.lap);
+        if (Array.isArray(fr.d.standings) && fr.d.standings.length) {
+          finalRows = fr.d.standings;
+          for (const r of fr.d.standings) {
+            if (!startPos.has(r.driver)) startPos.set(r.driver, r.pos);
+            endPos.set(r.driver, r.pos);
+            drvMeta.set(r.driver, r);
+            if (r.last_lap_s && r.last_lap_s >= 55 && r.last_lap_s < fastestLap.lap_s && fr.d.flag === "GREEN") {
+              fastestLap = { code: r.code, lap_s: r.last_lap_s, lap: fr.d.lap || 0 };
+            }
+            for (const st of (r.stints || [])) {
+              if (st.laps > bestStint.laps) bestStint = { code: r.code, comp: st.compound, laps: st.laps };
+            }
+          }
+        }
+      }
+    }
+    scLaps = scSet.size;
+  } else {
+    ovCount = overtakesList.length;
+    alCount = history.length;
+    for (const o of outcomes.values()) {
+      if (o.status === "OVERTAKE") outOv++;
+      else if (o.status === "DEFENDED") outDef++;
+      else outFail++;
+    }
+    for (const [drv, p] of posHist.entries()) {
+      if (p.pts.length) {
+        startPos.set(drv, p.pts[0].pos);
+        endPos.set(drv, p.pts[p.pts.length - 1].pos);
+        drvMeta.set(drv, { code: p.code, colour: p.colour });
+      }
+    }
+  }
+  const resolved = outOv + outDef + outFail;
+  const hitRate = resolved ? Math.round(((outOv + outDef) / resolved) * 100) : 0;
+  let gainer = { code: "--", delta: 0, from: 0, to: 0 };
+  for (const [drv, sp] of startPos.entries()) {
+    const ep = endPos.get(drv);
+    if (ep != null && (sp - ep) > gainer.delta) {
+      gainer = { code: (drvMeta.get(drv)?.code || `#${drv}`), delta: sp - ep, from: sp, to: ep };
+    }
+  }
+  const topPairs = [...pairCounts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 4);
+  return { ovCount, alCount, outOv, outDef, outFail, resolved, hitRate, scLaps, maxLapSeen, startPos, finalRows, gainer, bestStint, fastestLap, topPairs };
+}
+
+function buildResultTableHtml(finalRows, startPos, compact = false) {
+  if (!Array.isArray(finalRows) || !finalRows.length) return `<div class="empty" style="padding:16px">No classification data yet</div>`;
+  const body = finalRows.map(r => {
+    const sp = startPos.get(r.driver);
+    const d = sp != null ? (sp - r.pos) : 0;
+    const dHtml = d > 0 ? `<span class="delta-up">▲${d}</span>` : d < 0 ? `<span class="delta-dn">▼${Math.abs(d)}</span>` : `<span style="color:#6e6e86">–</span>`;
+    const pts = r.pos >= 1 && r.pos <= 10 ? F1_PTS[r.pos - 1] : 0;
+    const gap = r.pos === 1 ? "WINNER" : (r.gap_to_leader_s != null ? `+${r.gap_to_leader_s.toFixed(1)}s` : "+1 LAP");
+    const stops = Math.max(0, (r.stints || []).length - 1);
+    const strat = (r.stints || []).map(st => `<b class="c-${st.compound}">${(st.compound || "?")[0]}</b>`).join("→");
+    return `<tr onclick="setFocusedDriver(${r.driver})" style="cursor:pointer">
+      <td><b>${r.pos}</b></td>
+      <td><span class="stripe" style="display:inline-block;height:10px;vertical-align:middle;margin-right:5px;background:${colorHex(r.colour)}"></span><b>${r.code}</b></td>
+      <td>${dHtml}</td>
+      <td style="color:${r.pos === 1 ? "#FFD600" : "#c8c8da"}">${gap}</td>
+      ${compact ? "" : `<td>${stops}</td><td>${strat || "--"}</td>`}
+      <td style="text-align:right">${pts ? `<span class="pts-pill">+${pts}</span>` : `<span style="color:#555">0</span>`}</td>
+    </tr>`;
+  }).join("");
+  return `<table class="res-table">
+    <thead><tr><th>Pos</th><th>Driver</th><th>±</th><th>Gap</th>${compact ? "" : "<th>Stops</th><th>Tyres</th>"}<th style="text-align:right">Pts</th></tr></thead>
+    <tbody>${body}</tbody>
+  </table>`;
+}
+
+function renderResultSidebar() {
+  const s = computeRaceSummaryData();
+  const p1 = s.finalRows[0]?.code || "--", p2 = s.finalRows[1]?.code || "--", p3 = s.finalRows[2]?.code || "--";
+  document.getElementById("standings").innerHTML = `
+    <div class="summary-box" style="font-size:11.5px;margin-bottom:8px">
+      <b>🏆 Podium:</b> 🥇 ${p1} · 🥈 ${p2} · 🥉 ${p3}<br>
+      <span style="color:#9A9AB0">${s.maxLapSeen} laps · ${s.ovCount} overtakes · ${s.scLaps} SC laps · Gainer: ${s.gainer.code} (+${s.gainer.delta})</span>
+    </div>
+    ${buildResultTableHtml(s.finalRows, s.startPos, true)}
+  `;
 }
 
 const TEAM_NAME_BY_HEX = {
@@ -2316,7 +2433,7 @@ document.getElementById("btn-link").onclick = async () => {
   }
 };
 
-// #2 Race Report & Model Scorecard Modal
+// #2 Race Result & Race Summary Modal
 const reportModal = document.getElementById("report-modal");
 document.getElementById("rm-close").onclick = () => reportModal.classList.remove("open");
 reportModal.onclick = (e) => { if (e.target === reportModal) reportModal.classList.remove("open"); };
@@ -2324,83 +2441,32 @@ document.getElementById("btn-report").onclick = () => {
   const sKey = Number(document.getElementById("sel-circuit").value) || desiredSessionKey;
   const sObj = allSessions.find(s => s.session_key === sKey);
   const title = sObj ? `${sObj.year} ${sObj.circuit} GP` : `Session #${sKey}`;
-  document.getElementById("rm-title").textContent = `📊 ${title} · Race Report & Model Scorecard`;
+  document.getElementById("rm-title").textContent = `📊 ${title} · Race Result & Summary`;
 
-  // Scan full race in static mode (instant full-race report even at Lap 1!), else use live state
-  let ovCount = 0, alCount = 0, outOv = 0, outDef = 0, outFail = 0, scLaps = 0;
-  const pairCounts = new Map();
-  const startPos = new Map(), endPos = new Map(), drvMeta = new Map();
-  let bestStint = { code: "--", comp: "--", laps: 0 };
-
-  if (staticMode && staticFrames.length) {
-    const scSet = new Set();
-    for (const fr of staticFrames) {
-      if (fr.k === "overtake") {
-        ovCount++;
-        const pk = `${fr.d.passer_code} ⚔ ${fr.d.passed_code}`;
-        pairCounts.set(pk, (pairCounts.get(pk) || 0) + 1);
-      } else if (fr.k === "alert") {
-        alCount++;
-      } else if (fr.k === "outcome") {
-        if (fr.d.status === "OVERTAKE") outOv++;
-        else if (fr.d.status === "DEFENDED") outDef++;
-        else outFail++;
-      } else if (fr.k === "status") {
-        if (fr.d.flag === "SC" || fr.d.flag === "RED") scSet.add(fr.d.lap);
-        if (Array.isArray(fr.d.standings)) {
-          for (const r of fr.d.standings) {
-            if (!startPos.has(r.driver)) startPos.set(r.driver, r.pos);
-            endPos.set(r.driver, r.pos);
-            drvMeta.set(r.driver, r);
-            for (const st of (r.stints || [])) {
-              if (st.laps > bestStint.laps) bestStint = { code: r.code, comp: st.compound, laps: st.laps };
-            }
-          }
-        }
-      }
-    }
-    scLaps = scSet.size;
-  } else {
-    ovCount = overtakesList.length;
-    alCount = history.length;
-    for (const o of outcomes.values()) {
-      if (o.status === "OVERTAKE") outOv++;
-      else if (o.status === "DEFENDED") outDef++;
-      else outFail++;
-    }
-    for (const [drv, p] of posHist.entries()) {
-      if (p.pts.length) {
-        startPos.set(drv, p.pts[0].pos);
-        endPos.set(drv, p.pts[p.pts.length - 1].pos);
-        drvMeta.set(drv, { code: p.code, colour: p.colour });
-      }
-    }
-  }
-
-  const resolved = outOv + outDef + outFail;
-  const hitRate = resolved ? Math.round(((outOv + outDef) / resolved) * 100) : 0;
-  let gainer = { code: "--", delta: 0, from: 0, to: 0 };
-  for (const [drv, sp] of startPos.entries()) {
-    const ep = endPos.get(drv);
-    if (ep != null && (sp - ep) > gainer.delta) {
-      gainer = { code: (drvMeta.get(drv)?.code || `#${drv}`), delta: sp - ep, from: sp, to: ep };
-    }
-  }
-  const topPairs = [...pairCounts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 4);
+  const s = computeRaceSummaryData();
+  const p1 = s.finalRows[0]?.code || "--", p2 = s.finalRows[1]?.code || "--", p3 = s.finalRows[2]?.code || "--";
+  const flTxt = isFinite(s.fastestLap.lap_s) ? `${s.fastestLap.code} (${fmtDur(s.fastestLap.lap_s)} · L${s.fastestLap.lap})` : "--";
+  const summaryNarrative = `<strong>${p1}</strong> finished P1 in the <strong>${title}</strong> ahead of <strong>${p2}</strong> and <strong>${p3}</strong> across <strong>${s.maxLapSeen} laps</strong>, featuring <strong>${s.ovCount} overtakes</strong> and <strong>${s.scLaps} Safety Car / Red Flag laps</strong>.` +
+    (s.gainer.delta > 0 ? ` Biggest climb: <strong>${s.gainer.code}</strong> (+${s.gainer.delta}, P${s.gainer.from} → P${s.gainer.to}).` : "") +
+    (isFinite(s.fastestLap.lap_s) ? ` Fastest race lap: <strong>${flTxt}</strong>.` : "") +
+    (s.resolved ? ` ML Battle Radar achieved a <strong>${s.hitRate}%</strong> hit rate across ${s.alCount} alerts.` : "");
 
   document.getElementById("rm-body").innerHTML = `
+    <div class="summary-box">${summaryNarrative}</div>
     <div class="report-grid">
-      <div class="report-kpi"><div class="k">Total Overtakes</div><div class="v" style="color:var(--f1-red)">${ovCount}</div><div class="s">Full race confirmed swaps</div></div>
-      <div class="report-kpi"><div class="k">ML Battle Hit Rate</div><div class="v" style="color:var(--green)">${resolved ? hitRate + "%" : "--"}</div><div class="s">${outOv} Overtake · ${outDef} Defended · ${outFail} Miss</div></div>
-      <div class="report-kpi"><div class="k">Biggest Gainer</div><div class="v" style="color:var(--cyan)">${gainer.code} +${gainer.delta}</div><div class="s">${gainer.delta ? `P${gainer.from} → P${gainer.to}` : "No climbs yet"}</div></div>
-      <div class="report-kpi"><div class="k">ML Alerts Fired</div><div class="v">${alCount}</div><div class="s">90s cooldown causal alerts</div></div>
-      <div class="report-kpi"><div class="k">Longest Stint</div><div class="v" style="color:var(--yellow)">${bestStint.laps ? bestStint.laps + "L" : "--"}</div><div class="s">${bestStint.code} on ${bestStint.comp}</div></div>
-      <div class="report-kpi"><div class="k">SC / Red Laps</div><div class="v">${scLaps}</div><div class="s">Neutralized race laps</div></div>
+      <div class="report-kpi"><div class="k">Podium</div><div class="v" style="font-size:15px;color:var(--yellow)">🥇${p1} 🥈${p2} 🥉${p3}</div><div class="s">${s.maxLapSeen} total laps</div></div>
+      <div class="report-kpi"><div class="k">Total Overtakes</div><div class="v" style="color:var(--f1-red)">${s.ovCount}</div><div class="s">Confirmed on-track swaps</div></div>
+      <div class="report-kpi"><div class="k">ML Battle Hit Rate</div><div class="v" style="color:var(--green)">${s.resolved ? s.hitRate + "%" : "--"}</div><div class="s">${s.outOv} Ov · ${s.outDef} Def · ${s.outFail} Miss</div></div>
+      <div class="report-kpi"><div class="k">Biggest Gainer</div><div class="v" style="color:var(--cyan)">${s.gainer.code} +${s.gainer.delta}</div><div class="s">${s.gainer.delta ? `P${s.gainer.from} → P${s.gainer.to}` : "No climbs yet"}</div></div>
+      <div class="report-kpi"><div class="k">Fastest Lap</div><div class="v" style="font-size:15px;color:#c084fc">${isFinite(s.fastestLap.lap_s) ? fmtDur(s.fastestLap.lap_s) : "--"}</div><div class="s">${isFinite(s.fastestLap.lap_s) ? `${s.fastestLap.code} on Lap ${s.fastestLap.lap}` : "--"}</div></div>
+      <div class="report-kpi"><div class="k">Longest Stint</div><div class="v" style="color:var(--yellow)">${s.bestStint.laps ? s.bestStint.laps + "L" : "--"}</div><div class="s">${s.bestStint.code} on ${s.bestStint.comp}</div></div>
     </div>
-    ${topPairs.length ? `<div style="background:#15151E;border:1px solid #282838;border-radius:5px;padding:10px 12px;font-size:12px">
-      <div style="color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:0.8px;margin-bottom:6px">⚔ Most Active Overtake Matchups</div>
-      ${topPairs.map(([k, v]) => `<div style="display:flex;justify-content:space-between;padding:3px 0;font-family:ui-monospace,monospace"><span>${k}</span><b style="color:var(--yellow)">${v}×</b></div>`).join("")}
+    ${s.topPairs.length ? `<div style="background:#15151E;border:1px solid #282838;border-radius:5px;padding:8px 12px;font-size:11.5px;margin-bottom:10px">
+      <div style="color:var(--muted);font-size:9.5px;text-transform:uppercase;letter-spacing:0.8px;margin-bottom:4px">⚔ Most Active Overtake Matchups</div>
+      <div style="display:flex;flex-wrap:wrap;gap:12px;font-family:ui-monospace,monospace">${s.topPairs.map(([k, v]) => `<span>${k} <b style="color:var(--yellow)">${v}×</b></span>`).join("")}</div>
     </div>` : ""}
+    <div style="color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:0.8px;margin-top:6px">🏁 Full Race Classification</div>
+    ${buildResultTableHtml(s.finalRows, s.startPos, false)}
   `;
   reportModal.classList.add("open");
 };
@@ -2413,6 +2479,7 @@ function renderStandings(rows) {
   renderScFreeStop(rows, pitLoss);
   document.getElementById("drv-count").textContent = `${rows.length}`;
   if (sidebarTab === "teams") { renderTeamsStandings(rows); return; }
+  if (sidebarTab === "result") { renderResultSidebar(); return; }
   document.getElementById("standings").innerHTML = rows.map(r => {
     const gapTxt = r.pos === 1 ? "LEADER" : (r.interval_s != null ? `+${r.interval_s.toFixed(2)}s` : "--");
     const ageTxt = r.tyre_age != null ? `${r.tyre_age}L` : "";
@@ -2445,12 +2512,19 @@ function renderStandings(rows) {
     }
 
     const isFoc = focusedDriver === r.driver;
+    const pHist = posHist.get(r.driver);
+    const startP = pHist && pHist.pts.length ? pHist.pts[0].pos : r.pos;
+    const deltaP = startP - r.pos;
+    const deltaHtml = deltaP > 0 ? `<span class="delta-up">▲${deltaP}</span>` : deltaP < 0 ? `<span class="delta-dn">▼${Math.abs(deltaP)}</span>` : "";
+    const livePts = r.pos >= 1 && r.pos <= 10 ? `<span class="pts-pill">+${F1_PTS[r.pos - 1]}</span>` : "";
     return `<div class="drv-row${isFoc ? " focused" : ""}" onclick="setFocusedDriver(${r.driver})" title="Click to spotlight ${r.code} across all panels">
       <div class="drv-top">
         <div class="drv-left">
           <span class="drv-pos">${r.pos}</span>
           <span class="stripe" style="height:14px;background:${colorHex(r.colour)}"></span>
           <span class="drv-code">${r.code}</span>
+          ${deltaHtml}
+          ${livePts}
           <span class="drv-gap">${gapTxt}</span>
         </div>
         <div style="display:flex;align-items:center;gap:5px">
