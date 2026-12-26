@@ -1119,18 +1119,22 @@ const UC_ML = {
 };
 function sigmoid(z) { return 1 / (1 + Math.exp(-Math.max(-20, Math.min(20, z)))); }
 
-function updateWormChart(rows, curLap) {
+function recordWormPoint(rows, curLap) {
   if (!Array.isArray(rows) || !rows.length || !curLap) return;
-  for (const r of rows.slice(0, 8)) {
+  for (const r of rows) {
     const gap = r.pos === 1 ? 0 : r.gap_to_leader_s;
-    if (gap == null || gap > 90) continue;
+    if (gap == null || gap > 120) continue;
     let rec = wormHist.get(r.driver);
     if (!rec) { rec = { code: r.code, colour: r.colour, pts: [] }; wormHist.set(r.driver, rec); }
     const last = rec.pts[rec.pts.length - 1];
     if (!last || last.lap !== curLap) rec.pts.push({ lap: curLap, gap });
     else last.gap = gap;
   }
-  drawWormChart(rows.slice(0, 6));
+}
+
+function updateWormChart(rows, curLap) {
+  recordWormPoint(rows, curLap);
+  if (Array.isArray(rows) && rows.length) drawWormChart(rows.slice(0, 6));
 }
 
 function drawWormChart(topRows) {
@@ -1145,7 +1149,16 @@ function drawWormChart(topRows) {
   const w = rect.width, h = rect.height, padL = 34, padR = 12, padT = 12, padB = 18;
   g.clearRect(0, 0, w, h);
 
-  const series = topRows.map(r => wormHist.get(r.driver)).filter(s => s && s.pts.length >= 2);
+  const seen = new Set();
+  const series = [];
+  for (const r of topRows) {
+    const s = wormHist.get(r.driver);
+    if (s && s.pts.length >= 1 && !seen.has(r.driver)) { seen.add(r.driver); series.push(s); }
+  }
+  if (focusedDriver != null && !seen.has(focusedDriver)) {
+    const fs = wormHist.get(focusedDriver);
+    if (fs && fs.pts.length >= 1) series.push(fs);
+  }
   document.getElementById("worm-legend").innerHTML = series
     .map(s => `<span style="color:${colorHex(s.colour)};margin-left:8px;font-weight:700">● ${s.code}</span>`).join("");
   if (!series.length) {
@@ -1153,12 +1166,15 @@ function drawWormChart(topRows) {
     g.fillText("Collecting lap-by-lap gap-to-leader trajectories...", 14, h / 2);
     return;
   }
-  let maxLap = 5, maxGap = 15;
+  let minLap = Infinity, maxLap = 5, maxGap = 15;
   for (const s of series) for (const p of s.pts) {
+    if (p.lap < minLap) minLap = p.lap;
     if (p.lap > maxLap) maxLap = p.lap;
     if (p.gap > maxGap) maxGap = Math.min(60, p.gap + 2);
   }
-  const xOf = (l) => padL + ((l - 1) / Math.max(1, maxLap - 1)) * (w - padL - padR);
+  if (!isFinite(minLap)) minLap = 1;
+  const lapStart = Math.min(1, minLap);
+  const xOf = (l) => padL + ((l - lapStart) / Math.max(1, maxLap - lapStart)) * (w - padL - padR);
   const yOf = (gp) => padT + (Math.min(maxGap, gp) / maxGap) * (h - padT - padB);
 
   [0, Math.round(maxGap / 2), Math.round(maxGap)].forEach(gv => {
@@ -1168,17 +1184,28 @@ function drawWormChart(topRows) {
     g.fillStyle = "#6e6e86"; g.font = "10px ui-monospace, monospace";
     g.fillText(`+${gv}s`, 2, y + 3);
   });
+  [lapStart, Math.round((lapStart + maxLap) / 2), maxLap].forEach((lv, idx) => {
+    const x = xOf(lv);
+    g.fillStyle = "#6e6e86"; g.font = "10px ui-monospace, monospace";
+    g.fillText(`L${lv}`, idx === 2 ? Math.max(padL, x - 20) : x, h - 4);
+  });
   for (const s of series) {
     const isFoc = focusedDriver != null && s === wormHist.get(focusedDriver);
     g.strokeStyle = colorHex(s.colour);
+    g.fillStyle = colorHex(s.colour);
     g.globalAlpha = (focusedDriver != null && !isFoc) ? 0.3 : 1.0;
     g.lineWidth = isFoc ? 3.5 : 2;
-    g.beginPath();
-    s.pts.forEach((p, i) => {
-      const x = xOf(p.lap), y = yOf(p.gap);
-      if (i === 0) g.moveTo(x, y); else g.lineTo(x, y);
-    });
-    g.stroke();
+    if (s.pts.length >= 2) {
+      g.beginPath();
+      s.pts.forEach((p, i) => {
+        const x = xOf(p.lap), y = yOf(p.gap);
+        if (i === 0) g.moveTo(x, y); else g.lineTo(x, y);
+      });
+      g.stroke();
+    } else {
+      const p = s.pts[0];
+      g.beginPath(); g.arc(xOf(p.lap), yOf(p.gap), isFoc ? 4 : 3, 0, Math.PI * 2); g.fill();
+    }
   }
   g.globalAlpha = 1.0;
 }
@@ -1451,7 +1478,8 @@ async function startStaticPlayback(sessionKey, speed, startLap = 1, reloadData =
     const hasCars = fr.k === "status" && Array.isArray(fr.d.cars) && fr.d.cars.length > 0;
     if (startLap > 1) {
       if (fr.k === "status" && (fr.d.lap || 1) >= startLap) break;
-      if (fr.k === "alert") handleAlert(fr.d, true);
+      if (fr.k === "status") recordWormPoint(fr.d.standings, fr.d.lap);
+      else if (fr.k === "alert") handleAlert(fr.d, true);
       else if (fr.k === "outcome") outcomes.set(fr.d.alert_id, fr.d);
       else if (fr.k === "overtake") overtakesList.unshift(fr.d);
     } else if (hasCars && (fr.d.standings && fr.d.standings.length > 0)) {
