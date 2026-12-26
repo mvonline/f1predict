@@ -1341,6 +1341,7 @@ async function initSessions() {
   if (!data) {
     // Fallback to 100% static GitHub Pages bundle under ./demos/
     staticMode = true;
+    document.getElementById("btn-settings").style.display = "none";
     const sseEl = document.getElementById("p-sse");
     sseEl.textContent = "STATIC DEMO";
     sseEl.className = "pill sse-ok";
