@@ -1,6 +1,6 @@
 # F1 Battle Radar
 
-**Live Demo:** [f1predict.vafa.one](https://f1predict.vafa.one) · **OBS Overlay:** [f1predict.vafa.one/?overlay=1](https://f1predict.vafa.one/?overlay=1)
+**Live Demo:** [f1predict.vafa.one](https://f1predict.vafa.one)
 
 **Predicts Formula 1 on-track battles, completed overtakes, undercut windows, tyre cliffs, and MGU-K clipping in real time.**
 
@@ -16,7 +16,7 @@ F1 Battle Radar is not another timing tower. It runs a single causal **Rust** st
 - **🎧 Synced Team Radio:** Real F1 driver/engineer MP3 clips from OpenF1 synced to the race clock, plus `🎧` badges directly on Battle Alerts when radio occurs within ±60s.
 - **🔥 Tyre Cliff & Degradation Radar:** Fuel-corrected lap degradation (`s/L`) per stint in the driver sidebar with automatic `🔥 CLIFF` detection (`≥0.55s/lap` drop over 2 consecutive laps on tyres `≥10L` old).
 - **Animated Circuit Radar & All Overtakes:** Real OpenF1 GPS circuit outline with 60fps team-colored car dots, pulsing red battle rings, complete on-track overtake log (`RADAR ✓` / `LIVE` / `LAP 1`), `LAP SEEK` slider, `⏸ PAUSE`, and `↺ RESET`.
-- **📺 OBS Broadcast Overlay (`?overlay=1`):** Transparent-background HUD showing only Top 2 Battle Cards + Mini Circuit Radar, ready for OBS Studio Browser Source.
+- **📸 Race Story Card PNG & SC Free-Stop Advisor:** One-click 1200×675 shareable race summary PNG, Gap-to-Leader Worm Chart, and automatic Safety Car / VSC Free-Stop advisor.
 
 ---
 

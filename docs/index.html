@@ -190,24 +190,6 @@
   .worm-panel { margin-top: 16px; background: var(--card); border: 1px solid var(--border); border-radius: 6px; padding: 14px; }
   #worm-canvas { width: 100%; height: 155px; display: block; border-radius: 4px; background: #12121a; }
 
-  /* OBS Broadcast Overlay Mode (?overlay=1) */
-  body.overlay-mode { background: transparent !important; padding: 12px; }
-  body.overlay-mode header,
-  body.overlay-mode .seek-bar,
-  body.overlay-mode .lists-grid,
-  body.overlay-mode .sc-banner,
-  body.overlay-mode .uc-panel,
-  body.overlay-mode .worm-panel,
-  body.overlay-mode .radio-panel,
-  body.overlay-mode .energy-panel,
-  body.overlay-mode .sidebar,
-  body.overlay-mode footer.site-footer { display: none !important; }
-  body.overlay-mode .page-grid { grid-template-columns: 1fr; }
-  body.overlay-mode .top-row { grid-template-columns: 260px 360px; justify-content: start; gap: 12px; }
-  body.overlay-mode .panel,
-  body.overlay-mode .card { background: rgba(21,21,30,0.88); backdrop-filter: blur(6px); }
-  body.overlay-mode #track-canvas { height: 220px; background: rgba(15,15,22,0.75); }
-
   /* Right Sidebar: Driver Tyre & Stint History (full height, no scroll, bigger) */
   .sidebar { background: var(--card); border: 1px solid var(--border); border-radius: 6px; padding: 14px 16px; }
   .drv-row {
@@ -285,7 +267,6 @@
       <button class="btn" id="btn-reset" title="Restart current session from Lap 1">↺ RESET</button>
       <button class="btn" id="btn-sound" title="Beep on high-probability battle">SOUND: OFF</button>
       <button class="btn" id="btn-share" title="Export 1200x675 shareable Race Story PNG">📸 SHARE</button>
-      <button class="btn" id="btn-obs" title="Open transparent OBS Broadcast Overlay (?overlay=1)">📺 OBS</button>
       <button class="btn" id="btn-settings" title="Live OpenF1 token & live mode">⚙ SETTINGS</button>
       <button class="btn" id="btn-help" title="Guide & legend">? HELP</button>
     </div>
@@ -525,14 +506,6 @@
 </div>
 
 <script>
-const isOverlayMode = new URLSearchParams(window.location.search).get("overlay") === "1";
-if (isOverlayMode) document.body.classList.add("overlay-mode");
-document.getElementById("btn-obs").onclick = () => {
-  const url = new URL(window.location.href);
-  url.searchParams.set("overlay", "1");
-  window.open(url.toString(), "_blank");
-};
-
 const active = new Map();       // "chaser-ahead" -> alert
 const history = [];             // newest first (all alerts)
 const overtakesList = [];       // newest first (all on-track overtakes)
@@ -1228,7 +1201,7 @@ function renderAlerts() {
   for (const [k, a] of active.entries()) {
     if (latestRaceTs - a.ts_ms > 75000 || outcomes.has(a.id)) active.delete(k);
   }
-  const top = [...active.values()].sort((a, b) => b.probability - a.probability).slice(0, isOverlayMode ? 2 : 3);
+  const top = [...active.values()].sort((a, b) => b.probability - a.probability).slice(0, 3);
   const grid = document.getElementById("top-grid");
   if (!top.length) {
     grid.innerHTML = `<div class="empty">No imminent battles right now — monitoring stream...</div>`;
