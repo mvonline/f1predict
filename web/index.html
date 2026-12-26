@@ -646,7 +646,7 @@ function setFocusedDriver(drvNum) {
   renderAlerts();
   renderOvertakes();
   renderTeamRadio();
-  if (latestStandingsRows.length) drawWormChart(latestStandingsRows.slice(0, 6));
+  if (latestStandingsRows.length) drawWormChart(pickWormRows(latestStandingsRows));
 }
 
 function openStrategySim(drvNum) {
@@ -826,11 +826,11 @@ const BLOCK_HELP = {
   },
   worm: {
     title: "Gap-to-Leader Worm Chart · Guide",
-    html: `<p>Plots each Top-6 driver's <code>gap_to_leader</code> lap by lap in official team colors.</p>
+    html: `<p>Plots the <strong>Top 5</strong> drivers plus <strong>P10</strong>, <strong>P15</strong>, and <strong>Last</strong> (plus any spotlighted driver) — tracking <code>gap_to_leader</code> lap by lap in official team colors.</p>
       <ul>
         <li><strong>Downward slope (toward 0s):</strong> Driver is catching the race leader.</li>
         <li><strong>Sudden vertical jump (+20–25s):</strong> Pit stop! Watch how lines cross 1–2 laps later to visualize undercuts and overcuts.</li>
-        <li><strong>Convergence to 0s:</strong> Safety Car bunching the field up.</li>
+        <li><strong>Convergence to 0s:</strong> Safety Car bunching the field up across the whole field (P1 to Last).</li>
       </ul>`
   },
   radio: {
@@ -907,7 +907,7 @@ function applyLayoutClass(cls, isCustomOrder = false) {
   dashboardEl.className = "dashboard " + pick + (isCustomOrder ? " custom-order" : "");
   selLayout.value = pick;
   try { localStorage.setItem("f1predict_layout_preset", pick); } catch {}
-  setTimeout(() => { if (energyData) drawEnergyTrace(); if (latestStandingsRows.length) drawWormChart(latestStandingsRows.slice(0, 6)); }, 50);
+  setTimeout(() => { if (energyData) drawEnergyTrace(); if (latestStandingsRows.length) drawWormChart(pickWormRows(latestStandingsRows)); }, 50);
 }
 
 function applyWidgetOrder(order) {
@@ -980,7 +980,7 @@ function saveWidgetOrder() {
       if (fromIdx < toIdx) dashboardEl.insertBefore(draggedEl, w.nextSibling);
       else dashboardEl.insertBefore(draggedEl, w);
       saveWidgetOrder();
-      setTimeout(() => { if (energyData) drawEnergyTrace(); if (latestStandingsRows.length) drawWormChart(latestStandingsRows.slice(0, 6)); }, 50);
+      setTimeout(() => { if (energyData) drawEnergyTrace(); if (latestStandingsRows.length) drawWormChart(pickWormRows(latestStandingsRows)); }, 50);
     });
   });
 })();
@@ -1123,7 +1123,7 @@ function recordWormPoint(rows, curLap) {
   if (!Array.isArray(rows) || !rows.length || !curLap) return;
   for (const r of rows) {
     const gap = r.pos === 1 ? 0 : r.gap_to_leader_s;
-    if (gap == null || gap > 120) continue;
+    if (gap == null || !isFinite(gap) || gap < 0 || gap > 300) continue;
     let rec = wormHist.get(r.driver);
     if (!rec) { rec = { code: r.code, colour: r.colour, pts: [] }; wormHist.set(r.driver, rec); }
     const last = rec.pts[rec.pts.length - 1];
@@ -1132,9 +1132,31 @@ function recordWormPoint(rows, curLap) {
   }
 }
 
+function pickWormRows(rows) {
+  if (!Array.isArray(rows) || !rows.length) return [];
+  const picked = [];
+  const seen = new Set();
+  const add = (r, tag) => {
+    if (!r || seen.has(r.driver)) return;
+    seen.add(r.driver);
+    picked.push({ ...r, _wormTag: tag });
+  };
+  for (let i = 0; i < Math.min(5, rows.length); i++) add(rows[i], `P${rows[i].pos}`);
+  if (rows.length >= 10) add(rows[9], "P10");
+  if (rows.length >= 15) add(rows[14], "P15");
+  // Pick the last driver in standings that has recorded gap data (fallback to very last row).
+  let lastRow = rows[rows.length - 1];
+  for (let i = rows.length - 1; i >= 0; i--) {
+    const h = wormHist.get(rows[i].driver);
+    if (h && h.pts.length >= 1) { lastRow = rows[i]; break; }
+  }
+  add(lastRow, `P${lastRow.pos}`);
+  return picked;
+}
+
 function updateWormChart(rows, curLap) {
   recordWormPoint(rows, curLap);
-  if (Array.isArray(rows) && rows.length) drawWormChart(rows.slice(0, 6));
+  if (Array.isArray(rows) && rows.length) drawWormChart(pickWormRows(rows));
 }
 
 function drawWormChart(topRows) {
@@ -1146,21 +1168,27 @@ function drawWormChart(topRows) {
   c.width = Math.round(rect.width * dpr);
   c.height = Math.round(rect.height * dpr);
   g.setTransform(dpr, 0, 0, dpr, 0, 0);
-  const w = rect.width, h = rect.height, padL = 34, padR = 12, padT = 12, padB = 18;
+  const w = rect.width, h = rect.height, padL = 38, padR = 12, padT = 12, padB = 18;
   g.clearRect(0, 0, w, h);
 
   const seen = new Set();
   const series = [];
   for (const r of topRows) {
     const s = wormHist.get(r.driver);
-    if (s && s.pts.length >= 1 && !seen.has(r.driver)) { seen.add(r.driver); series.push(s); }
+    if (s && s.pts.length >= 1 && !seen.has(r.driver)) {
+      seen.add(r.driver);
+      series.push({ ...s, _ref: s, tag: r._wormTag || `P${r.pos}` });
+    }
   }
   if (focusedDriver != null && !seen.has(focusedDriver)) {
     const fs = wormHist.get(focusedDriver);
-    if (fs && fs.pts.length >= 1) series.push(fs);
+    const fr = latestStandingsRows.find(r => r.driver === focusedDriver);
+    if (fs && fs.pts.length >= 1) {
+      series.push({ ...fs, _ref: fs, tag: fr ? `P${fr.pos}` : "★" });
+    }
   }
   document.getElementById("worm-legend").innerHTML = series
-    .map(s => `<span style="color:${colorHex(s.colour)};margin-left:8px;font-weight:700">● ${s.code}</span>`).join("");
+    .map(s => `<span style="color:${colorHex(s.colour)};margin-left:7px;font-weight:700">● ${s.tag} ${s.code}</span>`).join("");
   if (!series.length) {
     g.fillStyle = "#6e6e86"; g.font = "11px ui-monospace, monospace";
     g.fillText("Collecting lap-by-lap gap-to-leader trajectories...", 14, h / 2);
@@ -1170,7 +1198,7 @@ function drawWormChart(topRows) {
   for (const s of series) for (const p of s.pts) {
     if (p.lap < minLap) minLap = p.lap;
     if (p.lap > maxLap) maxLap = p.lap;
-    if (p.gap > maxGap) maxGap = Math.min(60, p.gap + 2);
+    if (p.gap > maxGap) maxGap = Math.min(180, p.gap + 2);
   }
   if (!isFinite(minLap)) minLap = 1;
   const lapStart = Math.min(1, minLap);
@@ -1190,7 +1218,7 @@ function drawWormChart(topRows) {
     g.fillText(`L${lv}`, idx === 2 ? Math.max(padL, x - 20) : x, h - 4);
   });
   for (const s of series) {
-    const isFoc = focusedDriver != null && s === wormHist.get(focusedDriver);
+    const isFoc = focusedDriver != null && s._ref === wormHist.get(focusedDriver);
     g.strokeStyle = colorHex(s.colour);
     g.fillStyle = colorHex(s.colour);
     g.globalAlpha = (focusedDriver != null && !isFoc) ? 0.3 : 1.0;
