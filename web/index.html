@@ -1029,98 +1029,208 @@ function renderEnergyPanel(d, d2 = null) {
   drawEnergyTrace();
 }
 
+const energyCache = new Map(); // "sk-drv-lap" -> analysis
+
+function analyzeLapClient(sessionKey, drvInfo, lap, startMs, endMs, rawSamples) {
+  const samples = rawSamples
+    .map(r => ({ ts_ms: Date.parse(r.date), speed: r.speed || 0, throttle: r.throttle || 0, brake: r.brake || 0 }))
+    .filter(s => Number.isFinite(s.ts_ms))
+    .sort((a, b) => a.ts_ms - b.ts_ms);
+  const lapDurMs = Math.max(1, endMs - startMs);
+  let maxSpeed = 0, fullThrN = 0, deployN = 0, clipN = 0, harvestN = 0, straightPeak = 0;
+  let activeClip = null;
+  const trace = [], clips = [];
+
+  for (let i = 0; i < samples.length; i++) {
+    const s = samples[i];
+    if (s.speed > maxSpeed) maxSpeed = s.speed;
+    const frac = Math.min(1, Math.max(0, (s.ts_ms - startMs) / lapDurMs));
+    const fullThr = s.throttle >= 98 && s.brake === 0;
+    if (fullThr) fullThrN++;
+
+    let past = null;
+    for (let j = i - 1; j >= 0; j--) {
+      if (s.ts_ms - samples[j].ts_ms >= 1000) { past = samples[j]; break; }
+    }
+    const dv = past ? s.speed - past.speed : 0;
+    const dtS = past ? Math.max(0.2, (s.ts_ms - past.ts_ms) / 1000) : 1.0;
+    const rate = dv / dtS;
+
+    let state = "NEUTRAL";
+    if (s.brake > 0 || (s.throttle < 50 && s.speed > 100)) {
+      straightPeak = 0; harvestN++; state = "HARVESTING";
+    } else if (fullThr && s.speed >= 240) {
+      if (s.speed > straightPeak) straightPeak = s.speed;
+      if (straightPeak - s.speed >= 4) {
+        clipN++; state = rate <= -3.5 ? "CLIP" : "SUPERCLIP";
+      } else if (rate >= 2.5) {
+        deployN++; state = "DEPLOYING";
+      } else if (s.speed >= 260 && Math.abs(rate) <= 1.2) {
+        state = "DERATING";
+      }
+    } else if (fullThr) {
+      if (s.speed > straightPeak) straightPeak = s.speed;
+      if (rate >= 4.0) { deployN++; state = "DEPLOYING"; }
+    } else {
+      straightPeak = 0;
+    }
+
+    if (state === "CLIP" || state === "SUPERCLIP") {
+      if (activeClip) {
+        activeClip.pk = Math.max(activeClip.pk, straightPeak);
+        activeClip.mn = Math.min(activeClip.mn, s.speed);
+      } else {
+        activeClip = { stFrac: frac, stMs: s.ts_ms, pk: straightPeak, mn: s.speed };
+      }
+    } else if (activeClip) {
+      const dur = (s.ts_ms - activeClip.stMs) / 1000;
+      const drop = activeClip.pk - activeClip.mn;
+      if (dur >= 0.8 && drop >= 4) {
+        clips.push({
+          start_frac: activeClip.stFrac, end_frac: frac,
+          peak_speed: activeClip.pk, min_speed: activeClip.mn, speed_drop: drop,
+          duration_s: Math.round(dur * 10) / 10,
+          kind: (drop / dur) >= 3.5 ? "CLIP" : "SUPERCLIP",
+          confidence: (dur >= 2.0 && drop >= 7) ? "HIGH" : "MEDIUM",
+        });
+      }
+      activeClip = null;
+    }
+    trace.push({ frac, speed: s.speed, throttle: s.throttle, brake: s.brake, state });
+  }
+  if (activeClip && samples.length) {
+    const dur = (samples[samples.length - 1].ts_ms - activeClip.stMs) / 1000;
+    const drop = activeClip.pk - activeClip.mn;
+    if (dur >= 0.8 && drop >= 4) {
+      clips.push({
+        start_frac: activeClip.stFrac, end_frac: 1.0,
+        peak_speed: activeClip.pk, min_speed: activeClip.mn, speed_drop: drop,
+        duration_s: Math.round(dur * 10) / 10,
+        kind: (drop / dur) >= 3.5 ? "CLIP" : "SUPERCLIP",
+        confidence: (dur >= 2.0 && drop >= 7) ? "HIGH" : "MEDIUM",
+      });
+    }
+  }
+  const stride = Math.max(1, Math.floor(trace.length / 180));
+  const compact = trace.filter((_, idx) => idx % stride === 0);
+  const tot = Math.max(1, samples.length);
+  return {
+    session_key: sessionKey,
+    driver: drvInfo.driver,
+    driver_code: drvInfo.code,
+    driver_colour: drvInfo.colour || null,
+    lap,
+    max_speed: maxSpeed,
+    full_throttle_pct: Math.round(1000 * fullThrN / tot) / 10,
+    deploy_pct: Math.round(1000 * deployN / tot) / 10,
+    clip_pct: Math.round(1000 * clipN / tot) / 10,
+    harvest_pct: Math.round(1000 * harvestN / tot) / 10,
+    clips,
+    trace: compact,
+  };
+}
+
+async function fetchEnergyStaticOrOpenF1(sessionKey, drvInfo, lap) {
+  const key = `${sessionKey}-${drvInfo.driver}-${lap}`;
+  if (energyCache.has(key)) return energyCache.get(key);
+  // 1. Try pre-exported static JSON first (instant)
+  try {
+    const pre = await fetch(`./demos/energy_${sessionKey}_${drvInfo.driver}_${lap}.json`);
+    if (pre.ok) {
+      const d = await pre.json();
+      energyCache.set(key, d);
+      return d;
+    }
+  } catch {}
+  // 2. Fallback: fetch directly from OpenF1 (CORS enabled!) for ANY driver & ANY lap
+  const lapsRes = await fetch(`https://api.openf1.org/v1/laps?session_key=${sessionKey}&driver_number=${drvInfo.driver}`);
+  if (!lapsRes.ok) throw new Error(`OpenF1 laps HTTP ${lapsRes.status}`);
+  const laps = await lapsRes.json();
+  const lCur = laps.find(l => l.lap_number === lap && l.date_start);
+  if (!lCur) throw new Error(`Lap ${lap} not found for ${drvInfo.code}`);
+  const lNext = laps.find(l => l.lap_number === lap + 1 && l.date_start);
+  const startMs = Date.parse(lCur.date_start);
+  const endMs = lNext ? Date.parse(lNext.date_start) : startMs + 110000;
+  const sQ = lCur.date_start.split("+")[0];
+  const eQ = (lNext ? lNext.date_start : new Date(endMs).toISOString().replace("Z", "")).split("+")[0];
+  const cdRes = await fetch(`https://api.openf1.org/v1/car_data?session_key=${sessionKey}&driver_number=${drvInfo.driver}&date>=${sQ}&date<=${eQ}`);
+  if (!cdRes.ok) throw new Error(`OpenF1 car_data HTTP ${cdRes.status}`);
+  const raw = await cdRes.json();
+  if (!raw.length) throw new Error(`No telemetry for ${drvInfo.code} L${lap}`);
+  const analysis = analyzeLapClient(sessionKey, drvInfo, lap, startMs, endMs, raw);
+  energyCache.set(key, analysis);
+  return analysis;
+}
+
 async function initEnergyStaticIndex() {
   if (!staticMode) return;
   try {
     const r = await fetch("./demos/energy_index.json");
-    if (r.ok) {
-      staticEnergyIndex = await r.json();
-      syncStaticEnergyToSession(desiredSessionKey);
-    }
+    if (r.ok) staticEnergyIndex = await r.json();
   } catch {}
 }
 
 function syncStaticEnergyToSession(sessionKey) {
   if (!staticMode || !staticEnergyIndex.length) return;
-  const sel1 = document.getElementById("en-driver");
-  const sel2 = document.getElementById("en-driver2");
-  // Prefer drivers from the currently selected race; fallback to full list if this race had none
-  let pool = staticEnergyIndex
-    .map((e, i) => ({ ...e, _idx: i }))
-    .filter(e => e.session_key === sessionKey);
-  if (!pool.length) {
-    pool = staticEnergyIndex.map((e, i) => ({ ...e, _idx: i }));
+  const item = staticEnergyIndex.find(e => e.session_key === sessionKey);
+  if (item) {
+    document.getElementById("en-lap").value = String(item.lap);
+    fetchEnergyStaticOrOpenF1(item.session_key, { driver: item.driver, code: item.code, colour: null }, item.lap)
+      .then(d => renderEnergyPanel(d, null))
+      .catch(() => {});
   }
-  sel1.innerHTML = pool.map(e =>
-    `<option value="${e._idx}">${e.code} (#${e.driver}) · ${e.year || ""} ${e.circuit || "#" + e.session_key} L${e.lap}</option>`
-  ).join("");
-  sel2.innerHTML = `<option value="">Compare: None</option>` + pool.map(e =>
-    `<option value="${e._idx}">${e.code} (#${e.driver}) · ${e.year || ""} ${e.circuit || "#" + e.session_key} L${e.lap}</option>`
-  ).join("");
-  if (pool.length >= 2) sel2.value = String(pool[1]._idx);
-  loadStaticEnergyPair();
 }
 
-async function loadStaticEnergyPair() {
-  const idx1 = Number(document.getElementById("en-driver").value);
-  const v2 = document.getElementById("en-driver2").value;
-  const item1 = staticEnergyIndex[idx1];
-  const item2 = v2 !== "" ? staticEnergyIndex[Number(v2)] : null;
-  if (!item1) return;
-  document.getElementById("en-lap").value = String(item1.lap);
-  document.getElementById("en-status").textContent = "Loading energy trace...";
-  try {
-    const r1 = await fetch(`./demos/energy_${item1.session_key}_${item1.driver}_${item1.lap}.json`);
-    const d1 = r1.ok ? await r1.json() : null;
-    let d2 = null;
-    if (item2 && item2 !== item1) {
-      const r2 = await fetch(`./demos/energy_${item2.session_key}_${item2.driver}_${item2.lap}.json`);
-      if (r2.ok) d2 = await r2.json();
-    }
-    if (d1) renderEnergyPanel(d1, d2);
-  } catch {}
-}
-
-document.getElementById("btn-energy").onclick = async () => {
-  if (staticMode) {
-    loadStaticEnergyPair();
-    return;
-  }
+async function analyzeSelectedEnergy() {
   const sKey = Number(document.getElementById("sel-circuit").value);
   const drv1 = Number(document.getElementById("en-driver").value);
   const drv2Str = document.getElementById("en-driver2").value;
   const drv2 = drv2Str ? Number(drv2Str) : null;
   const lap = Number(document.getElementById("en-lap").value) || 5;
   if (!sKey || !drv1) return;
-  document.getElementById("en-status").textContent = `Fetching 3.7Hz car_data for #${drv1}${drv2 ? " vs #" + drv2 : ""} Lap ${lap}...`;
+
+  const infoOf = (num) => {
+    const c = cars.get(num);
+    return { driver: num, code: c ? c.code : `#${num}`, colour: c ? c.colour : null };
+  };
+  document.getElementById("en-status").textContent =
+    `Loading 3.7Hz telemetry for ${infoOf(drv1).code}${drv2 ? " vs " + infoOf(drv2).code : ""} (Lap ${lap})...`;
   try {
-    const r1 = await fetch(`/api/energy/${sKey}/${drv1}/${lap}`);
-    if (!r1.ok) throw new Error(await r1.text());
-    const d1 = await r1.json();
-    let d2 = null;
-    if (drv2 && drv2 !== drv1) {
-      const r2 = await fetch(`/api/energy/${sKey}/${drv2}/${lap}`);
-      if (r2.ok) d2 = await r2.json();
+    let d1, d2 = null;
+    if (staticMode) {
+      d1 = await fetchEnergyStaticOrOpenF1(sKey, infoOf(drv1), lap);
+      if (drv2 && drv2 !== drv1) d2 = await fetchEnergyStaticOrOpenF1(sKey, infoOf(drv2), lap);
+    } else {
+      const r1 = await fetch(`/api/energy/${sKey}/${drv1}/${lap}`);
+      if (!r1.ok) throw new Error(await r1.text());
+      d1 = await r1.json();
+      if (drv2 && drv2 !== drv1) {
+        const r2 = await fetch(`/api/energy/${sKey}/${drv2}/${lap}`);
+        if (r2.ok) d2 = await r2.json();
+      }
     }
     renderEnergyPanel(d1, d2);
   } catch (e) {
     document.getElementById("en-status").textContent = `Energy unavailable: ${e.message}`;
   }
-};
-document.getElementById("en-driver").onchange = () => { if (staticMode) loadStaticEnergyPair(); };
-document.getElementById("en-driver2").onchange = () => { if (staticMode) loadStaticEnergyPair(); };
+}
+
+document.getElementById("btn-energy").onclick = analyzeSelectedEnergy;
+document.getElementById("en-driver").onchange = analyzeSelectedEnergy;
+document.getElementById("en-driver2").onchange = analyzeSelectedEnergy;
 
 function syncEnergyDriverDropdown(rows) {
-  if (staticMode || !Array.isArray(rows) || !rows.length) return;
+  if (!Array.isArray(rows) || !rows.length) return;
   const sel1 = document.getElementById("en-driver");
   const sel2 = document.getElementById("en-driver2");
-  if (sel1.options.length === rows.length) return;
+  if (sel1.options.length === rows.length && sel1.dataset.sk === String(desiredSessionKey)) return;
   const prev1 = sel1.value, prev2 = sel2.value;
   const opts = rows.map(r => `<option value="${r.driver}">P${r.pos} ${r.code} (#${r.driver})</option>`).join("");
   sel1.innerHTML = opts;
+  sel1.dataset.sk = String(desiredSessionKey);
   sel2.innerHTML = `<option value="">Compare: None</option>` + opts;
-  if (prev1) sel1.value = prev1;
-  if (prev2) sel2.value = prev2;
+  if (prev1 && [...sel1.options].some(o => o.value === prev1)) sel1.value = prev1;
+  if (prev2 && [...sel2.options].some(o => o.value === prev2)) sel2.value = prev2;
 }
 
 // Track Canvas 60fps animation
