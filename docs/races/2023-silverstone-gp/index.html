@@ -16,15 +16,18 @@
   <meta name="twitter:description" content="Full F1 telemetry replay, ML overtake predictions, undercut radar, and race result for the 2023 Silverstone Grand Prix (United Kingdom). Podium: VER, NOR, HAM. 69 overtakes across 53 laps.">
   <meta name="twitter:image" content="https://f1predict.vafa.one/og-card.png">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"SportsEvent","name":"2023 Silverstone Grand Prix","sport":"Formula 1","url":"https://f1predict.vafa.one/races/2023-silverstone-gp/","description":"Full F1 telemetry replay, ML overtake predictions, undercut radar, and race result for the 2023 Silverstone Grand Prix (United Kingdom). Podium: VER, NOR, HAM. 69 overtakes across 53 laps.","image":"https://f1predict.vafa.one/og-card.png","eventStatus":"https://schema.org/EventScheduled","location":{"@type":"Place","name":"Silverstone Circuit","address":{"@type":"PostalAddress","addressCountry":"United Kingdom"}},"competitor":[{"@type":"Person","name":"VER"},{"@type":"Person","name":"NOR"},{"@type":"Person","name":"HAM"}],"organizer":{"@type":"Organization","name":"F1 Battle Radar","url":"https://f1predict.vafa.one"}}</script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"F1 Battle Radar","item":"https://f1predict.vafa.one/"},{"@type":"ListItem","position":2,"name":"Races","item":"https://f1predict.vafa.one/races/"},{"@type":"ListItem","position":3,"name":"2023 Silverstone GP","item":"https://f1predict.vafa.one/races/2023-silverstone-gp/"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"F1 Battle Radar","item":"https://f1predict.vafa.one/"},{"@type":"ListItem","position":2,"name":"Races (1950\u20132026)","item":"https://f1predict.vafa.one/races/"},{"@type":"ListItem","position":3,"name":"2023 Season","item":"https://f1predict.vafa.one/races/season/2023/"},{"@type":"ListItem","position":4,"name":"2023 Silverstone GP","item":"https://f1predict.vafa.one/races/2023-silverstone-gp/"}]}</script>
   <style>
     body{margin:0;background:#0e0e14;color:#f1f1f5;font-family:system-ui,-apple-system,sans-serif;line-height:1.55}
     .wrap{max-width:960px;margin:0 auto;padding:24px 18px}
     a{color:#00d2be;text-decoration:none} a:hover{text-decoration:underline}
     .crumb{font-size:12px;color:#8e8ea8;margin-bottom:12px}
     h1{margin:0 0 8px;font-size:26px} h2{font-size:16px;margin:24px 0 10px;color:#fff;border-left:3px solid #e10600;padding-left:8px}
-    .cta{display:inline-block;background:#e10600;color:#fff;font-weight:800;padding:11px 18px;border-radius:6px;margin:14px 0 18px}
+    .cta-row{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 18px}
+    .cta{display:inline-block;background:#e10600;color:#fff;font-weight:800;padding:11px 18px;border-radius:6px}
     .cta:hover{text-decoration:none;filter:brightness(1.08)}
+    .cta-sec{display:inline-block;background:#181824;border:1px solid #2e2e44;color:#00d2be;font-weight:700;padding:11px 16px;border-radius:6px}
+    .cta-sec:hover{border-color:#00d2be;text-decoration:none}
     .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:14px 0}
     .kpi{background:#181824;border:1px solid #28283a;border-radius:6px;padding:12px}
     .kpi .k{font-size:11px;color:#8e8ea8;text-transform:uppercase} .kpi .v{font-size:20px;font-weight:800;margin-top:4px}
@@ -32,22 +35,24 @@
     th,td{padding:8px 10px;border-bottom:1px solid #242436;text-align:left} th{color:#8e8ea8;font-size:11px;text-transform:uppercase}
     .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
     .chip{background:#181824;border:1px solid #2a2a3e;padding:4px 9px;border-radius:4px;font-size:12px;color:#d6d6e6}
-    .top-nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:0 0 14px;border-bottom:2px solid #e10600;margin-bottom:16px}
-    .top-nav .brand{display:flex;align-items:center;gap:8px;color:#fff;font-weight:900;letter-spacing:1px;font-size:14px;text-decoration:none}
-    .top-nav .brand-dot{width:8px;height:20px;background:#e10600;transform:skewX(-16deg);display:inline-block}
-    .top-nav .nav-links{display:flex;flex-wrap:wrap;gap:6px}
-    .top-nav .nav-link{background:#181824;border:1px solid #2b2b3f;color:#d2d2e4;padding:5px 10px;border-radius:5px;font-size:12px;font-weight:600;text-decoration:none}
-    .top-nav .nav-link:hover,.top-nav .nav-link.active{border-color:#e10600;color:#fff;text-decoration:none}
-    .top-nav .nav-link.active{background:rgba(225,6,0,.16)}
+    
+  .top-nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:0 0 14px;border-bottom:2px solid #e10600;margin-bottom:18px}
+  .top-nav .brand{display:flex;align-items:center;gap:8px;color:#fff;font-weight:900;letter-spacing:1px;font-size:14px;text-decoration:none}
+  .top-nav .brand-dot{width:8px;height:20px;background:#e10600;transform:skewX(-16deg);display:inline-block}
+  .top-nav .nav-links{display:flex;flex-wrap:wrap;gap:6px}
+  .top-nav .nav-link{background:#181824;border:1px solid #2b2b3f;color:#d2d2e4;padding:5px 10px;border-radius:5px;font-size:12px;font-weight:600;text-decoration:none}
+  .top-nav .nav-link:hover,.top-nav .nav-link.active{border-color:#e10600;color:#fff;text-decoration:none}
+  .top-nav .nav-link.active{background:rgba(225,6,0,.16)}
+
   </style>
 </head>
 <body>
 <div class="wrap">
-  <header class="top-nav"><a class="brand" href="https://f1predict.vafa.one/"><span class="brand-dot"></span><span>F1 BATTLE RADAR</span></a><nav class="nav-links"><a class="nav-link" href="https://f1predict.vafa.one/">⚡ Live Telemetry</a><a class="nav-link active" href="https://f1predict.vafa.one/races/">🏁 2023–2026 Races</a><a class="nav-link" href="https://f1predict.vafa.one/classic/">📼 Classic 2021–2022</a><a class="nav-link" href="https://f1predict.vafa.one/circuits/">🗺️ F1 Circuits Wiki</a></nav></header>
-  <nav class="crumb"><a href="https://f1predict.vafa.one/">F1 Battle Radar</a> / <a href="https://f1predict.vafa.one/races/">Races</a> / 2023 Silverstone GP</nav>
+  <header class="top-nav"><a class="brand" href="https://f1predict.vafa.one/"><span class="brand-dot"></span><span>F1 BATTLE RADAR</span></a><nav class="nav-links"><a class="nav-link" href="https://f1predict.vafa.one/">⚡ Live Telemetry</a><a class="nav-link active" href="https://f1predict.vafa.one/races/">🏁 Races (1950–2026)</a><a class="nav-link" href="https://f1predict.vafa.one/classic/">📼 Classic 2021–2022</a><a class="nav-link" href="https://f1predict.vafa.one/circuits/">🗺️ F1 Circuits Wiki</a></nav></header>
+  <nav class="crumb"><a href="https://f1predict.vafa.one/">F1 Battle Radar</a> / <a href="https://f1predict.vafa.one/races/">Races</a> / <a href="https://f1predict.vafa.one/races/season/2023/">2023 Season</a> / 2023 Silverstone GP</nav>
   <h1>2023 Silverstone Grand Prix (United Kingdom)</h1>
   <p style="color:#b8b8cc;margin:0">Full F1 telemetry replay, ML overtake predictions, undercut radar, and race result for the 2023 Silverstone Grand Prix (United Kingdom). Podium: VER, NOR, HAM. 69 overtakes across 53 laps.</p>
-  <a class="cta" href="https://f1predict.vafa.one/?session=9126">▶ Launch Interactive Telemetry &amp; ML Replay</a>
+  <div class="cta-row"><a class="cta" href="https://f1predict.vafa.one/?session=9126">▶ Launch Interactive Telemetry &amp; ML Replay</a> <a class="cta-sec" href="https://f1predict.vafa.one/circuits/silverstone/">🗺️ 3D Circuit Wiki &amp; History</a></div>
 
   <div class="kpis">
     <div class="kpi"><div class="k">Podium</div><div class="v">🥇 VER · 🥈 NOR · 🥉 HAM</div></div>

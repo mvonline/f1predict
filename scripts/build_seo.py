@@ -1,14 +1,17 @@
 #!/usr/bin/env python3
 """Generate static SEO artifacts for f1predict.vafa.one:
 - docs/robots.txt
-- docs/sitemap.xml
-- docs/races/index.html (2023-2026 Grand Prix directory)
-- docs/races/<year>-<slug>-gp/index.html (89 pre-rendered GP pages with SportsEvent JSON-LD)
+- docs/sitemap.xml (Homepage + /races/ + /classic/ + /circuits/ + 78 circuits + 77 seasons 1950-2026 + 89 GP reports)
+- docs/races/index.html (Complete 1950-2026 Formula 1 Grand Prix Archive with interactive search + season directory)
+- docs/races/archive_1950_2026.json (Compact searchable dataset of all 1,172+ F1 GPs 1950-2026)
+- docs/races/season/<year>/index.html (77 pre-rendered season archive pages from 1950 to 2026)
+- docs/races/<year>-<slug>-gp/index.html (89 pre-rendered 2023-2026 GP telemetry report pages with SportsEvent JSON-LD)
 """
 import html
 import json
 import os
 import re
+from collections import Counter
 from datetime import datetime, timezone
 
 BASE_URL = "https://f1predict.vafa.one"
@@ -22,10 +25,67 @@ CF_BEACON = (
     "<!-- End Cloudflare Web Analytics -->"
 )
 
+CIRCUIT_SESSION_MATCH = {
+    "albert_park": ["melbourne"], "americas": ["austin"], "bahrain": ["sakhir"],
+    "baku": ["baku"], "catalunya": ["catalunya"], "hungaroring": ["hungaroring"],
+    "imola": ["imola"], "interlagos": ["interlagos"], "istanbul": ["istanbul"],
+    "jeddah": ["jeddah"], "losail": ["lusail", "losail"], "madring": ["madring"],
+    "marina_bay": ["singapore", "marina bay"], "miami": ["miami"],
+    "monaco": ["monte carlo", "monaco"], "monza": ["monza"],
+    "portimao": ["portimao", "portimão", "algarve"],
+    "red_bull_ring": ["spielberg", "red bull ring"],
+    "ricard": ["paul ricard", "le castellet"], "rodriguez": ["mexico city"],
+    "sepang": ["kuala lumpur", "sepang"], "shanghai": ["shanghai"],
+    "silverstone": ["silverstone"], "sochi": ["sochi"],
+    "spa": ["spa-francorchamps", "spa"], "suzuka": ["suzuka"],
+    "vegas": ["las vegas"], "villeneuve": ["montreal"],
+    "yas_marina": ["yas marina"], "zandvoort": ["zandvoort"],
+}
+
+TOP_NAV_CSS = """
+  .top-nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:0 0 14px;border-bottom:2px solid #e10600;margin-bottom:18px}
+  .top-nav .brand{display:flex;align-items:center;gap:8px;color:#fff;font-weight:900;letter-spacing:1px;font-size:14px;text-decoration:none}
+  .top-nav .brand-dot{width:8px;height:20px;background:#e10600;transform:skewX(-16deg);display:inline-block}
+  .top-nav .nav-links{display:flex;flex-wrap:wrap;gap:6px}
+  .top-nav .nav-link{background:#181824;border:1px solid #2b2b3f;color:#d2d2e4;padding:5px 10px;border-radius:5px;font-size:12px;font-weight:600;text-decoration:none}
+  .top-nav .nav-link:hover,.top-nav .nav-link.active{border-color:#e10600;color:#fff;text-decoration:none}
+  .top-nav .nav-link.active{background:rgba(225,6,0,.16)}
+"""
+
+
+def top_nav_html(active: str = "races") -> str:
+    links = [
+        (f"{BASE_URL}/", "⚡ Live Telemetry", "live"),
+        (f"{BASE_URL}/races/", "🏁 Races (1950–2026)", "races"),
+        (f"{BASE_URL}/classic/", "📼 Classic 2021–2022", "classic"),
+        (f"{BASE_URL}/circuits/", "🗺️ F1 Circuits Wiki", "circuits"),
+    ]
+    items = "".join(
+        f'<a class="nav-link{" active" if k == active else ""}" href="{u}">{lbl}</a>'
+        for u, lbl, k in links
+    )
+    return (
+        f'<header class="top-nav"><a class="brand" href="{BASE_URL}/">'
+        f'<span class="brand-dot"></span><span>F1 BATTLE RADAR</span></a>'
+        f'<nav class="nav-links">{items}</nav></header>'
+    )
+
 
 def slugify(text: str) -> str:
     s = re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
     return s or "gp"
+
+
+def circuit_slug(cid: str) -> str:
+    return cid.replace("_", "-").lower()
+
+
+def find_circuit_id_for_session(circuit_name: str) -> str:
+    cn = (circuit_name or "").lower()
+    for cid, pats in CIRCUIT_SESSION_MATCH.items():
+        if any(p in cn for p in pats):
+            return cid
+    return ""
 
 
 def analyze_race(sk: int):
@@ -77,6 +137,13 @@ def render_race_page(s: dict, slug: str, stats: dict, season_links: list) -> str
     country = s.get("country") or ""
     url = f"{BASE_URL}/races/{slug}/"
     replay_url = f"{BASE_URL}/?session={sk}"
+    cid = find_circuit_id_for_session(circuit)
+    circuit_wiki_btn = (
+        f' <a class="cta-sec" href="{BASE_URL}/circuits/{circuit_slug(cid)}/">🗺️ 3D Circuit Wiki &amp; History</a>'
+        if cid
+        else ""
+    )
+
     rows = stats["final_rows"]
     p1 = rows[0]["code"] if len(rows) > 0 else "TBD"
     p2 = rows[1]["code"] if len(rows) > 1 else "TBD"
@@ -103,22 +170,17 @@ def render_race_page(s: dict, slug: str, stats: dict, season_links: list) -> str
             "name": f"{circuit} Circuit",
             "address": {"@type": "PostalAddress", "addressCountry": country or circuit},
         },
-        "competitor": [
-            {"@type": "Person", "name": r["code"]} for r in rows[:3]
-        ],
-        "organizer": {
-            "@type": "Organization",
-            "name": "F1 Battle Radar",
-            "url": BASE_URL,
-        },
+        "competitor": [{"@type": "Person", "name": r["code"]} for r in rows[:3]],
+        "organizer": {"@type": "Organization", "name": "F1 Battle Radar", "url": BASE_URL},
     }
     ld_crumb = {
         "@context": "https://schema.org",
         "@type": "BreadcrumbList",
         "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "F1 Battle Radar", "item": f"{BASE_URL}/"},
-            {"@type": "ListItem", "position": 2, "name": "Races", "item": f"{BASE_URL}/races/"},
-            {"@type": "ListItem", "position": 3, "name": f"{year} {circuit} GP", "item": url},
+            {"@type": "ListItem", "position": 2, "name": "Races (1950–2026)", "item": f"{BASE_URL}/races/"},
+            {"@type": "ListItem", "position": 3, "name": f"{year} Season", "item": f"{BASE_URL}/races/season/{year}/"},
+            {"@type": "ListItem", "position": 4, "name": f"{year} {circuit} GP", "item": url},
         ],
     }
 
@@ -169,8 +231,11 @@ def render_race_page(s: dict, slug: str, stats: dict, season_links: list) -> str
     a{{color:#00d2be;text-decoration:none}} a:hover{{text-decoration:underline}}
     .crumb{{font-size:12px;color:#8e8ea8;margin-bottom:12px}}
     h1{{margin:0 0 8px;font-size:26px}} h2{{font-size:16px;margin:24px 0 10px;color:#fff;border-left:3px solid #e10600;padding-left:8px}}
-    .cta{{display:inline-block;background:#e10600;color:#fff;font-weight:800;padding:11px 18px;border-radius:6px;margin:14px 0 18px}}
+    .cta-row{{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 18px}}
+    .cta{{display:inline-block;background:#e10600;color:#fff;font-weight:800;padding:11px 18px;border-radius:6px}}
     .cta:hover{{text-decoration:none;filter:brightness(1.08)}}
+    .cta-sec{{display:inline-block;background:#181824;border:1px solid #2e2e44;color:#00d2be;font-weight:700;padding:11px 16px;border-radius:6px}}
+    .cta-sec:hover{{border-color:#00d2be;text-decoration:none}}
     .kpis{{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:14px 0}}
     .kpi{{background:#181824;border:1px solid #28283a;border-radius:6px;padding:12px}}
     .kpi .k{{font-size:11px;color:#8e8ea8;text-transform:uppercase}} .kpi .v{{font-size:20px;font-weight:800;margin-top:4px}}
@@ -178,22 +243,16 @@ def render_race_page(s: dict, slug: str, stats: dict, season_links: list) -> str
     th,td{{padding:8px 10px;border-bottom:1px solid #242436;text-align:left}} th{{color:#8e8ea8;font-size:11px;text-transform:uppercase}}
     .chips{{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}}
     .chip{{background:#181824;border:1px solid #2a2a3e;padding:4px 9px;border-radius:4px;font-size:12px;color:#d6d6e6}}
-    .top-nav{{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:0 0 14px;border-bottom:2px solid #e10600;margin-bottom:16px}}
-    .top-nav .brand{{display:flex;align-items:center;gap:8px;color:#fff;font-weight:900;letter-spacing:1px;font-size:14px;text-decoration:none}}
-    .top-nav .brand-dot{{width:8px;height:20px;background:#e10600;transform:skewX(-16deg);display:inline-block}}
-    .top-nav .nav-links{{display:flex;flex-wrap:wrap;gap:6px}}
-    .top-nav .nav-link{{background:#181824;border:1px solid #2b2b3f;color:#d2d2e4;padding:5px 10px;border-radius:5px;font-size:12px;font-weight:600;text-decoration:none}}
-    .top-nav .nav-link:hover,.top-nav .nav-link.active{{border-color:#e10600;color:#fff;text-decoration:none}}
-    .top-nav .nav-link.active{{background:rgba(225,6,0,.16)}}
+    {TOP_NAV_CSS}
   </style>
 </head>
 <body>
 <div class="wrap">
-  <header class="top-nav"><a class="brand" href="{BASE_URL}/"><span class="brand-dot"></span><span>F1 BATTLE RADAR</span></a><nav class="nav-links"><a class="nav-link" href="{BASE_URL}/">⚡ Live Telemetry</a><a class="nav-link active" href="{BASE_URL}/races/">🏁 2023–2026 Races</a><a class="nav-link" href="{BASE_URL}/classic/">📼 Classic 2021–2022</a><a class="nav-link" href="{BASE_URL}/circuits/">🗺️ F1 Circuits Wiki</a></nav></header>
-  <nav class="crumb"><a href="{BASE_URL}/">F1 Battle Radar</a> / <a href="{BASE_URL}/races/">Races</a> / {year} {html.escape(circuit)} GP</nav>
+  {top_nav_html("races")}
+  <nav class="crumb"><a href="{BASE_URL}/">F1 Battle Radar</a> / <a href="{BASE_URL}/races/">Races</a> / <a href="{BASE_URL}/races/season/{year}/">{year} Season</a> / {year} {html.escape(circuit)} GP</nav>
   <h1>{year} {html.escape(circuit)} Grand Prix{f" ({html.escape(country)})" if country else ""}</h1>
   <p style="color:#b8b8cc;margin:0">{html.escape(desc)}</p>
-  <a class="cta" href="{replay_url}">▶ Launch Interactive Telemetry &amp; ML Replay</a>
+  <div class="cta-row"><a class="cta" href="{replay_url}">▶ Launch Interactive Telemetry &amp; ML Replay</a>{circuit_wiki_btn}</div>
 
   <div class="kpis">
     <div class="kpi"><div class="k">Podium</div><div class="v">🥇 {p1} · 🥈 {p2} · 🥉 {p3}</div></div>
@@ -218,36 +277,192 @@ def render_race_page(s: dict, slug: str, stats: dict, season_links: list) -> str
 """
 
 
+def render_season_page(year: int, races: list, all_years: list) -> str:
+    url = f"{BASE_URL}/races/season/{year}/"
+    idx = all_years.index(year)
+    prev_yr = all_years[idx + 1] if idx + 1 < len(all_years) else None
+    next_yr = all_years[idx - 1] if idx - 1 >= 0 else None
+
+    dw = Counter()
+    cw = Counter()
+    replay_cnt = 0
+    for r in races:
+        for w in [x.strip() for x in r["winner"].split("/")]:
+            dw[w] += 1
+        cw[r["constructor"]] += 1
+        if r.get("replay_url"):
+            replay_cnt += 1
+
+    top_drv, top_drv_w = dw.most_common(1)[0] if dw else ("TBD", 0)
+    top_con, top_con_w = cw.most_common(1)[0] if cw else ("TBD", 0)
+
+    title = f"{year} Formula 1 Season Results, Winners & Circuits · F1 Battle Radar Archive"
+    desc = (
+        f"Complete {year} Formula 1 World Championship race results ({len(races)} Grands Prix). "
+        f"Most wins: {top_drv} ({top_drv_w}) & {top_con} ({top_con_w}). "
+        f"Browse every round, circuit wiki link, pole position, fastest lap, and telemetry replays."
+    )
+
+    ld_crumb = {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "F1 Battle Radar", "item": f"{BASE_URL}/"},
+            {"@type": "ListItem", "position": 2, "name": "Races (1950–2026)", "item": f"{BASE_URL}/races/"},
+            {"@type": "ListItem", "position": 3, "name": f"{year} F1 Season", "item": url},
+        ],
+    }
+
+    rows = []
+    for r in sorted(races, key=lambda x: x["round"]):
+        c_href = f"{BASE_URL}/circuits/{circuit_slug(r['cid'])}/"
+        pole = html.escape(r["pole"]) if r.get("pole") else "—"
+        fl = html.escape(r["fl"]) if r.get("fl") else "—"
+        action_bits = []
+        if r.get("report_url"):
+            action_bits.append(f'<a class="act-btn rep" href="{r["report_url"]}">Report</a>')
+        if r.get("replay_url"):
+            lbl = "▶ Classic" if r.get("is_classic") else "▶ Replay"
+            cls = "act-btn classic" if r.get("is_classic") else "act-btn live"
+            action_bits.append(f'<a class="{cls}" href="{r["replay_url"]}">{lbl}</a>')
+        act_html = " ".join(action_bits) if action_bits else f'<a class="act-btn wiki" href="{c_href}">3D Track</a>'
+
+        rows.append(
+            f"<tr>"
+            f"<td><b>R{r['round']}</b></td>"
+            f"<td class='mono'>{html.escape(r['date'])}</td>"
+            f"<td><b>{html.escape(r['raceName'])}</b></td>"
+            f"<td><a href='{c_href}'>{html.escape(r['circuitName'])}</a></td>"
+            f"<td><b>{html.escape(r['winner'])}</b></td>"
+            f"<td>{html.escape(r['constructor'])}</td>"
+            f"<td>{pole}</td>"
+            f"<td class='mono'>{html.escape(str(r.get('laps') or '—'))}</td>"
+            f"<td class='mono'>{html.escape(r.get('time') or '—')}</td>"
+            f"<td class='mono'>{fl}</td>"
+            f"<td class='acts'>{act_html}</td>"
+            f"</tr>"
+        )
+
+    nav_prev = f'<a class="s-nav" href="{BASE_URL}/races/season/{prev_yr}/">← {prev_yr} Season</a>' if prev_yr else '<span></span>'
+    nav_next = f'<a class="s-nav" href="{BASE_URL}/races/season/{next_yr}/">{next_yr} Season →</a>' if next_yr else '<span></span>'
+
+    return f"""<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{html.escape(title)}</title>
+  <meta name="description" content="{html.escape(desc)}">
+  <link rel="canonical" href="{url}">
+  <meta property="og:title" content="{html.escape(title)}">
+  <meta property="og:description" content="{html.escape(desc)}">
+  <meta property="og:url" content="{url}">
+  <meta property="og:image" content="{BASE_URL}/og-card.png">
+  <script type="application/ld+json">{json.dumps(ld_crumb, separators=(",", ":"))}</script>
+  <style>
+    *{{box-sizing:border-box}}
+    body{{margin:0;background:#0e0e14;color:#f1f1f5;font-family:system-ui,-apple-system,sans-serif;line-height:1.55}}
+    .wrap{{max-width:1200px;margin:0 auto;padding:20px 18px 48px}}
+    a{{color:#00d2be;text-decoration:none}} a:hover{{text-decoration:underline}}
+    {TOP_NAV_CSS}
+    .crumb{{font-size:12px;color:#8e8ea8;margin-bottom:10px}}
+    .head-row{{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}}
+    h1{{margin:0;font-size:28px}}
+    .s-nav-pair{{display:flex;gap:8px}}
+    .s-nav{{background:#181824;border:1px solid #2e2e44;padding:6px 12px;border-radius:5px;font-size:12.5px;font-weight:700;color:#e0e0f0}}
+    .s-nav:hover{{border-color:#e10600;color:#fff;text-decoration:none}}
+    .kpis{{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:14px 0 20px}}
+    .kpi{{background:#161622;border:1px solid #28283c;border-radius:8px;padding:13px 15px}}
+    .kpi .k{{font-size:11px;color:#8e8ea8;text-transform:uppercase}} .kpi .v{{font-size:20px;font-weight:800;margin-top:4px}}
+    .table-wrap{{overflow-x:auto;border:1px solid #28283c;border-radius:8px}}
+    table{{width:100%;border-collapse:collapse;background:#161622;font-size:12.5px}}
+    th,td{{padding:9px 10px;border-bottom:1px solid #232336;text-align:left;vertical-align:middle}}
+    th{{background:#1c1c2c;color:#9a9ab4;font-size:11px;text-transform:uppercase;white-space:nowrap}}
+    tr:last-child td{{border-bottom:none}} tr:hover td{{background:#1c1c2b}}
+    .mono{{font-family:ui-monospace,monospace;font-size:11.5px;white-space:nowrap}}
+    .acts{{white-space:nowrap}}
+    .act-btn{{display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:700;text-decoration:none}}
+    .act-btn.live{{background:#e10600;color:#fff}}
+    .act-btn.classic{{background:#282840;color:#00d2be;border:1px solid #3c3c5c}}
+    .act-btn.rep{{background:#1e1e30;color:#d6d6ec;border:1px solid #32324c}}
+    .act-btn.wiki{{background:#181826;color:#9a9ab4;border:1px solid #2b2b40}}
+    .act-btn:hover{{filter:brightness(1.12);text-decoration:none}}
+  </style>
+</head>
+<body>
+<div class="wrap">
+  {top_nav_html("races")}
+  <nav class="crumb"><a href="{BASE_URL}/">F1 Battle Radar</a> / <a href="{BASE_URL}/races/">Races (1950–2026)</a> / {year} Season</nav>
+  <div class="head-row">
+    <h1>🏁 {year} Formula 1 World Championship Season</h1>
+    <div class="s-nav-pair">{nav_prev}{nav_next}</div>
+  </div>
+  <div class="kpis">
+    <div class="kpi"><div class="k">Grands Prix</div><div class="v" style="color:#e10600">{len(races)}</div></div>
+    <div class="kpi"><div class="k">Most Wins (Driver)</div><div class="v" style="font-size:16px">{html.escape(top_drv)} ({top_drv_w})</div></div>
+    <div class="kpi"><div class="k">Most Wins (Constructor)</div><div class="v" style="font-size:16px">{html.escape(top_con)} ({top_con_w})</div></div>
+    <div class="kpi"><div class="k">Interactive Replays</div><div class="v" style="color:#00d2be">{replay_cnt}</div></div>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Rd</th><th>Date</th><th>Grand Prix</th><th>Circuit</th><th>Winner</th><th>Constructor</th><th>Pole</th><th>Laps</th><th>Time</th><th>Fastest Lap</th><th>Action</th></tr></thead>
+      <tbody>{"".join(rows)}</tbody>
+    </table>
+  </div>
+</div>
+{CF_BEACON}
+</body>
+</html>
+"""
+
+
 def main():
     with open("docs/demos/sessions.json") as f:
         sessions = json.load(f)["sessions"]
 
+    classic_sessions = []
+    if os.path.exists("docs/classic/demos/sessions.json"):
+        with open("docs/classic/demos/sessions.json") as f:
+            classic_sessions = json.load(f).get("sessions", [])
+
+    # 1. Build 2023-2026 GP report pages
     sessions_sorted = sorted(sessions, key=lambda x: (x["year"], x["session_key"]))
     by_year = {}
-    slug_map = {}
     used_slugs = set()
+    main_lookup = {}  # (year, cid) -> (session_key, slug)
     for s in sessions_sorted:
         base = f"{s['year']}-{slugify(s['circuit'])}-gp"
         slug = base if base not in used_slugs else f"{base}-{s['session_key']}"
         used_slugs.add(slug)
-        slug_map[s["session_key"]] = slug
         by_year.setdefault(s["year"], []).append((s, slug))
+        cid = find_circuit_id_for_session(s["circuit"])
+        if cid:
+            main_lookup[(s["year"], cid)] = (s["session_key"], slug)
+
+    classic_lookup = {}  # (year, cid) -> session_key
+    for cs in classic_sessions:
+        cid = find_circuit_id_for_session(cs["circuit"])
+        if cid:
+            classic_lookup[(cs["year"], cid)] = cs["session_key"]
 
     os.makedirs("docs/races", exist_ok=True)
+    os.makedirs("docs/races/season", exist_ok=True)
+
     sitemap_urls = [
         (f"{BASE_URL}/", "1.0", "daily"),
         (f"{BASE_URL}/races/", "0.9", "weekly"),
         (f"{BASE_URL}/classic/", "0.8", "monthly"),
         (f"{BASE_URL}/circuits/", "0.9", "weekly"),
     ]
-    # Include all generated F1 Circuits Wiki pages in sitemap.xml
     if os.path.exists("data/circuits_sitemap_urls.json"):
         with open("data/circuits_sitemap_urls.json") as cf:
             for cu in json.load(cf):
                 if cu != f"{BASE_URL}/circuits/":
                     sitemap_urls.append((cu, "0.8", "monthly"))
 
-    index_sections = []
+    featured_sections = []
+    gp_page_count = 0
     for yr in sorted(by_year.keys(), reverse=True):
         season_links = [(sl, s["circuit"]) for s, sl in by_year[yr]]
         cards = []
@@ -260,6 +475,7 @@ def main():
             with open(os.path.join(out_dir, "index.html"), "w") as out:
                 out.write(render_race_page(s, slug, stats, season_links))
             sitemap_urls.append((f"{BASE_URL}/races/{slug}/", "0.8", "monthly"))
+            gp_page_count += 1
             p1 = stats["final_rows"][0]["code"] if stats["final_rows"] else "--"
             cards.append(
                 f"<a class='card' href='{BASE_URL}/races/{slug}/'>"
@@ -267,58 +483,288 @@ def main():
                 f"<span class='sub'>{html.escape(s.get('country') or '')} · 🏆 {p1} · {stats['overtakes']} overtakes</span>"
                 f"</a>"
             )
-        index_sections.append(f"<h2>{yr} Formula 1 Season ({len(cards)} Races)</h2><div class='grid'>{''.join(cards)}</div>")
+        featured_sections.append(f"<h3>{yr} Season Telemetry Replays ({len(cards)} Races)</h3><div class='grid'>{''.join(cards)}</div>")
 
-    # Write docs/races/index.html
+    # 2. Load complete 1950-2026 history from data/circuits_raw.json
+    raw = json.load(open("data/circuits_raw.json", encoding="utf-8"))
+    circuit_meta = {c["circuitId"]: c for c in raw["circuits"]}
+
+    all_races = []
+    races_by_season = {}
+    for cid, rlist in raw["races_by_circuit"].items():
+        cinfo = circuit_meta.get(cid, {})
+        cname = cinfo.get("circuitName", cid)
+        country = (cinfo.get("Location") or {}).get("country") or ""
+        for r in rlist:
+            yr = r["year"]
+            rep_url = None
+            report_url = None
+            is_classic = False
+            if (yr, cid) in main_lookup:
+                sk, rslug = main_lookup[(yr, cid)]
+                rep_url = f"{BASE_URL}/?session={sk}"
+                report_url = f"{BASE_URL}/races/{rslug}/"
+            elif (yr, cid) in classic_lookup:
+                sk = classic_lookup[(yr, cid)]
+                rep_url = f"{BASE_URL}/classic/?session={sk}"
+                is_classic = True
+
+            fl_obj = r.get("fastest_lap")
+            fl_str = f"{fl_obj['time']} ({fl_obj['driver']})" if fl_obj and fl_obj.get("time") else ""
+            rec = {
+                "year": yr,
+                "round": r["round"],
+                "date": r.get("date") or "",
+                "raceName": r.get("raceName") or "",
+                "cid": cid,
+                "circuitName": cname,
+                "country": country,
+                "winner": r.get("winner") or "",
+                "constructor": r.get("constructor") or "",
+                "pole": (r.get("pole") or {}).get("driver") or "",
+                "laps": r.get("laps") or "",
+                "time": r.get("time") or "",
+                "fl": fl_str,
+                "replay_url": rep_url,
+                "report_url": report_url,
+                "is_classic": is_classic,
+            }
+            all_races.append(rec)
+            races_by_season.setdefault(yr, []).append(rec)
+
+    all_races.sort(key=lambda x: (x["year"], x["round"]), reverse=True)
+    all_years = sorted(races_by_season.keys(), reverse=True)
+
+    # Save compact searchable JSON for /races/index.html
+    compact_races = [
+        [
+            r["year"], r["round"], r["date"], r["raceName"], r["cid"], r["circuitName"],
+            r["winner"], r["constructor"], r["pole"], r["laps"], r["time"],
+            r["replay_url"] or "", r["report_url"] or "", 1 if r["is_classic"] else 0,
+        ]
+        for r in all_races
+    ]
+    with open("docs/races/archive_1950_2026.json", "w", encoding="utf-8") as out:
+        json.dump(compact_races, out, separators=(",", ":"), ensure_ascii=False)
+
+    # 3. Generate all 77 Season Archive pages (/races/season/1950/ .. /2026/)
+    season_cards_by_decade = {}
+    for yr in all_years:
+        sr = races_by_season[yr]
+        s_dir = os.path.join("docs", "races", "season", str(yr))
+        os.makedirs(s_dir, exist_ok=True)
+        with open(os.path.join(s_dir, "index.html"), "w", encoding="utf-8") as out:
+            out.write(render_season_page(yr, sr, all_years))
+        sitemap_urls.append((f"{BASE_URL}/races/season/{yr}/", "0.75", "monthly"))
+
+        dw = Counter()
+        for r in sr:
+            for w in [x.strip() for x in r["winner"].split("/")]:
+                dw[w] += 1
+        top_d, top_c = dw.most_common(1)[0] if dw else ("TBD", 0)
+        has_live = any(r["replay_url"] and not r["is_classic"] for r in sr)
+        has_cls = any(r["is_classic"] for r in sr)
+        tag = '<span class="s-tag live">📡 LIVE REPLAYS</span>' if has_live else ('<span class="s-tag cls">📼 CLASSIC REPLAYS</span>' if has_cls else '')
+        dec = f"{(yr // 10) * 10}s"
+        season_cards_by_decade.setdefault(dec, []).append(
+            f'<a class="s-card" href="{BASE_URL}/races/season/{yr}/">'
+            f'<div class="s-top"><strong>{yr} Season</strong>{tag}</div>'
+            f'<span class="sub">{len(sr)} GPs · 🏆 {html.escape(top_d)} ({top_c})</span>'
+            f"</a>"
+        )
+
+    decade_blocks = []
+    for dec in sorted(season_cards_by_decade.keys(), reverse=True):
+        decade_blocks.append(f"<h3>{dec}</h3><div class='s-grid'>{''.join(season_cards_by_decade[dec])}</div>")
+
+    # 4. Write upgraded docs/races/index.html (1950-2026 Complete Archive)
     races_index = f"""<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>F1 2023–2026 Grand Prix Archive &amp; Telemetry Replays · F1 Battle Radar</title>
-  <meta name="description" content="Browse all 89 Formula 1 Grand Prix telemetry replays (2023–2026) with ML overtake predictions, undercut radar, energy clipping, and full race results.">
+  <title>Formula 1 Complete Grand Prix Archive (1950–2026 · 1,172+ Races) · F1 Battle Radar</title>
+  <meta name="description" content="Complete Formula 1 World Championship archive from 1950 to 2026: all {len(all_races)} Grands Prix across {len(all_years)} seasons, 89 live telemetry replays (2023–2026), 37 classic replays (2021–2022), and full historical winners.">
   <link rel="canonical" href="{BASE_URL}/races/">
-  <meta property="og:title" content="F1 2023–2026 Grand Prix Archive · F1 Battle Radar">
-  <meta property="og:description" content="89 full Formula 1 races (2023–2026) with ML battle predictions, pit strategy simulator, and live telemetry replay.">
+  <meta property="og:title" content="Formula 1 Complete Grand Prix Archive (1950–2026) · F1 Battle Radar">
+  <meta property="og:description" content="All {len(all_races)} Formula 1 World Championship races (1950–2026) across {len(all_years)} seasons with interactive telemetry replays and circuit wiki links.">
   <meta property="og:url" content="{BASE_URL}/races/">
   <meta property="og:image" content="{BASE_URL}/og-card.png">
   <style>
-    body{{margin:0;background:#0e0e14;color:#f1f1f5;font-family:system-ui,-apple-system,sans-serif}}
-    .wrap{{max-width:1040px;margin:0 auto;padding:24px 18px}}
-    a{{color:#00d2be;text-decoration:none}} h1{{margin:0 0 8px}}
-    h2{{margin:26px 0 10px;font-size:17px;border-left:3px solid #e10600;padding-left:8px}}
+    *{{box-sizing:border-box}}
+    body{{margin:0;background:#0e0e14;color:#f1f1f5;font-family:system-ui,-apple-system,sans-serif;line-height:1.55}}
+    .wrap{{max-width:1200px;margin:0 auto;padding:20px 18px 48px}}
+    a{{color:#00d2be;text-decoration:none}} a:hover{{text-decoration:underline}}
+    {TOP_NAV_CSS}
+    h1{{margin:0 0 8px;font-size:30px}}
+    h2{{margin:28px 0 12px;font-size:18px;border-left:3px solid #e10600;padding-left:10px}}
+    h3{{margin:18px 0 8px;font-size:14px;color:#9a9ab4;text-transform:uppercase;letter-spacing:.7px}}
+    .kpis{{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:16px 0 22px}}
+    .kpi{{background:#161622;border:1px solid #28283c;border-radius:8px;padding:13px 15px}}
+    .kpi .k{{font-size:11px;color:#8e8ea8;text-transform:uppercase}} .kpi .v{{font-size:24px;font-weight:900;margin-top:3px}}
+    .filters{{background:#161622;border:1px solid #28283c;border-radius:8px;padding:14px;margin-bottom:14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}}
+    .filters input,.filters select{{background:#0e0e14;color:#fff;border:1px solid #303048;border-radius:6px;padding:8px 11px;font-size:13px}}
+    .filters input{{flex:1 1 240px;min-width:200px}}
+    .f-btn{{background:#1e1e30;color:#c8c8de;border:1px solid #303048;border-radius:6px;padding:7px 11px;font-size:12px;font-weight:700;cursor:pointer}}
+    .f-btn.on{{background:#e10600;border-color:#e10600;color:#fff}}
+    .count-bar{{font-size:12.5px;color:#9a9ab4;margin:0 0 10px;font-family:ui-monospace,monospace}}
+    .table-wrap{{overflow-x:auto;border:1px solid #28283c;border-radius:8px}}
+    table{{width:100%;border-collapse:collapse;background:#161622;font-size:12.5px}}
+    th,td{{padding:8px 10px;border-bottom:1px solid #232336;text-align:left;vertical-align:middle}}
+    th{{background:#1c1c2c;color:#9a9ab4;font-size:11px;text-transform:uppercase;white-space:nowrap}}
+    tr:last-child td{{border-bottom:none}} tr:hover td{{background:#1c1c2b}}
+    .mono{{font-family:ui-monospace,monospace;font-size:11.5px;white-space:nowrap}}
+    .act-btn{{display:inline-block;padding:3px 7px;border-radius:4px;font-size:11px;font-weight:700;text-decoration:none;margin-right:4px}}
+    .act-btn.live{{background:#e10600;color:#fff}}
+    .act-btn.cls{{background:#282840;color:#00d2be;border:1px solid #3c3c5c}}
+    .act-btn.rep{{background:#1e1e30;color:#d6d6ec;border:1px solid #32324c}}
+    .act-btn:hover{{filter:brightness(1.12);text-decoration:none}}
+    .pager{{display:flex;gap:8px;align-items:center;margin-top:12px}}
+    .s-grid{{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:9px}}
+    .s-card{{display:block;background:#161622;border:1px solid #28283c;border-radius:6px;padding:11px 12px;color:#fff}}
+    .s-card:hover{{border-color:#e10600;text-decoration:none}}
+    .s-top{{display:flex;justify-content:space-between;align-items:center;gap:6px}}
+    .s-tag{{font-size:9.5px;font-weight:800;padding:2px 6px;border-radius:4px;font-family:ui-monospace,monospace}}
+    .s-tag.live{{background:rgba(225,6,0,.18);color:#ff6b66;border:1px solid rgba(225,6,0,.4)}}
+    .s-tag.cls{{background:rgba(0,210,190,.14);color:#00d2be;border:1px solid rgba(0,210,190,.35)}}
     .grid{{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}}
     .card{{display:block;background:#181824;border:1px solid #28283a;border-radius:6px;padding:12px;color:#fff}}
-    .card:hover{{border-color:#e10600}}
+    .card:hover{{border-color:#e10600;text-decoration:none}}
     .sub{{display:block;font-size:12px;color:#9a9ab0;margin-top:4px;font-family:ui-monospace,monospace}}
-    .top-nav{{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:0 0 14px;border-bottom:2px solid #e10600;margin-bottom:18px}}
-    .top-nav .brand{{display:flex;align-items:center;gap:8px;color:#fff;font-weight:900;letter-spacing:1px;font-size:14px;text-decoration:none}}
-    .top-nav .brand-dot{{width:8px;height:20px;background:#e10600;transform:skewX(-16deg);display:inline-block}}
-    .top-nav .nav-links{{display:flex;flex-wrap:wrap;gap:6px}}
-    .top-nav .nav-link{{background:#181824;border:1px solid #2b2b3f;color:#d2d2e4;padding:5px 10px;border-radius:5px;font-size:12px;font-weight:600;text-decoration:none}}
-    .top-nav .nav-link:hover,.top-nav .nav-link.active{{border-color:#e10600;color:#fff;text-decoration:none}}
-    .top-nav .nav-link.active{{background:rgba(225,6,0,.16)}}
   </style>
 </head>
 <body>
 <div class="wrap">
-  <header class="top-nav"><a class="brand" href="{BASE_URL}/"><span class="brand-dot"></span><span>F1 BATTLE RADAR</span></a><nav class="nav-links"><a class="nav-link" href="{BASE_URL}/">⚡ Live Telemetry</a><a class="nav-link active" href="{BASE_URL}/races/">🏁 2023–2026 Races</a><a class="nav-link" href="{BASE_URL}/classic/">📼 Classic 2021–2022</a><a class="nav-link" href="{BASE_URL}/circuits/">🗺️ F1 Circuits Wiki</a></nav></header>
-  <h1>Formula 1 Grand Prix Telemetry Archive (2023–2026)</h1>
-  <p style="color:#b8b8cc">Every race includes pre-rendered classification results, overtake counts, and a 1-click launch into the interactive F1 Battle Radar telemetry dashboard.</p>
-  {"".join(index_sections)}
+  {top_nav_html("races")}
+  <h1>🏁 Formula 1 Grand Prix Complete Archive (1950–2026)</h1>
+  <p style="color:#b8b8cc;max-width:900px">Every single Formula 1 World Championship race since the inaugural 1950 British Grand Prix — <strong>{len(all_races):,} Grands Prix across {len(all_years)} seasons</strong>. Includes 1-click interactive telemetry replays for <strong>2023–2026 ({gp_page_count} races)</strong> and <strong>Classic 2021–2022 ({len(classic_sessions)} races)</strong>, plus full winners, poles, and 3D circuit wiki links back to 1950.</p>
+
+  <section class="kpis">
+    <div class="kpi"><div class="k">Total F1 Grands Prix</div><div class="v" style="color:#e10600">{len(all_races):,}</div></div>
+    <div class="kpi"><div class="k">Seasons Covered</div><div class="v">{len(all_years)} <span style="font-size:13px;color:#9a9ab4">(1950–2026)</span></div></div>
+    <div class="kpi"><div class="k">Live Telemetry Replays</div><div class="v" style="color:#00d2be">{gp_page_count} <span style="font-size:13px;color:#9a9ab4">(2023–2026)</span></div></div>
+    <div class="kpi"><div class="k">Classic Replays</div><div class="v" style="color:#ffd600">{len(classic_sessions)} <span style="font-size:13px;color:#9a9ab4">(2021–2022)</span></div></div>
+  </section>
+
+  <h2>🔍 Search All {len(all_races):,} Formula 1 Races (1950–2026)</h2>
+  <div class="filters">
+    <input type="search" id="rq" placeholder="Search driver, constructor, GP, circuit, or year (e.g. Senna, Fangio, Spa, 1976, Ferrari)..." autocomplete="off">
+    <select id="rdec">
+      <option value="all">All Decades (1950–2026)</option>
+      <option value="2020">2020s (2020–2026)</option>
+      <option value="2010">2010s (2010–2019)</option>
+      <option value="2000">2000s (2000–2009)</option>
+      <option value="1990">1990s (1990–1999)</option>
+      <option value="1980">1980s (1980–1989)</option>
+      <option value="1970">1970s (1970–1979)</option>
+      <option value="1960">1960s (1960–1969)</option>
+      <option value="1950">1950s (1950–1959)</option>
+    </select>
+    <button class="f-btn" id="rrep">📡 Only Interactive Replays</button>
+  </div>
+  <div class="count-bar" id="rcount">Loading 1950–2026 race database...</div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Year</th><th>Rd</th><th>Grand Prix</th><th>Circuit</th><th>Winner</th><th>Constructor</th><th>Pole</th><th>Laps</th><th>Time</th><th>Action</th></tr></thead>
+      <tbody id="rtbody"></tbody>
+    </table>
+  </div>
+  <div class="pager">
+    <button class="f-btn" id="rprev">← Prev</button>
+    <span class="count-bar" id="rpage" style="margin:0"></span>
+    <button class="f-btn" id="rnext">Next →</button>
+  </div>
+
+  <h2>📅 Browse by Season (All {len(all_years)} Seasons: 1950–2026)</h2>
+  {"".join(decade_blocks)}
+
+  <h2>📡 Featured Interactive Telemetry Reports (2023–2026)</h2>
+  {"".join(featured_sections)}
 </div>
+<script>
+(function(){{
+  const BASE = "{BASE_URL}";
+  let ALL = [], FILTERED = [], page = 0, onlyRep = false;
+  const PER = 50;
+  const qEl = document.getElementById('rq');
+  const decEl = document.getElementById('rdec');
+  const repBtn = document.getElementById('rrep');
+  const tbody = document.getElementById('rtbody');
+  const cntEl = document.getElementById('rcount');
+  const pgEl = document.getElementById('rpage');
+
+  function esc(s) {{ return String(s||'').replace(/[&<>"]/g, c => ({{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}}[c])); }}
+
+  function render() {{
+    const total = FILTERED.length;
+    const pages = Math.max(1, Math.ceil(total / PER));
+    if (page >= pages) page = pages - 1;
+    const slice = FILTERED.slice(page * PER, (page + 1) * PER);
+    cntEl.textContent = `Showing ${{slice.length}} of ${{total}} matching Formula 1 Grands Prix (1950–2026)`;
+    pgEl.textContent = `Page ${{page + 1}} / ${{pages}}`;
+    document.getElementById('rprev').disabled = page <= 0;
+    document.getElementById('rnext').disabled = page >= pages - 1;
+
+    tbody.innerHTML = slice.map(r => {{
+      const [yr, rd, dt, name, cid, cname, win, con, pole, laps, tm, repUrl, repPage, isCls] = r;
+      const cSlug = cid.replace(/_/g, '-');
+      let acts = '';
+      if (repPage) acts += `<a class="act-btn rep" href="${{repPage}}">Report</a>`;
+      if (repUrl) acts += `<a class="act-btn ${{isCls ? 'cls' : 'live'}}" href="${{repUrl}}">${{isCls ? '▶ Classic' : '▶ Replay'}}</a>`;
+      if (!acts) acts = `<a class="act-btn rep" href="${{BASE}}/circuits/${{cSlug}}/">3D Track</a>`;
+      return `<tr>` +
+        `<td><a href="${{BASE}}/races/season/${{yr}}/"><b>${{yr}}</b></a></td>` +
+        `<td class="mono">R${{rd}}</td>` +
+        `<td><b>${{esc(name)}}</b></td>` +
+        `<td><a href="${{BASE}}/circuits/${{cSlug}}/">${{esc(cname)}}</a></td>` +
+        `<td><b>${{esc(win)}}</b></td>` +
+        `<td>${{esc(con)}}</td>` +
+        `<td>${{esc(pole || '—')}}</td>` +
+        `<td class="mono">${{esc(laps || '—')}}</td>` +
+        `<td class="mono">${{esc(tm || '—')}}</td>` +
+        `<td style="white-space:nowrap">${{acts}}</td>` +
+      `</tr>`;
+    }}).join('');
+  }}
+
+  function apply() {{
+    const q = qEl.value.trim().toLowerCase();
+    const dec = decEl.value;
+    FILTERED = ALL.filter(r => {{
+      if (onlyRep && !r[11]) return false;
+      if (dec !== 'all' && Math.floor(r[0] / 10) * 10 !== Number(dec)) return false;
+      if (q) {{
+        const hay = `${{r[0]}} ${{r[3]}} ${{r[5]}} ${{r[6]}} ${{r[7]}} ${{r[8]}}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }}
+      return true;
+    }});
+    page = 0;
+    render();
+  }}
+
+  fetch('./archive_1950_2026.json').then(r => r.json()).then(data => {{
+    ALL = data;
+    apply();
+  }});
+  qEl.addEventListener('input', apply);
+  decEl.addEventListener('change', apply);
+  repBtn.addEventListener('click', () => {{ onlyRep = !onlyRep; repBtn.classList.toggle('on', onlyRep); apply(); }});
+  document.getElementById('rprev').addEventListener('click', () => {{ if (page > 0) {{ page--; render(); }} }});
+  document.getElementById('rnext').addEventListener('click', () => {{ page++; render(); }});
+}})();
+</script>
 {CF_BEACON}
 </body>
 </html>
 """
-    with open("docs/races/index.html", "w") as out:
+    with open("docs/races/index.html", "w", encoding="utf-8") as out:
         out.write(races_index)
 
-    # Write docs/robots.txt
+    # 5. Write docs/robots.txt & docs/sitemap.xml
     with open("docs/robots.txt", "w") as out:
         out.write(f"User-agent: *\nAllow: /\n\nSitemap: {BASE_URL}/sitemap.xml\n")
 
-    # Write docs/sitemap.xml
     url_xml = "\n".join(
         f"  <url><loc>{u}</loc><lastmod>{TODAY}</lastmod><changefreq>{cf}</changefreq><priority>{pr}</priority></url>"
         for u, pr, cf in sitemap_urls
@@ -331,7 +777,11 @@ def main():
             "</urlset>\n"
         )
 
-    print(f"Generated docs/robots.txt, docs/sitemap.xml ({len(sitemap_urls)} URLs), docs/races/index.html, and {len(sitemap_urls)-2} race pages.")
+    print(
+        f"Generated docs/robots.txt, docs/sitemap.xml ({len(sitemap_urls)} URLs), "
+        f"docs/races/index.html (1950-2026 · {len(all_races)} GPs), "
+        f"{len(all_years)} season pages, and {gp_page_count} GP report pages."
+    )
 
 
 if __name__ == "__main__":
