@@ -88,12 +88,12 @@ def fetch_latest_f1db(force: bool = False) -> str:
 
 
 def sync_web_to_docs() -> None:
-    for fname in ("index.html", "site-theme.css", "table-tools.js", "global-search.js", "ig-card.js"):
+    for fname in ("site-theme.css", "table-tools.js", "global-search.js", "ig-card.js"):
         src = os.path.join(REPO_ROOT, "web", fname)
         dst = os.path.join(REPO_ROOT, "docs", fname)
         if os.path.exists(src):
             shutil.copy2(src, dst)
-    print("Synced web/ frontend assets -> docs/")
+    print("Synced web/ shared assets -> docs/")
 
 
 def git_commit_and_push(tag: str) -> None:
@@ -139,6 +139,8 @@ def main() -> None:
     sync_web_to_docs()
 
     builders = [
+        ("Build Live Telemetry Radar (/telemetry/)", "scripts/build_telemetry.py"),
+        ("Build F1 Super-Platform Hub Homepage (/)", "scripts/build_home.py"),
         ("Build Drivers Wiki (921+ drivers)", "scripts/build_drivers.py"),
         ("Build Constructors Wiki (187+ teams, logos & car photos)", "scripts/build_constructors.py"),
         ("Build 3D Circuits Wiki (78 circuits)", "scripts/build_circuits.py"),

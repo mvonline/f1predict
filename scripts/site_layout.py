@@ -27,7 +27,7 @@ CF_BEACON = (
 )
 
 NAV_ITEMS = [
-    (f"{BASE_URL}/", "⚡ Live Telemetry", "live"),
+    (f"{BASE_URL}/telemetry/", "⚡ Live Telemetry", "live"),
     (f"{BASE_URL}/games/", "🎮 Games (20)", "games"),
     (f"{BASE_URL}/compare/", "⚔️ Compare", "compare"),
     (f"{BASE_URL}/records/", "🏆 Records", "records"),

@@ -1,0 +1,286 @@
+#!/usr/bin/env python3
+"""Generate the new F1 Battle Radar Super-Platform Homepage at docs/index.html.
+Showcases all 9 core modules (Live Telemetry Radar, 20 Paddock Games, Driver Comparator,
+All-Time Records & Chart Race, 2027 Calendar, 1950-2026 Races Archive, 921 Drivers Wiki,
+187 Constructors Wiki with real car photos, and 78 3D Circuits Wiki) and seamlessly
+redirects legacy ?session=... deep links to /telemetry/?session=...
+"""
+import html
+import json
+import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from site_layout import BASE_URL, CF_BEACON, THEME_HEAD, nav_bar as shared_nav_bar
+
+
+def main():
+    sessions_cnt = 137
+    if os.path.exists("docs/demos/sessions.json"):
+        sessions_cnt = len(json.load(open("docs/demos/sessions.json", encoding="utf-8")).get("sessions", []))
+
+    title = "F1 Battle Radar · Complete Formula 1 Telemetry, 20 Paddock Games, 3D Circuits & Encyclopedia (1950–2027)"
+    desc = (
+        "The complete Formula 1 data & interactive hub: 137 Live Telemetry Replays (2021–2026), "
+        "20 F1 Paddock Games, Head-to-Head Driver Comparator, All-Time Records & Chart Race, "
+        "Official 2027 Calendar, 1,172 Grands Prix with Q1/Q2/Q3, 921 Drivers, 187 Constructors & 78 3D Circuits."
+    )
+
+    ld_site = {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "F1 Battle Radar",
+        "url": f"{BASE_URL}/",
+        "sameAs": ["https://www.instagram.com/f1zerotoengineer/"],
+        "description": desc,
+    }
+
+    page = f"""<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <script>if (location.search.indexOf('session=') !== -1) location.replace('/telemetry/' + location.search + location.hash);</script>
+  <title>{html.escape(title)}</title>
+  <meta name="description" content="{html.escape(desc)}">
+  <link rel="canonical" href="{BASE_URL}/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="{BASE_URL}/">
+  <meta property="og:title" content="{html.escape(title)}">
+  <meta property="og:description" content="{html.escape(desc)}">
+  <meta property="og:image" content="{BASE_URL}/og-card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{json.dumps(ld_site, separators=(",", ":"))}</script>
+  <style>
+    .hero-hub{{position:relative;overflow:hidden;background:radial-gradient(circle at 85% 15%,rgba(225,6,0,.22),transparent 48%),radial-gradient(circle at 12% 85%,rgba(0,210,190,.16),transparent 45%),#171724;border:1px solid #2e2e46;border-radius:14px;padding:34px 28px;margin-bottom:22px}}
+    .hero-kicker{{display:inline-flex;align-items:center;gap:8px;background:rgba(225,6,0,.16);border:1px solid rgba(225,6,0,.45);color:#ff7874;padding:5px 12px;border-radius:99px;font-family:ui-monospace,monospace;font-size:11.5px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;margin-bottom:14px}}
+    .hero-hub h1{{margin:0 0 10px;font-size:38px;line-height:1.15;letter-spacing:-.4px;max-width:920px}}
+    @media(max-width:720px){{.hero-hub{{padding:22px 18px}}.hero-hub h1{{font-size:27px}}}}
+    .hero-sub{{color:#b8b8d2;font-size:15.5px;max-width:820px;margin:0 0 20px}}
+    .hero-ctas{{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}}
+    .btn-primary{{display:inline-flex;align-items:center;gap:8px;background:#e10600;color:#fff;font-weight:800;font-size:14px;padding:12px 20px;border-radius:8px;text-decoration:none;transition:filter .15s,transform .12s}}
+    .btn-primary:hover{{filter:brightness(1.1);transform:translateY(-1px);text-decoration:none}}
+    .btn-sec{{display:inline-flex;align-items:center;gap:8px;background:#1f1f30;border:1px solid #353552;color:#f1f1f7;font-weight:800;font-size:14px;padding:12px 18px;border-radius:8px;text-decoration:none;transition:border-color .15s}}
+    .btn-sec:hover{{border-color:#00d2be;color:#00d2be;text-decoration:none}}
+    .hero-search-btn{{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;max-width:560px;background:#0e0e16;border:1px solid #32324c;border-radius:9px;padding:11px 15px;color:#9898b4;font-size:14px;cursor:pointer;margin-bottom:22px;text-align:left}}
+    .hero-search-btn:hover{{border-color:#00d2be;color:#fff}}
+    .stat-strip{{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px}}
+    .st-box{{background:rgba(14,14,22,.72);border:1px solid #2a2a40;border-radius:9px;padding:12px 14px}}
+    .st-box .v{{font-family:ui-monospace,monospace;font-size:24px;font-weight:900;color:#fff}}
+    .st-box .k{{font-size:11px;color:#9898b2;text-transform:uppercase;letter-spacing:.5px;margin-top:2px}}
+
+    .sec-head{{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:28px 0 14px}}
+    .sec-head h2{{margin:0;font-size:19px;border-left:3px solid #e10600;padding-left:10px}}
+    .bento{{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}}
+    @media(max-width:1080px){{.bento{{grid-template-columns:repeat(2,minmax(0,1fr))}}}}
+    @media(max-width:680px){{.bento{{grid-template-columns:1fr}}}}
+    .hub-card{{background:#181824;border:1px solid #2b2b40;border-radius:11px;padding:18px;display:flex;flex-direction:column;gap:10px;transition:border-color .16s,transform .14s}}
+    .hub-card:hover{{border-color:#e10600;transform:translateY(-2px)}}
+    .hub-card.feat{{border-top:3px solid #e10600}}
+    .hub-card.cyan{{border-top:3px solid #00d2be}}
+    .hub-card.gold{{border-top:3px solid #ffd600}}
+    .hc-top{{display:flex;align-items:center;justify-content:space-between;gap:8px}}
+    .hc-title{{font-size:17px;font-weight:900;color:#fff;text-decoration:none}}
+    .hc-title:hover{{color:#00d2be;text-decoration:none}}
+    .hc-badge{{font-family:ui-monospace,monospace;font-size:10.5px;font-weight:800;padding:3px 8px;border-radius:99px;background:#11111a;border:1px solid #2e2e46;color:#00d2be;white-space:nowrap}}
+    .hc-desc{{font-size:13px;color:#b2b2c8;margin:0;flex:1}}
+    .hc-links{{display:flex;flex-wrap:wrap;gap:6px;padding-top:6px;border-top:1px solid #242438}}
+    .ql{{background:#11111a;border:1px solid #2b2b42;color:#d6d6ec;padding:4px 9px;border-radius:5px;font-size:11.5px;font-weight:700;text-decoration:none}}
+    .ql:hover{{border-color:#00d2be;color:#fff;text-decoration:none}}
+    .ql.go{{background:rgba(225,6,0,.16);border-color:rgba(225,6,0,.5);color:#fff}}
+
+    .ig-banner{{margin-top:26px;background:linear-gradient(120deg,#1a1426,#181826 55%,#21131a);border:1px solid #32324c;border-radius:12px;padding:20px 22px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px}}
+    .ig-banner h3{{margin:0 0 4px;font-size:18px}}
+    .ig-banner p{{margin:0;color:#b2b2c8;font-size:13.5px}}
+  </style>
+  {THEME_HEAD}
+</head>
+<body>
+<div class="wrap">
+  {shared_nav_bar("home")}
+
+  <section class="hero-hub">
+    <div class="hero-kicker">🏁 FORMULA 1 TELEMETRY, GAMES &amp; ENCYCLOPEDIA (1950–2027)</div>
+    <h1>Everything Formula 1 in One Fast, Data-Driven Platform</h1>
+    <p class="hero-sub">Explore <strong>{sessions_cnt} full interactive telemetry replays</strong> (2021–2026), play <strong>20 F1 Paddock games</strong>, compare any two drivers head-to-head, replay <strong>77 championship battles</strong>, and dive into every race, driver, constructor, car photo, and 3D circuit since 1950.</p>
+
+    <button type="button" class="hero-search-btn" onclick="document.getElementById('gs-open-btn')?.click()">
+      <span>🔍 Search 921 drivers, 187 teams, 78 3D circuits, 20 games...</span>
+      <span class="gs-kbd">Ctrl+K</span>
+    </button>
+
+    <div class="hero-ctas">
+      <a class="btn-primary" href="/telemetry/">⚡ Launch Live Telemetry Radar</a>
+      <a class="btn-sec" href="/games/">🎮 Play 20 Paddock Games</a>
+      <a class="btn-sec" href="/compare/">⚔️ Compare Drivers H2H</a>
+      <a class="btn-sec" href="/records/">🏆 Records &amp; Chart Race</a>
+    </div>
+
+    <div class="stat-strip">
+      <div class="st-box"><div class="v" style="color:#e10600">{sessions_cnt}</div><div class="k">Live Telemetry Replays</div></div>
+      <div class="st-box"><div class="v" style="color:#ffd600">20</div><div class="k">F1 Paddock Games</div></div>
+      <div class="st-box"><div class="v" style="color:#00d2be">1,172</div><div class="k">GPs + Q1/Q2/Q3</div></div>
+      <div class="st-box"><div class="v">921</div><div class="k">F1 Drivers Wiki</div></div>
+      <div class="st-box"><div class="v">187</div><div class="k">Teams &amp; 947 Car Photos</div></div>
+      <div class="st-box"><div class="v">78</div><div class="k">3D Elevation Circuits</div></div>
+    </div>
+  </section>
+
+  <div class="sec-head">
+    <h2>🚀 Explore All 9 Modules</h2>
+  </div>
+
+  <section class="bento">
+    <article class="hub-card feat">
+      <div class="hc-top">
+        <a class="hc-title" href="/telemetry/">⚡ Live Battle &amp; Telemetry Radar</a>
+        <span class="hc-badge">{sessions_cnt} RACES · 2021–2026</span>
+      </div>
+      <p class="hc-desc">Full lap-by-lap GPS track radar, ML overtake predictions, undercut/overcut pit windows, live FLIP driver swaps, energy clipping &amp; synced team radio across 100% of 2021–2026 Grands Prix.</p>
+      <div class="hc-links">
+        <a class="ql go" href="/telemetry/">Open Radar →</a>
+        <a class="ql" href="/telemetry/?session=202122&lap=58">🔥 Abu Dhabi 2021 L58</a>
+        <a class="ql" href="/telemetry/?session=202520">🇲🇽 Mexico 2025</a>
+        <a class="ql" href="/telemetry/?session=202508">🇲🇨 Monaco 2025</a>
+      </div>
+    </article>
+
+    <article class="hub-card gold">
+      <div class="hc-top">
+        <a class="hc-title" href="/games/">🎮 20 F1 Paddock Games Arcade</a>
+        <span class="hc-badge">20 GAMES</span>
+      </div>
+      <p class="hc-desc">Play the viral paddock classics powered by real 1950–2026 F1 data — 3×3 Immaculate Grid, F1 Wordle, Grill the Grid 60s Blitz, Pit Stop Wheel-Gun, 10s Blind Stop, Lights-Out &amp; Strategy Boss.</p>
+      <div class="hc-links">
+        <a class="ql go" href="/games/">Play Arcade →</a>
+        <a class="ql" href="/games/?game=grid">🟦 3×3 Grid</a>
+        <a class="ql" href="/games/?game=wordle">🟩 F1 Wordle</a>
+        <a class="ql" href="/games/?game=pitstop">🔧 Pit Stop</a>
+        <a class="ql" href="/games/?game=blind10">🎯 10s Blind</a>
+      </div>
+    </article>
+
+    <article class="hub-card cyan">
+      <div class="hc-top">
+        <a class="hc-title" href="/compare/">⚔️ Driver Head-to-Head Comparator</a>
+        <span class="hc-badge">3,045 H2H PAIRS</span>
+      </div>
+      <p class="hc-desc">Compare any two F1 drivers in history across trophies, win/podium rates, DNF reliability, Qualifying &amp; Race H2H (overall + as teammates), and cumulative career charts.</p>
+      <div class="hc-links">
+        <a class="ql go" href="/compare/">Compare →</a>
+        <a class="ql" href="/compare/?a=max-verstappen&b=lewis-hamilton">VER vs HAM</a>
+        <a class="ql" href="/compare/?a=ayrton-senna&b=alain-prost">SEN vs PRO</a>
+        <a class="ql" href="/compare/?a=lando-norris&b=oscar-piastri">NOR vs PIA</a>
+      </div>
+    </article>
+
+    <article class="hub-card gold">
+      <div class="hc-top">
+        <a class="hc-title" href="/records/">🏆 All-Time Records &amp; Chart Race</a>
+        <span class="hc-badge">77 SEASONS</span>
+      </div>
+      <p class="hc-desc">Watch animated round-by-round World Championship points races for every season (1950–2026) and browse Hall of Fame records: youngest winners, win streaks, circuit kings &amp; more.</p>
+      <div class="hc-links">
+        <a class="ql go" href="/records/">Open Records →</a>
+        <a class="ql" href="/records/">📈 2021 Chart Race</a>
+        <a class="ql" href="/records/">🔥 Win Streaks</a>
+      </div>
+    </article>
+
+    <article class="hub-card feat">
+      <div class="hc-top">
+        <a class="hc-title" href="/calendar/">📅 Official 2027 F1 Calendar</a>
+        <span class="hc-badge">24 ROUNDS · 10 SPRINTS</span>
+      </div>
+      <p class="hc-desc">Complete 2027 FIA schedule with live countdown, all 120 Practice, Sprint, Qualifying &amp; Race sessions auto-converted to your local timezone, plus 1-click `.ics` calendar export.</p>
+      <div class="hc-links">
+        <a class="ql go" href="/calendar/">View Calendar →</a>
+        <a class="ql" href="/calendar/f1-2027.ics">⬇ Download .ics</a>
+      </div>
+    </article>
+
+    <article class="hub-card cyan">
+      <div class="hc-top">
+        <a class="hc-title" href="/races/">🏁 Complete F1 Races Archive</a>
+        <span class="hc-badge">1,172 GPs · 1950–2026</span>
+      </div>
+      <p class="hc-desc">Every single World Championship Grand Prix since 1950 with full race classification, Q1/Q2/Q3 &amp; Sprint Qualifying timing, Fastest Laps, DNFs/DNS/DSQ reasons, and telemetry links.</p>
+      <div class="hc-links">
+        <a class="ql go" href="/races/">Browse Races →</a>
+        <a class="ql" href="/races/season/2026/">2026</a>
+        <a class="ql" href="/races/season/2025/">2025</a>
+        <a class="ql" href="/races/season/2021/">2021</a>
+        <a class="ql" href="/races/gp/2021-r22/">Abu Dhabi 21</a>
+      </div>
+    </article>
+
+    <article class="hub-card">
+      <div class="hc-top">
+        <a class="hc-title" href="/drivers/">🏎️ Formula 1 Drivers Wiki</a>
+        <span class="hc-badge">921 DRIVERS</span>
+      </div>
+      <p class="hc-desc">Complete encyclopedia for all 921 Formula 1 drivers: DOB, birthplace, championship trophies, filterable &amp; sortable season-by-season and race-by-race career breakdowns.</p>
+      <div class="hc-links">
+        <a class="ql go" href="/drivers/">All Drivers →</a>
+        <a class="ql" href="/drivers/max-verstappen/">Verstappen</a>
+        <a class="ql" href="/drivers/lewis-hamilton/">Hamilton</a>
+        <a class="ql" href="/drivers/charles-leclerc/">Leclerc</a>
+        <a class="ql" href="/drivers/ayrton-senna/">Senna</a>
+      </div>
+    </article>
+
+    <article class="hub-card">
+      <div class="hc-top">
+        <a class="hc-title" href="/constructors/">🏭 F1 Constructors &amp; Cars Wiki</a>
+        <span class="hc-badge">187 TEAMS · 947 CARS</span>
+      </div>
+      <p class="hc-desc">Official team logos, historical Logo Evolution timelines, real season-by-season F1 car photos, power unit specs, Team Principals, leadership, and all-time driver rosters.</p>
+      <div class="hc-links">
+        <a class="ql go" href="/constructors/">All Teams →</a>
+        <a class="ql" href="/constructors/ferrari/">Ferrari</a>
+        <a class="ql" href="/constructors/mclaren/">McLaren</a>
+        <a class="ql" href="/constructors/red-bull/">Red Bull</a>
+        <a class="ql" href="/constructors/mercedes/">Mercedes</a>
+      </div>
+    </article>
+
+    <article class="hub-card">
+      <div class="hc-top">
+        <a class="hc-title" href="/circuits/">🗺️ 3D F1 Circuits Wiki</a>
+        <span class="hc-badge">78 CIRCUITS</span>
+      </div>
+      <p class="hc-desc">Interactive rotatable 3D elevation track models, elevation profiles, FIA sectors &amp; mini-sectors, speed traps, layout change timelines, and full historical winners for all 78 active &amp; historic circuits.</p>
+      <div class="hc-links">
+        <a class="ql go" href="/circuits/">All 78 Circuits →</a>
+        <a class="ql" href="/circuits/monaco/">Monaco</a>
+        <a class="ql" href="/circuits/spa/">Spa</a>
+        <a class="ql" href="/circuits/monza/">Monza</a>
+        <a class="ql" href="/circuits/suzuka/">Suzuka</a>
+      </div>
+    </article>
+  </section>
+
+  <section class="ig-banner">
+    <div>
+      <h3>📸 Follow @f1zerotoengineer on Instagram</h3>
+      <p>Daily F1 telemetry breakdowns, engineering explainers, historic stats, and downloadable 4:5 / 9:16 cards on every page.</p>
+    </div>
+    <a class="btn-primary" href="https://www.instagram.com/f1zerotoengineer/" target="_blank" rel="noopener me">📸 Follow @f1zerotoengineer ↗</a>
+  </section>
+
+  <footer>
+    <span>F1 Battle Radar · Complete Formula 1 Data &amp; Telemetry Platform (1950–2027) · <a href="https://www.instagram.com/f1zerotoengineer/" target="_blank" rel="noopener me">📸 @f1zerotoengineer</a></span>
+    <span><a href="/telemetry/">Live Telemetry</a> · <a href="/games/">20 Games</a> · <a href="/compare/">Compare</a> · <a href="/records/">Records</a> · <a href="/calendar/">2027 Calendar</a></span>
+  </footer>
+</div>
+{CF_BEACON}
+</body>
+</html>
+"""
+    with open("docs/index.html", "w", encoding="utf-8") as out:
+        out.write(page)
+    print("Generated new Hub Homepage at docs/index.html!")
+
+
+if __name__ == "__main__":
+    main()

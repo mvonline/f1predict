@@ -10,7 +10,8 @@ F1DB = "data/f1db"
 
 def main():
     items = [
-        ["⚡ Live Telemetry Radar (2021–2026 · 137 Races)", "Page", "/", "Real-time overtake & pit window radar"],
+        ["🏠 F1 Battle Radar Home Hub", "Page", "/", "All 9 Formula 1 modules & tools"],
+        ["⚡ Live Telemetry Radar (2021–2026 · 137 Races)", "Page", "/telemetry/", "Real-time overtake & pit window radar"],
         ["⚔️ Head-to-Head Driver Comparator", "Tool", "/compare/", "Compare any 2 F1 drivers (Qual & Race H2H)"],
         ["🏆 F1 All-Time Records & Championship Chart Race", "Tool", "/records/", "1950–2026 records & animated points race"],
         ["🎮 20 F1 Paddock Games Arcade", "Games", "/games/", "3×3 Grid, Wordle, Grill the Grid, Pit Stop & more"],
