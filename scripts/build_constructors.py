@@ -135,7 +135,36 @@ def car_livery_svg(cid: str, name: str, year: int, chassis_label: str) -> str:
     )
 
 
+def render_team_logo(cid: str, name: str, logos_db: dict, size: int = 64, year: int | None = None) -> str:
+    """Render the real official Wikipedia/Commons team logo (year-specific era logo when available),
+    falling back seamlessly to the custom SVG shield if offline or unavailable.
+    """
+    info = logos_db.get(cid) or {}
+    img_url = ""
+    if year is not None:
+        for era in info.get("eras") or []:
+            if era["from"] <= year <= era["to"]:
+                img_url = era["url"]
+                break
+    if not img_url:
+        img_url = info.get("main") or ""
+
+    fallback = logo_svg(cid, name, size)
+    if not img_url:
+        return fallback
+
+    cls = "real-logo-sm" if size <= 44 else "real-logo-lg"
+    return (
+        f'<span class="logo-wrap {cls}">'
+        f'<img src="{html.escape(img_url)}" alt="{html.escape(name)} logo{f" ({year})" if year else ""}" loading="lazy" '
+        f'onerror="this.parentNode.classList.add(\'fb\')">'
+        f'<span class="logo-fb">{fallback}</span>'
+        f"</span>"
+    )
+
+
 def main():
+    logos_db = json.load(open("data/constructor_logos.json", encoding="utf-8")) if os.path.exists("data/constructor_logos.json") else {}
     constructors = json.load(open(f"{F1DB}/f1db-constructors.json", encoding="utf-8"))
     countries = {c["id"]: c for c in json.load(open(f"{F1DB}/f1db-countries.json", encoding="utf-8"))}
     drivers_map = {d["id"]: d["name"] for d in json.load(open(f"{F1DB}/f1db-drivers.json", encoding="utf-8"))}
@@ -260,6 +289,7 @@ def main():
                 f'<a href="{BASE_URL}/drivers/{did}/">{html.escape(drivers_map.get(did, did))}</a>'
                 for did in sy["drivers"]
             )
+            season_logo = render_team_logo(cid, name, logos_db, size=34, year=yr)
             season_cards.append(
                 f'<article class="sc-card">'
                 f'<div class="sc-left">'
@@ -267,7 +297,7 @@ def main():
                 f'<div class="sc-chassis">{html.escape(ch_label)}</div>'
                 f"</div>"
                 f'<div class="sc-right">'
-                f'<div class="sc-head"><a class="sc-yr" href="{BASE_URL}/races/season/{yr}/">{yr} Season</a>{wcc_badge}</div>'
+                f'<div class="sc-head">{season_logo}<a class="sc-yr" href="{BASE_URL}/races/season/{yr}/">{yr} Season</a>{wcc_badge}</div>'
                 f'<div class="sc-eng">⚙️ Power Unit: <b>{html.escape(eng_txt)}</b>{f" <span class=\"muted\">({html.escape(eng_spec)})</span>" if eng_spec else ""}</div>'
                 f'<div class="sc-drvs">🏎️ Drivers: {drv_links}</div>'
                 f'<div class="sc-stats"><span>GPs: <b>{len(sy["starts"])}</b></span><span>Wins: <b>{sy["wins"]}</b></span><span>Podiums: <b>{sy["podiums"]}</b></span><span>Poles: <b>{sy["poles"]}</b></span><span>FL: <b>{sy["fls"]}</b></span><span>Pts: <b>{w_pts:g}</b></span></div>'
@@ -344,6 +374,21 @@ def main():
     .hero{{background:#161622;border:1px solid #28283c;border-radius:10px;padding:22px}}
     .hero-top{{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-bottom:12px}}
     .t-logo{{flex-shrink:0}}
+    .logo-wrap{{display:inline-flex;align-items:center;justify-content:center;background:#f4f4f8;border-radius:8px;padding:6px 10px;flex-shrink:0;border:1px solid #32324a}}
+    .logo-wrap.real-logo-lg{{min-width:96px;height:72px}}
+    .logo-wrap.real-logo-sm{{min-width:48px;height:34px;padding:3px 6px;border-radius:5px}}
+    .logo-wrap img{{max-width:120px;max-height:58px;object-fit:contain;display:block}}
+    .logo-wrap.real-logo-sm img{{max-width:64px;max-height:26px}}
+    .logo-wrap .logo-fb{{display:none}}
+    .logo-wrap.fb{{background:transparent;border:none;padding:0}}
+    .logo-wrap.fb img{{display:none}}
+    .logo-wrap.fb .logo-fb{{display:inline-flex}}
+    .era-strip{{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}}
+    .era-card{{background:#161622;border:1px solid #28283c;border-radius:8px;padding:10px 12px;text-align:center;min-width:145px}}
+    .era-card .era-img{{background:#f4f4f8;border-radius:6px;padding:8px 10px;height:62px;display:flex;align-items:center;justify-content:center;margin-bottom:6px}}
+    .era-card img{{max-width:120px;max-height:46px;object-fit:contain}}
+    .era-card .era-lbl{{font-size:11px;color:#d2d2e4;font-weight:700}}
+    .era-card .era-yrs{{font-size:10.5px;color:#00d2be;font-family:ui-monospace,monospace}}
     .badges{{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}}
     .badge{{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.6px;padding:4px 10px;border-radius:99px;font-family:ui-monospace,monospace}}
     .badge.wcc{{background:rgba(255,214,0,.18);color:#ffd600;border:1px solid rgba(255,214,0,.5)}}
@@ -397,7 +442,7 @@ def main():
 
   <section class="hero">
     <div class="hero-top">
-      {logo_svg(cid, name, 68)}
+      {render_team_logo(cid, name, logos_db, 68)}
       <div>
         <div class="badges">{"".join(badges)}</div>
         <h1>{flag} {html.escape(name)}</h1>
@@ -421,6 +466,15 @@ def main():
     <div class="kpi"><div class="k">⚡ Pole Positions</div><div class="v">{poles}</div><div class="s">Fastest Laps: {fls}</div></div>
     <div class="kpi"><div class="k">🏁 Race Starts</div><div class="v">{starts}</div><div class="s">{len(years_active)} Seasons ({html.escape(era_str)})</div></div>
   </section>
+
+  {"".join([
+      '<h2>🕰️ Official Logo Evolution</h2><div class="era-strip">' +
+      "".join(
+          f'<div class="era-card"><div class="era-img"><img src="{html.escape(er["url"])}" alt="{html.escape(er["label"])}" loading="lazy"></div>'
+          f'<div class="era-yrs">{er["from"]}–{er["to"]}</div><div class="era-lbl">{html.escape(er["label"])}</div></div>'
+          for er in (logos_db.get(cid) or {}).get("eras") or []
+      ) + '</div>'
+  ]) if len((logos_db.get(cid) or {}).get("eras") or []) >= 2 else ""}
 
   <h2>🏎️ Season-by-Season Cars, Power Units &amp; Drivers ({len(season_cards)} Seasons)</h2>
   <div class="sc-list">{"".join(season_cards) if season_cards else '<p class="muted">No championship race seasons recorded.</p>'}</div>
@@ -449,10 +503,11 @@ def main():
         sitemap_urls.append(url)
 
         (col1, col2, col3), mono = team_colors_and_mono(cid, name)
+        real_logo_url = (logos_db.get(cid) or {}).get("main") or ""
         index_records.append([
             cid, name, flag, nat_name, era_str,
             wcc_cnt, wins, podiums, poles, fls, starts, round(float(pts), 1),
-            1 if is_active else 0, col1, col2, mono, meta.get("principal") or "",
+            1 if is_active else 0, col1, col2, mono, meta.get("principal") or "", real_logo_url,
         ])
 
     index_records.sort(key=lambda r: (-r[12], -r[5], -r[6], -r[7], -r[10], r[1]))
@@ -465,11 +520,11 @@ def main():
 
     top_cards = []
     for r in index_records[:30]:
-        cid, name, flag, nat, era, wcc, wins, pods, poles, fls, starts, pts, act, c1, c2, mono, prin = r
+        cid, name, flag, nat, era, wcc, wins, pods, poles, fls, starts, pts, act, c1, c2, mono, prin, lurl = r
         b = f'<span class="pill wcc">🏆 {wcc}× WCC</span>' if wcc > 0 else ('<span class="pill active">ACTIVE</span>' if act else '<span class="pill std">HISTORIC</span>')
         top_cards.append(
             f'<a class="c-card" href="{BASE_URL}/constructors/{cid}/">'
-            f'<div class="c-head">{logo_svg(cid, name, 42)}<div style="flex:1;min-width:0"><div class="c-top"><strong>{flag} {html.escape(name)}</strong>{b}</div>'
+            f'<div class="c-head">{render_team_logo(cid, name, logos_db, 42)}<div style="flex:1;min-width:0"><div class="c-top"><strong>{flag} {html.escape(name)}</strong>{b}</div>'
             f'<div class="c-sub">{html.escape(nat)} · {html.escape(era)}</div></div></div>'
             f'<div class="c-stats"><span>🥇 {wins}W</span><span>🏅 {pods}P</span><span>⚡ {poles}PP</span><span>🏁 {starts}</span></div>'
             f"</a>"
@@ -508,6 +563,12 @@ def main():
     .c-card{{display:block;background:#161622;border:1px solid #28283c;border-radius:8px;padding:13px 14px;color:#fff}}
     .c-card:hover{{border-color:#e10600;text-decoration:none}}
     .c-head{{display:flex;align-items:center;gap:11px}}
+    .logo-wrap{{display:inline-flex;align-items:center;justify-content:center;background:#f4f4f8;border-radius:6px;padding:4px 7px;min-width:56px;height:40px;flex-shrink:0}}
+    .logo-wrap img{{max-width:64px;max-height:30px;object-fit:contain;display:block}}
+    .logo-wrap .logo-fb{{display:none}}
+    .logo-wrap.fb{{background:transparent;padding:0}}
+    .logo-wrap.fb img{{display:none}}
+    .logo-wrap.fb .logo-fb{{display:inline-flex}}
     .c-top{{display:flex;justify-content:space-between;align-items:center;gap:6px}}
     .c-sub{{font-size:12px;color:#9a9ab4;margin-top:2px}}
     .c-stats{{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px;padding-top:8px;border-top:1px solid #242436;font-family:ui-monospace,monospace;font-size:11.5px;color:#d0d0e4}}
@@ -564,9 +625,11 @@ def main():
   const grid = document.getElementById('cgrid');
   const cntEl = document.getElementById('ccnt');
   function esc(s) {{ return String(s||'').replace(/[&<>"]/g, c => ({{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}}[c])); }}
-  function mkLogo(c1, c2, mono) {{
+  function mkLogo(c1, c2, mono, lurl, name) {{
     const fs = mono.length <= 3 ? 18 : 13;
-    return `<svg class="t-logo" width="42" height="42" viewBox="0 0 64 64"><path d="M8 8 H56 V36 C56 49 32 58 32 58 C32 58 8 49 8 36 Z" fill="${{c1}}" stroke="${{c2}}" stroke-width="2.5"/><path d="M12 14 H52 V19 H12 Z" fill="${{c2}}" opacity="0.85"/><text x="32" y="40" text-anchor="middle" fill="#fff" font-family="system-ui,sans-serif" font-weight="900" font-size="${{fs}}">${{esc(mono)}}</text></svg>`;
+    const svg = `<svg class="t-logo" width="42" height="42" viewBox="0 0 64 64"><path d="M8 8 H56 V36 C56 49 32 58 32 58 C32 58 8 49 8 36 Z" fill="${{c1}}" stroke="${{c2}}" stroke-width="2.5"/><path d="M12 14 H52 V19 H12 Z" fill="${{c2}}" opacity="0.85"/><text x="32" y="40" text-anchor="middle" fill="#fff" font-family="system-ui,sans-serif" font-weight="900" font-size="${{fs}}">${{esc(mono)}}</text></svg>`;
+    if (!lurl) return svg;
+    return `<span class="logo-wrap"><img src="${{esc(lurl)}}" alt="${{esc(name)}}" loading="lazy" onerror="this.parentNode.classList.add('fb')"><span class="logo-fb">${{svg}}</span></span>`;
   }}
   function apply() {{
     const q = qEl.value.trim().toLowerCase();
@@ -589,10 +652,10 @@ def main():
     filt.sort(cmp);
     cntEl.textContent = `Showing ${{filt.length}} of ${{ALL.length}} Formula 1 constructors`;
     grid.innerHTML = filt.map(r => {{
-      const [cid, name, flag, nat, era, wcc, wins, pods, poles, fls, starts, pts, act, c1, c2, mono] = r;
+      const [cid, name, flag, nat, era, wcc, wins, pods, poles, fls, starts, pts, act, c1, c2, mono, prin, lurl] = r;
       const b = wcc > 0 ? `<span class="pill wcc">🏆 ${{wcc}}× WCC</span>` : (act ? `<span class="pill active">ACTIVE</span>` : `<span class="pill std">HISTORIC</span>`);
       return `<a class="c-card" href="${{BASE}}/constructors/${{cid}}/">` +
-        `<div class="c-head">${{mkLogo(c1, c2, mono)}}<div style="flex:1;min-width:0"><div class="c-top"><strong>${{flag}} ${{esc(name)}}</strong>${{b}}</div>` +
+        `<div class="c-head">${{mkLogo(c1, c2, mono, lurl, name)}}<div style="flex:1;min-width:0"><div class="c-top"><strong>${{flag}} ${{esc(name)}}</strong>${{b}}</div>` +
         `<div class="c-sub">${{esc(nat)}} · ${{esc(era)}}</div></div></div>` +
         `<div class="c-stats"><span>🥇 ${{wins}}W</span><span>🏅 ${{pods}}P</span><span>⚡ ${{poles}}PP</span><span>🏁 ${{starts}}</span></div>` +
       `</a>`;
