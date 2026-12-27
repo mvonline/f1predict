@@ -132,14 +132,17 @@ def main():
   <style>
     h1{{margin:0 0 6px;font-size:28px}}
     .lead{{color:#9a9ab4;margin:0 0 16px;font-size:14px}}
-    .globe-card{{background:radial-gradient(circle at 50% 45%,#161c2e 0%,#0f101a 70%);border:1px solid #2b2b40;border-radius:12px;padding:14px 18px;margin-bottom:18px;position:relative;overflow:hidden}}
-    .globe-head{{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}}
+    .globe-card{{background:radial-gradient(circle at 50% 45%,#0b1020 0%,#05070e 75%);border:1px solid #2b2b40;border-radius:14px;padding:14px 18px;margin-bottom:18px;position:relative;overflow:hidden}}
+    .globe-head{{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;position:relative;z-index:3}}
     .globe-legend{{display:flex;flex-wrap:wrap;gap:12px;font-size:11.5px;color:#b8b8d0;font-family:ui-monospace,monospace}}
-    .globe-btn{{background:#12121d;border:1px solid #32324c;color:#e6e6f6;padding:5px 11px;border-radius:6px;font-size:12px;font-weight:700;cursor:pointer}}
-    .globe-btn:hover{{border-color:#00d2be;color:#fff}}
-    #f1-globe{{width:100%;height:390px;display:block;cursor:grab;touch-action:none}}
+    .globe-btns{{display:flex;gap:6px;flex-wrap:wrap}}
+    .globe-btn{{background:#121320;border:1px solid #323452;color:#e6e6f6;padding:5px 11px;border-radius:6px;font-size:12px;font-weight:700;cursor:pointer;transition:all .15s}}
+    .globe-btn:hover,.globe-btn.on{{border-color:#00d2be;background:rgba(0,210,190,.16);color:#fff}}
+    #f1-globe{{width:100%;height:460px;display:block;cursor:grab;touch-action:none;border-radius:10px;overflow:hidden;position:relative}}
+    @media(max-width:680px){{#f1-globe{{height:340px}}}}
     #f1-globe:active{{cursor:grabbing}}
-    .globe-tip{{position:absolute;pointer-events:none;background:rgba(12,12,20,.92);border:1px solid #00d2be;color:#fff;padding:5px 10px;border-radius:6px;font-size:12px;font-weight:700;display:none;z-index:5;white-space:nowrap}}
+    #f1-globe canvas{{display:block;width:100%!important;height:100%!important}}
+    .globe-tip{{position:absolute;pointer-events:none;background:rgba(10,12,22,.94);border:1px solid #00d2be;color:#fff;padding:6px 11px;border-radius:7px;font-size:12.5px;font-weight:700;display:none;z-index:6;white-space:nowrap;box-shadow:0 8px 20px rgba(0,0,0,.55)}}
     .at-shell{{display:grid;grid-template-columns:340px minmax(0,1fr);gap:18px;align-items:start}}
     @media(max-width:900px){{.at-shell{{grid-template-columns:1fr}}}}
     .at-side{{background:#181824;border:1px solid #2b2b40;border-radius:10px;padding:12px}}
@@ -173,11 +176,14 @@ def main():
         <span>🟡 <b style="color:#ffd600">WDC Champion Nation</b></span>
         <span>🔴 <b style="color:#ff5b57">GP Winner Nation</b></span>
         <span>🔵 <b style="color:#00d2be">F1 Nation</b></span>
-        <span style="color:#8e8ea8">· Drag to rotate · Click any glowing pin</span>
+        <span style="color:#8e8ea8">· Drag to rotate · Scroll to zoom · Click any glowing pin</span>
       </div>
-      <button type="button" class="globe-btn" id="gl-spin">⏸ Pause Spin</button>
+      <div class="globe-btns">
+        <button type="button" class="globe-btn on" id="gl-theme">🌙 Night Lights</button>
+        <button type="button" class="globe-btn on" id="gl-spin">⏸ Pause Spin</button>
+      </div>
     </div>
-    <canvas id="f1-globe"></canvas>
+    <div id="f1-globe"></div>
     <div class="globe-tip" id="gl-tip"></div>
   </section>
 
@@ -202,193 +208,16 @@ def main():
   const listEl = document.getElementById('at-list');
   const detEl = document.getElementById('at-detail');
   const qEl = document.getElementById('at-q');
-
-  // ── 3D Interactive Orthographic Earth Globe ──
-  const cv = document.getElementById('f1-globe');
-  const ctx = cv.getContext('2d');
+  const globeWrap = document.getElementById('f1-globe');
   const tip = document.getElementById('gl-tip');
-  let rotLon = -12, rotLat = 26, targetLon = null, targetLat = null;
-  let autoSpin = true, dragging = false, lastX = 0, lastY = 0;
-  let screenPins = [];
 
-  // Simplified world continent polygons [lat, lon]
-  const LAND = [
-    [[70,-165],[70,-60],[50,-55],[40,-72],[25,-80],[15,-85],[10,-78],[18,-105],[32,-117],[58,-138],[65,-165]],
-    [[11,-74],[5,-52],[-5,-35],[-23,-43],[-38,-57],[-54,-68],[-42,-74],[-18,-71],[0,-80]],
-    [[36,-9],[43,-9],[48,-4],[58,-5],[60,5],[70,25],[65,42],[50,40],[42,29],[38,23],[44,12],[43,3]],
-    [[36,-6],[31,32],[12,44],[11,51],[-12,40],[-34,25],[-34,18],[-15,12],[5,2],[15,-17]],
-    [[68,42],[72,105],[66,170],[52,140],[35,130],[22,114],[10,105],[2,103],[22,88],[8,77],[25,66],[30,48],[42,42]],
-    [[-12,131],[-18,146],[-37,150],[-38,141],[-34,115],[-21,114]],
-    [[-64,-60],[-72,0],[-70,90],[-74,170],[-78,-120]],
-  ];
-
-  function resizeGlobe() {{
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const rect = cv.getBoundingClientRect();
-    cv.width = Math.max(300, Math.round(rect.width * dpr));
-    cv.height = Math.max(260, Math.round(rect.height * dpr));
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  }}
-
-  function project(lat, lon, cx, cy, R) {{
-    const d2r = Math.PI / 180;
-    const phi = lat * d2r, lam = lon * d2r;
-    const phi0 = rotLat * d2r, lam0 = rotLon * d2r;
-    const cosc = Math.sin(phi0) * Math.sin(phi) + Math.cos(phi0) * Math.cos(phi) * Math.cos(lam - lam0);
-    const x = cx + R * Math.cos(phi) * Math.sin(lam - lam0);
-    const y = cy - R * (Math.cos(phi0) * Math.sin(phi) - Math.sin(phi0) * Math.cos(phi) * Math.cos(lam - lam0));
-    return {{ x, y, vis: cosc > 0, z: cosc }};
-  }}
-
-  function drawGlobe() {{
-    const W = cv.getBoundingClientRect().width || 600;
-    const H = cv.getBoundingClientRect().height || 390;
-    const cx = W / 2, cy = H / 2, R = Math.min(W, H) * 0.43;
-
-    ctx.clearRect(0, 0, W, H);
-
-    // Outer Atmospheric Glow
-    const halo = ctx.createRadialGradient(cx, cy, R * 0.88, cx, cy, R * 1.18);
-    halo.addColorStop(0, 'rgba(0, 210, 190, 0.22)');
-    halo.addColorStop(0.55, 'rgba(225, 6, 0, 0.08)');
-    halo.addColorStop(1, 'rgba(0, 0, 0, 0)');
-    ctx.fillStyle = halo;
-    ctx.beginPath(); ctx.arc(cx, cy, R * 1.18, 0, Math.PI * 2); ctx.fill();
-
-    // Ocean Sphere
-    const ocean = ctx.createRadialGradient(cx - R * 0.3, cy - R * 0.3, R * 0.1, cx, cy, R);
-    ocean.addColorStop(0, '#182742');
-    ocean.addColorStop(0.7, '#0e1628');
-    ocean.addColorStop(1, '#080c16');
-    ctx.fillStyle = ocean;
-    ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.fill();
-    ctx.strokeStyle = 'rgba(0, 210, 190, 0.35)';
-    ctx.lineWidth = 1.4;
-    ctx.stroke();
-
-    // Clip interior of sphere
-    ctx.save();
-    ctx.beginPath(); ctx.arc(cx, cy, R - 0.5, 0, Math.PI * 2); ctx.clip();
-
-    // Graticule grid
-    ctx.strokeStyle = 'rgba(255, 255, 255, 0.07)';
-    ctx.lineWidth = 0.8;
-    for (let lat = -60; lat <= 60; lat += 30) {{
-      ctx.beginPath(); let first = true;
-      for (let lon = -180; lon <= 180; lon += 6) {{
-        const p = project(lat, lon, cx, cy, R);
-        if (p.vis) {{ if (first) {{ ctx.moveTo(p.x, p.y); first = false; }} else ctx.lineTo(p.x, p.y); }}
-        else first = true;
-      }}
-      ctx.stroke();
-    }}
-    for (let lon = -180; lon < 180; lon += 30) {{
-      ctx.beginPath(); let first = true;
-      for (let lat = -84; lat <= 84; lat += 6) {{
-        const p = project(lat, lon, cx, cy, R);
-        if (p.vis) {{ if (first) {{ ctx.moveTo(p.x, p.y); first = false; }} else ctx.lineTo(p.x, p.y); }}
-        else first = true;
-      }}
-      ctx.stroke();
-    }}
-
-    // Continents
-    ctx.fillStyle = 'rgba(42, 62, 92, 0.72)';
-    ctx.strokeStyle = 'rgba(0, 210, 190, 0.28)';
-    ctx.lineWidth = 1;
-    for (const poly of LAND) {{
-      ctx.beginPath(); let started = false;
-      for (const [la, lo] of poly) {{
-        const p = project(la, lo, cx, cy, R);
-        if (p.vis) {{ if (!started) {{ ctx.moveTo(p.x, p.y); started = true; }} else ctx.lineTo(p.x, p.y); }}
-      }}
-      if (started) {{ ctx.closePath(); ctx.fill(); ctx.stroke(); }}
-    }}
-
-    // F1 Nation Pins
-    screenPins = [];
-    for (const c of ALL) {{
-      if (c.lat == null || c.lon == null) continue;
-      const p = project(c.lat, c.lon, cx, cy, R);
-      if (!p.vis) continue;
-      const isSel = c.id === curId;
-      const col = c.wdc > 0 ? '#ffd600' : (c.wins > 0 ? '#ff4742' : '#00d2be');
-      const rad = isSel ? 7 : (c.wdc > 0 ? 5.2 : (c.wins > 0 ? 4.2 : 3.4));
-      if (isSel) {{
-        ctx.beginPath(); ctx.arc(p.x, p.y, 13, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(255, 214, 0, 0.25)'; ctx.fill();
-      }}
-      ctx.beginPath(); ctx.arc(p.x, p.y, rad, 0, Math.PI * 2);
-      ctx.fillStyle = col; ctx.fill();
-      ctx.strokeStyle = '#0d0d14'; ctx.lineWidth = 1.2; ctx.stroke();
-      screenPins.push({{ c, x: p.x, y: p.y, r: rad + 6 }});
-    }}
-    ctx.restore();
-  }}
-
-  function flyTo(c) {{
-    if (c && c.lat != null && c.lon != null) {{
-      targetLon = c.lon;
-      targetLat = Math.max(-55, Math.min(60, c.lat));
-      autoSpin = false;
-      document.getElementById('gl-spin').textContent = '▶ Auto-Spin';
-    }}
-  }}
-
-  function animateGlobe() {{
-    if (targetLon !== null && !dragging) {{
-      let dLon = ((targetLon - rotLon + 540) % 360) - 180;
-      let dLat = targetLat - rotLat;
-      rotLon += dLon * 0.12;
-      rotLat += dLat * 0.12;
-      if (Math.abs(dLon) < 0.2 && Math.abs(dLat) < 0.2) {{ targetLon = null; targetLat = null; }}
-    }} else if (autoSpin && !dragging) {{
-      rotLon = (rotLon + 0.22) % 360;
-    }}
-    drawGlobe();
-    requestAnimationFrame(animateGlobe);
-  }}
-
-  cv.addEventListener('pointerdown', e => {{ dragging = true; lastX = e.clientX; lastY = e.clientY; targetLon = null; }});
-  window.addEventListener('pointerup', () => {{ dragging = false; }});
-  cv.addEventListener('pointermove', e => {{
-    const rect = cv.getBoundingClientRect();
-    const mx = e.clientX - rect.left, my = e.clientY - rect.top;
-    if (dragging) {{
-      rotLon -= (e.clientX - lastX) * 0.35;
-      rotLat = Math.max(-70, Math.min(70, rotLat + (e.clientY - lastY) * 0.35));
-      lastX = e.clientX; lastY = e.clientY;
-      tip.style.display = 'none';
-      return;
-    }}
-    const hit = screenPins.find(p => Math.hypot(p.x - mx, p.y - my) <= p.r);
-    if (hit) {{
-      tip.style.display = 'block';
-      tip.style.left = (mx + 14) + 'px';
-      tip.style.top = (my + 26) + 'px';
-      tip.textContent = `${{hit.c.flag}} ${{hit.c.name}} · ${{hit.c.wdc}} WDC · ${{hit.c.wins}}W`;
-      cv.style.cursor = 'pointer';
-    }} else {{
-      tip.style.display = 'none';
-      cv.style.cursor = 'grab';
-    }}
-  }});
-  cv.addEventListener('click', e => {{
-    const rect = cv.getBoundingClientRect();
-    const mx = e.clientX - rect.left, my = e.clientY - rect.top;
-    const hit = screenPins.find(p => Math.hypot(p.x - mx, p.y - my) <= p.r);
-    if (hit) show(hit.c, false);
-  }});
-  document.getElementById('gl-spin').onclick = () => {{
-    autoSpin = !autoSpin;
-    targetLon = null;
-    document.getElementById('gl-spin').textContent = autoSpin ? '⏸ Pause Spin' : '▶ Auto-Spin';
-  }};
-  window.addEventListener('resize', resizeGlobe);
+  let globeApi = null;
 
   function show(c, shouldFly = true) {{
+    if (!c) return;
     curId = c.id;
-    if (shouldFly) flyTo(c);
+    if (shouldFly && globeApi) globeApi.flyTo(c);
+    if (globeApi) globeApi.highlight(curId);
     listEl.querySelectorAll('.at-btn').forEach(b => b.classList.toggle('on', b.dataset.id === curId));
     detEl.innerHTML = `<h2>${{c.flag}} ${{esc(c.name)}}</h2>
       <div class="kpis">
@@ -404,7 +233,7 @@ def main():
       <h3>🏭 Formula 1 Constructors (${{c.tcnt}} total)</h3>
       <div class="chip-wrap">${{c.teams.length ? c.teams.map(([id, n, wcc, w]) => `<a class="chip" href="${{BASE}}/constructors/${{id}}/"><b>${{esc(n)}}</b>${{wcc ? ` · 🏆${{wcc}}` : ''}}${{w ? ` · ${{w}}W` : ''}}</a>`).join('') : '<span style="color:#8e8ea8">None recorded</span>'}}</div>
       <h3>🗺️ Formula 1 Circuits (${{c.ccnt}} total)</h3>
-      <div class="chip-wrap">${{c.circs.length ? c.circs.map(([id, n]) => `<a class="chip" href="${{BASE}}/circuits/">${{esc(n)}}</a>`).join('') : '<span style="color:#8e8ea8">No GP circuit hosted</span>'}}</div>`;
+      <div class="chip-wrap">${{c.circs.length ? c.circs.map(([id, n]) => `<a class="chip" href="${{BASE}}/circuits/${{id}}/">${{esc(n)}}</a>`).join('') : '<span style="color:#8e8ea8">No GP circuit hosted</span>'}}</div>`;
   }}
 
   function renderList() {{
@@ -414,13 +243,261 @@ def main():
     listEl.querySelectorAll('.at-btn').forEach(b => b.onclick = () => show(ALL.find(x => x.id === b.dataset.id)));
   }}
 
+  // ── Real Photorealistic 3D WebGL Earth Globe (Three.js + NASA Blue Marble) ──
+  async function initRealEarth(nations) {{
+    const CDN = "https://esm.sh/three@0.170.0";
+    const [THREE, {{ OrbitControls }}] = await Promise.all([
+      import(CDN),
+      import(`${{CDN}}/examples/jsm/controls/OrbitControls.js`)
+    ]);
+
+    const w = globeWrap.clientWidth || 860;
+    const h = globeWrap.clientHeight || 460;
+
+    const renderer = new THREE.WebGLRenderer({{ antialias: true, alpha: true, powerPreference: "high-performance" }});
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setSize(w, h);
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.15;
+    globeWrap.appendChild(renderer.domElement);
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(40, w / h, 0.1, 100);
+    camera.position.set(0.4, 1.15, 2.75);
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.06;
+    controls.enablePan = false;
+    controls.minDistance = 1.45;
+    controls.maxDistance = 5.2;
+    controls.autoRotate = true;
+    controls.autoRotateSpeed = 0.55;
+
+    // Deep space starfield
+    const starPos = new Float32Array(1200 * 3);
+    for (let i = 0; i < 1200; i++) {{
+      const r = 18 + Math.random() * 22;
+      const th = Math.random() * Math.PI * 2;
+      const ph = Math.acos(2 * Math.random() - 1);
+      starPos[i*3] = r * Math.sin(ph) * Math.cos(th);
+      starPos[i*3+1] = r * Math.cos(ph);
+      starPos[i*3+2] = r * Math.sin(ph) * Math.sin(th);
+    }}
+    const starGeo = new THREE.BufferGeometry();
+    starGeo.setAttribute('position', new THREE.BufferAttribute(starPos, 3));
+    scene.add(new THREE.Points(starGeo, new THREE.PointsMaterial({{ color: 0xdbe6ff, size: 0.08, transparent: true, opacity: 0.75 }})));
+
+    // Lighting
+    scene.add(new THREE.AmbientLight(0x88a8d8, 1.25));
+    const sun = new THREE.DirectionalLight(0xffffff, 2.1);
+    sun.position.set(5, 3, 4);
+    scene.add(sun);
+    const rim = new THREE.DirectionalLight(0x00d2be, 0.7);
+    rim.position.set(-4, -2, -4);
+    scene.add(rim);
+
+    // Load NASA Blue Marble Day, Night & Topography Bump textures
+    const tl = new THREE.TextureLoader();
+    const texDay = tl.load('/assets/earth-day.jpg');
+    texDay.colorSpace = THREE.SRGBColorSpace;
+    const texNight = tl.load('/assets/earth-night.jpg');
+    texNight.colorSpace = THREE.SRGBColorSpace;
+    const texBump = tl.load('/assets/earth-bump.png');
+
+    const earthMat = new THREE.MeshStandardMaterial({{
+      map: texDay,
+      bumpMap: texBump,
+      bumpScale: 0.028,
+      roughness: 0.65,
+      metalness: 0.08,
+    }});
+    const earth = new THREE.Mesh(new THREE.SphereGeometry(1, 64, 64), earthMat);
+    scene.add(earth);
+
+    // Atmospheric Fresnel Glow Halo
+    const atmoMat = new THREE.ShaderMaterial({{
+      vertexShader: `varying vec3 vNorm; void main(){{ vNorm = normalize(normalMatrix * normal); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }}`,
+      fragmentShader: `varying vec3 vNorm; void main(){{ float i = pow(0.68 - dot(vNorm, vec3(0.0, 0.0, 1.0)), 3.2); gl_FragColor = vec4(0.18, 0.68, 1.0, 1.0) * i * 1.15; }}`,
+      blending: THREE.AdditiveBlending,
+      side: THREE.BackSide,
+      transparent: true,
+      depthWrite: false,
+    }});
+    scene.add(new THREE.Mesh(new THREE.SphereGeometry(1.13, 48, 48), atmoMat));
+
+    function latLonToVec3(lat, lon, r) {{
+      const phi = (90 - lat) * (Math.PI / 180);
+      const theta = (lon + 180) * (Math.PI / 180);
+      return new THREE.Vector3(
+        -r * Math.sin(phi) * Math.cos(theta),
+        r * Math.cos(phi),
+        r * Math.sin(phi) * Math.sin(theta)
+      );
+    }}
+
+    // 3D Glowing Nation Pins + Spikes
+    const pinGroup = new THREE.Group();
+    scene.add(pinGroup);
+    const pickMeshes = [];
+    const pinMap = new Map();
+
+    // Pulsing selection halo ring
+    const selRing = new THREE.Mesh(
+      new THREE.RingGeometry(0.028, 0.046, 32),
+      new THREE.MeshBasicMaterial({{ color: 0xffd600, side: THREE.DoubleSide, transparent: true, opacity: 0.9 }})
+    );
+    selRing.visible = false;
+    scene.add(selRing);
+
+    for (const c of nations) {{
+      if (c.lat == null || c.lon == null) continue;
+      const col = c.wdc > 0 ? 0xffd600 : (c.wins > 0 ? 0xff4742 : 0x00d2be);
+      const hSpike = 0.025 + Math.min(0.16, Math.log10(1 + c.wins) * 0.055);
+      const basePos = latLonToVec3(c.lat, c.lon, 1.002);
+      const tipPos = latLonToVec3(c.lat, c.lon, 1.002 + hSpike);
+
+      // Spike beam
+      const spikeGeo = new THREE.CylinderGeometry(0.004, 0.007, hSpike, 8);
+      const spikeMat = new THREE.MeshBasicMaterial({{ color: col, transparent: true, opacity: 0.85 }});
+      const spike = new THREE.Mesh(spikeGeo, spikeMat);
+      spike.position.copy(basePos).add(tipPos).multiplyScalar(0.5);
+      spike.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), basePos.clone().normalize());
+      pinGroup.add(spike);
+
+      // Glowing head orb (clickable hit target)
+      const headRad = c.wdc > 0 ? 0.022 : (c.wins > 0 ? 0.017 : 0.013);
+      const head = new THREE.Mesh(
+        new THREE.SphereGeometry(headRad, 14, 14),
+        new THREE.MeshBasicMaterial({{ color: col }})
+      );
+      head.position.copy(tipPos);
+      head.userData = {{ country: c }};
+      pinGroup.add(head);
+      pickMeshes.push(head);
+      pinMap.set(c.id, {{ c, basePos, tipPos, head }});
+    }}
+
+    // Smooth camera fly-to target
+    let flyTarget = null;
+    controls.addEventListener('start', () => {{ flyTarget = null; }});
+
+    function flyTo(c) {{
+      if (!c || c.lat == null || c.lon == null) return;
+      const dist = Math.max(1.85, Math.min(3.1, camera.position.length()));
+      flyTarget = latLonToVec3(c.lat, c.lon, dist);
+      controls.autoRotate = false;
+      const spBtn = document.getElementById('gl-spin');
+      spBtn.textContent = '▶ Auto-Spin';
+      spBtn.classList.remove('on');
+    }}
+
+    function highlight(id) {{
+      const entry = pinMap.get(id);
+      if (!entry) {{ selRing.visible = false; return; }}
+      selRing.visible = true;
+      selRing.position.copy(entry.basePos).multiplyScalar(1.006);
+      selRing.lookAt(entry.basePos.clone().multiplyScalar(2));
+    }}
+
+    // Hover & Click Raycasting
+    const ray = new THREE.Raycaster();
+    const mouse = new THREE.Vector2();
+    let downX = 0, downY = 0;
+
+    renderer.domElement.addEventListener('pointerdown', e => {{ downX = e.clientX; downY = e.clientY; }});
+    renderer.domElement.addEventListener('pointermove', e => {{
+      const rect = renderer.domElement.getBoundingClientRect();
+      mouse.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+      mouse.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+      ray.setFromCamera(mouse, camera);
+      const hits = ray.intersectObjects(pickMeshes);
+      if (hits.length) {{
+        const c = hits[0].object.userData.country;
+        tip.style.display = 'block';
+        tip.style.left = (e.clientX - rect.left + 16) + 'px';
+        tip.style.top = (e.clientY - rect.top + 48) + 'px';
+        tip.textContent = `${{c.flag}} ${{c.name}} · ${{c.wdc}} WDC · ${{c.wins}}W · ${{c.dcnt}} Drivers`;
+        globeWrap.style.cursor = 'pointer';
+      }} else {{
+        tip.style.display = 'none';
+        globeWrap.style.cursor = 'grab';
+      }}
+    }});
+    renderer.domElement.addEventListener('click', e => {{
+      if (Math.hypot(e.clientX - downX, e.clientY - downY) > 6) return;
+      const rect = renderer.domElement.getBoundingClientRect();
+      mouse.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+      mouse.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+      ray.setFromCamera(mouse, camera);
+      const hits = ray.intersectObjects(pickMeshes);
+      if (hits.length) show(hits[0].object.userData.country, true);
+    }});
+
+    // Day / Night toggle
+    let isNight = false;
+    const themeBtn = document.getElementById('gl-theme');
+    themeBtn.classList.remove('on');
+    themeBtn.onclick = () => {{
+      isNight = !isNight;
+      earthMat.map = isNight ? texNight : texDay;
+      earthMat.emissive = new THREE.Color(isNight ? 0xffcc77 : 0x000000);
+      earthMat.emissiveMap = isNight ? texNight : null;
+      earthMat.emissiveIntensity = isNight ? 0.65 : 0;
+      earthMat.needsUpdate = true;
+      themeBtn.textContent = isNight ? '☀️ Blue Marble Day' : '🌙 Night Lights';
+      themeBtn.classList.toggle('on', isNight);
+    }};
+
+    // Auto-Spin toggle
+    const spinBtn = document.getElementById('gl-spin');
+    spinBtn.onclick = () => {{
+      controls.autoRotate = !controls.autoRotate;
+      flyTarget = null;
+      spinBtn.textContent = controls.autoRotate ? '⏸ Pause Spin' : '▶ Auto-Spin';
+      spinBtn.classList.toggle('on', controls.autoRotate);
+    }};
+
+    new ResizeObserver(() => {{
+      const nw = globeWrap.clientWidth, nh = globeWrap.clientHeight;
+      if (!nw || !nh) return;
+      camera.aspect = nw / nh;
+      camera.updateProjectionMatrix();
+      renderer.setSize(nw, nh);
+    }}).observe(globeWrap);
+
+    const clock = new THREE.Clock();
+    function tick() {{
+      requestAnimationFrame(tick);
+      const dt = Math.min(clock.getDelta(), 0.05);
+      if (flyTarget) {{
+        camera.position.lerp(flyTarget, Math.min(1, dt * 4.5));
+        if (camera.position.distanceTo(flyTarget) < 0.03) flyTarget = null;
+      }}
+      if (selRing.visible) {{
+        const s = 1 + Math.sin(clock.elapsedTime * 4.5) * 0.25;
+        selRing.scale.set(s, s, 1);
+      }}
+      controls.update();
+      renderer.render(scene, camera);
+    }}
+    tick();
+
+    return {{ flyTo, highlight }};
+  }}
+
   qEl.addEventListener('input', renderList);
-  resizeGlobe();
-  requestAnimationFrame(animateGlobe);
-  fetch('./atlas_data.json').then(r => r.json()).then(d => {{
+  fetch('./atlas_data.json').then(r => r.json()).then(async d => {{
     ALL = d;
-    if (ALL.length) show(ALL[0], false);
     renderList();
+    if (ALL.length) show(ALL[0], false);
+    try {{
+      globeApi = await initRealEarth(ALL);
+      if (curId) globeApi.highlight(curId);
+    }} catch (err) {{
+      console.warn('3D Earth init failed:', err);
+      globeWrap.innerHTML = '<p style="color:#9a9ab4;padding:40px;text-align:center">3D WebGL Globe unavailable on this device.</p>';
+    }}
   }});
 }})();
 </script>
