@@ -21,18 +21,12 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from circuits_wiki_active import ACTIVE_AND_MODERN
 from circuits_wiki_historic import HISTORIC_CLASSIC
 from circuits_tech_data import get_circuit_tech
-from site_layout import THEME_HEAD, nav_bar as shared_nav_bar
+from site_layout import THEME_HEAD, CF_BEACON, nav_bar as shared_nav_bar
 
 BASE_URL = "https://f1predict.vafa.one"
 RAW_PATH = "data/circuits_raw.json"
 
-CF_BEACON = (
-    "<script defer src='/table-tools.js'></script>"
-    "<!-- Cloudflare Web Analytics -->"
-    "<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' "
-    "data-cf-beacon='{\"token\": \"8062e42f3ebc4730af98e3300bcddc65\"}'></script>"
-    "<!-- End Cloudflare Web Analytics -->"
-)
+# CF_BEACON imported from site_layout
 
 COUNTRY_FLAG = {
     "Australia": "🇦🇺", "Austria": "🇦🇹", "Azerbaijan": "🇦🇿", "Bahrain": "🇧🇭",

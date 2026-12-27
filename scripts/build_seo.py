@@ -15,19 +15,13 @@ from collections import Counter
 from datetime import datetime, timezone
 import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from site_layout import THEME_HEAD, nav_bar as shared_nav_bar
+from site_layout import THEME_HEAD, CF_BEACON, nav_bar as shared_nav_bar
 
 BASE_URL = "https://f1predict.vafa.one"
 F1_PTS = [25, 18, 15, 12, 10, 8, 6, 4, 2, 1]
 TODAY = datetime.now(timezone.utc).strftime("%Y-%m-%d")
 
-CF_BEACON = (
-    "<script defer src='/table-tools.js'></script>"
-    "<!-- Cloudflare Web Analytics -->"
-    "<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' "
-    "data-cf-beacon='{\"token\": \"8062e42f3ebc4730af98e3300bcddc65\"}'></script>"
-    "<!-- End Cloudflare Web Analytics -->"
-)
+# CF_BEACON imported from site_layout
 
 CIRCUIT_SESSION_MATCH = {
     "albert_park": ["melbourne"], "americas": ["austin"], "bahrain": ["sakhir"],
@@ -456,6 +450,8 @@ def main():
     sitemap_urls = [
         (f"{BASE_URL}/", "1.0", "daily"),
         (f"{BASE_URL}/games/", "0.95", "weekly"),
+        (f"{BASE_URL}/compare/", "0.95", "weekly"),
+        (f"{BASE_URL}/records/", "0.95", "weekly"),
         (f"{BASE_URL}/calendar/", "0.95", "weekly"),
         (f"{BASE_URL}/races/", "0.9", "weekly"),
         (f"{BASE_URL}/drivers/", "0.9", "weekly"),

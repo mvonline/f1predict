@@ -88,12 +88,12 @@ def fetch_latest_f1db(force: bool = False) -> str:
 
 
 def sync_web_to_docs() -> None:
-    for fname in ("index.html", "site-theme.css", "table-tools.js"):
+    for fname in ("index.html", "site-theme.css", "table-tools.js", "global-search.js", "ig-card.js"):
         src = os.path.join(REPO_ROOT, "web", fname)
         dst = os.path.join(REPO_ROOT, "docs", fname)
         if os.path.exists(src):
             shutil.copy2(src, dst)
-    print("Synced web/{index.html,site-theme.css,table-tools.js} -> docs/")
+    print("Synced web/ frontend assets -> docs/")
 
 
 def git_commit_and_push(tag: str) -> None:
@@ -144,7 +144,10 @@ def main() -> None:
         ("Build 3D Circuits Wiki (78 circuits)", "scripts/build_circuits.py"),
         ("Build GP Race Pages (Classification + Q1/Q2/Q3 + SQ1/SQ2/SQ3 + FL)", "scripts/build_gp_pages.py"),
         ("Build 2027 Calendar & .ics", "scripts/build_calendar.py"),
-        ("Build 10 Interactive F1 Games dataset", "scripts/build_games.py"),
+        ("Build 20 Interactive F1 Paddock Games", "scripts/build_games.py"),
+        ("Build Head-to-Head Driver Comparator", "scripts/build_compare.py"),
+        ("Build All-Time Records & Championship Chart Race", "scripts/build_records.py"),
+        ("Build Global Search Index (Ctrl+K)", "scripts/build_search_index.py"),
         ("Build Races Archive, Seasons, GP Reports & sitemap.xml", "scripts/build_seo.py"),
     ]
     for label, script in builders:

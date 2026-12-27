@@ -11,17 +11,12 @@ import sys
 from collections import defaultdict
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from site_layout import THEME_HEAD, nav_bar as shared_nav_bar
+from site_layout import THEME_HEAD, CF_BEACON, nav_bar as shared_nav_bar
 
 BASE_URL = "https://f1predict.vafa.one"
 F1DB = "data/f1db"
 
-CF_BEACON = (
-    "<!-- Cloudflare Web Analytics -->"
-    "<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' "
-    "data-cf-beacon='{\"token\": \"8062e42f3ebc4730af98e3300bcddc65\"}'></script>"
-    "<!-- End Cloudflare Web Analytics -->"
-)
+# CF_BEACON imported from site_layout
 
 CIRCUIT_SESSION_MATCH = {
     "albert-park": ["melbourne"], "americas": ["austin"], "bahrain": ["sakhir"],
@@ -233,6 +228,50 @@ def build_games_dataset() -> dict:
             "pole": pole_name, "pole_id": pole_id, "alts": distractors[:4],
         })
 
+    # Permanent F1 driver numbers (modern era + iconic numbers)
+    num_quiz = []
+    seen_num = set()
+    for d in sorted(drivers, key=lambda x: (-(x.get("totalRaceWins") or 0), -(x.get("totalRaceStarts") or 0))):
+        pn = d.get("permanentNumber")
+        if pn and str(pn).isdigit() and int(pn) not in seen_num and (d.get("totalRaceStarts") or 0) >= 15:
+            seen_num.add(int(pn))
+            num_quiz.append({"num": int(pn), "id": d["id"], "name": d["name"]})
+
+    # Circuit showdown stats (length km, turns) from F1DB circuits
+    c_stats = []
+    for cid_c, cobj in circuits_f1db.items():
+        ln = cobj.get("length")
+        tn = cobj.get("turns")
+        if ln and tn:
+            c_stats.append({
+                "id": cid_c,
+                "name": cobj.get("name") or cid_c,
+                "len": round(float(ln), 3),
+                "turns": int(tn),
+            })
+
+    # Qualifying Pole-to-P2 gaps (2006-2026)
+    qgaps = []
+    q_path = f"{F1DB}/f1db-races-qualifying-results.json"
+    if os.path.exists(q_path):
+        q_by_r = defaultdict(list)
+        for q in json.load(open(q_path, encoding="utf-8")):
+            if q.get("year", 0) >= 2010 and q.get("positionNumber") in (1, 2):
+                q_by_r[q["raceId"]].append(q)
+        for rid, ql in q_by_r.items():
+            if len(ql) == 2:
+                ql.sort(key=lambda x: x["positionNumber"])
+                g_ms = ql[1].get("gapMillis")
+                rc = races.get(rid)
+                if rc and g_ms is not None and 0 <= g_ms <= 2000:
+                    qgaps.append({
+                        "yr": rc["year"], "rd": rc["round"],
+                        "gp": rc.get("grandPrixId", "").replace("-", " ").title() + " GP",
+                        "p1": drv_name_map.get(ql[0]["driverId"], ql[0]["driverId"]),
+                        "p2": drv_name_map.get(ql[1]["driverId"], ql[1]["driverId"]),
+                        "gap_ms": int(g_ms),
+                    })
+
     return {
         "drivers": game_drivers,
         "circuits": game_circuits,
@@ -240,6 +279,9 @@ def build_games_dataset() -> dict:
         "teammates": teammates,
         "champions": champions,
         "cars": cars_quiz,
+        "numbers": num_quiz,
+        "cstats": c_stats,
+        "qgaps": qgaps,
     }
 
 
@@ -249,11 +291,11 @@ def main():
     with open("docs/games/games_data.json", "w", encoding="utf-8") as out:
         json.dump(data, out, separators=(",", ":"), ensure_ascii=False)
 
-    title = "F1 Paddock Games Arcade · 15 Interactive Formula 1 Games · F1 Battle Radar"
+    title = "F1 Paddock Games Arcade · 20 Interactive Formula 1 Games · F1 Battle Radar"
     desc = (
-        "Play 15 iconic Formula 1 Paddock games powered by real 1950–2026 F1 data: 3×3 F1 Paddock Grid, "
+        "Play 20 iconic Formula 1 Paddock games powered by real 1950–2026 F1 data: 3×3 F1 Paddock Grid, "
         "F1 Wordle (Stewordle), Grill the Grid 60s Blitz, Pit Stop Wheel-Gun Challenge, 10-Second Blind Stop, "
-        "Constructor Path, Track Silhouette, Higher or Lower, Lights-Out Start & more!"
+        "Pit Strategy Boss, Car Number Quiz, Qualifying Gap Guesser, F1 Timeline & more!"
     )
 
     page = f"""<!doctype html>
@@ -416,29 +458,34 @@ def main():
 <div class="wrap">
   {shared_nav_bar("games")}
 
-  <h1>🎮 F1 Paddock Games Arcade</h1>
-  <p class="lead">15 real-data Formula 1 &amp; Paddock games built on 1950–2026 official F1 history, GPS circuits, and driver reflexes.</p>
+  <h1>🎮 F1 Paddock Games Arcade (20 Games)</h1>
+  <p class="lead">20 real-data Formula 1 &amp; Paddock games built on 1950–2026 official F1 history, Q1/Q2/Q3 timing, GPS circuits, and driver reflexes.</p>
 
   <div class="arcade-shell">
     <aside class="arcade-sidebar" id="arcade-sidebar" aria-label="Game Catalog">
       <div class="sb-head">
-        <span class="sb-title">🎮 Games (<span id="g-vis-cnt">15</span>)</span>
+        <span class="sb-title">🎮 Games (<span id="g-vis-cnt">20</span>)</span>
         <button class="sb-btn" id="btn-rand-game" title="Pick a random F1 game">🎲 Random</button>
       </div>
-      <input type="search" class="sb-search" id="g-search" placeholder="🔍 Search games..." autocomplete="off">
+      <input type="search" class="sb-search" id="g-search" placeholder="🔍 Search 20 games..." autocomplete="off">
       <div class="cat-pills" id="cat-pills">
-        <button class="cat-pill on" data-cat="all">All (15)</button>
-        <button class="cat-pill" data-cat="paddock">🏟️ Paddock (3)</button>
+        <button class="cat-pill on" data-cat="all">All (20)</button>
+        <button class="cat-pill" data-cat="paddock">🏟️ Paddock (5)</button>
         <button class="cat-pill" data-cat="reflex">⚡ Reflex (3)</button>
-        <button class="cat-pill" data-cat="trivia">🧠 Trivia (9)</button>
+        <button class="cat-pill" data-cat="trivia">🧠 Trivia (12)</button>
       </div>
       <div class="game-list" id="game-tabs">
         <button class="g-tab on" data-game="grid" data-cat="paddock"><span class="gt-ico">🟦</span><span class="gt-body"><span class="gt-top"><span class="gt-title">F1 Paddock Grid (3×3)</span><span class="gt-tag paddock">Paddock</span></span><span class="gt-sub">Immaculate Grid: 9 team/stat cells</span></span></button>
         <button class="g-tab" data-game="wordle" data-cat="paddock"><span class="gt-ico">🟩</span><span class="gt-body"><span class="gt-top"><span class="gt-title">F1 Wordle (Stewordle)</span><span class="gt-tag paddock">Paddock</span></span><span class="gt-sub">Guess mystery driver in 6 clues</span></span></button>
         <button class="g-tab" data-game="grill" data-cat="paddock"><span class="gt-ico">🎙️</span><span class="gt-body"><span class="gt-top"><span class="gt-title">Grill the Grid (60s)</span><span class="gt-tag paddock">Paddock</span></span><span class="gt-sub">Name F1 legends against the clock</span></span></button>
+        <button class="g-tab" data-game="strategy" data-cat="paddock"><span class="gt-ico">🧠</span><span class="gt-body"><span class="gt-top"><span class="gt-title">Pit Strategy Boss</span><span class="gt-tag paddock">Paddock</span></span><span class="gt-sub">Make the winning pit-wall call!</span></span></button>
+        <button class="g-tab" data-game="qgap" data-cat="paddock"><span class="gt-ico">⏱️</span><span class="gt-body"><span class="gt-top"><span class="gt-title">Qualifying Gap Guesser</span><span class="gt-tag paddock">Paddock</span></span><span class="gt-sub">Guess the real Pole-to-P2 gap</span></span></button>
         <button class="g-tab" data-game="pitstop" data-cat="reflex"><span class="gt-ico">🔧</span><span class="gt-body"><span class="gt-top"><span class="gt-title">Pit Stop Challenge</span><span class="gt-tag reflex">Reflex</span></span><span class="gt-sub">4 tyres &amp; release — beat 1.80s!</span></span></button>
-        <button class="g-tab" data-game="blind10" data-cat="reflex"><span class="gt-ico">⏱️</span><span class="gt-body"><span class="gt-top"><span class="gt-title">10-Second Blind Stop</span><span class="gt-tag reflex">Reflex</span></span><span class="gt-sub">Stop hidden timer at 10.000s</span></span></button>
+        <button class="g-tab" data-game="blind10" data-cat="reflex"><span class="gt-ico">🎯</span><span class="gt-body"><span class="gt-top"><span class="gt-title">10-Second Blind Stop</span><span class="gt-tag reflex">Reflex</span></span><span class="gt-sub">Stop hidden timer at 10.000s</span></span></button>
         <button class="g-tab" data-game="lights" data-cat="reflex"><span class="gt-ico">🚦</span><span class="gt-body"><span class="gt-top"><span class="gt-title">Lights-Out Start</span><span class="gt-tag reflex">Reflex</span></span><span class="gt-sub">5 Red Lights F1 reaction test (ms)</span></span></button>
+        <button class="g-tab" data-game="number" data-cat="trivia"><span class="gt-ico">🔢</span><span class="gt-body"><span class="gt-top"><span class="gt-title">Car Number Quiz</span><span class="gt-tag trivia">Trivia</span></span><span class="gt-sub">Match iconic F1 numbers to drivers</span></span></button>
+        <button class="g-tab" data-game="timeline" data-cat="trivia"><span class="gt-ico">📅</span><span class="gt-body"><span class="gt-top"><span class="gt-title">F1 Timeline Order</span><span class="gt-tag trivia">Trivia</span></span><span class="gt-sub">Sort 4 F1 titles oldest → newest</span></span></button>
+        <button class="g-tab" data-game="cduel" data-cat="trivia"><span class="gt-ico">🏟️</span><span class="gt-body"><span class="gt-top"><span class="gt-title">Circuit Showdown</span><span class="gt-tag trivia">Trivia</span></span><span class="gt-sub">Which track is longer or has more turns?</span></span></button>
         <button class="g-tab" data-game="path" data-cat="trivia"><span class="gt-ico">🏎️</span><span class="gt-body"><span class="gt-top"><span class="gt-title">Constructor Path</span><span class="gt-tag trivia">Trivia</span></span><span class="gt-sub">Guess driver from career teams</span></span></button>
         <button class="g-tab" data-game="track" data-cat="trivia"><span class="gt-ico">🗺️</span><span class="gt-body"><span class="gt-top"><span class="gt-title">Track Silhouette</span><span class="gt-tag trivia">Trivia</span></span><span class="gt-sub">Guess circuit from GPS outline</span></span></button>
         <button class="g-tab" data-game="winner" data-cat="trivia"><span class="gt-ico">🏆</span><span class="gt-body"><span class="gt-top"><span class="gt-title">Who Won This GP?</span><span class="gt-tag trivia">Trivia</span></span><span class="gt-sub">Pick winner from 1980–2026 GPs</span></span></button>
@@ -454,7 +501,7 @@ def main():
     <div class="arcade-stage">
       <section class="score-bar">
         <div class="sb-pills">
-          <button class="mob-toggle" id="btn-mob-games">☰ Games (15)</button>
+          <button class="mob-toggle" id="btn-mob-games">☰ Games (20)</button>
           <span class="sb-pill">SCORE: <b id="sc-val">0 / 0</b></span>
           <span class="sb-pill fire">STREAK: <b id="st-val">🔥 0</b></span>
           <span class="sb-pill">BEST: <b id="best-val">0</b></span>
@@ -1320,15 +1367,170 @@ def main():
     }}
   }});
 
+  /* 16. CAR NUMBER QUIZ */
+  function renderNumberGame() {{
+    const pool = DATA.numbers || [];
+    if (pool.length < 3) return renderPathGame();
+    const target = pick(pool);
+    const dist = shuffle(pool.filter(x => x.id !== target.id)).slice(0, 2);
+    const opts = shuffle([target, ...dist]);
+    arena.innerHTML = `<div class="q-kicker">GAME 16 · F1 CAR NUMBER QUIZ</div>
+      <h2 class="q-prompt">Which Formula 1 driver raced with permanent car number:</h2>
+      <div style="text-align:center;font-family:ui-monospace,monospace;font-size:84px;font-weight:900;color:#e10600;background:#101018;border:2px solid #2b2b42;border-radius:12px;padding:18px;max-width:280px;margin:12px auto 20px">#${{target.num}}</div>
+      <div class="opts">${{opts.map(o => `<button class="opt-btn" data-id="${{o.id}}">${{esc(o.name)}}</button>`).join('')}}</div>
+      <div class="feedback" id="fb"></div>`;
+    arena.querySelectorAll('.opt-btn').forEach(b => b.onclick = () => {{
+      const ok = b.dataset.id === target.id;
+      arena.querySelectorAll('.opt-btn').forEach(x => {{ x.disabled = true; if (x.dataset.id === target.id) x.classList.add('correct'); else if (x === b && !ok) x.classList.add('wrong'); }});
+      showFeedback(ok, `Car <b>#${{target.num}}</b> belongs to <a href="${{BASE}}/drivers/${{target.id}}/"><b>${{esc(target.name)}}</b></a>.`);
+    }});
+  }}
+
+  /* 17. PIT STRATEGY BOSS SIMULATOR */
+  function renderStrategyGame() {{
+    const SCENARIOS = [
+      {{
+        title: "Lap 53/58 · Abu Dhabi · Safety Car Deployed!",
+        ctx: "You are P2, 1.2s behind the leader. Your Hards are 40 laps old. P3 is 18s behind (free pit window!).",
+        opts: ["🔴 BOX NOW for Fresh Softs", "⚪ Stay Out on 40-Lap Hards", "🟡 Box for Mediums"],
+        best: 0,
+        why: "With an 18s gap to P3, pitting under SC loses ZERO track position and gives you fresh Softs to attack on the final-lap restart!"
+      }},
+      {{
+        title: "Lap 24/52 · Silverstone · Heavy Rain Approaching in 2 Laps",
+        ctx: "You are P1 on 12-lap Mediums. Radar shows standing water hitting Sector 2 in 90 seconds. P2 just boxed for Slicks.",
+        opts: ["🟢 Stay Out 1 Lap, then Box for Inters", "🔴 Box NOW for Soft Slicks", "🔵 Box NOW for Full Wets on Dry Track"],
+        best: 0,
+        why: "Pitting for slicks right before rain forces a double stop; waiting 1 lap to switch straight to Intermediates saves ~22 seconds!"
+      }},
+      {{
+        title: "Lap 18/66 · Barcelona · Stuck 0.9s Behind P3",
+        ctx: "High tyre degradation circuit (pit loss 21s). Clean air exists 22s behind you. You can't pass on the main straight.",
+        opts: ["⚡ BOX NOW to Undercut on Fresh Hards", "⏳ Stay Out 8 More Laps in Dirty Air", "🔴 Switch to Wet Tyres"],
+        best: 0,
+        why: "Barcelona is the classic Undercut circuit — fresh tyres are ~2.2s/lap faster, easily jumping P3 when they react a lap later!"
+      }},
+      {{
+        title: "Lap 31/78 · Monaco · Virtual Safety Car (VSC)",
+        ctx: "You lead by 1.8s on 31-lap Mediums. Track position is king in Monaco and P2 is right on your gearbox.",
+        opts: ["⚪ Stay Out & Protect Track Position", "🔴 Box & Rejoin in P6 Traffic", "🟡 Double-Stack with Teammate"],
+        best: 0,
+        why: "In Monaco, overtaking is nearly impossible — giving up P1 into traffic under VSC throws away the win!"
+      }},
+      {{
+        title: "Lap 41/70 · Austria · Red Flag Stopped Race",
+        ctx: "You are P4 on 28-lap worn Hards with 29 laps left. All cars are in the pit lane under Red Flag rules.",
+        opts: ["🔄 Change to Fresh Mediums for FREE", "⚪ Keep 28-Lap Worn Hards", "🔵 Fit Full Wets in Dry Conditions"],
+        best: 0,
+        why: "Under FIA Red Flag rules, you get a FREE tyre change in the pit lane without losing a single position!"
+      }},
+    ];
+    const sc = pick(SCENARIOS);
+    arena.innerHTML = `<div class="q-kicker">PADDOCK GAME 4 · PIT STRATEGY BOSS</div>
+      <h2 class="q-prompt">${{esc(sc.title)}}</h2>
+      <div class="path-chain" style="display:block;font-size:15px;color:#e6e6f6;line-height:1.6">📻 <b>Race Engineer:</b> ${{esc(sc.ctx)}}</div>
+      <div class="opts">${{sc.opts.map((o, i) => `<button class="opt-btn" data-idx="${{i}}">${{esc(o)}}</button>`).join('')}}</div>
+      <div class="feedback" id="fb"></div>`;
+    arena.querySelectorAll('.opt-btn').forEach(b => b.onclick = () => {{
+      const i = Number(b.dataset.idx);
+      const ok = i === sc.best;
+      arena.querySelectorAll('.opt-btn').forEach((x, xi) => {{ x.disabled = true; if (xi === sc.best) x.classList.add('correct'); else if (x === b && !ok) x.classList.add('wrong'); }});
+      showFeedback(ok, sc.why);
+    }});
+  }}
+
+  /* 18. F1 TIMELINE CHRONOLOGY */
+  function renderTimelineGame() {{
+    const picked = shuffle(DATA.champions).slice(0, 4);
+    const ordered = [...picked].sort((a, b) => a.yr - b.yr);
+    let step = 0, failed = false;
+    arena.innerHTML = `<div class="q-kicker">GAME 18 · F1 TIMELINE CHRONOLOGY</div>
+      <h2 class="q-prompt">Click these 4 World Championships in chronological order (OLDEST → NEWEST)!</h2>
+      <div class="opts two" id="tl-opts">${{picked.map((c, i) => `<button class="opt-btn" data-yr="${{c.yr}}" data-i="${{i}}">👑 ${{esc(c.name)}}<br><span style="font-size:12px;color:#9a9ab4">WCC: ${{esc(c.wcc)}} · ${{c.pts}} pts</span></button>`).join('')}}</div>
+      <div class="feedback" id="fb"></div>`;
+    arena.querySelectorAll('.opt-btn').forEach(b => b.onclick = () => {{
+      if (failed || b.disabled) return;
+      const yr = Number(b.dataset.yr);
+      if (yr === ordered[step].yr) {{
+        b.disabled = true;
+        b.classList.add('correct');
+        b.innerHTML += `<br><span style="color:#ffd600;font-size:13px">#${{step+1}} · ${{yr}}</span>`;
+        step++;
+        if (step === 4) showFeedback(true, `Perfect chronology: ${{ordered.map(c => `<b>${{c.yr}}</b> ${{esc(c.name)}}`).join(' → ')}}`);
+      }} else {{
+        failed = true;
+        b.classList.add('wrong');
+        arena.querySelectorAll('.opt-btn').forEach(x => {{ x.disabled = true; x.innerHTML += `<br><span style="color:#ffd600;font-size:12px">${{x.dataset.yr}}</span>`; }});
+        showFeedback(false, `Correct order: ${{ordered.map(c => `<b>${{c.yr}}</b> ${{esc(c.name)}}`).join(' → ')}}`);
+      }}
+    }});
+  }}
+
+  /* 19. CIRCUIT SHOWDOWN */
+  function renderCircuitDuelGame() {{
+    const pool = DATA.cstats || [];
+    if (pool.length < 2) return renderTrackGame();
+    const askTurns = Math.random() < 0.5;
+    let a = pick(pool), b = pick(pool.filter(x => x.id !== a.id && (askTurns ? x.turns !== a.turns : x.len !== a.len)));
+    if (!b) return renderTrackGame();
+    const winnerId = (askTurns ? a.turns > b.turns : a.len > b.len) ? a.id : b.id;
+    arena.innerHTML = `<div class="q-kicker">GAME 19 · CIRCUIT SHOWDOWN</div>
+      <h2 class="q-prompt">Which Formula 1 circuit has ${{askTurns ? 'MORE CORNERS (TURNS)' : 'A LONGER LAP DISTANCE (KM)'}}?</h2>
+      <div class="opts two">
+        <button class="opt-btn" data-id="${{a.id}}">🏁 ${{esc(a.name)}}</button>
+        <button class="opt-btn" data-id="${{b.id}}">🏁 ${{esc(b.name)}}</button>
+      </div>
+      <div class="feedback" id="fb"></div>`;
+    arena.querySelectorAll('.opt-btn').forEach(btn => btn.onclick = () => {{
+      const ok = btn.dataset.id === winnerId;
+      arena.querySelectorAll('.opt-btn').forEach(x => {{ x.disabled = true; if (x.dataset.id === winnerId) x.classList.add('correct'); else if (x === btn && !ok) x.classList.add('wrong'); }});
+      const va = askTurns ? `${{a.turns}} turns` : `${{a.len}} km`;
+      const vb = askTurns ? `${{b.turns}} turns` : `${{b.len}} km`;
+      showFeedback(ok, `<b>${{esc(a.name)}}</b>: ${{va}} · <b>${{esc(b.name)}}</b>: ${{vb}}`);
+    }});
+  }}
+
+  /* 20. QUALIFYING GAP GUESSER */
+  function renderQGapGame() {{
+    const pool = DATA.qgaps || [];
+    if (!pool.length) return renderPoleGame();
+    const q = pick(pool);
+    const ms = q.gap_ms;
+    const brackets = [
+      ['⚡ 0.000s – 0.075s (Razor Thin!)', ms <= 75],
+      ['🔥 0.076s – 0.200s (Close Fight)', ms > 75 && ms <= 200],
+      ['🏎️ 0.201s – 0.450s (Clear Margin)', ms > 200 && ms <= 450],
+      ['🚀 0.451s+ (Dominant Pole)', ms > 450],
+    ];
+    const correctIdx = brackets.findIndex(x => x[1]);
+    arena.innerHTML = `<div class="q-kicker">PADDOCK GAME 5 · QUALIFYING GAP GUESSER</div>
+      <h2 class="q-prompt">How close was Pole Position in the ${{q.yr}} ${{esc(q.gp)}}?</h2>
+      <div class="path-chain" style="justify-content:center;font-size:17px">
+        <span>⚡ <b>P1: ${{esc(q.p1)}}</b></span>
+        <span class="path-arrow">vs</span>
+        <span>🥈 <b>P2: ${{esc(q.p2)}}</b></span>
+      </div>
+      <div class="opts two">${{brackets.map((br, i) => `<button class="opt-btn" data-i="${{i}}">${{br[0]}}</button>`).join('')}}</div>
+      <div class="feedback" id="fb"></div>`;
+    arena.querySelectorAll('.opt-btn').forEach(btn => btn.onclick = () => {{
+      const ok = Number(btn.dataset.i) === correctIdx;
+      arena.querySelectorAll('.opt-btn').forEach((x, xi) => {{ x.disabled = true; if (xi === correctIdx) x.classList.add('correct'); else if (x === btn && !ok) x.classList.add('wrong'); }});
+      const gpUrl = `${{BASE}}/races/gp/${{q.yr}}-r${{String(q.rd).padStart(2,'0')}}/`;
+      showFeedback(ok, `Actual Pole-to-P2 gap: <b>+${{(ms/1000).toFixed(3)}}s</b> (${{esc(q.p1)}} ahead of ${{esc(q.p2)}}).`, [[gpUrl, 'Full Q1/Q2/Q3 Timing']]);
+    }});
+  }}
+
   function nextQuestion() {{
     clearAllTimers();
     if (!DATA) return;
     ({{
       grid: renderGridGame, wordle: renderWordleGame, grill: renderGrillGame,
-      pitstop: renderPitstopGame, blind10: renderBlind10Game,
+      strategy: renderStrategyGame, qgap: renderQGapGame,
+      pitstop: renderPitstopGame, blind10: renderBlind10Game, lights: renderLightsGame,
+      number: renderNumberGame, timeline: renderTimelineGame, cduel: renderCircuitDuelGame,
       path: renderPathGame, track: renderTrackGame, winner: renderWinnerGame,
       duel: renderDuelGame, trophy: renderTrophyGame, mates: renderMatesGame,
-      wdc: renderWdcGame, car: renderCarGame, pole: renderPoleGame, lights: renderLightsGame,
+      wdc: renderWdcGame, car: renderCarGame, pole: renderPoleGame,
     }})[game]();
   }}
 

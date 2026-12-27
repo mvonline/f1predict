@@ -16,18 +16,12 @@ import sys
 from collections import defaultdict
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from site_layout import THEME_HEAD, nav_bar as shared_nav_bar
+from site_layout import THEME_HEAD, CF_BEACON, nav_bar as shared_nav_bar
 
 BASE_URL = "https://f1predict.vafa.one"
 F1DB = "data/f1db"
 
-CF_BEACON = (
-    "<script defer src='/table-tools.js'></script>"
-    "<!-- Cloudflare Web Analytics -->"
-    "<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' "
-    "data-cf-beacon='{\"token\": \"8062e42f3ebc4730af98e3300bcddc65\"}'></script>"
-    "<!-- End Cloudflare Web Analytics -->"
-)
+# CF_BEACON imported from site_layout
 
 TOP_NAV_CSS = """
   .top-nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:12px 0 14px;border-bottom:2px solid #e10600;margin-bottom:18px}

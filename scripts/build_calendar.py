@@ -11,17 +11,11 @@ import sys
 from datetime import datetime, timedelta, timezone
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from site_layout import THEME_HEAD, nav_bar as shared_nav_bar
+from site_layout import THEME_HEAD, CF_BEACON, nav_bar as shared_nav_bar
 
 BASE_URL = "https://f1predict.vafa.one"
 
-CF_BEACON = (
-    "<script defer src='/table-tools.js'></script>"
-    "<!-- Cloudflare Web Analytics -->"
-    "<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' "
-    "data-cf-beacon='{\"token\": \"8062e42f3ebc4730af98e3300bcddc65\"}'></script>"
-    "<!-- End Cloudflare Web Analytics -->"
-)
+# CF_BEACON imported from site_layout
 
 # Official 2027 FIA Formula One World Championship Calendar (24 Rounds, 10 Sprints)
 # race_utc: standard FIA race start time in UTC (subject to minor FIA broadcast confirmation)

@@ -18,6 +18,8 @@ THEME_HEAD = f'<link rel="stylesheet" href="/site-theme.css">\n  {FAVICON_TAG}'
 
 CF_BEACON = (
     "<script defer src='/table-tools.js'></script>"
+    "<script defer src='/global-search.js'></script>"
+    "<script defer src='/ig-card.js'></script>"
     "<!-- Cloudflare Web Analytics -->"
     "<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' "
     "data-cf-beacon='{\"token\": \"8062e42f3ebc4730af98e3300bcddc65\"}'></script>"
@@ -26,7 +28,9 @@ CF_BEACON = (
 
 NAV_ITEMS = [
     (f"{BASE_URL}/", "⚡ Live Telemetry", "live"),
-    (f"{BASE_URL}/games/", "🎮 F1 Games", "games"),
+    (f"{BASE_URL}/games/", "🎮 Games (20)", "games"),
+    (f"{BASE_URL}/compare/", "⚔️ Compare", "compare"),
+    (f"{BASE_URL}/records/", "🏆 Records", "records"),
     (f"{BASE_URL}/calendar/", "📅 2027 Calendar", "calendar"),
     (f"{BASE_URL}/races/", "🏁 Races", "races"),
     (f"{BASE_URL}/drivers/", "🏎️ Drivers", "drivers"),
