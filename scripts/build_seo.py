@@ -455,13 +455,12 @@ def main():
 
     sitemap_urls = [
         (f"{BASE_URL}/", "1.0", "daily"),
-        (f"{BASE_URL}/games/", "0.9", "weekly"),
+        (f"{BASE_URL}/games/", "0.95", "weekly"),
         (f"{BASE_URL}/calendar/", "0.95", "weekly"),
         (f"{BASE_URL}/races/", "0.9", "weekly"),
         (f"{BASE_URL}/drivers/", "0.9", "weekly"),
         (f"{BASE_URL}/constructors/", "0.9", "weekly"),
         (f"{BASE_URL}/circuits/", "0.9", "weekly"),
-        (f"{BASE_URL}/classic/", "0.8", "monthly"),
     ]
     if os.path.exists("data/circuits_sitemap_urls.json"):
         with open("data/circuits_sitemap_urls.json") as cf:
@@ -829,6 +828,15 @@ def main():
     # 5. Write docs/robots.txt & docs/sitemap.xml
     with open("docs/robots.txt", "w") as out:
         out.write(f"User-agent: *\nAllow: /\n\nSitemap: {BASE_URL}/sitemap.xml\n")
+
+    # Deduplicate sitemap URLs while preserving order
+    seen_sm = set()
+    dedup_sm = []
+    for u, pr, cf in sitemap_urls:
+        if u not in seen_sm:
+            seen_sm.add(u)
+            dedup_sm.append((u, pr, cf))
+    sitemap_urls = dedup_sm
 
     url_xml = "\n".join(
         f"  <url><loc>{u}</loc><lastmod>{TODAY}</lastmod><changefreq>{cf}</changefreq><priority>{pr}</priority></url>"
