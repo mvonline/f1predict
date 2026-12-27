@@ -538,7 +538,6 @@ def main():
   }};
 }})();
 </script>
-<script defer src="/car-animation.js?v=3d4"></script>
 {CF_BEACON}
 </body>
 </html>

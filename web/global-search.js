@@ -144,15 +144,4 @@
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", inject);
   else inject();
-
-  // Auto-load animated F1 winning car SVG showcase on Homepage, Seasons, GPs & Constructors
-  if (!window.__f1CarAnimLoaded) {
-    const p = location.pathname;
-    if (p === "/" || p === "/index.html" || /\/races\/(gp|season)\/|\/constructors\/[^/]+\//.test(p)) {
-      const sc = document.createElement("script");
-      sc.src = "/car-animation.js?v=3d4";
-      sc.defer = true;
-      document.head.appendChild(sc);
-    }
-  }
 })();
