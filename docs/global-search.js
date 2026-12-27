@@ -66,6 +66,7 @@
             ["🏭 Constructors", "/constructors/", "187 teams & 947 car photos"],
             ["🗺️ 3D Circuits", "/circuits/", "78 3D elevation tracks"],
             ["🌍 3D Earth Atlas", "/atlas/", "NASA 3D globe · 52 nations"],
+            ["📅 On This Day", "/on-this-day/", "Daily F1 races & birthdays"],
           ],
         },
         {

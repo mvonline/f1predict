@@ -162,14 +162,6 @@ def main():
       .ns-cell{{min-width:48px;padding:4px 6px}}
       .ns-close{{display:none}}
     }}
-    .otd-box{{background:#181824;border:1px solid #2b2b40;border-left:4px solid #ffd600;border-radius:10px;padding:14px 18px;margin-bottom:20px}}
-    .otd-head{{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}}
-    .otd-title{{font-weight:900;font-size:15px;color:#fff}}
-    .otd-btn{{background:#11111a;border:1px solid #30304a;color:#d6d6ec;padding:4px 10px;border-radius:5px;font-size:11.5px;font-weight:700;cursor:pointer}}
-    .otd-btn:hover{{border-color:#00d2be;color:#fff}}
-    .otd-items{{display:flex;flex-wrap:wrap;gap:8px;font-size:12.5px}}
-    .otd-chip{{background:#11111a;border:1px solid #28283e;border-radius:6px;padding:5px 10px;color:#e0e0f2;text-decoration:none}}
-    .otd-chip:hover{{border-color:#ffd600;color:#fff;text-decoration:none}}
     .sec-head{{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:28px 0 14px}}
     .sec-head h2{{margin:0;font-size:19px;border-left:3px solid #e10600;padding-left:10px}}
     .bento{{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}}
@@ -281,14 +273,6 @@ def main():
       <div class="ns-cell sec"><div class="ns-num" id="cd-s">--</div><div class="ns-lbl">Sec</div></div>
     </div>
   </a>
-
-  <section class="otd-box" id="otd-box">
-    <div class="otd-head">
-      <span class="otd-title" id="otd-title">📅 On This Day in F1 History</span>
-      <button type="button" class="otd-btn" id="otd-rand">🎲 Random Historic Day</button>
-    </div>
-    <div class="otd-items" id="otd-items"><span style="color:#9a9ab4">Loading F1 history for today...</span></div>
-  </section>
 
   <div class="sec-head">
     <h2>⚡ Live &amp; Interactive</h2>
@@ -515,6 +499,19 @@ def main():
     <h2>🧠 F1 Knowledge &amp; Calendar</h2>
   </div>
   <section class="bento two">
+    <article class="hub-card gold">
+      <div class="hc-top">
+        <a class="hc-title" href="/on-this-day/">📅 On This Day in F1 History</a>
+        <span class="hc-badge">366 DAYS · 1950–2026</span>
+      </div>
+      <p class="hc-desc">Browse every official Formula 1 Grand Prix raced and every F1 driver born on any calendar day across 77 seasons — with random historic day jump &amp; shareable date links.</p>
+      <div class="hc-links">
+        <a class="ql go" href="/on-this-day/">Explore Today →</a>
+        <a class="ql" href="/on-this-day/?date=05-13">🏁 May 13 (1950)</a>
+        <a class="ql" href="/on-this-day/?date=12-12">🔥 Abu Dhabi 2021</a>
+      </div>
+    </article>
+
     <article class="hub-card cyan">
       <div class="hc-top">
         <a class="hc-title" href="/wheel/">🎛️ Interactive F1 Steering Wheel Lab</a>
@@ -596,35 +593,6 @@ def main():
     if (cdS) cdS.textContent = String(secs).padStart(2,'0');
   }}
   tick(); setInterval(tick, 1000);
-
-  // On This Day in F1 History
-  const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-  let OTD = null;
-  function showDay(mmdd) {{
-    if (!OTD) return;
-    const [mm, dd] = mmdd.split('-').map(Number);
-    const rec = OTD[mmdd] || {{ b: [], r: [] }};
-    document.getElementById('otd-title').textContent = `📅 On This Day in F1 History — ${{MONTHS[mm-1]}} ${{dd}}`;
-    const chips = [];
-    for (const [yr, rd, gp, wid, wn] of (rec.r || [])) {{
-      chips.push(`<a class="otd-chip" href="/races/gp/${{yr}}-r${{String(rd).padStart(2,'0')}}/">🏁 <b>${{yr}} ${{gp}}</b>${{wn ? ` · Winner: ${{wn}}` : ''}}</a>`);
-    }}
-    for (const [did, dn, by, w, wdc] of (rec.b || [])) {{
-      chips.push(`<a class="otd-chip" href="/drivers/${{did}}/">🎂 <b>${{dn}}</b> (b. ${{by}})${{wdc ? ` · 🏆${{wdc}}× WDC` : (w ? ` · 🥇${{w}}W` : '')}}</a>`);
-    }}
-    document.getElementById('otd-items').innerHTML = chips.length ? chips.join('') : '<span style="color:#9a9ab4">No F1 races or birthdays on this date — click Random Historic Day!</span>';
-  }}
-  fetch('/on_this_day.json').then(r => r.json()).then(d => {{
-    OTD = d;
-    const now = new Date();
-    const key = `${{String(now.getMonth()+1).padStart(2,'0')}}-${{String(now.getDate()).padStart(2,'0')}}`;
-    showDay(OTD[key] ? key : Object.keys(OTD)[0]);
-  }});
-  document.getElementById('otd-rand').onclick = () => {{
-    if (!OTD) return;
-    const ks = Object.keys(OTD).filter(k => (OTD[k].r || []).length > 0);
-    showDay(ks[Math.floor(Math.random() * ks.length)]);
-  }};
 
   // Cinematic Real GPS Circuit Racing-Line Telemetry Animation (60fps SVG)
   const CINE_TRACKS = {hero_tracks_json};

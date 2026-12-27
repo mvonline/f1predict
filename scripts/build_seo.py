@@ -460,6 +460,7 @@ def main():
         (f"{BASE_URL}/query/", "0.95", "weekly"),
         (f"{BASE_URL}/sounds/", "0.9", "weekly"),
         (f"{BASE_URL}/wheel/", "0.9", "weekly"),
+        (f"{BASE_URL}/on-this-day/", "0.9", "daily"),
         (f"{BASE_URL}/atlas/", "0.9", "weekly"),
         (f"{BASE_URL}/strategy/", "0.9", "weekly"),
         (f"{BASE_URL}/chain/", "0.9", "weekly"),

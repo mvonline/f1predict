@@ -65,6 +65,7 @@ NAV_GROUPS = [
         (f"{BASE_URL}/constructors/", "🏭 Teams", "constructors"),
         (f"{BASE_URL}/circuits/", "🗺️ Circuits", "circuits"),
         (f"{BASE_URL}/atlas/", "🌍 Atlas", "atlas"),
+        (f"{BASE_URL}/on-this-day/", "📅 On This Day", "on-this-day"),
     ]),
     ("GUIDE", [
         (f"{BASE_URL}/glossary/", "🧠 Knowledge", "glossary"),
