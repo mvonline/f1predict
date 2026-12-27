@@ -504,7 +504,7 @@ def main():
         <button class="g-tab" data-game="track" data-cat="trivia"><span class="gt-ico">🗺️</span><span class="gt-body"><span class="gt-top"><span class="gt-title">Track Silhouette</span><span class="gt-tag trivia">Trivia</span></span><span class="gt-sub">Guess circuit from GPS outline</span></span></button>
         <button class="g-tab" data-game="winner" data-cat="trivia"><span class="gt-ico">🏆</span><span class="gt-body"><span class="gt-top"><span class="gt-title">Who Won This GP?</span><span class="gt-tag trivia">Trivia</span></span><span class="gt-sub">Pick winner from 1980–2026 GPs</span></span></button>
         <button class="g-tab" data-game="duel" data-cat="trivia"><span class="gt-ico">📊</span><span class="gt-body"><span class="gt-top"><span class="gt-title">Higher or Lower</span><span class="gt-tag trivia">Trivia</span></span><span class="gt-sub">Head-to-head F1 stats showdown</span></span></button>
-        <button class="g-tab" data-game="trophy" data-cat="trivia"><span class="gt-ico">🥇</span><span class="gt-body"><span class="gt-top"><span class="gt-title">Trophy Cabinet</span><span class="gt-tag trivia">Trivia</span></span><span class="gt-sub">Guess driver from DOB &amp; honours</span></span></button>
+        <button class="g-tab" data-game="trophy" data-cat="trivia"><span class="gt-ico">🥇</span><span class="gt-body"><span class="gt-top"><span class="gt-title">Trophy Cabinet</span><span class="gt-tag trivia">Trivia</span></span><span class="gt-sub">Guess driver from career honours</span></span></button>
         <button class="g-tab" data-game="mates" data-cat="trivia"><span class="gt-ico">🤝</span><span class="gt-body"><span class="gt-top"><span class="gt-title">Teammates?</span><span class="gt-tag trivia">Trivia</span></span><span class="gt-sub">Were these 2 ever teammates?</span></span></button>
         <button class="g-tab" data-game="wdc" data-cat="trivia"><span class="gt-ico">👑</span><span class="gt-body"><span class="gt-top"><span class="gt-title">World Champion</span><span class="gt-tag trivia">Trivia</span></span><span class="gt-sub">Guess WDC winner (1950–2026)</span></span></button>
         <button class="g-tab" data-game="car" data-cat="trivia"><span class="gt-ico">🏭</span><span class="gt-body"><span class="gt-top"><span class="gt-title">Who Built This Car?</span><span class="gt-tag trivia">Trivia</span></span><span class="gt-sub">Match chassis &amp; engine to team</span></span></button>
@@ -714,20 +714,20 @@ def main():
 
   // 5. Trophy Cabinet
   function renderTrophyGame() {{
-    const pool = DATA.drivers.filter(d => d.wins >= 2 && d.pob);
+    const pool = DATA.drivers.filter(d => d.wins >= 2);
     const target = pick(pool);
     const options = shuffle([target, ...shuffle(pool.filter(d => d.id !== target.id)).slice(0, 2)]);
-    arena.innerHTML = `<div class="q-kicker">GAME 5 · TROPHY CABINET &amp; BIRTHPLACE</div>
-      <h2 class="q-prompt">Which Formula 1 legend owns this career profile?</h2>
+    arena.innerHTML = `<div class="q-kicker">GAME 5 · TROPHY CABINET</div>
+      <h2 class="q-prompt">Which Formula 1 legend owns this career trophy cabinet?</h2>
       <div class="trophy-box">
-        <div class="tb-item"><div class="tk">Born / POB</div><div class="tv" style="font-size:14px">${{target.flag}} ${{esc(target.pob)}}</div><div style="font-size:11px;color:#9a9ab4">Born ${{esc(target.dob || '—')}}</div></div>
+        <div class="tb-item"><div class="tk">🏁 GP Starts</div><div class="tv">${{target.starts}}</div><div style="font-size:11px;color:#9a9ab4">Era ${{target.era[0]}}–${{target.era[1]}}</div></div>
         <div class="tb-item"><div class="tk">🏆 World Titles</div><div class="tv" style="color:#ffd600">${{target.wdc}}</div></div>
         <div class="tb-item"><div class="tk">🥇 GP Wins</div><div class="tv" style="color:#e10600">${{target.wins}}</div></div>
         <div class="tb-item"><div class="tk">🏅 Podiums</div><div class="tv" style="color:#00d2be">${{target.pods}}</div></div>
         <div class="tb-item"><div class="tk">⚡ Poles</div><div class="tv">${{target.poles}}</div></div>
         <div class="tb-item"><div class="tk">🟣 Fastest Laps</div><div class="tv" style="color:#d29aff">${{target.fls}}</div></div>
       </div>
-      <div class="opts">${{options.map(o => `<button class="opt-btn" data-id="${{o.id}}">${{o.flag}} ${{esc(o.name)}}</button>`).join('')}}</div>
+      <div class="opts">${{options.map(o => `<button class="opt-btn" data-id="${{o.id}}">${{esc(o.name)}}</button>`).join('')}}</div>
       <div class="feedback" id="fb"></div>`;
 
     arena.querySelectorAll('.opt-btn').forEach(btn => btn.onclick = () => {{
