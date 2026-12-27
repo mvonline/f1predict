@@ -58,22 +58,22 @@ def main():
   <script type="application/ld+json">{json.dumps({"@context":"https://schema.org","@type":"WebApplication","name":title,"url":f"{BASE_URL}/predict/","applicationCategory":"GameApplication","operatingSystem":"Web","description":desc}, separators=(",", ":"))}</script>
   <style>
     h1{{margin:0 0 6px;font-size:28px}}
-    .lead{{color:#9a9ab4;margin:0 0 18px;font-size:14px}}
+    .lead{{color:var(--muted);margin:0 0 18px;font-size:14px}}
     .pr-grid{{display:grid;grid-template-columns:1.1fr 1fr;gap:18px;align-items:start}}
     @media(max-width:860px){{.pr-grid{{grid-template-columns:1fr}}}}
-    .pr-card{{background:#181824;border:1px solid #2b2b40;border-radius:10px;padding:18px}}
-    .pr-card h2{{margin:0 0 14px;font-size:16px;border-left:3px solid #e10600;padding-left:10px}}
+    .pr-card{{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:18px}}
+    .pr-card h2{{margin:0 0 14px;font-size:16px;border-left:3px solid var(--f1-red);padding-left:10px}}
     .fld{{margin-bottom:12px}}
-    .fld label{{display:block;font-size:11.5px;font-weight:800;text-transform:uppercase;color:#9a9ab4;margin-bottom:5px;font-family:ui-monospace,monospace}}
-    .fld select{{width:100%;background:#0e0e16;color:#fff;border:1px solid #32324c;border-radius:7px;padding:9px 11px;font-size:13.5px;outline:none}}
-    .fld select:focus{{border-color:#00d2be}}
+    .fld label{{display:block;font-size:11.5px;font-weight:800;text-transform:uppercase;color:var(--muted);margin-bottom:5px;font-family:ui-monospace,monospace}}
+    .fld select{{width:100%;background:var(--input-bg);color:#fff;border:1px solid var(--border-hi);border-radius:7px;padding:9px 11px;font-size:13.5px;outline:none}}
+    .fld select:focus{{border-color:var(--cyan)}}
     .pr-actions{{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}}
-    .pr-btn{{background:#e10600;color:#fff;border:none;border-radius:7px;padding:10px 18px;font-weight:800;font-size:13.5px;cursor:pointer}}
-    .pr-btn.sec{{background:#1f1f30;border:1px solid #353552}}
+    .pr-btn{{background:var(--f1-red);color:#fff;border:none;border-radius:7px;padding:10px 18px;font-weight:800;font-size:13.5px;cursor:pointer}}
+    .pr-btn.sec{{background:var(--surface-hi);border:1px solid var(--border-hi)}}
     .pr-btn:hover{{filter:brightness(1.08)}}
-    .saved-item{{background:#11111a;border:1px solid #28283e;border-radius:8px;padding:12px 14px;margin-bottom:10px;font-size:12.5px}}
+    .saved-item{{background:var(--surface-hi);border:1px solid var(--border);border-radius:8px;padding:12px 14px;margin-bottom:10px;font-size:12.5px}}
     .saved-item strong{{color:#fff;font-size:13.5px}}
-    .saved-meta{{color:#00d2be;font-family:ui-monospace,monospace;font-size:11.5px;margin-top:4px}}
+    .saved-meta{{color:var(--cyan);font-family:ui-monospace,monospace;font-size:11.5px;margin-top:4px}}
   </style>
   {THEME_HEAD}
 </head>
@@ -100,12 +100,12 @@ def main():
         <button class="pr-btn" id="pr-save">💾 Save Prediction</button>
         <button class="pr-btn sec" id="pr-copy">📋 Copy Share Text</button>
       </div>
-      <div id="pr-msg" style="margin-top:10px;font-size:12.5px;color:#00e075;min-height:18px"></div>
+      <div id="pr-msg" style="margin-top:10px;font-size:12.5px;color:var(--green);min-height:18px"></div>
     </section>
 
     <section class="pr-card">
       <h2>📋 Your Saved 2027 Predictions</h2>
-      <div id="pr-list"><p style="color:#9a9ab4">No saved predictions yet — pick Round 1 Bahrain to start!</p></div>
+      <div id="pr-list"><p style="color:var(--muted)">No saved predictions yet — pick Round 1 Bahrain to start!</p></div>
     </section>
   </div>
 
@@ -129,7 +129,7 @@ def main():
     const keys = Object.keys(all).sort();
     const box = document.getElementById('pr-list');
     if (!keys.length) {{
-      box.innerHTML = '<p style="color:#9a9ab4">No saved predictions yet — pick Round 1 Bahrain to start!</p>';
+      box.innerHTML = '<p style="color:var(--muted)">No saved predictions yet — pick Round 1 Bahrain to start!</p>';
       return;
     }}
     box.innerHTML = keys.map(k => {{
@@ -137,7 +137,7 @@ def main():
       return `<div class="saved-item">
         <strong>${{esc(p.gpLabel || k)}}</strong>
         <div class="saved-meta">🥇 ${{esc(p.p1||'—')}} · 🥈 ${{esc(p.p2||'—')}} · 🥉 ${{esc(p.p3||'—')}}</div>
-        <div style="color:#b8b8cc;margin-top:3px">⚡ Pole: ${{esc(p.pole||'—')}} · 🟣 FL: ${{esc(p.fl||'—')}} · 🟡 SC: ${{esc(p.sc||'—')}}</div>
+        <div style="color:var(--text-soft);margin-top:3px">⚡ Pole: ${{esc(p.pole||'—')}} · 🟣 FL: ${{esc(p.fl||'—')}} · 🟡 SC: ${{esc(p.sc||'—')}}</div>
       </div>`;
     }}).join('');
   }}

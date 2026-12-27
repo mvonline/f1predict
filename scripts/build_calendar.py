@@ -214,63 +214,63 @@ def main():
   <script type="application/ld+json">{json.dumps(ld_events, separators=(",", ":"))}</script>
   <style>
     *{{box-sizing:border-box}}
-    body{{margin:0;background:#0e0e14;color:#f1f1f5;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.55}}
+    body{{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.55}}
     .wrap{{width:100%;max-width:1640px;margin:0 auto;padding:16px 18px 48px}}
-    a{{color:#00d2be;text-decoration:none}} a:hover{{text-decoration:underline}}
-    .top-nav{{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:12px 0 14px;border-bottom:2px solid #e10600;margin-bottom:20px}}
+    a{{color:var(--cyan);text-decoration:none}} a:hover{{text-decoration:underline}}
+    .top-nav{{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:12px 0 14px;border-bottom:2px solid var(--f1-red);margin-bottom:20px}}
     .brand{{display:flex;align-items:center;gap:9px;color:#fff;font-weight:900;letter-spacing:1px;font-size:15px;text-decoration:none}}
-    .brand-dot{{width:9px;height:22px;background:#e10600;transform:skewX(-16deg);display:inline-block}}
+    .brand-dot{{width:9px;height:22px;background:var(--f1-red);transform:skewX(-16deg);display:inline-block}}
     .nav-links{{display:flex;flex-wrap:wrap;gap:6px}}
-    .nav-link{{background:#181824;border:1px solid #2b2b3f;color:#d2d2e4;padding:6px 11px;border-radius:5px;font-size:12.5px;font-weight:600;text-decoration:none}}
-    .nav-link:hover,.nav-link.active{{border-color:#e10600;color:#fff;text-decoration:none}}
+    .nav-link{{background:var(--surface);border:1px solid var(--border);color:var(--text-soft);padding:6px 11px;border-radius:5px;font-size:12.5px;font-weight:600;text-decoration:none}}
+    .nav-link:hover,.nav-link.active{{border-color:var(--f1-red);color:#fff;text-decoration:none}}
     .nav-link.active{{background:rgba(225,6,0,.16)}}
     h1{{margin:0 0 8px;font-size:30px}}
-    .lead{{color:#b8b8cc;max-width:920px;margin:0 0 16px}}
-    .next-box{{background:linear-gradient(135deg,#1d1422 0%,#161626 60%,#122026 100%);border:1px solid #e10600;border-radius:10px;padding:18px 20px;margin:16px 0 20px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px}}
-    .next-k{{font-size:11px;font-weight:800;letter-spacing:1px;color:#ff6b66;text-transform:uppercase;font-family:ui-monospace,monospace}}
+    .lead{{color:var(--text-soft);max-width:920px;margin:0 0 16px}}
+    .next-box{{background:linear-gradient(135deg,#1d1422 0%,#161626 60%,#122026 100%);border:1px solid var(--f1-red);border-radius:10px;padding:18px 20px;margin:16px 0 20px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px}}
+    .next-k{{font-size:11px;font-weight:800;letter-spacing:1px;color:var(--red-soft);text-transform:uppercase;font-family:ui-monospace,monospace}}
     .next-title{{font-size:21px;font-weight:900;margin:4px 0 2px}}
-    .next-sub{{font-size:13px;color:#b8b8cc}}
+    .next-sub{{font-size:13px;color:var(--text-soft)}}
     .cd-clock{{display:flex;gap:8px;font-family:ui-monospace,monospace}}
-    .cd-unit{{background:#0e0e14;border:1px solid #2e2e44;border-radius:6px;padding:8px 12px;text-align:center;min-width:60px}}
-    .cd-unit b{{display:block;font-size:22px;color:#00d2be;line-height:1.1}}
-    .cd-unit span{{font-size:10px;color:#8e8ea8;text-transform:uppercase}}
+    .cd-unit{{background:var(--bg);border:1px solid #2e2e44;border-radius:6px;padding:8px 12px;text-align:center;min-width:60px}}
+    .cd-unit b{{display:block;font-size:22px;color:var(--cyan);line-height:1.1}}
+    .cd-unit span{{font-size:10px;color:var(--muted);text-transform:uppercase}}
     .kpis{{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px;margin:14px 0 20px}}
-    .kpi{{background:#161622;border:1px solid #28283c;border-radius:8px;padding:13px 15px}}
-    .kpi .k{{font-size:11px;color:#8e8ea8;text-transform:uppercase}} .kpi .v{{font-size:23px;font-weight:900;margin-top:3px}}
-    .filters{{background:#161622;border:1px solid #28283c;border-radius:8px;padding:13px 14px;margin-bottom:16px;display:flex;flex-wrap:wrap;gap:9px;align-items:center}}
-    .filters input{{flex:1 1 210px;min-width:180px;background:#0e0e14;color:#fff;border:1px solid #303048;border-radius:6px;padding:8px 11px;font-size:13px}}
-    .f-btn{{background:#1e1e30;color:#c8c8de;border:1px solid #303048;border-radius:6px;padding:7px 11px;font-size:12px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:5px}}
-    .f-btn:hover{{border-color:#e10600;color:#fff;text-decoration:none}}
-    .f-btn.on{{background:#e10600;border-color:#e10600;color:#fff}}
-    .f-btn.ics{{background:rgba(0,210,190,.14);border-color:rgba(0,210,190,.45);color:#00d2be}}
-    .tz-bar{{font-size:12px;color:#9a9ab4;margin:0 0 12px;font-family:ui-monospace,monospace}}
+    .kpi{{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:13px 15px}}
+    .kpi .k{{font-size:11px;color:var(--muted);text-transform:uppercase}} .kpi .v{{font-size:23px;font-weight:900;margin-top:3px}}
+    .filters{{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:13px 14px;margin-bottom:16px;display:flex;flex-wrap:wrap;gap:9px;align-items:center}}
+    .filters input{{flex:1 1 210px;min-width:180px;background:var(--bg);color:#fff;border:1px solid var(--border-hi);border-radius:6px;padding:8px 11px;font-size:13px}}
+    .f-btn{{background:var(--surface-hi);color:var(--text-soft);border:1px solid var(--border-hi);border-radius:6px;padding:7px 11px;font-size:12px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:5px}}
+    .f-btn:hover{{border-color:var(--f1-red);color:#fff;text-decoration:none}}
+    .f-btn.on{{background:var(--f1-red);border-color:var(--f1-red);color:#fff}}
+    .f-btn.ics{{background:rgba(0,210,190,.14);border-color:rgba(0,210,190,.45);color:var(--cyan)}}
+    .tz-bar{{font-size:12px;color:var(--muted);margin:0 0 12px;font-family:ui-monospace,monospace}}
     .grid{{display:grid;grid-template-columns:repeat(auto-fill,minmax(350px,1fr));gap:14px}}
     @media(max-width:480px){{.grid{{grid-template-columns:1fr}}}}
-    .gp-card{{background:#161622;border:1px solid #28283c;border-radius:9px;padding:15px 16px;display:flex;flex-direction:column}}
+    .gp-card{{background:var(--surface);border:1px solid var(--border);border-radius:9px;padding:15px 16px;display:flex;flex-direction:column}}
     .gp-card:hover{{border-color:#3d3d5a}}
     .gp-top{{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}}
-    .rnd{{font-family:ui-monospace,monospace;font-size:11px;font-weight:800;color:#9a9ab4;letter-spacing:.7px}}
+    .rnd{{font-family:ui-monospace,monospace;font-size:11px;font-weight:800;color:var(--muted);letter-spacing:.7px}}
     .badges{{display:flex;flex-wrap:wrap;gap:4px}}
     .b{{font-size:10px;font-weight:800;padding:2px 7px;border-radius:4px;font-family:ui-monospace,monospace}}
     .b.sprint{{background:rgba(255,135,0,.18);color:#ff9b26;border:1px solid rgba(255,135,0,.4)}}
-    .b.std{{background:rgba(154,154,176,.12);color:#9a9ab4;border:1px solid rgba(154,154,176,.28)}}
+    .b.std{{background:rgba(154,154,176,.12);color:var(--muted);border:1px solid rgba(154,154,176,.28)}}
     .b.night{{background:rgba(120,100,255,.16);color:#b2a4ff;border:1px solid rgba(120,100,255,.35)}}
-    .b.new{{background:rgba(0,210,106,.16);color:#00e075;border:1px solid rgba(0,210,106,.38)}}
+    .b.new{{background:rgba(0,210,106,.16);color:var(--green);border:1px solid rgba(0,210,106,.38)}}
     .gp-card h3{{margin:0 0 3px;font-size:18px}}
     .gp-sub{{font-size:12.5px;color:#a8a8be}}
-    .gp-dates{{font-size:12px;color:#00d2be;font-weight:700;margin:6px 0 10px;font-family:ui-monospace,monospace}}
+    .gp-dates{{font-size:12px;color:var(--cyan);font-weight:700;margin:6px 0 10px;font-family:ui-monospace,monospace}}
     .sess-list{{display:flex;flex-direction:column;gap:5px;margin-bottom:12px}}
-    .s-row{{display:grid;grid-template-columns:48px 1fr auto;gap:8px;align-items:center;background:#11111a;border:1px solid #232336;border-left:3px solid #3a3a52;border-radius:5px;padding:6px 9px;font-size:12px}}
+    .s-row{{display:grid;grid-template-columns:48px 1fr auto;gap:8px;align-items:center;background:var(--surface-hi);border:1px solid var(--border);border-left:3px solid #3a3a52;border-radius:5px;padding:6px 9px;font-size:12px}}
     .s-row.kind-practice{{border-left-color:#787898}}
     .s-row.kind-sprint{{border-left-color:#ff8700}}
-    .s-row.kind-quali{{border-left-color:#00d2be}}
-    .s-row.kind-race{{border-left-color:#e10600;background:#1a1219;font-weight:700}}
+    .s-row.kind-quali{{border-left-color:var(--cyan)}}
+    .s-row.kind-race{{border-left-color:var(--f1-red);background:#1a1219;font-weight:700}}
     .s-code{{font-family:ui-monospace,monospace;font-size:10.5px;font-weight:800;color:#c2c2dc}}
     .s-name{{color:#e8e8f4}}
-    .s-time{{font-family:ui-monospace,monospace;font-size:11.5px;color:#b8b8d0;white-space:nowrap}}
-    .gp-foot{{margin-top:auto;padding-top:6px;border-top:1px solid #242436}}
-    .wiki-btn{{font-size:12px;font-weight:700;color:#00d2be}}
-    footer{{margin-top:36px;padding-top:16px;border-top:1px solid #242436;font-size:12px;color:#8e8ea8;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}}
+    .s-time{{font-family:ui-monospace,monospace;font-size:11.5px;color:var(--text-soft);white-space:nowrap}}
+    .gp-foot{{margin-top:auto;padding-top:6px;border-top:1px solid var(--border)}}
+    .wiki-btn{{font-size:12px;font-weight:700;color:var(--cyan)}}
+    footer{{margin-top:36px;padding-top:16px;border-top:1px solid var(--border);font-size:12px;color:var(--muted);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}}
   </style>
   {THEME_HEAD}
 </head>
@@ -296,10 +296,10 @@ def main():
   </section>
 
   <section class="kpis">
-    <div class="kpi"><div class="k">2027 Grands Prix</div><div class="v" style="color:#e10600">{len(enriched)}</div></div>
-    <div class="kpi"><div class="k">Sprint Weekends</div><div class="v" style="color:#ff8700">{sprint_count} <span style="font-size:12px;color:#9a9ab4">(expanded!)</span></div></div>
+    <div class="kpi"><div class="k">2027 Grands Prix</div><div class="v" style="color:var(--f1-red)">{len(enriched)}</div></div>
+    <div class="kpi"><div class="k">Sprint Weekends</div><div class="v" style="color:#ff8700">{sprint_count} <span style="font-size:12px;color:var(--muted)">(expanded!)</span></div></div>
     <div class="kpi"><div class="k">Standard Weekends</div><div class="v">{std_count}</div></div>
-    <div class="kpi"><div class="k">Total Sessions</div><div class="v" style="color:#00d2be">{total_sessions} <span style="font-size:12px;color:#9a9ab4">(FP/SQ/SPR/Q/GP)</span></div></div>
+    <div class="kpi"><div class="k">Total Sessions</div><div class="v" style="color:var(--cyan)">{total_sessions} <span style="font-size:12px;color:var(--muted)">(FP/SQ/SPR/Q/GP)</span></div></div>
   </section>
 
   <section class="filters">

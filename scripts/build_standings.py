@@ -104,21 +104,21 @@ def main():
   <script type="application/ld+json">{json.dumps({"@context":"https://schema.org","@type":"CollectionPage","name":title,"url":f"{BASE_URL}/standings/","description":desc}, separators=(",", ":"))}</script>
   <style>
     h1{{margin:0 0 6px;font-size:28px}}
-    .lead{{color:#9a9ab4;margin:0 0 16px;font-size:14px}}
-    .st-bar{{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#181824;border:1px solid #2b2b40;border-radius:10px;padding:12px 14px;margin-bottom:18px}}
-    .st-bar select,.st-pill{{background:#0e0e16;color:#fff;border:1px solid #32324c;border-radius:6px;padding:7px 11px;font-size:12.5px;font-weight:700;cursor:pointer}}
-    .st-pill.on,.st-pill:hover{{border-color:#e10600;background:rgba(225,6,0,.18)}}
+    .lead{{color:var(--muted);margin:0 0 16px;font-size:14px}}
+    .st-bar{{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:12px 14px;margin-bottom:18px}}
+    .st-bar select,.st-pill{{background:var(--input-bg);color:#fff;border:1px solid var(--border-hi);border-radius:6px;padding:7px 11px;font-size:12.5px;font-weight:700;cursor:pointer}}
+    .st-pill.on,.st-pill:hover{{border-color:var(--f1-red);background:rgba(225,6,0,.18)}}
     .st-grid{{display:grid;grid-template-columns:1.25fr 1fr;gap:18px;align-items:start}}
     @media(max-width:960px){{.st-grid{{grid-template-columns:1fr}}}}
-    .st-panel{{background:#181824;border:1px solid #2b2b40;border-radius:10px;padding:16px}}
-    .st-panel h2{{margin:0 0 12px;font-size:16px;border-left:3px solid #e10600;padding-left:10px}}
+    .st-panel{{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:16px}}
+    .st-panel h2{{margin:0 0 12px;font-size:16px;border-left:3px solid var(--f1-red);padding-left:10px}}
     table{{width:100%;border-collapse:collapse;font-size:12.5px}}
-    th,td{{padding:8px 9px;border-bottom:1px solid #232336;text-align:left}}
-    th{{font-size:10.5px;text-transform:uppercase;color:#9a9ab4}}
+    th,td{{padding:8px 9px;border-bottom:1px solid var(--border);text-align:left}}
+    th{{font-size:10.5px;text-transform:uppercase;color:var(--muted)}}
     .mono,.num{{font-family:ui-monospace,monospace;font-size:12px;white-space:nowrap}}
-    .num{{font-weight:800;color:#00d2be}}
+    .num{{font-weight:800;color:var(--cyan)}}
     .gap{{color:#ff8a86;font-family:ui-monospace,monospace;font-size:11.5px}}
-    .p1{{color:#ffd600;font-weight:900}}
+    .p1{{color:var(--yellow);font-weight:900}}
   </style>
   {THEME_HEAD}
 </head>
@@ -139,17 +139,17 @@ def main():
     <button class="st-pill" data-y="2007">2007</button>
     <button class="st-pill" data-y="1994">1994</button>
     <button class="st-pill" data-y="1988">1988</button>
-    <a class="st-pill" id="st-season-link" href="{BASE_URL}/races/season/2026/" style="margin-left:auto;color:#00d2be;text-decoration:none">🏁 View 2026 Races →</a>
+    <a class="st-pill" id="st-season-link" href="{BASE_URL}/races/season/2026/" style="margin-left:auto;color:var(--cyan);text-decoration:none">🏁 View 2026 Races →</a>
   </section>
 
   <div class="st-grid">
     <section class="st-panel">
       <h2 id="wdc-h">🏆 World Drivers' Championship (WDC)</h2>
-      <div class="table-wrap" id="wdc-wrap"><p style="padding:14px;color:#9a9ab4">Loading standings...</p></div>
+      <div class="table-wrap" id="wdc-wrap"><p style="padding:14px;color:var(--muted)">Loading standings...</p></div>
     </section>
     <section class="st-panel">
       <h2 id="wcc-h">🏭 World Constructors' Championship (WCC)</h2>
-      <div class="table-wrap" id="wcc-wrap"><p style="padding:14px;color:#9a9ab4">Loading standings...</p></div>
+      <div class="table-wrap" id="wcc-wrap"><p style="padding:14px;color:var(--muted)">Loading standings...</p></div>
     </section>
   </div>
 
@@ -195,7 +195,7 @@ def main():
         return `<tr><td class="mono ${{i === 0 ? 'p1' : ''}}">${{i === 0 ? 'P1 🥇' : 'P' + esc(ptxt)}}</td>
           <td><a href="${{BASE}}/constructors/${{cid}}/"><b>${{esc(cname)}}</b></a></td>
           <td class="num">${{pts}}</td><td class="gap">${{g}}</td><td class="mono">${{w}}</td><td class="mono">${{pod}}</td></tr>`;
-      }}).join('') + `</tbody></table>` : `<p style="padding:14px;color:#9a9ab4">The Constructors' Championship began in 1958.</p>`;
+      }}).join('') + `</tbody></table>` : `<p style="padding:14px;color:var(--muted)">The Constructors' Championship began in 1958.</p>`;
   }}
 
   yrSel.onchange = () => render(yrSel.value);

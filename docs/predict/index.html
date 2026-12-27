@@ -13,33 +13,33 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"2027 F1 Race Weekend Predictor \u00b7 Pick Podium, Pole & Fastest Lap \u00b7 F1 Battle Radar","url":"https://f1predict.vafa.one/predict/","applicationCategory":"GameApplication","operatingSystem":"Web","description":"Make your 2027 Formula 1 Grand Prix predictions: P1, P2, P3, Pole Position, Fastest Lap & Safety Car \u2014 save your picks and share with friends!"}</script>
   <style>
     h1{margin:0 0 6px;font-size:28px}
-    .lead{color:#9a9ab4;margin:0 0 18px;font-size:14px}
+    .lead{color:var(--muted);margin:0 0 18px;font-size:14px}
     .pr-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:18px;align-items:start}
     @media(max-width:860px){.pr-grid{grid-template-columns:1fr}}
-    .pr-card{background:#181824;border:1px solid #2b2b40;border-radius:10px;padding:18px}
-    .pr-card h2{margin:0 0 14px;font-size:16px;border-left:3px solid #e10600;padding-left:10px}
+    .pr-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:18px}
+    .pr-card h2{margin:0 0 14px;font-size:16px;border-left:3px solid var(--f1-red);padding-left:10px}
     .fld{margin-bottom:12px}
-    .fld label{display:block;font-size:11.5px;font-weight:800;text-transform:uppercase;color:#9a9ab4;margin-bottom:5px;font-family:ui-monospace,monospace}
-    .fld select{width:100%;background:#0e0e16;color:#fff;border:1px solid #32324c;border-radius:7px;padding:9px 11px;font-size:13.5px;outline:none}
-    .fld select:focus{border-color:#00d2be}
+    .fld label{display:block;font-size:11.5px;font-weight:800;text-transform:uppercase;color:var(--muted);margin-bottom:5px;font-family:ui-monospace,monospace}
+    .fld select{width:100%;background:var(--input-bg);color:#fff;border:1px solid var(--border-hi);border-radius:7px;padding:9px 11px;font-size:13.5px;outline:none}
+    .fld select:focus{border-color:var(--cyan)}
     .pr-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}
-    .pr-btn{background:#e10600;color:#fff;border:none;border-radius:7px;padding:10px 18px;font-weight:800;font-size:13.5px;cursor:pointer}
-    .pr-btn.sec{background:#1f1f30;border:1px solid #353552}
+    .pr-btn{background:var(--f1-red);color:#fff;border:none;border-radius:7px;padding:10px 18px;font-weight:800;font-size:13.5px;cursor:pointer}
+    .pr-btn.sec{background:var(--surface-hi);border:1px solid var(--border-hi)}
     .pr-btn:hover{filter:brightness(1.08)}
-    .saved-item{background:#11111a;border:1px solid #28283e;border-radius:8px;padding:12px 14px;margin-bottom:10px;font-size:12.5px}
+    .saved-item{background:var(--surface-hi);border:1px solid var(--border);border-radius:8px;padding:12px 14px;margin-bottom:10px;font-size:12.5px}
     .saved-item strong{color:#fff;font-size:13.5px}
-    .saved-meta{color:#00d2be;font-family:ui-monospace,monospace;font-size:11.5px;margin-top:4px}
+    .saved-meta{color:var(--cyan);font-family:ui-monospace,monospace;font-size:11.5px;margin-top:4px}
   </style>
   <meta name="robots" content="index,follow,max-image-preview:large">
   <meta property="og:site_name" content="F1 Battle Radar">
   <meta name="twitter:card" content="summary_large_image">
   <script>(function(){try{if(localStorage.getItem("f1_theme")==="light"){document.documentElement.setAttribute("data-theme","light");document.documentElement.style.background="#ebe5d8";}}catch(e){}})();</script>
-  <link rel="stylesheet" href="/site-theme.css?v=th5">
+  <link rel="stylesheet" href="/site-theme.css?v=th6">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2312121A'/%3E%3Cpolygon points='10,6 22,6 18,26 6,26' fill='%23E10600'/%3E%3Ccircle cx='22' cy='22' r='4' fill='%2300D2BE'/%3E%3C/svg%3E">
 </head>
 <body>
 <div class="wrap">
-  <header class="site-header"><a class="brand" href="https://f1predict.vafa.one/"><span class="brand-dot"></span><span>F1 BATTLE RADAR</span></a><nav class="nav-links" aria-label="Primary Navigation"><div class="nav-group"><span class="nav-glbl">LIVE</span><a class="nav-link" href="https://f1predict.vafa.one/telemetry/">⚡ Telemetry</a><a class="nav-link" href="https://f1predict.vafa.one/games/">🎮 Games</a><a class="nav-link active" href="https://f1predict.vafa.one/predict/">🔮 Predict</a></div><div class="nav-group"><span class="nav-glbl">STATS</span><a class="nav-link" href="https://f1predict.vafa.one/standings/">📊 Standings</a><a class="nav-link" href="https://f1predict.vafa.one/compare/">⚔️ Compare</a><a class="nav-link" href="https://f1predict.vafa.one/records/">🏆 Records</a><a class="nav-link" href="https://f1predict.vafa.one/simulator/">🔄 What-If</a><a class="nav-link" href="https://f1predict.vafa.one/query/">🗄️ SQL Lab</a></div><div class="nav-group"><span class="nav-glbl">WIKI</span><a class="nav-link" href="https://f1predict.vafa.one/races/">🏁 Races</a><a class="nav-link" href="https://f1predict.vafa.one/drivers/">🏎️ Drivers</a><a class="nav-link" href="https://f1predict.vafa.one/constructors/">🏭 Teams</a><a class="nav-link" href="https://f1predict.vafa.one/circuits/">🗺️ Circuits</a><a class="nav-link" href="https://f1predict.vafa.one/atlas/">🌍 Atlas</a></div><div class="nav-group"><span class="nav-glbl">GUIDE</span><a class="nav-link" href="https://f1predict.vafa.one/glossary/">🧠 Knowledge</a><a class="nav-link" href="https://f1predict.vafa.one/wheel/">🎛️ Wheel</a><a class="nav-link" href="https://f1predict.vafa.one/sounds/">🔊 Sounds</a><a class="nav-link" href="https://f1predict.vafa.one/strategy/">🛞 Strategy</a><a class="nav-link" href="https://f1predict.vafa.one/calendar/">📅 2027</a></div></nav></header>
+  <header class="site-header"><a class="brand" href="https://f1predict.vafa.one/"><span class="brand-dot"></span><span>F1 BATTLE RADAR</span></a><nav class="nav-links" aria-label="Primary Navigation"><div class="nav-group"><span class="nav-glbl">LIVE</span><a class="nav-link" href="https://f1predict.vafa.one/telemetry/">⚡ Telemetry</a><a class="nav-link" href="https://f1predict.vafa.one/games/">🎮 Games</a><a class="nav-link active" href="https://f1predict.vafa.one/predict/">🔮 Predict</a></div><div class="nav-group"><span class="nav-glbl">STATS</span><a class="nav-link" href="https://f1predict.vafa.one/standings/">📊 Standings</a><a class="nav-link" href="https://f1predict.vafa.one/compare/">⚔️ Compare</a><a class="nav-link" href="https://f1predict.vafa.one/records/">🏆 Records</a><a class="nav-link" href="https://f1predict.vafa.one/simulator/">🔄 What-If</a><a class="nav-link" href="https://f1predict.vafa.one/query/">🗄️ SQL Lab</a></div><div class="nav-group"><span class="nav-glbl">WIKI</span><a class="nav-link" href="https://f1predict.vafa.one/races/">🏁 Races</a><a class="nav-link" href="https://f1predict.vafa.one/drivers/">🏎️ Drivers</a><a class="nav-link" href="https://f1predict.vafa.one/constructors/">🏭 Teams</a><a class="nav-link" href="https://f1predict.vafa.one/circuits/">🗺️ Circuits</a><a class="nav-link" href="https://f1predict.vafa.one/atlas/">🌍 Atlas</a><a class="nav-link" href="https://f1predict.vafa.one/on-this-day/">📅 On This Day</a></div><div class="nav-group"><span class="nav-glbl">GUIDE</span><a class="nav-link" href="https://f1predict.vafa.one/glossary/">🧠 Knowledge</a><a class="nav-link" href="https://f1predict.vafa.one/wheel/">🎛️ Wheel</a><a class="nav-link" href="https://f1predict.vafa.one/sounds/">🔊 Sounds</a><a class="nav-link" href="https://f1predict.vafa.one/strategy/">🛞 Strategy</a><a class="nav-link" href="https://f1predict.vafa.one/calendar/">📅 2027</a></div></nav></header>
 
   <h1>🔮 2027 F1 Race Weekend Predictor</h1>
   <p class="lead">Lock in your Grand Prix predictions for the 2027 Formula 1 season — Podium (P1–P3), Pole Position, Fastest Lap &amp; Safety Car — and share your picks!</p>
@@ -60,12 +60,12 @@
         <button class="pr-btn" id="pr-save">💾 Save Prediction</button>
         <button class="pr-btn sec" id="pr-copy">📋 Copy Share Text</button>
       </div>
-      <div id="pr-msg" style="margin-top:10px;font-size:12.5px;color:#00e075;min-height:18px"></div>
+      <div id="pr-msg" style="margin-top:10px;font-size:12.5px;color:var(--green);min-height:18px"></div>
     </section>
 
     <section class="pr-card">
       <h2>📋 Your Saved 2027 Predictions</h2>
-      <div id="pr-list"><p style="color:#9a9ab4">No saved predictions yet — pick Round 1 Bahrain to start!</p></div>
+      <div id="pr-list"><p style="color:var(--muted)">No saved predictions yet — pick Round 1 Bahrain to start!</p></div>
     </section>
   </div>
 
@@ -89,7 +89,7 @@
     const keys = Object.keys(all).sort();
     const box = document.getElementById('pr-list');
     if (!keys.length) {
-      box.innerHTML = '<p style="color:#9a9ab4">No saved predictions yet — pick Round 1 Bahrain to start!</p>';
+      box.innerHTML = '<p style="color:var(--muted)">No saved predictions yet — pick Round 1 Bahrain to start!</p>';
       return;
     }
     box.innerHTML = keys.map(k => {
@@ -97,7 +97,7 @@
       return `<div class="saved-item">
         <strong>${esc(p.gpLabel || k)}</strong>
         <div class="saved-meta">🥇 ${esc(p.p1||'—')} · 🥈 ${esc(p.p2||'—')} · 🥉 ${esc(p.p3||'—')}</div>
-        <div style="color:#b8b8cc;margin-top:3px">⚡ Pole: ${esc(p.pole||'—')} · 🟣 FL: ${esc(p.fl||'—')} · 🟡 SC: ${esc(p.sc||'—')}</div>
+        <div style="color:var(--text-soft);margin-top:3px">⚡ Pole: ${esc(p.pole||'—')} · 🟣 FL: ${esc(p.fl||'—')} · 🟡 SC: ${esc(p.sc||'—')}</div>
       </div>`;
     }).join('');
   }
@@ -139,6 +139,6 @@
   renderSaved();
 })();
 </script>
-<script defer src='/table-tools.js'></script><script defer src='/global-search.js?v=th5'></script><!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "8062e42f3ebc4730af98e3300bcddc65"}'></script><!-- End Cloudflare Web Analytics -->
+<script defer src='/table-tools.js?v=th6'></script><script defer src='/global-search.js?v=th6'></script><!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "8062e42f3ebc4730af98e3300bcddc65"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

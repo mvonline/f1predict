@@ -210,23 +210,23 @@ def render_race_page(s: dict, slug: str, stats: dict, season_links: list) -> str
   <script type="application/ld+json">{json.dumps(ld_event, separators=(",", ":"))}</script>
   <script type="application/ld+json">{json.dumps(ld_crumb, separators=(",", ":"))}</script>
   <style>
-    body{{margin:0;background:#0e0e14;color:#f1f1f5;font-family:system-ui,-apple-system,sans-serif;line-height:1.55}}
+    body{{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,sans-serif;line-height:1.55}}
     .wrap{{width:100%;max-width:1640px;margin:0 auto;padding:16px 18px 48px}}
-    a{{color:#00d2be;text-decoration:none}} a:hover{{text-decoration:underline}}
-    .crumb{{font-size:12px;color:#8e8ea8;margin-bottom:12px}}
-    h1{{margin:0 0 8px;font-size:26px}} h2{{font-size:16px;margin:24px 0 10px;color:#fff;border-left:3px solid #e10600;padding-left:8px}}
+    a{{color:var(--cyan);text-decoration:none}} a:hover{{text-decoration:underline}}
+    .crumb{{font-size:12px;color:var(--muted);margin-bottom:12px}}
+    h1{{margin:0 0 8px;font-size:26px}} h2{{font-size:16px;margin:24px 0 10px;color:#fff;border-left:3px solid var(--f1-red);padding-left:8px}}
     .cta-row{{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 18px}}
-    .cta{{display:inline-block;background:#e10600;color:#fff;font-weight:800;padding:11px 18px;border-radius:6px}}
+    .cta{{display:inline-block;background:var(--f1-red);color:#fff;font-weight:800;padding:11px 18px;border-radius:6px}}
     .cta:hover{{text-decoration:none;filter:brightness(1.08)}}
-    .cta-sec{{display:inline-block;background:#181824;border:1px solid #2e2e44;color:#00d2be;font-weight:700;padding:11px 16px;border-radius:6px}}
-    .cta-sec:hover{{border-color:#00d2be;text-decoration:none}}
+    .cta-sec{{display:inline-block;background:var(--surface);border:1px solid #2e2e44;color:var(--cyan);font-weight:700;padding:11px 16px;border-radius:6px}}
+    .cta-sec:hover{{border-color:var(--cyan);text-decoration:none}}
     .kpis{{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:14px 0}}
-    .kpi{{background:#181824;border:1px solid #28283a;border-radius:6px;padding:12px}}
-    .kpi .k{{font-size:11px;color:#8e8ea8;text-transform:uppercase}} .kpi .v{{font-size:20px;font-weight:800;margin-top:4px}}
-    table{{width:100%;border-collapse:collapse;background:#181824;border-radius:6px;overflow:hidden;font-family:ui-monospace,monospace;font-size:12.5px}}
-    th,td{{padding:8px 10px;border-bottom:1px solid #242436;text-align:left}} th{{color:#8e8ea8;font-size:11px;text-transform:uppercase}}
+    .kpi{{background:var(--surface);border:1px solid #28283a;border-radius:6px;padding:12px}}
+    .kpi .k{{font-size:11px;color:var(--muted);text-transform:uppercase}} .kpi .v{{font-size:20px;font-weight:800;margin-top:4px}}
+    table{{width:100%;border-collapse:collapse;background:var(--surface);border-radius:6px;overflow:hidden;font-family:ui-monospace,monospace;font-size:12.5px}}
+    th,td{{padding:8px 10px;border-bottom:1px solid var(--border);text-align:left}} th{{color:var(--muted);font-size:11px;text-transform:uppercase}}
     .chips{{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}}
-    .chip{{background:#181824;border:1px solid #2a2a3e;padding:4px 9px;border-radius:4px;font-size:12px;color:#d6d6e6}}
+    .chip{{background:var(--surface);border:1px solid #2a2a3e;padding:4px 9px;border-radius:4px;font-size:12px;color:#d6d6e6}}
     {TOP_NAV_CSS}
   </style>
   {THEME_HEAD}
@@ -236,14 +236,14 @@ def render_race_page(s: dict, slug: str, stats: dict, season_links: list) -> str
   {top_nav_html("races")}
   <nav class="crumb"><a href="{BASE_URL}/">F1 Battle Radar</a> / <a href="{BASE_URL}/races/">Races</a> / <a href="{BASE_URL}/races/season/{year}/">{year} Season</a> / {year} {html.escape(circuit)} GP</nav>
   <h1>{year} {html.escape(circuit)} Grand Prix{f" ({html.escape(country)})" if country else ""}</h1>
-  <p style="color:#b8b8cc;margin:0">{html.escape(desc)}</p>
+  <p style="color:var(--text-soft);margin:0">{html.escape(desc)}</p>
   <div class="cta-row"><a class="cta" href="{replay_url}">▶ Launch Interactive Telemetry &amp; ML Replay</a>{circuit_wiki_btn}</div>
 
   <div class="kpis">
     <div class="kpi"><div class="k">Podium</div><div class="v">🥇 {p1} · 🥈 {p2} · 🥉 {p3}</div></div>
     <div class="kpi"><div class="k">Race Distance</div><div class="v">{stats['total_laps']} Laps</div></div>
-    <div class="kpi"><div class="k">Confirmed Overtakes</div><div class="v" style="color:#e10600">{stats['overtakes']}</div></div>
-    <div class="kpi"><div class="k">ML Battle Alerts</div><div class="v" style="color:#00d2be">{stats['alerts']}</div></div>
+    <div class="kpi"><div class="k">Confirmed Overtakes</div><div class="v" style="color:var(--f1-red)">{stats['overtakes']}</div></div>
+    <div class="kpi"><div class="k">ML Battle Alerts</div><div class="v" style="color:var(--cyan)">{stats['alerts']}</div></div>
     <div class="kpi"><div class="k">Safety Car / Red Laps</div><div class="v">{stats['sc_laps']}</div></div>
   </div>
 
@@ -255,7 +255,7 @@ def render_race_page(s: dict, slug: str, stats: dict, season_links: list) -> str
 
   <h2>More {year} Season Grand Prix Replays</h2>
   <div class="chips">{other_links}</div>
-  <footer style="margin-top:32px;padding-top:14px;border-top:1px solid #242436;font-size:12px;color:#8e8ea8;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px"><span>F1 Battle Radar · <a href="https://www.instagram.com/f1zerotoengineer/" target="_blank" rel="noopener me">📸 @f1zerotoengineer</a></span><span><a href="{BASE_URL}/races/">All Races (1950–2026)</a> · <a href="{BASE_URL}/drivers/">Drivers Wiki</a> · <a href="{BASE_URL}/circuits/">3D Circuits</a></span></footer>
+  <footer style="margin-top:32px;padding-top:14px;border-top:1px solid var(--border);font-size:12px;color:var(--muted);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px"><span>F1 Battle Radar · <a href="https://www.instagram.com/f1zerotoengineer/" target="_blank" rel="noopener me">📸 @f1zerotoengineer</a></span><span><a href="{BASE_URL}/races/">All Races (1950–2026)</a> · <a href="{BASE_URL}/drivers/">Drivers Wiki</a> · <a href="{BASE_URL}/circuits/">3D Circuits</a></span></footer>
 </div>
 {CF_BEACON}
 </body>
@@ -357,31 +357,31 @@ def render_season_page(year: int, races: list, all_years: list) -> str:
   <script type="application/ld+json">{json.dumps(ld_crumb, separators=(",", ":"))}</script>
   <style>
     *{{box-sizing:border-box}}
-    body{{margin:0;background:#0e0e14;color:#f1f1f5;font-family:system-ui,-apple-system,sans-serif;line-height:1.55}}
+    body{{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,sans-serif;line-height:1.55}}
     .wrap{{width:100%;max-width:1640px;margin:0 auto;padding:16px 18px 48px}}
-    a{{color:#00d2be;text-decoration:none}} a:hover{{text-decoration:underline}}
+    a{{color:var(--cyan);text-decoration:none}} a:hover{{text-decoration:underline}}
     {TOP_NAV_CSS}
-    .crumb{{font-size:12px;color:#8e8ea8;margin-bottom:10px}}
+    .crumb{{font-size:12px;color:var(--muted);margin-bottom:10px}}
     .head-row{{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}}
     h1{{margin:0;font-size:28px}}
     .s-nav-pair{{display:flex;gap:8px}}
-    .s-nav{{background:#181824;border:1px solid #2e2e44;padding:6px 12px;border-radius:5px;font-size:12.5px;font-weight:700;color:#e0e0f0}}
-    .s-nav:hover{{border-color:#e10600;color:#fff;text-decoration:none}}
+    .s-nav{{background:var(--surface);border:1px solid #2e2e44;padding:6px 12px;border-radius:5px;font-size:12.5px;font-weight:700;color:#e0e0f0}}
+    .s-nav:hover{{border-color:var(--f1-red);color:#fff;text-decoration:none}}
     .kpis{{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:14px 0 20px}}
-    .kpi{{background:#161622;border:1px solid #28283c;border-radius:8px;padding:13px 15px}}
-    .kpi .k{{font-size:11px;color:#8e8ea8;text-transform:uppercase}} .kpi .v{{font-size:20px;font-weight:800;margin-top:4px}}
-    .table-wrap{{overflow-x:auto;border:1px solid #28283c;border-radius:8px}}
-    table{{width:100%;border-collapse:collapse;background:#161622;font-size:12.5px}}
-    th,td{{padding:9px 10px;border-bottom:1px solid #232336;text-align:left;vertical-align:middle}}
-    th{{background:#1c1c2c;color:#9a9ab4;font-size:11px;text-transform:uppercase;white-space:nowrap}}
+    .kpi{{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:13px 15px}}
+    .kpi .k{{font-size:11px;color:var(--muted);text-transform:uppercase}} .kpi .v{{font-size:20px;font-weight:800;margin-top:4px}}
+    .table-wrap{{overflow-x:auto;border:1px solid var(--border);border-radius:8px}}
+    table{{width:100%;border-collapse:collapse;background:var(--surface);font-size:12.5px}}
+    th,td{{padding:9px 10px;border-bottom:1px solid var(--border);text-align:left;vertical-align:middle}}
+    th{{background:var(--surface-hi);color:var(--muted);font-size:11px;text-transform:uppercase;white-space:nowrap}}
     tr:last-child td{{border-bottom:none}} tr:hover td{{background:#1c1c2b}}
     .mono{{font-family:ui-monospace,monospace;font-size:11.5px;white-space:nowrap}}
     .acts{{white-space:nowrap}}
     .act-btn{{display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:700;text-decoration:none}}
-    .act-btn.live{{background:#e10600;color:#fff}}
-    .act-btn.classic{{background:#282840;color:#00d2be;border:1px solid #3c3c5c}}
-    .act-btn.rep{{background:#1e1e30;color:#d6d6ec;border:1px solid #32324c}}
-    .act-btn.wiki{{background:#181826;color:#9a9ab4;border:1px solid #2b2b40}}
+    .act-btn.live{{background:var(--f1-red);color:#fff}}
+    .act-btn.classic{{background:#282840;color:var(--cyan);border:1px solid #3c3c5c}}
+    .act-btn.rep{{background:var(--surface-hi);color:var(--text-soft);border:1px solid var(--border-hi)}}
+    .act-btn.wiki{{background:#181826;color:var(--muted);border:1px solid var(--border)}}
     .act-btn:hover{{filter:brightness(1.12);text-decoration:none}}
   </style>
   {THEME_HEAD}
@@ -395,10 +395,10 @@ def render_season_page(year: int, races: list, all_years: list) -> str:
     <div class="s-nav-pair">{nav_prev}{nav_next}</div>
   </div>
   <div class="kpis">
-    <div class="kpi"><div class="k">Grands Prix</div><div class="v" style="color:#e10600">{len(races)}</div></div>
+    <div class="kpi"><div class="k">Grands Prix</div><div class="v" style="color:var(--f1-red)">{len(races)}</div></div>
     <div class="kpi"><div class="k">Most Wins (Driver)</div><div class="v" style="font-size:16px">{html.escape(top_drv)} ({top_drv_w})</div></div>
     <div class="kpi"><div class="k">Most Wins (Constructor)</div><div class="v" style="font-size:16px">{html.escape(top_con)} ({top_con_w})</div></div>
-    <div class="kpi"><div class="k">Interactive Replays</div><div class="v" style="color:#00d2be">{replay_cnt}</div></div>
+    <div class="kpi"><div class="k">Interactive Replays</div><div class="v" style="color:var(--cyan)">{replay_cnt}</div></div>
   </div>
 
   <div class="table-wrap">
@@ -407,7 +407,7 @@ def render_season_page(year: int, races: list, all_years: list) -> str:
       <tbody>{"".join(rows)}</tbody>
     </table>
   </div>
-  <footer style="margin-top:32px;padding-top:14px;border-top:1px solid #242436;font-size:12px;color:#8e8ea8;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px"><span>F1 Battle Radar · <a href="https://www.instagram.com/f1zerotoengineer/" target="_blank" rel="noopener me">📸 @f1zerotoengineer</a></span><span><a href="{BASE_URL}/races/">All Seasons (1950–2026)</a> · <a href="{BASE_URL}/drivers/">Drivers Wiki</a> · <a href="{BASE_URL}/circuits/">3D Circuits</a></span></footer>
+  <footer style="margin-top:32px;padding-top:14px;border-top:1px solid var(--border);font-size:12px;color:var(--muted);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px"><span>F1 Battle Radar · <a href="https://www.instagram.com/f1zerotoengineer/" target="_blank" rel="noopener me">📸 @f1zerotoengineer</a></span><span><a href="{BASE_URL}/races/">All Seasons (1950–2026)</a> · <a href="{BASE_URL}/drivers/">Drivers Wiki</a> · <a href="{BASE_URL}/circuits/">3D Circuits</a></span></footer>
 </div>
 {CF_BEACON}
 </body>
@@ -658,44 +658,44 @@ def main():
   <meta property="og:image" content="{BASE_URL}/og-card.png">
   <style>
     *{{box-sizing:border-box}}
-    body{{margin:0;background:#0e0e14;color:#f1f1f5;font-family:system-ui,-apple-system,sans-serif;line-height:1.55}}
+    body{{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,sans-serif;line-height:1.55}}
     .wrap{{width:100%;max-width:1640px;margin:0 auto;padding:16px 18px 48px}}
-    a{{color:#00d2be;text-decoration:none}} a:hover{{text-decoration:underline}}
+    a{{color:var(--cyan);text-decoration:none}} a:hover{{text-decoration:underline}}
     {TOP_NAV_CSS}
     h1{{margin:0 0 8px;font-size:30px}}
-    h2{{margin:28px 0 12px;font-size:18px;border-left:3px solid #e10600;padding-left:10px}}
-    h3{{margin:18px 0 8px;font-size:14px;color:#9a9ab4;text-transform:uppercase;letter-spacing:.7px}}
+    h2{{margin:28px 0 12px;font-size:18px;border-left:3px solid var(--f1-red);padding-left:10px}}
+    h3{{margin:18px 0 8px;font-size:14px;color:var(--muted);text-transform:uppercase;letter-spacing:.7px}}
     .kpis{{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:16px 0 22px}}
-    .kpi{{background:#161622;border:1px solid #28283c;border-radius:8px;padding:13px 15px}}
-    .kpi .k{{font-size:11px;color:#8e8ea8;text-transform:uppercase}} .kpi .v{{font-size:24px;font-weight:900;margin-top:3px}}
-    .filters{{background:#161622;border:1px solid #28283c;border-radius:8px;padding:14px;margin-bottom:14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}}
-    .filters input,.filters select{{background:#0e0e14;color:#fff;border:1px solid #303048;border-radius:6px;padding:8px 11px;font-size:13px}}
+    .kpi{{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:13px 15px}}
+    .kpi .k{{font-size:11px;color:var(--muted);text-transform:uppercase}} .kpi .v{{font-size:24px;font-weight:900;margin-top:3px}}
+    .filters{{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:14px;margin-bottom:14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}}
+    .filters input,.filters select{{background:var(--bg);color:#fff;border:1px solid var(--border-hi);border-radius:6px;padding:8px 11px;font-size:13px}}
     .filters input{{flex:1 1 240px;min-width:200px}}
-    .f-btn{{background:#1e1e30;color:#c8c8de;border:1px solid #303048;border-radius:6px;padding:7px 11px;font-size:12px;font-weight:700;cursor:pointer}}
-    .f-btn.on{{background:#e10600;border-color:#e10600;color:#fff}}
-    .count-bar{{font-size:12.5px;color:#9a9ab4;margin:0 0 10px;font-family:ui-monospace,monospace}}
-    .table-wrap{{overflow-x:auto;border:1px solid #28283c;border-radius:8px}}
-    table{{width:100%;border-collapse:collapse;background:#161622;font-size:12.5px}}
-    th,td{{padding:8px 10px;border-bottom:1px solid #232336;text-align:left;vertical-align:middle}}
-    th{{background:#1c1c2c;color:#9a9ab4;font-size:11px;text-transform:uppercase;white-space:nowrap}}
+    .f-btn{{background:var(--surface-hi);color:var(--text-soft);border:1px solid var(--border-hi);border-radius:6px;padding:7px 11px;font-size:12px;font-weight:700;cursor:pointer}}
+    .f-btn.on{{background:var(--f1-red);border-color:var(--f1-red);color:#fff}}
+    .count-bar{{font-size:12.5px;color:var(--muted);margin:0 0 10px;font-family:ui-monospace,monospace}}
+    .table-wrap{{overflow-x:auto;border:1px solid var(--border);border-radius:8px}}
+    table{{width:100%;border-collapse:collapse;background:var(--surface);font-size:12.5px}}
+    th,td{{padding:8px 10px;border-bottom:1px solid var(--border);text-align:left;vertical-align:middle}}
+    th{{background:var(--surface-hi);color:var(--muted);font-size:11px;text-transform:uppercase;white-space:nowrap}}
     tr:last-child td{{border-bottom:none}} tr:hover td{{background:#1c1c2b}}
     .mono{{font-family:ui-monospace,monospace;font-size:11.5px;white-space:nowrap}}
     .act-btn{{display:inline-block;padding:3px 7px;border-radius:4px;font-size:11px;font-weight:700;text-decoration:none;margin-right:4px}}
-    .act-btn.live{{background:#e10600;color:#fff}}
-    .act-btn.cls{{background:#282840;color:#00d2be;border:1px solid #3c3c5c}}
-    .act-btn.rep{{background:#1e1e30;color:#d6d6ec;border:1px solid #32324c}}
+    .act-btn.live{{background:var(--f1-red);color:#fff}}
+    .act-btn.cls{{background:#282840;color:var(--cyan);border:1px solid #3c3c5c}}
+    .act-btn.rep{{background:var(--surface-hi);color:var(--text-soft);border:1px solid var(--border-hi)}}
     .act-btn:hover{{filter:brightness(1.12);text-decoration:none}}
     .pager{{display:flex;gap:8px;align-items:center;margin-top:12px}}
     .s-grid{{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:9px}}
-    .s-card{{display:block;background:#161622;border:1px solid #28283c;border-radius:6px;padding:11px 12px;color:#fff}}
-    .s-card:hover{{border-color:#e10600;text-decoration:none}}
+    .s-card{{display:block;background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:11px 12px;color:#fff}}
+    .s-card:hover{{border-color:var(--f1-red);text-decoration:none}}
     .s-top{{display:flex;justify-content:space-between;align-items:center;gap:6px}}
     .s-tag{{font-size:9.5px;font-weight:800;padding:2px 6px;border-radius:4px;font-family:ui-monospace,monospace}}
-    .s-tag.live{{background:rgba(225,6,0,.18);color:#ff6b66;border:1px solid rgba(225,6,0,.4)}}
-    .s-tag.cls{{background:rgba(0,210,190,.14);color:#00d2be;border:1px solid rgba(0,210,190,.35)}}
+    .s-tag.live{{background:rgba(225,6,0,.18);color:var(--red-soft);border:1px solid rgba(225,6,0,.4)}}
+    .s-tag.cls{{background:rgba(0,210,190,.14);color:var(--cyan);border:1px solid rgba(0,210,190,.35)}}
     .grid{{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}}
-    .card{{display:block;background:#181824;border:1px solid #28283a;border-radius:6px;padding:12px;color:#fff}}
-    .card:hover{{border-color:#e10600;text-decoration:none}}
+    .card{{display:block;background:var(--surface);border:1px solid #28283a;border-radius:6px;padding:12px;color:#fff}}
+    .card:hover{{border-color:var(--f1-red);text-decoration:none}}
     .sub{{display:block;font-size:12px;color:#9a9ab0;margin-top:4px;font-family:ui-monospace,monospace}}
   </style>
   {THEME_HEAD}
@@ -704,13 +704,13 @@ def main():
 <div class="wrap">
   {top_nav_html("races")}
   <h1>🏁 Formula 1 Grand Prix Complete Archive (1950–2026)</h1>
-  <p style="color:#b8b8cc;max-width:900px">Every single Formula 1 World Championship race since the inaugural 1950 British Grand Prix — <strong>{len(all_races):,} Grands Prix across {len(all_years)} seasons</strong>. Includes 1-click interactive telemetry replays for <strong>2023–2026 ({gp_page_count} races)</strong> and <strong>Classic 2021–2022 ({len(classic_sessions)} races)</strong>, plus full winners, poles, and 3D circuit wiki links back to 1950.</p>
+  <p style="color:var(--text-soft);max-width:900px">Every single Formula 1 World Championship race since the inaugural 1950 British Grand Prix — <strong>{len(all_races):,} Grands Prix across {len(all_years)} seasons</strong>. Includes 1-click interactive telemetry replays for <strong>2023–2026 ({gp_page_count} races)</strong> and <strong>Classic 2021–2022 ({len(classic_sessions)} races)</strong>, plus full winners, poles, and 3D circuit wiki links back to 1950.</p>
 
   <section class="kpis">
-    <div class="kpi"><div class="k">Total F1 Grands Prix</div><div class="v" style="color:#e10600">{len(all_races):,}</div></div>
-    <div class="kpi"><div class="k">Seasons Covered</div><div class="v">{len(all_years)} <span style="font-size:13px;color:#9a9ab4">(1950–2026)</span></div></div>
-    <div class="kpi"><div class="k">Live Telemetry Replays</div><div class="v" style="color:#00d2be">{gp_page_count} <span style="font-size:13px;color:#9a9ab4">(2023–2026)</span></div></div>
-    <div class="kpi"><div class="k">Classic Replays</div><div class="v" style="color:#ffd600">{len(classic_sessions)} <span style="font-size:13px;color:#9a9ab4">(2021–2022)</span></div></div>
+    <div class="kpi"><div class="k">Total F1 Grands Prix</div><div class="v" style="color:var(--f1-red)">{len(all_races):,}</div></div>
+    <div class="kpi"><div class="k">Seasons Covered</div><div class="v">{len(all_years)} <span style="font-size:13px;color:var(--muted)">(1950–2026)</span></div></div>
+    <div class="kpi"><div class="k">Live Telemetry Replays</div><div class="v" style="color:var(--cyan)">{gp_page_count} <span style="font-size:13px;color:var(--muted)">(2023–2026)</span></div></div>
+    <div class="kpi"><div class="k">Classic Replays</div><div class="v" style="color:var(--yellow)">{len(classic_sessions)} <span style="font-size:13px;color:var(--muted)">(2021–2022)</span></div></div>
   </section>
 
   <h2>🔍 Search All {len(all_races):,} Formula 1 Races (1950–2026)</h2>
@@ -747,7 +747,7 @@ def main():
 
   <h2>📡 Featured Interactive Telemetry Reports (2023–2026)</h2>
   {"".join(featured_sections)}
-  <footer style="margin-top:36px;padding-top:16px;border-top:1px solid #242436;font-size:12px;color:#8e8ea8;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px"><span>F1 Battle Radar · 1950–2026 Complete Archive · <a href="https://www.instagram.com/f1zerotoengineer/" target="_blank" rel="noopener me">📸 @f1zerotoengineer</a></span><span><a href="{BASE_URL}/calendar/">2027 Calendar</a> · <a href="{BASE_URL}/drivers/">Drivers Wiki</a> · <a href="{BASE_URL}/circuits/">3D Circuits</a></span></footer>
+  <footer style="margin-top:36px;padding-top:16px;border-top:1px solid var(--border);font-size:12px;color:var(--muted);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px"><span>F1 Battle Radar · 1950–2026 Complete Archive · <a href="https://www.instagram.com/f1zerotoengineer/" target="_blank" rel="noopener me">📸 @f1zerotoengineer</a></span><span><a href="{BASE_URL}/calendar/">2027 Calendar</a> · <a href="{BASE_URL}/drivers/">Drivers Wiki</a> · <a href="{BASE_URL}/circuits/">3D Circuits</a></span></footer>
 </div>
 <script>
 (function(){{

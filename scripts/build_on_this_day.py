@@ -44,7 +44,7 @@ def main():
       padding:8px 13px;border-radius:99px;font-size:12.5px;font-weight:700;cursor:pointer;
       white-space:nowrap;min-height:38px;transition:border-color .15s,background .15s;
     }}
-    .otd-pre:hover,.otd-pre.on{{border-color:#e10600;background:rgba(225,6,0,.14)}}
+    .otd-pre:hover,.otd-pre.on{{border-color:var(--f1-red);background:rgba(225,6,0,.14)}}
 
     .otd-bar{{
       display:flex;flex-wrap:wrap;align-items:center;gap:8px;
@@ -62,7 +62,7 @@ def main():
       min-height:44px;white-space:nowrap;transition:border-color .15s,background .15s;
     }}
     .otd-btn:hover{{border-color:var(--cyan)}}
-    .otd-btn.red{{background:#e10600;border-color:#e10600;color:#fff}}
+    .otd-btn.red{{background:var(--f1-red);border-color:var(--f1-red);color:#fff}}
     .otd-btn.red:hover{{filter:brightness(1.08)}}
     .otd-act-grp{{display:flex;flex-wrap:wrap;gap:6px;width:100%}}
     .otd-act-grp .otd-btn{{flex:1}}
@@ -74,20 +74,20 @@ def main():
 
     .otd-sec-h{{
       display:flex;align-items:center;justify-content:space-between;gap:8px;
-      margin:18px 0 10px;font-size:17px;font-weight:900;border-left:3px solid #e10600;padding-left:10px;
+      margin:18px 0 10px;font-size:17px;font-weight:900;border-left:3px solid var(--f1-red);padding-left:10px;
     }}
     .otd-grid{{display:grid;grid-template-columns:1fr;gap:10px}}
     .otd-card{{
-      background:var(--surface);border:1px solid var(--border);border-left:4px solid #e10600;
+      background:var(--surface);border:1px solid var(--border);border-left:4px solid var(--f1-red);
       border-radius:10px;padding:13px 14px;display:flex;flex-direction:column;gap:6px;
       transition:transform .14s,border-color .14s;
     }}
-    .otd-card.bday{{border-left-color:#ffd600}}
+    .otd-card.bday{{border-left-color:var(--yellow)}}
     .otd-card:hover{{transform:translateY(-2px);border-color:var(--cyan)}}
     .otd-c-top{{display:flex;align-items:center;justify-content:space-between;gap:8px}}
     .otd-yr{{
       font-family:ui-monospace,monospace;font-size:11.5px;font-weight:900;
-      padding:3px 8px;border-radius:99px;background:rgba(225,6,0,.14);color:#e10600;
+      padding:3px 8px;border-radius:99px;background:rgba(225,6,0,.14);color:var(--f1-red);
     }}
     .otd-card.bday .otd-yr{{background:rgba(255,214,0,.16);color:#c28a00}}
     .otd-c-title{{font-size:15.5px;font-weight:900;color:var(--text);text-decoration:none}}

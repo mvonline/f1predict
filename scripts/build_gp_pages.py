@@ -355,7 +355,7 @@ def main():
                         if key_m not in seen_msg:
                             seen_msg.add(key_m)
                             lp = f"Lap {m['lap_number']}" if m.get("lap_number") else "Race"
-                            rc_items.append(f'<li><span class="mono" style="color:#ffd600"><b>{lp}</b></span> · {html.escape(msg)}</li>')
+                            rc_items.append(f'<li><span class="mono" style="color:var(--yellow)"><b>{lp}</b></span> · {html.escape(msg)}</li>')
                 if rc_items:
                     rc_html = f'<div class="inc-sub"><b>🚨 Official FIA Race Control Log ({len(rc_items)} events)</b><ul class="rc-log">{"".join(rc_items[:20])}</ul></div>'
             except Exception:
@@ -531,68 +531,68 @@ def main():
   <script type="application/ld+json">{json.dumps(ld_gp, separators=(",", ":"))}</script>
   <style>
     *{{box-sizing:border-box}}
-    body{{margin:0;background:#0e0e14;color:#f1f1f5;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.55}}
+    body{{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.55}}
     .wrap{{width:100%;max-width:1640px;margin:0 auto;padding:16px 18px 48px}}
-    a{{color:#00d2be;text-decoration:none}} a:hover{{text-decoration:underline}}
+    a{{color:var(--cyan);text-decoration:none}} a:hover{{text-decoration:underline}}
     {TOP_NAV_CSS}
-    .crumb{{font-size:12px;color:#8e8ea8;margin-bottom:10px}}
+    .crumb{{font-size:12px;color:var(--muted);margin-bottom:10px}}
     .head-row{{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:12px}}
     h1{{margin:0 0 4px;font-size:28px}}
     .sub-line{{color:#a8a8be;font-size:13.5px;margin:0 0 12px}}
     .s-nav-pair{{display:flex;gap:8px}}
-    .s-nav{{background:#181824;border:1px solid #2e2e44;padding:6px 11px;border-radius:5px;font-size:12px;font-weight:700;color:#e0e0f0}}
-    .s-nav:hover{{border-color:#e10600;color:#fff;text-decoration:none}}
+    .s-nav{{background:var(--surface);border:1px solid #2e2e44;padding:6px 11px;border-radius:5px;font-size:12px;font-weight:700;color:#e0e0f0}}
+    .s-nav:hover{{border-color:var(--f1-red);color:#fff;text-decoration:none}}
     .cta-row{{display:flex;flex-wrap:wrap;gap:9px;margin:10px 0 16px}}
-    .cta{{display:inline-block;background:#e10600;color:#fff;font-weight:800;padding:10px 16px;border-radius:6px;font-size:13px}}
+    .cta{{display:inline-block;background:var(--f1-red);color:#fff;font-weight:800;padding:10px 16px;border-radius:6px;font-size:13px}}
     .cta:hover{{filter:brightness(1.1);text-decoration:none}}
-    .cta-sec{{display:inline-block;background:#181824;border:1px solid #2e2e44;color:#00d2be;font-weight:700;padding:10px 15px;border-radius:6px;font-size:13px}}
-    .cta-sec:hover{{border-color:#00d2be;text-decoration:none}}
+    .cta-sec{{display:inline-block;background:var(--surface);border:1px solid #2e2e44;color:var(--cyan);font-weight:700;padding:10px 15px;border-radius:6px;font-size:13px}}
+    .cta-sec:hover{{border-color:var(--cyan);text-decoration:none}}
     .kpis{{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px;margin:14px 0 18px}}
-    .kpi{{background:#161622;border:1px solid #28283c;border-radius:8px;padding:12px 14px}}
-    .kpi .k{{font-size:10.5px;color:#8e8ea8;text-transform:uppercase;letter-spacing:.5px}}
+    .kpi{{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:12px 14px}}
+    .kpi .k{{font-size:10.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}}
     .kpi .v{{font-size:18px;font-weight:800;margin-top:4px;color:#fff}}
-    .kpi .s{{font-size:11.5px;color:#9a9ab4;margin-top:2px}}
-    .podium-bar{{background:#161622;border:1px solid #28283c;border-radius:8px;padding:12px 15px;margin-bottom:16px;font-size:14px;font-weight:700}}
-    h2{{font-size:17px;margin:24px 0 10px;color:#fff;border-left:3px solid #e10600;padding-left:10px}}
-    .card-panel{{background:#161622;border:1px solid #28283c;border-radius:8px;padding:15px 17px;margin:16px 0}}
+    .kpi .s{{font-size:11.5px;color:var(--muted);margin-top:2px}}
+    .podium-bar{{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:12px 15px;margin-bottom:16px;font-size:14px;font-weight:700}}
+    h2{{font-size:17px;margin:24px 0 10px;color:#fff;border-left:3px solid var(--f1-red);padding-left:10px}}
+    .card-panel{{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:15px 17px;margin:16px 0}}
     .card-panel h2{{margin-top:0}}
-    .muted{{color:#9a9ab4}}
+    .muted{{color:var(--muted)}}
     .ret-grid{{display:flex;flex-wrap:wrap;gap:7px}}
     .ret-chip{{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:5px;font-size:12px;text-decoration:none}}
-    .ret-chip span{{color:#b8b8cc;font-size:11.5px}}
-    .ret-chip.dnf{{background:rgba(225,6,0,.16);border:1px solid rgba(225,6,0,.45);color:#ff807c}}
+    .ret-chip span{{color:var(--text-soft);font-size:11.5px}}
+    .ret-chip.dnf{{background:rgba(225,6,0,.16);border:1px solid rgba(225,6,0,.45);color:var(--red-soft)}}
     .ret-chip.mech{{background:rgba(0,168,232,.12);border:1px solid rgba(0,168,232,.35);color:#7cd8ff}}
     .ret-chip.dns{{background:rgba(255,135,0,.14);border:1px solid rgba(255,135,0,.4);color:#ffaa44}}
     .ret-chip.dsq{{background:rgba(190,40,220,.16);border:1px solid rgba(190,40,220,.45);color:#e288ff}}
     .inc-sub{{margin-top:12px}} .inc-sub:first-of-type{{margin-top:4px}}
-    .inc-sub>b{{display:block;font-size:12.5px;color:#d6d6ec;margin-bottom:7px}}
-    .rc-log{{margin:0;padding-left:18px;font-size:12px;color:#c8c8de;display:flex;flex-direction:column;gap:4px}}
+    .inc-sub>b{{display:block;font-size:12.5px;color:var(--text-soft);margin-bottom:7px}}
+    .rc-log{{margin:0;padding-left:18px;font-size:12px;color:var(--text-soft);display:flex;flex-direction:column;gap:4px}}
     .wx-grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}}
-    .wx-item{{background:#11111a;border:1px solid #26263c;border-radius:7px;padding:10px 12px}}
-    .wx-item .wk{{font-size:10.5px;color:#8e8ea8;text-transform:uppercase}}
+    .wx-item{{background:var(--surface-hi);border:1px solid #26263c;border-radius:7px;padding:10px 12px}}
+    .wx-item .wk{{font-size:10.5px;color:var(--muted);text-transform:uppercase}}
     .wx-item .wv{{font-size:17px;font-weight:800;color:#fff;margin-top:2px}}
-    .table-wrap{{overflow-x:auto;border:1px solid #28283c;border-radius:8px}}
-    table{{width:100%;border-collapse:collapse;background:#161622;font-size:12.5px}}
-    th,td{{padding:8px 10px;border-bottom:1px solid #232336;text-align:left;vertical-align:middle}}
-    th{{background:#1c1c2c;color:#9a9ab4;font-size:11px;text-transform:uppercase;white-space:nowrap}}
+    .table-wrap{{overflow-x:auto;border:1px solid var(--border);border-radius:8px}}
+    table{{width:100%;border-collapse:collapse;background:var(--surface);font-size:12.5px}}
+    th,td{{padding:8px 10px;border-bottom:1px solid var(--border);text-align:left;vertical-align:middle}}
+    th{{background:var(--surface-hi);color:var(--muted);font-size:11px;text-transform:uppercase;white-space:nowrap}}
     tr:last-child td{{border-bottom:none}} tr:hover td{{background:#1c1c2b}}
     .mono,.num{{font-family:ui-monospace,monospace;font-size:12px;white-space:nowrap}}
-    .num{{font-weight:700;color:#00d2be}}
+    .num{{font-weight:700;color:var(--cyan)}}
     .pb{{display:inline-block;padding:2px 7px;border-radius:4px;font-family:ui-monospace,monospace;font-size:11px;font-weight:800;white-space:nowrap}}
-    .pb.p1{{background:rgba(255,214,0,.2);color:#ffd600;border:1px solid rgba(255,214,0,.45)}}
-    .pb.p2{{background:rgba(210,210,225,.16);color:#e6e6f4;border:1px solid rgba(210,210,225,.35)}}
+    .pb.p1{{background:rgba(255,214,0,.2);color:var(--yellow);border:1px solid rgba(255,214,0,.45)}}
+    .pb.p2{{background:rgba(210,210,225,.16);color:var(--text);border:1px solid rgba(210,210,225,.35)}}
     .pb.p3{{background:rgba(205,127,50,.2);color:#f0a860;border:1px solid rgba(205,127,50,.45)}}
-    .pb.pts{{background:rgba(0,210,190,.12);color:#00d2be}}
-    .pb.fin{{background:#1e1e30;color:#c2c2d6}}
-    .pb.dnf{{background:rgba(225,6,0,.2);color:#ff6b66;border:1px solid rgba(225,6,0,.4)}}
+    .pb.pts{{background:rgba(0,210,190,.12);color:var(--cyan)}}
+    .pb.fin{{background:var(--surface-hi);color:#c2c2d6}}
+    .pb.dnf{{background:rgba(225,6,0,.2);color:var(--red-soft);border:1px solid rgba(225,6,0,.4)}}
     .pb.dns{{background:rgba(255,135,0,.18);color:#ffaa44;border:1px solid rgba(255,135,0,.4)}}
     .pb.dsq{{background:rgba(190,40,220,.2);color:#e288ff;border:1px solid rgba(190,40,220,.45)}}
-    .pb.nc{{background:#202032;color:#8e8ea8}}
+    .pb.nc{{background:#202032;color:var(--muted)}}
     .t-tag{{display:inline-block;padding:1px 5px;border-radius:3px;font-size:10px;font-weight:800;font-family:ui-monospace,monospace;margin-right:3px}}
-    .t-tag.pole{{background:rgba(255,214,0,.15);color:#ffd600}}
+    .t-tag.pole{{background:rgba(255,214,0,.15);color:var(--yellow)}}
     .t-tag.fl{{background:rgba(175,80,255,.2);color:#d29aff}}
-    .t-tag.dotd{{background:rgba(0,210,190,.15);color:#00d2be}}
-    footer{{margin-top:36px;padding-top:16px;border-top:1px solid #242436;font-size:12px;color:#8e8ea8;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}}
+    .t-tag.dotd{{background:rgba(0,210,190,.15);color:var(--cyan)}}
+    footer{{margin-top:36px;padding-top:16px;border-top:1px solid var(--border);font-size:12px;color:var(--muted);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}}
   </style>
   {THEME_HEAD}
 </head>
@@ -614,8 +614,8 @@ def main():
   <section class="kpis">
     <div class="kpi"><div class="k">🟣 Fastest Lap</div><div class="v" style="color:#d29aff">{html.escape(fl_val)}</div><div class="s">{html.escape(fl_sub)}</div></div>
     <div class="kpi"><div class="k">⚡ Pole Position</div><div class="v" style="font-size:16px">{html.escape(pole_val)}</div><div class="s">{html.escape(pole_sub)}</div></div>
-    <div class="kpi"><div class="k">🔀 Overtakes / Gains</div><div class="v" style="color:#e10600">{html.escape(ov_val)}</div><div class="s">{html.escape(ov_sub)}</div></div>
-    <div class="kpi"><div class="k">🚦 Classification</div><div class="v" style="color:#00d2be">{len(finished)} Fin · {len(dnfs)} DNF</div><div class="s">DNS: {len(dnss)} · DSQ: {len(dsqs)}{f' · DNQ/NC: {len(dnqs)}' if dnqs else ''}</div></div>
+    <div class="kpi"><div class="k">🔀 Overtakes / Gains</div><div class="v" style="color:var(--f1-red)">{html.escape(ov_val)}</div><div class="s">{html.escape(ov_sub)}</div></div>
+    <div class="kpi"><div class="k">🚦 Classification</div><div class="v" style="color:var(--cyan)">{len(finished)} Fin · {len(dnfs)} DNF</div><div class="s">DNS: {len(dnss)} · DSQ: {len(dsqs)}{f' · DNQ/NC: {len(dnqs)}' if dnqs else ''}</div></div>
     <div class="kpi"><div class="k">📏 Race Distance</div><div class="v">{race.get("laps") or "—"} Laps</div><div class="s">{f"{race['distance']:.1f} km" if race.get("distance") else ""} {f"· {race['courseLength']:.3f} km/lap" if race.get("courseLength") else ""}</div></div>
   </section>
 
@@ -658,10 +658,10 @@ def main():
       const tmax = dy.temperature_2m_max[0], tmin = dy.temperature_2m_min[0], rain = dy.precipitation_sum[0] || 0, wind = dy.wind_speed_10m_max[0], wc = dy.weather_code[0];
       const sky = WMO[wc] || (rain >= 1 ? '🌧️ Wet / Rain' : '⛅ Cloudy / Dry');
       const cond = rain >= 2 ? '🌧️ WET RACE CONDITIONS' : (rain > 0.2 ? '🌦️ DAMP / MIXED' : '☀️ DRY TRACK');
-      g.innerHTML = `<div class="wx-item"><div class="wk">Conditions</div><div class="wv" style="color:${{rain >= 1 ? '#00d2be' : '#ffd600'}}">${{sky}}</div></div>
+      g.innerHTML = `<div class="wx-item"><div class="wk">Conditions</div><div class="wv" style="color:${{rain >= 1 ? 'var(--cyan)' : 'var(--yellow)'}}">${{sky}}</div></div>
         <div class="wx-item"><div class="wk">Track Surface</div><div class="wv">${{cond}}</div></div>
         <div class="wx-item"><div class="wk">Air Temp (Min–Max)</div><div class="wv">${{tmin}}°C – ${{tmax}}°C</div></div>
-        <div class="wx-item"><div class="wk">Rainfall</div><div class="wv" style="color:#00d2be">${{rain}} mm</div></div>
+        <div class="wx-item"><div class="wk">Rainfall</div><div class="wv" style="color:var(--cyan)">${{rain}} mm</div></div>
         <div class="wx-item"><div class="wk">Max Wind Speed</div><div class="wv">${{wind}} km/h</div></div>`;
     }}).catch(() => {{ g.innerHTML = '<span class="muted">Weather archive temporarily offline.</span>'; }});
 }})();

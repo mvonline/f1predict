@@ -371,12 +371,12 @@ def main():
   <script type="application/ld+json">{json.dumps(ld_team, separators=(",", ":"))}</script>
   <style>
     *{{box-sizing:border-box}}
-    body{{margin:0;background:#0e0e14;color:#f1f1f5;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.55}}
+    body{{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.55}}
     .wrap{{width:100%;max-width:1640px;margin:0 auto;padding:16px 18px 48px}}
-    a{{color:#00d2be;text-decoration:none}} a:hover{{text-decoration:underline}}
+    a{{color:var(--cyan);text-decoration:none}} a:hover{{text-decoration:underline}}
     {TOP_NAV_CSS}
-    .crumb{{font-size:12px;color:#8e8ea8;margin-bottom:12px}}
-    .hero{{background:#161622;border:1px solid #28283c;border-radius:10px;padding:22px}}
+    .crumb{{font-size:12px;color:var(--muted);margin-bottom:12px}}
+    .hero{{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:22px}}
     .hero-top{{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-bottom:12px}}
     .t-logo{{flex-shrink:0}}
     .logo-wrap{{display:inline-flex;align-items:center;justify-content:center;background:#f4f4f8;border-radius:8px;padding:6px 10px;flex-shrink:0;border:1px solid #32324a}}
@@ -389,34 +389,34 @@ def main():
     .logo-wrap.fb img{{display:none}}
     .logo-wrap.fb .logo-fb{{display:inline-flex}}
     .era-strip{{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}}
-    .era-card{{background:#161622;border:1px solid #28283c;border-radius:8px;padding:10px 12px;text-align:center;min-width:145px}}
+    .era-card{{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:10px 12px;text-align:center;min-width:145px}}
     .era-card .era-img{{background:#f4f4f8;border-radius:6px;padding:8px 10px;height:62px;display:flex;align-items:center;justify-content:center;margin-bottom:6px}}
     .era-card img{{max-width:120px;max-height:46px;object-fit:contain}}
-    .era-card .era-lbl{{font-size:11px;color:#d2d2e4;font-weight:700}}
-    .era-card .era-yrs{{font-size:10.5px;color:#00d2be;font-family:ui-monospace,monospace}}
+    .era-card .era-lbl{{font-size:11px;color:var(--text-soft);font-weight:700}}
+    .era-card .era-yrs{{font-size:10.5px;color:var(--cyan);font-family:ui-monospace,monospace}}
     .badges{{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}}
     .badge{{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.6px;padding:4px 10px;border-radius:99px;font-family:ui-monospace,monospace}}
-    .badge.wcc{{background:rgba(255,214,0,.18);color:#ffd600;border:1px solid rgba(255,214,0,.5)}}
-    .badge.active{{background:rgba(0,210,106,.14);color:#00e075;border:1px solid rgba(0,210,106,.38)}}
-    .badge.historic{{background:rgba(154,154,176,.14);color:#b8b8cc;border:1px solid rgba(154,154,176,.32)}}
+    .badge.wcc{{background:rgba(255,214,0,.18);color:var(--yellow);border:1px solid rgba(255,214,0,.5)}}
+    .badge.active{{background:rgba(0,210,106,.14);color:var(--green);border:1px solid rgba(0,210,106,.38)}}
+    .badge.historic{{background:rgba(154,154,176,.14);color:var(--text-soft);border:1px solid rgba(154,154,176,.32)}}
     h1{{margin:0 0 4px;font-size:30px}}
-    .sub-n{{color:#9a9ab4;font-size:14px;margin:0}}
+    .sub-n{{color:var(--muted);font-size:14px;margin:0}}
     .summary{{color:#d8d8e8;margin:10px 0 14px;font-size:14.5px}}
-    .bio-grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;padding-top:12px;border-top:1px solid #242436}}
-    .bio-item .bk{{font-size:10.5px;color:#8e8ea8;text-transform:uppercase;letter-spacing:.5px}}
-    .bio-item .bv{{font-size:13.5px;font-weight:700;color:#f1f1f5;margin-top:2px}}
+    .bio-grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;padding-top:12px;border-top:1px solid var(--border)}}
+    .bio-item .bk{{font-size:10.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}}
+    .bio-item .bv{{font-size:13.5px;font-weight:700;color:var(--text);margin-top:2px}}
     .kp-row{{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}}
-    .kp-chip{{background:#11111a;border:1px solid #2a2a40;padding:4px 10px;border-radius:5px;font-size:12px;color:#d6d6ec}}
+    .kp-chip{{background:var(--surface-hi);border:1px solid var(--border);padding:4px 10px;border-radius:5px;font-size:12px;color:var(--text-soft)}}
     .kpis{{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin:18px 0}}
-    .kpi{{background:#181824;border:1px solid #28283a;border-radius:8px;padding:12px 14px}}
-    .kpi .k{{font-size:10.5px;color:#8e8ea8;text-transform:uppercase;letter-spacing:.5px}}
+    .kpi{{background:var(--surface);border:1px solid #28283a;border-radius:8px;padding:12px 14px}}
+    .kpi .k{{font-size:10.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}}
     .kpi .v{{font-size:22px;font-weight:900;margin-top:3px}}
-    .kpi .s{{font-size:11px;color:#9a9ab4;margin-top:2px}}
-    h2{{font-size:17px;margin:26px 0 12px;color:#fff;border-left:3px solid #e10600;padding-left:10px}}
+    .kpi .s{{font-size:11px;color:var(--muted);margin-top:2px}}
+    h2{{font-size:17px;margin:26px 0 12px;color:#fff;border-left:3px solid var(--f1-red);padding-left:10px}}
     .sc-list{{display:flex;flex-direction:column;gap:10px}}
-    .sc-card{{display:grid;grid-template-columns:270px 1fr;gap:16px;align-items:center;background:#161622;border:1px solid #28283c;border-radius:8px;padding:13px 16px}}
+    .sc-card{{display:grid;grid-template-columns:270px 1fr;gap:16px;align-items:center;background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:13px 16px}}
     @media(max-width:720px){{.sc-card{{grid-template-columns:1fr}}}}
-    .sc-left{{background:#101018;border:1px solid #242438;border-radius:7px;padding:8px;text-align:center;overflow:hidden}}
+    .sc-left{{background:var(--input-bg);border:1px solid var(--border);border-radius:7px;padding:8px;text-align:center;overflow:hidden}}
     .car-wrap{{display:block;width:100%}}
     .car-photo{{width:100%;height:132px;object-fit:cover;border-radius:5px;display:block;background:#0a0a10}}
     .car-wrap .car-fb{{display:none}}
@@ -426,23 +426,23 @@ def main():
     .sc-chassis{{font-family:ui-monospace,monospace;font-size:11.5px;font-weight:800;color:#fff;margin-top:5px}}
     .sc-head{{display:flex;align-items:center;gap:10px;margin-bottom:6px}}
     .sc-yr{{font-size:17px;font-weight:900;color:#fff}}
-    .sc-eng{{font-size:12.5px;color:#d2d2e4;margin-bottom:5px}}
-    .sc-drvs{{font-size:13px;color:#d2d2e4;margin-bottom:8px}}
-    .sc-stats{{display:flex;flex-wrap:wrap;gap:12px;font-family:ui-monospace,monospace;font-size:12px;color:#9a9ab4;padding-top:7px;border-top:1px solid #242436}}
-    .sc-stats b{{color:#00d2be}}
-    .muted{{color:#8e8ea8}}
+    .sc-eng{{font-size:12.5px;color:var(--text-soft);margin-bottom:5px}}
+    .sc-drvs{{font-size:13px;color:var(--text-soft);margin-bottom:8px}}
+    .sc-stats{{display:flex;flex-wrap:wrap;gap:12px;font-family:ui-monospace,monospace;font-size:12px;color:var(--muted);padding-top:7px;border-top:1px solid var(--border)}}
+    .sc-stats b{{color:var(--cyan)}}
+    .muted{{color:var(--muted)}}
     .pb{{display:inline-block;padding:2px 7px;border-radius:4px;font-family:ui-monospace,monospace;font-size:11px;font-weight:800}}
-    .pb.p1{{background:rgba(255,214,0,.2);color:#ffd600;border:1px solid rgba(255,214,0,.45)}}
-    .pb.pts{{background:rgba(0,210,190,.12);color:#00d2be}}
-    .pb.fin{{background:#1e1e30;color:#9a9ab4}}
-    .table-wrap{{overflow-x:auto;border:1px solid #28283c;border-radius:8px}}
-    table{{width:100%;border-collapse:collapse;background:#161622;font-size:12.5px}}
-    th,td{{padding:8px 10px;border-bottom:1px solid #232336;text-align:left}}
-    th{{background:#1c1c2c;color:#9a9ab4;font-size:11px;text-transform:uppercase;white-space:nowrap}}
+    .pb.p1{{background:rgba(255,214,0,.2);color:var(--yellow);border:1px solid rgba(255,214,0,.45)}}
+    .pb.pts{{background:rgba(0,210,190,.12);color:var(--cyan)}}
+    .pb.fin{{background:var(--surface-hi);color:var(--muted)}}
+    .table-wrap{{overflow-x:auto;border:1px solid var(--border);border-radius:8px}}
+    table{{width:100%;border-collapse:collapse;background:var(--surface);font-size:12.5px}}
+    th,td{{padding:8px 10px;border-bottom:1px solid var(--border);text-align:left}}
+    th{{background:var(--surface-hi);color:var(--muted);font-size:11px;text-transform:uppercase;white-space:nowrap}}
     tr:last-child td{{border-bottom:none}} tr:hover td{{background:#1c1c2b}}
     .num,.mono{{font-family:ui-monospace,monospace;font-size:12px;white-space:nowrap}}
-    .num{{font-weight:700;color:#00d2be}}
-    footer{{margin-top:36px;padding-top:16px;border-top:1px solid #242436;font-size:12px;color:#8e8ea8;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}}
+    .num{{font-weight:700;color:var(--cyan)}}
+    footer{{margin-top:36px;padding-top:16px;border-top:1px solid var(--border);font-size:12px;color:var(--muted);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}}
   </style>
   {THEME_HEAD}
 </head>
@@ -471,9 +471,9 @@ def main():
   </section>
 
   <section class="kpis" aria-label="Constructor Trophies and Stats">
-    <div class="kpi"><div class="k">🏆 WCC Titles</div><div class="v" style="color:#ffd600">{wcc_cnt}</div><div class="s">{html.escape(', '.join(str(y) for y in wcc_yrs) if wcc_yrs else (f'Best WCC: P{best_wcc}' if best_wcc else '—'))}</div></div>
-    <div class="kpi"><div class="k">🥇 GP Wins</div><div class="v" style="color:#e10600">{wins}</div><div class="s">1–2 Finishes: {one_twos}</div></div>
-    <div class="kpi"><div class="k">🏅 Podiums</div><div class="v" style="color:#00d2be">{podiums}</div><div class="s">Points: {pts:g}</div></div>
+    <div class="kpi"><div class="k">🏆 WCC Titles</div><div class="v" style="color:var(--yellow)">{wcc_cnt}</div><div class="s">{html.escape(', '.join(str(y) for y in wcc_yrs) if wcc_yrs else (f'Best WCC: P{best_wcc}' if best_wcc else '—'))}</div></div>
+    <div class="kpi"><div class="k">🥇 GP Wins</div><div class="v" style="color:var(--f1-red)">{wins}</div><div class="s">1–2 Finishes: {one_twos}</div></div>
+    <div class="kpi"><div class="k">🏅 Podiums</div><div class="v" style="color:var(--cyan)">{podiums}</div><div class="s">Points: {pts:g}</div></div>
     <div class="kpi"><div class="k">⚡ Pole Positions</div><div class="v">{poles}</div><div class="s">Fastest Laps: {fls}</div></div>
     <div class="kpi"><div class="k">🏁 Race Starts</div><div class="v">{starts}</div><div class="s">{len(years_active)} Seasons ({html.escape(era_str)})</div></div>
   </section>
@@ -555,24 +555,24 @@ def main():
   <meta property="og:image" content="{BASE_URL}/og-card.png">
   <style>
     *{{box-sizing:border-box}}
-    body{{margin:0;background:#0e0e14;color:#f1f1f5;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.55}}
+    body{{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.55}}
     .wrap{{width:100%;max-width:1640px;margin:0 auto;padding:16px 18px 48px}}
-    a{{color:#00d2be;text-decoration:none}} a:hover{{text-decoration:underline}}
+    a{{color:var(--cyan);text-decoration:none}} a:hover{{text-decoration:underline}}
     {TOP_NAV_CSS}
     h1{{margin:0 0 8px;font-size:30px}}
-    .lead{{color:#b8b8cc;max-width:900px;margin:0 0 18px}}
+    .lead{{color:var(--text-soft);max-width:900px;margin:0 0 18px}}
     .kpis{{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px;margin:14px 0 20px}}
-    .kpi{{background:#161622;border:1px solid #28283c;border-radius:8px;padding:13px 15px}}
-    .kpi .k{{font-size:11px;color:#8e8ea8;text-transform:uppercase}} .kpi .v{{font-size:24px;font-weight:900;margin-top:3px}}
-    .filters{{background:#161622;border:1px solid #28283c;border-radius:8px;padding:14px;margin-bottom:14px;display:flex;flex-wrap:wrap;gap:9px;align-items:center}}
-    .filters input,.filters select{{background:#0e0e14;color:#fff;border:1px solid #303048;border-radius:6px;padding:8px 11px;font-size:13px}}
+    .kpi{{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:13px 15px}}
+    .kpi .k{{font-size:11px;color:var(--muted);text-transform:uppercase}} .kpi .v{{font-size:24px;font-weight:900;margin-top:3px}}
+    .filters{{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:14px;margin-bottom:14px;display:flex;flex-wrap:wrap;gap:9px;align-items:center}}
+    .filters input,.filters select{{background:var(--bg);color:#fff;border:1px solid var(--border-hi);border-radius:6px;padding:8px 11px;font-size:13px}}
     .filters input{{flex:1 1 220px;min-width:190px}}
-    .f-btn{{background:#1e1e30;color:#c8c8de;border:1px solid #303048;border-radius:6px;padding:7px 11px;font-size:12px;font-weight:700;cursor:pointer}}
-    .f-btn.on{{background:#e10600;border-color:#e10600;color:#fff}}
-    .count-bar{{font-size:12.5px;color:#9a9ab4;margin:0 0 10px;font-family:ui-monospace,monospace}}
+    .f-btn{{background:var(--surface-hi);color:var(--text-soft);border:1px solid var(--border-hi);border-radius:6px;padding:7px 11px;font-size:12px;font-weight:700;cursor:pointer}}
+    .f-btn.on{{background:var(--f1-red);border-color:var(--f1-red);color:#fff}}
+    .count-bar{{font-size:12.5px;color:var(--muted);margin:0 0 10px;font-family:ui-monospace,monospace}}
     .grid{{display:grid;grid-template-columns:repeat(auto-fill,minmax(285px,1fr));gap:11px}}
-    .c-card{{display:block;background:#161622;border:1px solid #28283c;border-radius:8px;padding:13px 14px;color:#fff}}
-    .c-card:hover{{border-color:#e10600;text-decoration:none}}
+    .c-card{{display:block;background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:13px 14px;color:#fff}}
+    .c-card:hover{{border-color:var(--f1-red);text-decoration:none}}
     .c-head{{display:flex;align-items:center;gap:11px}}
     .logo-wrap{{display:inline-flex;align-items:center;justify-content:center;background:#f4f4f8;border-radius:6px;padding:4px 7px;min-width:56px;height:40px;flex-shrink:0}}
     .logo-wrap img{{max-width:64px;max-height:30px;object-fit:contain;display:block}}
@@ -581,13 +581,13 @@ def main():
     .logo-wrap.fb img{{display:none}}
     .logo-wrap.fb .logo-fb{{display:inline-flex}}
     .c-top{{display:flex;justify-content:space-between;align-items:center;gap:6px}}
-    .c-sub{{font-size:12px;color:#9a9ab4;margin-top:2px}}
-    .c-stats{{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px;padding-top:8px;border-top:1px solid #242436;font-family:ui-monospace,monospace;font-size:11.5px;color:#d0d0e4}}
+    .c-sub{{font-size:12px;color:var(--muted);margin-top:2px}}
+    .c-stats{{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px;padding-top:8px;border-top:1px solid var(--border);font-family:ui-monospace,monospace;font-size:11.5px;color:#d0d0e4}}
     .pill{{font-size:10px;font-weight:800;padding:2px 6px;border-radius:4px;font-family:ui-monospace,monospace;white-space:nowrap}}
-    .pill.wcc{{background:rgba(255,214,0,.18);color:#ffd600;border:1px solid rgba(255,214,0,.45)}}
-    .pill.active{{background:rgba(0,210,106,.14);color:#00e075;border:1px solid rgba(0,210,106,.38)}}
-    .pill.std{{background:#1e1e30;color:#9a9ab4}}
-    footer{{margin-top:36px;padding-top:16px;border-top:1px solid #242436;font-size:12px;color:#8e8ea8;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}}
+    .pill.wcc{{background:rgba(255,214,0,.18);color:var(--yellow);border:1px solid rgba(255,214,0,.45)}}
+    .pill.active{{background:rgba(0,210,106,.14);color:var(--green);border:1px solid rgba(0,210,106,.38)}}
+    .pill.std{{background:var(--surface-hi);color:var(--muted)}}
+    footer{{margin-top:36px;padding-top:16px;border-top:1px solid var(--border);font-size:12px;color:var(--muted);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}}
   </style>
   {THEME_HEAD}
 </head>
@@ -599,9 +599,9 @@ def main():
 
   <section class="kpis">
     <div class="kpi"><div class="k">Total Constructors</div><div class="v">{len(constructors)}</div></div>
-    <div class="kpi"><div class="k">🟢 Active Grid (2026/27)</div><div class="v" style="color:#00e075">{act_tot}</div></div>
-    <div class="kpi"><div class="k">🏆 WCC Champions</div><div class="v" style="color:#ffd600">{wcc_tot}</div></div>
-    <div class="kpi"><div class="k">🥇 Race Winners</div><div class="v" style="color:#e10600">{win_tot}</div></div>
+    <div class="kpi"><div class="k">🟢 Active Grid (2026/27)</div><div class="v" style="color:var(--green)">{act_tot}</div></div>
+    <div class="kpi"><div class="k">🏆 WCC Champions</div><div class="v" style="color:var(--yellow)">{wcc_tot}</div></div>
+    <div class="kpi"><div class="k">🥇 Race Winners</div><div class="v" style="color:var(--f1-red)">{win_tot}</div></div>
   </section>
 
   <section class="filters">

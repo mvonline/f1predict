@@ -92,21 +92,21 @@ def main():
   <script type="application/ld+json">{json.dumps({"@context":"https://schema.org","@type":"WebApplication","name":title,"url":f"{BASE_URL}/simulator/","applicationCategory":"SportsApplication","operatingSystem":"Web","description":desc}, separators=(",", ":"))}</script>
   <style>
     h1{{margin:0 0 6px;font-size:28px}}
-    .lead{{color:#9a9ab4;margin:0 0 16px;font-size:14px}}
-    .sim-bar{{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:#181824;border:1px solid #2b2b40;border-radius:10px;padding:14px;margin-bottom:14px}}
-    .sim-bar select{{background:#0e0e16;color:#fff;border:1px solid #32324c;border-radius:6px;padding:8px 12px;font-size:13px;font-weight:700}}
+    .lead{{color:var(--muted);margin:0 0 16px;font-size:14px}}
+    .sim-bar{{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:14px;margin-bottom:14px}}
+    .sim-bar select{{background:var(--input-bg);color:#fff;border:1px solid var(--border-hi);border-radius:6px;padding:8px 12px;font-size:13px;font-weight:700}}
     .flips-row{{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:16px;align-items:center}}
-    .fl-lbl{{font-size:11.5px;font-weight:800;color:#ffd600;font-family:ui-monospace,monospace}}
-    .fl-btn{{background:#181824;border:1px solid #30304a;color:#e0e0f2;padding:5px 10px;border-radius:99px;font-size:11.5px;font-weight:700;cursor:pointer}}
-    .fl-btn:hover{{border-color:#e10600;color:#fff}}
+    .fl-lbl{{font-size:11.5px;font-weight:800;color:var(--yellow);font-family:ui-monospace,monospace}}
+    .fl-btn{{background:var(--surface);border:1px solid var(--border-hi);color:var(--text);padding:5px 10px;border-radius:99px;font-size:11.5px;font-weight:700;cursor:pointer}}
+    .fl-btn:hover{{border-color:var(--f1-red);color:#fff}}
     .verdict{{border-radius:10px;padding:15px 18px;margin-bottom:16px;font-size:15px;font-weight:800}}
     .verdict.same{{background:rgba(0,210,190,.12);border:1px solid rgba(0,210,190,.4);color:#e6fffc}}
-    .verdict.flip{{background:rgba(225,6,0,.18);border:1px solid rgba(225,6,0,.55);color:#ffd600}}
+    .verdict.flip{{background:rgba(225,6,0,.18);border:1px solid rgba(225,6,0,.55);color:var(--yellow)}}
     table{{width:100%;border-collapse:collapse;font-size:13px}}
-    th,td{{padding:8px 10px;border-bottom:1px solid #232336;text-align:left}}
-    th{{font-size:10.5px;text-transform:uppercase;color:#9a9ab4}}
+    th,td{{padding:8px 10px;border-bottom:1px solid var(--border);text-align:left}}
+    th{{font-size:10.5px;text-transform:uppercase;color:var(--muted)}}
     .mono,.num{{font-family:ui-monospace,monospace;font-size:12.5px;white-space:nowrap}}
-    .num{{font-weight:900;color:#00d2be}}
+    .num{{font-weight:900;color:var(--cyan)}}
   </style>
   {THEME_HEAD}
 </head>
@@ -187,7 +187,7 @@ def main():
     document.getElementById('sim-tbl').innerHTML = `<table><thead><tr><th>Sim Pos</th><th>Driver</th><th>Sim Pts</th><th>Gap</th><th>🥇 Wins</th><th>🥈 P2</th><th>🥉 P3</th><th>🟣 FL</th></tr></thead><tbody>` +
       ranked.slice(0, 22).map((r, i) => `<tr>
         <td class="mono">${{i === 0 ? 'P1 👑' : 'P' + (i + 1)}}</td>
-        <td><a href="${{BASE}}/drivers/${{r.did}}/"><b>${{esc(r.name)}}</b></a>${{r.did === s.off ? ' <span style="color:#ffd600;font-size:11px">(Official WDC)</span>' : ''}}</td>
+        <td><a href="${{BASE}}/drivers/${{r.did}}/"><b>${{esc(r.name)}}</b></a>${{r.did === s.off ? ' <span style="color:var(--yellow);font-size:11px">(Official WDC)</span>' : ''}}</td>
         <td class="num">${{r.pts}}</td>
         <td class="mono" style="color:#ff8a86">${{i === 0 ? '—' : '-' + (lead - r.pts)}}</td>
         <td class="mono">${{r.w}}</td><td class="mono">${{r.p2}}</td><td class="mono">${{r.p3}}</td><td class="mono">${{r.fl}}</td>

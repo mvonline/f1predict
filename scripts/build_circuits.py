@@ -821,84 +821,84 @@ def render_circuit_page(c: dict, wiki: dict, tech: dict, races: list, sessions: 
   <script type="application/ld+json">{json.dumps(ld_faq, separators=(",", ":"))}</script>
   <style>
     *{{box-sizing:border-box}}
-    body{{margin:0;background:#0e0e14;color:#f1f1f5;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.6}}
+    body{{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.6}}
     .wrap{{width:100%;max-width:1640px;margin:0 auto;padding:16px 18px 48px}}
-    a{{color:#00d2be;text-decoration:none}} a:hover{{text-decoration:underline}}
+    a{{color:var(--cyan);text-decoration:none}} a:hover{{text-decoration:underline}}
     {SHARED_NAV_CSS}
-    .crumb{{font-size:12px;color:#8e8ea8;margin-bottom:14px}}
-    .hero{{background:#161622;border:1px solid #28283c;border-radius:10px;padding:22px}}
+    .crumb{{font-size:12px;color:var(--muted);margin-bottom:14px}}
+    .hero{{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:22px}}
     .badge{{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.7px;padding:4px 10px;border-radius:99px;margin-bottom:10px;font-family:ui-monospace,monospace}}
-    .badge.active{{background:rgba(0,210,106,.14);color:#00e075;border:1px solid rgba(0,210,106,.38)}}
-    .badge.historic{{background:rgba(255,214,0,.12);color:#ffd600;border:1px solid rgba(255,214,0,.35)}}
+    .badge.active{{background:rgba(0,210,106,.14);color:var(--green);border:1px solid rgba(0,210,106,.38)}}
+    .badge.historic{{background:rgba(255,214,0,.12);color:var(--yellow);border:1px solid rgba(255,214,0,.35)}}
     h1{{margin:0 0 6px;font-size:30px;line-height:1.2}}
     .loc-line{{font-size:13.5px;color:#a8a8be;margin:0 0 12px}}
     .summary{{color:#d8d8e8;margin:0;font-size:15px}}
     .kpis{{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:10px;margin:18px 0}}
-    .kpi{{background:#181824;border:1px solid #28283a;border-radius:8px;padding:13px 14px}}
-    .kpi .k{{font-size:11px;color:#8e8ea8;text-transform:uppercase;letter-spacing:.6px}}
+    .kpi{{background:var(--surface);border:1px solid #28283a;border-radius:8px;padding:13px 14px}}
+    .kpi .k{{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.6px}}
     .kpi .v{{font-size:19px;font-weight:800;margin-top:4px;color:#fff}}
-    .kpi .s{{font-size:11.5px;color:#9a9ab4;margin-top:2px}}
-    h2{{font-size:17px;margin:26px 0 12px;color:#fff;border-left:3px solid #e10600;padding-left:10px}}
-    .card-panel{{background:#161622;border:1px solid #28283c;border-radius:8px;padding:16px 18px;margin:18px 0}}
+    .kpi .s{{font-size:11.5px;color:var(--muted);margin-top:2px}}
+    h2{{font-size:17px;margin:26px 0 12px;color:#fff;border-left:3px solid var(--f1-red);padding-left:10px}}
+    .card-panel{{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:16px 18px;margin:18px 0}}
     .card-panel h2{{margin-top:0}}
-    .muted{{color:#9a9ab4}}
+    .muted{{color:var(--muted)}}
     /* 3D Track Viewer */
     .v3d-bar{{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:space-between;margin-bottom:10px}}
     .v3d-ctrls{{display:flex;flex-wrap:wrap;gap:6px;align-items:center}}
-    .vbtn{{background:#1e1e30;color:#d0d0e6;border:1px solid #303048;border-radius:5px;padding:5px 10px;font-size:11.5px;font-weight:700;cursor:pointer;font-family:ui-monospace,monospace}}
-    .vbtn:hover{{border-color:#e10600;color:#fff}}
-    .vbtn.on{{background:#e10600;border-color:#e10600;color:#fff}}
-    .v3d-range{{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;color:#9a9ab4;font-family:ui-monospace,monospace;background:#101018;border:1px solid #28283c;padding:4px 9px;border-radius:5px}}
-    .v3d-range input{{width:72px;accent-color:#00d2be}}
-    #track3d{{width:100%;height:390px;display:block;background:radial-gradient(circle at 50% 42%,#1a1a2c 0%,#0d0d14 78%);border:1px solid #26263a;border-radius:8px;cursor:grab;touch-action:none}}
+    .vbtn{{background:var(--surface-hi);color:#d0d0e6;border:1px solid var(--border-hi);border-radius:5px;padding:5px 10px;font-size:11.5px;font-weight:700;cursor:pointer;font-family:ui-monospace,monospace}}
+    .vbtn:hover{{border-color:var(--f1-red);color:#fff}}
+    .vbtn.on{{background:var(--f1-red);border-color:var(--f1-red);color:#fff}}
+    .v3d-range{{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;color:var(--muted);font-family:ui-monospace,monospace;background:var(--input-bg);border:1px solid var(--border);padding:4px 9px;border-radius:5px}}
+    .v3d-range input{{width:72px;accent-color:var(--cyan)}}
+    #track3d{{width:100%;height:390px;display:block;background:radial-gradient(circle at 50% 42%,#1a1a2c 0%,var(--bg) 78%);border:1px solid #26263a;border-radius:8px;cursor:grab;touch-action:none}}
     #track3d:active{{cursor:grabbing}}
-    #elevChart{{width:100%;height:135px;display:block;background:#101018;border:1px solid #26263a;border-radius:8px;margin-top:10px}}
-    .v3d-legend{{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px;font-size:11.5px;color:#9a9ab4;font-family:ui-monospace,monospace}}
+    #elevChart{{width:100%;height:135px;display:block;background:var(--input-bg);border:1px solid #26263a;border-radius:8px;margin-top:10px}}
+    .v3d-legend{{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px;font-size:11.5px;color:var(--muted);font-family:ui-monospace,monospace}}
     .dot{{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px;vertical-align:middle}}
     /* Technical Engineering Grid */
     .tech-grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin-bottom:16px}}
-    .t-box{{background:#11111a;border:1px solid #252538;border-radius:7px;padding:11px 13px}}
-    .t-box .tk{{font-size:10.5px;color:#8e8ea8;text-transform:uppercase;letter-spacing:.5px}}
+    .t-box{{background:var(--surface-hi);border:1px solid var(--border);border-radius:7px;padding:11px 13px}}
+    .t-box .tk{{font-size:10.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}}
     .t-box .tv{{font-size:15px;font-weight:800;color:#fff;margin-top:3px}}
-    .t-box .ts{{font-size:11.5px;color:#9a9ab4;margin-top:2px}}
+    .t-box .ts{{font-size:11.5px;color:var(--muted);margin-top:2px}}
     .rbars{{display:inline-flex;align-items:center;gap:3px;font-family:ui-monospace,monospace;font-size:12px}}
     .rbar{{display:inline-block;width:16px;height:7px;border-radius:2px}}
     .sec-grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin:12px 0 14px}}
-    .sec-card{{background:#11111a;border:1px solid #252538;border-radius:7px;padding:12px 14px}}
+    .sec-card{{background:var(--surface-hi);border:1px solid var(--border);border-radius:7px;padding:12px 14px}}
     .sec-hdr{{font-size:12px;font-weight:800;font-family:ui-monospace,monospace;margin-bottom:5px}}
     .sec-card p{{margin:0;font-size:13px;color:#d0d0e4}}
     .replay-chips{{display:flex;flex-wrap:wrap;gap:8px}}
-    .replay-pair{{display:inline-flex;border-radius:6px;overflow:hidden;border:1px solid #303048}}
-    .replay-chip{{display:inline-block;background:#e10600;color:#fff;font-weight:700;font-size:12.5px;padding:7px 12px;text-decoration:none}}
+    .replay-pair{{display:inline-flex;border-radius:6px;overflow:hidden;border:1px solid var(--border-hi)}}
+    .replay-chip{{display:inline-block;background:var(--f1-red);color:#fff;font-weight:700;font-size:12.5px;padding:7px 12px;text-decoration:none}}
     .replay-chip:hover{{filter:brightness(1.1);text-decoration:none}}
-    .replay-chip.classic{{background:#282840;border:1px solid #3c3c5c;border-radius:6px;color:#00d2be}}
-    .replay-sub{{display:inline-block;background:#1e1e30;color:#d0d0e6;font-size:12px;padding:7px 10px;text-decoration:none;border-left:1px solid #303048}}
+    .replay-chip.classic{{background:#282840;border:1px solid #3c3c5c;border-radius:6px;color:var(--cyan)}}
+    .replay-sub{{display:inline-block;background:var(--surface-hi);color:#d0d0e6;font-size:12px;padding:7px 10px;text-decoration:none;border-left:1px solid var(--border-hi)}}
     .replay-sub:hover{{background:#2a2a42;color:#fff;text-decoration:none}}
     .two-col{{display:grid;grid-template-columns:1.25fr 1fr;gap:16px;margin:18px 0}}
     @media(max-width:780px){{.two-col{{grid-template-columns:1fr}}}}
-    .table-wrap{{overflow-x:auto;border:1px solid #28283c;border-radius:8px}}
-    table{{width:100%;border-collapse:collapse;background:#161622;font-size:13px}}
-    th,td{{padding:9px 11px;border-bottom:1px solid #232336;text-align:left;vertical-align:top}}
-    th{{background:#1c1c2c;color:#9a9ab4;font-size:11px;text-transform:uppercase;letter-spacing:.5px;white-space:nowrap}}
+    .table-wrap{{overflow-x:auto;border:1px solid var(--border);border-radius:8px}}
+    table{{width:100%;border-collapse:collapse;background:var(--surface);font-size:13px}}
+    th,td{{padding:9px 11px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}}
+    th{{background:var(--surface-hi);color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.5px;white-space:nowrap}}
     tr:last-child td{{border-bottom:none}}
     tr:hover td{{background:#1c1c2b}}
-    .num{{font-family:ui-monospace,monospace;font-weight:800;color:#00d2be;white-space:nowrap}}
-    .yrs{{font-size:11.5px;color:#9a9ab4;font-family:ui-monospace,monospace}}
+    .num{{font-family:ui-monospace,monospace;font-weight:800;color:var(--cyan);white-space:nowrap}}
+    .yrs{{font-size:11.5px;color:var(--muted);font-family:ui-monospace,monospace}}
     .mono{{font-family:ui-monospace,monospace;font-size:12px;white-space:nowrap}}
-    .sub-drv{{color:#9a9ab4;font-family:system-ui,sans-serif;font-size:11.5px}}
+    .sub-drv{{color:var(--muted);font-family:system-ui,sans-serif;font-size:11.5px}}
     .corners{{display:flex;flex-wrap:wrap;gap:8px}}
-    .corner-chip{{background:#1c1c2c;border:1px solid #32324c;padding:6px 11px;border-radius:6px;font-size:12.5px;color:#e6e6f4;font-weight:600}}
-    .timeline{{border-left:2px solid #e10600;margin-left:8px;padding-left:18px;display:flex;flex-direction:column;gap:14px}}
+    .corner-chip{{background:var(--surface-hi);border:1px solid var(--border-hi);padding:6px 11px;border-radius:6px;font-size:12.5px;color:var(--text);font-weight:600}}
+    .timeline{{border-left:2px solid var(--f1-red);margin-left:8px;padding-left:18px;display:flex;flex-direction:column;gap:14px}}
     .tl-item{{position:relative}}
-    .tl-item::before{{content:"";position:absolute;left:-24px;top:5px;width:10px;height:10px;border-radius:50%;background:#e10600;border:2px solid #0e0e14}}
-    .tl-year{{font-family:ui-monospace,monospace;font-weight:800;color:#00d2be;font-size:13px}}
+    .tl-item::before{{content:"";position:absolute;left:-24px;top:5px;width:10px;height:10px;border-radius:50%;background:var(--f1-red);border:2px solid var(--bg)}}
+    .tl-year{{font-family:ui-monospace,monospace;font-weight:800;color:var(--cyan);font-size:13px}}
     .tl-body{{color:#d8d8e8;font-size:14px;margin-top:2px}}
     .facts-list{{margin:0;padding-left:20px;color:#d8d8e8}}
     .facts-list li{{margin-bottom:8px}}
     .chips{{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}}
-    .chip{{background:#181824;border:1px solid #2b2b40;padding:6px 11px;border-radius:5px;font-size:12.5px;color:#d8d8ea}}
-    .chip:hover{{border-color:#e10600;color:#fff;text-decoration:none}}
-    footer{{margin-top:36px;padding-top:16px;border-top:1px solid #242436;font-size:12px;color:#8e8ea8;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}}
+    .chip{{background:var(--surface);border:1px solid var(--border);padding:6px 11px;border-radius:5px;font-size:12.5px;color:#d8d8ea}}
+    .chip:hover{{border-color:var(--f1-red);color:#fff;text-decoration:none}}
+    footer{{margin-top:36px;padding-top:16px;border-top:1px solid var(--border);font-size:12px;color:var(--muted);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}}
   </style>
   {THEME_HEAD}
 </head>
@@ -915,9 +915,9 @@ def render_circuit_page(c: dict, wiki: dict, tech: dict, races: list, sessions: 
   </section>
 
   <section class="kpis" aria-label="Circuit Key Facts">
-    <div class="kpi"><div class="k">F1 GPs Hosted</div><div class="v" style="color:#e10600">{total_gps}</div><div class="s">{html.escape(span_str)}</div></div>
+    <div class="kpi"><div class="k">F1 GPs Hosted</div><div class="v" style="color:var(--f1-red)">{total_gps}</div><div class="s">{html.escape(span_str)}</div></div>
     <div class="kpi"><div class="k">Circuit Length</div><div class="v">{wiki["length_km"]:.3f} km</div><div class="s">{wiki["turns"]} turns · {html.escape(wiki["direction"])}</div></div>
-    <div class="kpi"><div class="k">Elevation Change</div><div class="v" style="color:#00d2be">Δ {tech["elev_change_m"]:.1f} m</div><div class="s">Alt {tech["altitude_m"]} m · Max grade {tech["max_grade_pct"]}%</div></div>
+    <div class="kpi"><div class="k">Elevation Change</div><div class="v" style="color:var(--cyan)">Δ {tech["elev_change_m"]:.1f} m</div><div class="s">Alt {tech["altitude_m"]} m · Max grade {tech["max_grade_pct"]}%</div></div>
     <div class="kpi"><div class="k">Speed Trap</div><div class="v" style="color:#ff8700">{tech["speed_trap_kph"]} km/h</div><div class="s">Avg {tech["avg_speed_kph"]} km/h · {tech["full_throttle_pct"]}% full throttle</div></div>
     <div class="kpi"><div class="k">Official Lap Record</div><div class="v" style="font-size:17px">{html.escape(lr["time"])}</div><div class="s">{html.escape(lr["driver"])} ({lr["year"]}, {html.escape(lr["car"])})</div></div>
     <div class="kpi"><div class="k">Most Wins</div><div class="v" style="font-size:16px">{html.escape(top_drv_name)} ({top_drv_cnt})</div><div class="s">Team: {html.escape(top_con_name)} ({top_con_cnt}) · Poles: {html.escape(top_pole_name)} ({top_pole_cnt})</div></div>
@@ -943,9 +943,9 @@ def render_circuit_page(c: dict, wiki: dict, tech: dict, races: list, sessions: 
     <canvas id="elevChart"></canvas>
     <div class="v3d-legend">
       <span>🖱️ Drag to rotate 360° &amp; tilt · Scroll to zoom</span>
-      <span><i class="dot" style="background:#E10600"></i>Sector 1</span>
-      <span><i class="dot" style="background:#00D2BE"></i>Sector 2</span>
-      <span><i class="dot" style="background:#FFD600"></i>Sector 3</span>
+      <span><i class="dot" style="background:var(--f1-red)"></i>Sector 1</span>
+      <span><i class="dot" style="background:var(--cyan)"></i>Sector 2</span>
+      <span><i class="dot" style="background:var(--yellow)"></i>Sector 3</span>
       <span><i class="dot" style="background:#fff"></i>{tech["mini_sectors"]} Mini-Sectors</span>
       <span><i class="dot" style="background:#FF8700"></i>Speed Trap: {tech["speed_trap_kph"]} km/h ({html.escape(tech["speed_trap_loc"])})</span>
     </div>
@@ -957,7 +957,7 @@ def render_circuit_page(c: dict, wiki: dict, tech: dict, races: list, sessions: 
       <div class="t-box"><div class="tk">Aero / Downforce Spec</div><div class="tv">{html.escape(tech["downforce"])}</div><div class="ts">DRS Zones: {tech["drs_zones"]} · {tech["gear_shifts"]} gear shifts/lap</div></div>
       <div class="t-box"><div class="tk">Speed Trap &amp; Duty Cycle</div><div class="tv" style="color:#ff8700">{tech["speed_trap_kph"]} km/h</div><div class="ts">{html.escape(tech["speed_trap_loc"])}</div></div>
       <div class="t-box"><div class="tk">Braking Severity ({html.escape(tech["braking"])})</div><div class="tv" style="font-size:13.5px">{html.escape(tech["hardest_brake"])}</div><div class="ts">Pit-lane time loss: ~{tech["pit_loss_s"]} s</div></div>
-      <div class="t-box"><div class="tk">Elevation &amp; Altitude</div><div class="tv" style="color:#00d2be">{tech["altitude_m"]} m ASL (Δ{tech["elev_change_m"]:.1f} m)</div><div class="ts">Steepest gradient: {tech["max_grade_pct"]}%</div></div>
+      <div class="t-box"><div class="tk">Elevation &amp; Altitude</div><div class="tv" style="color:var(--cyan)">{tech["altitude_m"]} m ASL (Δ{tech["elev_change_m"]:.1f} m)</div><div class="ts">Steepest gradient: {tech["max_grade_pct"]}%</div></div>
       <div class="t-box"><div class="tk">Tyre Stress</div><div class="tv">{rating_bars(tech["tyre_stress"], 5, "#E10600")}</div><div class="ts">Thermal &amp; structural tyre load</div></div>
       <div class="t-box"><div class="tk">Track Abrasion</div><div class="tv">{rating_bars(tech["abrasion"], 5, "#FFD600")}</div><div class="ts">Asphalt roughness &amp; wear</div></div>
       <div class="t-box"><div class="tk">Lateral G-Force Load</div><div class="tv">{rating_bars(tech["lateral"], 5, "#00D2BE")}</div><div class="ts">High-speed cornering energy</div></div>
@@ -1132,47 +1132,47 @@ def render_directory_page(entries: list) -> str:
   <script type="application/ld+json">{json.dumps(ld_list, separators=(",", ":"))}</script>
   <style>
     *{{box-sizing:border-box}}
-    body{{margin:0;background:#0e0e14;color:#f1f1f5;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.55}}
+    body{{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.55}}
     .wrap{{width:100%;max-width:1640px;margin:0 auto;padding:16px 18px 48px}}
-    a{{color:#00d2be;text-decoration:none}} a:hover{{text-decoration:underline}}
+    a{{color:var(--cyan);text-decoration:none}} a:hover{{text-decoration:underline}}
     {SHARED_NAV_CSS}
     h1{{margin:0 0 8px;font-size:30px}}
-    h2{{font-size:18px;margin:30px 0 12px;border-left:3px solid #e10600;padding-left:10px}}
-    .lead{{color:#b8b8cc;max-width:900px;margin:0 0 18px}}
+    h2{{font-size:18px;margin:30px 0 12px;border-left:3px solid var(--f1-red);padding-left:10px}}
+    .lead{{color:var(--text-soft);max-width:900px;margin:0 0 18px}}
     .kpis{{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:16px 0 22px}}
-    .kpi{{background:#161622;border:1px solid #28283c;border-radius:8px;padding:13px 15px}}
-    .kpi .k{{font-size:11px;color:#8e8ea8;text-transform:uppercase;letter-spacing:.6px}}
+    .kpi{{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:13px 15px}}
+    .kpi .k{{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.6px}}
     .kpi .v{{font-size:24px;font-weight:900;margin-top:3px}}
-    .filters{{background:#161622;border:1px solid #28283c;border-radius:8px;padding:14px;margin-bottom:18px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}}
-    .filters input,.filters select{{background:#0e0e14;color:#fff;border:1px solid #303048;border-radius:6px;padding:8px 11px;font-size:13px}}
+    .filters{{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:14px;margin-bottom:18px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}}
+    .filters input,.filters select{{background:var(--bg);color:#fff;border:1px solid var(--border-hi);border-radius:6px;padding:8px 11px;font-size:13px}}
     .filters input{{flex:1 1 220px;min-width:190px}}
     .f-group{{display:flex;flex-wrap:wrap;gap:6px}}
-    .f-btn{{background:#1e1e30;color:#c8c8de;border:1px solid #303048;border-radius:6px;padding:7px 11px;font-size:12px;font-weight:700;cursor:pointer}}
-    .f-btn:hover{{border-color:#e10600;color:#fff}}
-    .f-btn.on{{background:#e10600;border-color:#e10600;color:#fff}}
-    .count-bar{{font-size:12.5px;color:#9a9ab4;margin:0 0 12px;font-family:ui-monospace,monospace}}
+    .f-btn{{background:var(--surface-hi);color:var(--text-soft);border:1px solid var(--border-hi);border-radius:6px;padding:7px 11px;font-size:12px;font-weight:700;cursor:pointer}}
+    .f-btn:hover{{border-color:var(--f1-red);color:#fff}}
+    .f-btn.on{{background:var(--f1-red);border-color:var(--f1-red);color:#fff}}
+    .count-bar{{font-size:12.5px;color:var(--muted);margin:0 0 12px;font-family:ui-monospace,monospace}}
     .grid{{display:grid;grid-template-columns:repeat(auto-fill,minmax(275px,1fr));gap:12px}}
-    .c-card{{display:flex;flex-direction:column;background:#161622;border:1px solid #28283c;border-radius:8px;padding:14px;color:#fff;text-decoration:none;transition:border-color .15s,transform .12s}}
-    .c-card:hover{{border-color:#e10600;transform:translateY(-2px);text-decoration:none}}
+    .c-card{{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:14px;color:#fff;text-decoration:none;transition:border-color .15s,transform .12s}}
+    .c-card:hover{{border-color:var(--f1-red);transform:translateY(-2px);text-decoration:none}}
     .c-top{{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;min-height:26px;margin-bottom:8px}}
     .c-badges{{display:flex;flex-wrap:wrap;gap:5px}}
     .pill{{font-size:10px;font-weight:800;padding:2px 7px;border-radius:4px;font-family:ui-monospace,monospace;letter-spacing:.5px}}
-    .pill.active{{background:rgba(0,210,106,.15);color:#00e075;border:1px solid rgba(0,210,106,.35)}}
-    .pill.historic{{background:rgba(255,214,0,.12);color:#ffd600;border:1px solid rgba(255,214,0,.3)}}
-    .pill.replay{{background:rgba(0,210,190,.12);color:#00d2be;border:1px solid rgba(0,210,190,.3)}}
+    .pill.active{{background:rgba(0,210,106,.15);color:var(--green);border:1px solid rgba(0,210,106,.35)}}
+    .pill.historic{{background:rgba(255,214,0,.12);color:var(--yellow);border:1px solid rgba(255,214,0,.3)}}
+    .pill.replay{{background:rgba(0,210,190,.12);color:var(--cyan);border:1px solid rgba(0,210,190,.3)}}
     .pill.map3d{{background:rgba(154,154,176,.14);color:#c6c6dc;border:1px solid rgba(154,154,176,.3)}}
     .mini-track{{width:64px;height:40px;flex-shrink:0;opacity:.9}}
     .c-name{{font-size:15.5px;font-weight:800;line-height:1.25}}
-    .c-loc{{font-size:12.5px;color:#9a9ab4;margin-top:3px}}
-    .c-meta{{display:flex;justify-content:space-between;gap:8px;margin-top:10px;padding-top:9px;border-top:1px solid #242436;font-size:11.5px;color:#c2c2d6;font-family:ui-monospace,monospace}}
-    .c-win{{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#00d2be;margin-top:6px;font-weight:600}}
+    .c-loc{{font-size:12.5px;color:var(--muted);margin-top:3px}}
+    .c-meta{{display:flex;justify-content:space-between;gap:8px;margin-top:10px;padding-top:9px;border-top:1px solid var(--border);font-size:11.5px;color:#c2c2d6;font-family:ui-monospace,monospace}}
+    .c-win{{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--cyan);margin-top:6px;font-weight:600}}
     .trap-tag{{color:#ff8700;font-family:ui-monospace,monospace;font-size:11px}}
     .super-grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}}
-    .super-card{{background:#161622;border:1px solid #28283c;border-radius:8px;padding:13px 15px}}
-    .super-card .k{{font-size:11px;color:#8e8ea8;text-transform:uppercase}}
+    .super-card{{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:13px 15px}}
+    .super-card .k{{font-size:11px;color:var(--muted);text-transform:uppercase}}
     .super-card .v{{font-size:17px;font-weight:800;margin:4px 0 2px}}
-    .super-card .s{{font-size:12px;color:#9a9ab4}}
-    footer{{margin-top:36px;padding-top:16px;border-top:1px solid #242436;font-size:12px;color:#8e8ea8;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}}
+    .super-card .s{{font-size:12px;color:var(--muted)}}
+    footer{{margin-top:36px;padding-top:16px;border-top:1px solid var(--border);font-size:12px;color:var(--muted);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}}
   </style>
   {THEME_HEAD}
 </head>
@@ -1184,9 +1184,9 @@ def render_directory_page(entries: list) -> str:
 
   <section class="kpis">
     <div class="kpi"><div class="k">Total F1 Circuits</div><div class="v">{total_circuits}</div></div>
-    <div class="kpi"><div class="k">Active (2027 Calendar)</div><div class="v" style="color:#00e075">{active_count}</div></div>
-    <div class="kpi"><div class="k">Historic / Off-Calendar</div><div class="v" style="color:#ffd600">{historic_count}</div></div>
-    <div class="kpi"><div class="k">Championship GPs</div><div class="v" style="color:#e10600">{total_gps:,}</div></div>
+    <div class="kpi"><div class="k">Active (2027 Calendar)</div><div class="v" style="color:var(--green)">{active_count}</div></div>
+    <div class="kpi"><div class="k">Historic / Off-Calendar</div><div class="v" style="color:var(--yellow)">{historic_count}</div></div>
+    <div class="kpi"><div class="k">Championship GPs</div><div class="v" style="color:var(--f1-red)">{total_gps:,}</div></div>
   </section>
 
   <section class="filters" aria-label="Filter circuits">

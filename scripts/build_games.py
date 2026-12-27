@@ -333,46 +333,46 @@ def main():
   <script type="application/ld+json">{json.dumps({"@context":"https://schema.org","@type":"WebApplication","name":f"F1 Paddock Games Arcade ({GAME_COUNT} Games)","url":f"{BASE_URL}/games/","applicationCategory":"GameApplication","operatingSystem":"Web","description":desc}, separators=(",", ":"))}</script>
   <style>
     *{{box-sizing:border-box}}
-    body{{margin:0;background:#0e0e14;color:#f1f1f5;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.55}}
+    body{{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.55}}
     .wrap{{width:100%;max-width:1640px;margin:0 auto;padding:16px 18px 48px}}
-    a{{color:#00d2be;text-decoration:none}} a:hover{{text-decoration:underline}}
-    .top-nav{{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:12px 0 14px;border-bottom:2px solid #e10600;margin-bottom:20px}}
+    a{{color:var(--cyan);text-decoration:none}} a:hover{{text-decoration:underline}}
+    .top-nav{{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:12px 0 14px;border-bottom:2px solid var(--f1-red);margin-bottom:20px}}
     .brand{{display:flex;align-items:center;gap:9px;color:#fff;font-weight:900;letter-spacing:1px;font-size:15px;text-decoration:none}}
-    .brand-dot{{width:9px;height:22px;background:#e10600;transform:skewX(-16deg);display:inline-block}}
+    .brand-dot{{width:9px;height:22px;background:var(--f1-red);transform:skewX(-16deg);display:inline-block}}
     .nav-links{{display:flex;flex-wrap:wrap;gap:6px}}
-    .nav-link{{background:#181824;border:1px solid #2b2b3f;color:#d2d2e4;padding:6px 11px;border-radius:5px;font-size:12.5px;font-weight:600;text-decoration:none}}
-    .nav-link:hover,.nav-link.active{{border-color:#e10600;color:#fff;text-decoration:none}}
+    .nav-link{{background:var(--surface);border:1px solid var(--border);color:var(--text-soft);padding:6px 11px;border-radius:5px;font-size:12.5px;font-weight:600;text-decoration:none}}
+    .nav-link:hover,.nav-link.active{{border-color:var(--f1-red);color:#fff;text-decoration:none}}
     .nav-link.active{{background:rgba(225,6,0,.16)}}
     h1{{margin:0 0 4px;font-size:26px}}
-    .lead{{color:#9a9ab4;margin:0 0 14px;font-size:13.5px}}
+    .lead{{color:var(--muted);margin:0 0 14px;font-size:13.5px}}
     /* Scalable 20+ Game Arcade Shell: Sticky Left Catalog + Focused Play Stage */
     .arcade-shell{{display:grid;grid-template-columns:310px minmax(0,1fr);gap:16px;align-items:start}}
-    .arcade-sidebar{{background:#161622;border:1px solid #28283c;border-radius:10px;padding:12px;position:sticky;top:14px;display:flex;flex-direction:column;gap:10px}}
+    .arcade-sidebar{{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:12px;position:sticky;top:14px;display:flex;flex-direction:column;gap:10px}}
     .sb-head{{display:flex;align-items:center;justify-content:space-between;gap:8px}}
     .sb-title{{font-size:12px;font-weight:900;letter-spacing:.8px;text-transform:uppercase;color:#fff;font-family:ui-monospace,monospace}}
-    .sb-search{{width:100%;background:#0e0e16;color:#fff;border:1px solid #303048;border-radius:6px;padding:7px 10px;font-size:12.5px;outline:none}}
-    .sb-search:focus{{border-color:#00d2be}}
+    .sb-search{{width:100%;background:var(--input-bg);color:#fff;border:1px solid var(--border-hi);border-radius:6px;padding:7px 10px;font-size:12.5px;outline:none}}
+    .sb-search:focus{{border-color:var(--cyan)}}
     .cat-pills{{display:flex;flex-wrap:wrap;gap:5px}}
-    .cat-pill{{background:#11111a;border:1px solid #2b2b42;color:#b8b8d0;padding:4px 8px;border-radius:99px;font-size:11px;font-weight:700;cursor:pointer;transition:border-color .14s,background .14s,color .14s}}
-    .cat-pill:hover{{border-color:#00d2be;color:#fff}}
-    .cat-pill.on{{background:#e10600;border-color:#e10600;color:#fff}}
+    .cat-pill{{background:var(--surface-hi);border:1px solid #2b2b42;color:var(--text-soft);padding:4px 8px;border-radius:99px;font-size:11px;font-weight:700;cursor:pointer;transition:border-color .14s,background .14s,color .14s}}
+    .cat-pill:hover{{border-color:var(--cyan);color:#fff}}
+    .cat-pill.on{{background:var(--f1-red);border-color:var(--f1-red);color:#fff}}
     .game-list{{display:flex;flex-direction:column;gap:5px;max-height:calc(100vh - 235px);overflow-y:auto;padding-right:3px}}
-    .g-tab{{display:flex;align-items:center;gap:10px;background:#12121d;border:1px solid #252538;border-left:3px solid transparent;border-radius:7px;padding:8px 10px;color:#d2d2e4;cursor:pointer;text-align:left;transition:border-color .14s,background .14s,color .14s;width:100%}}
+    .g-tab{{display:flex;align-items:center;gap:10px;background:#12121d;border:1px solid var(--border);border-left:3px solid transparent;border-radius:7px;padding:8px 10px;color:var(--text-soft);cursor:pointer;text-align:left;transition:border-color .14s,background .14s,color .14s;width:100%}}
     .g-tab:hover{{border-color:#3a3a58;background:#1a1a2a;color:#fff}}
-    .g-tab.on{{border-color:#2f2f48;border-left-color:#e10600;background:rgba(225,6,0,.15);color:#fff}}
+    .g-tab.on{{border-color:#2f2f48;border-left-color:var(--f1-red);background:rgba(225,6,0,.15);color:#fff}}
     .g-tab.hidden{{display:none}}
-    .gt-ico{{font-size:18px;width:28px;height:28px;border-radius:6px;background:#1b1b2b;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}}
+    .gt-ico{{font-size:18px;width:28px;height:28px;border-radius:6px;background:var(--surface-hi);display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}}
     .g-tab.on .gt-ico{{background:rgba(225,6,0,.25)}}
     .gt-body{{min-width:0;flex:1}}
     .gt-top{{display:flex;align-items:center;justify-content:space-between;gap:6px}}
     .g-tab .gt-title{{font-weight:800;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
     .g-tab .gt-tag{{font-size:9.5px;font-weight:800;text-transform:uppercase;padding:1px 5px;border-radius:3px;font-family:ui-monospace,monospace;flex-shrink:0}}
-    .gt-tag.paddock{{background:rgba(255,214,0,.15);color:#ffd600}}
-    .gt-tag.reflex{{background:rgba(0,210,190,.15);color:#00d2be}}
-    .gt-tag.trivia{{background:rgba(154,154,176,.16);color:#b8b8d0}}
-    .g-tab .gt-sub{{font-size:11px;color:#8e8ea8;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}}
+    .gt-tag.paddock{{background:rgba(255,214,0,.15);color:var(--yellow)}}
+    .gt-tag.reflex{{background:rgba(0,210,190,.15);color:var(--cyan)}}
+    .gt-tag.trivia{{background:rgba(154,154,176,.16);color:var(--text-soft)}}
+    .g-tab .gt-sub{{font-size:11px;color:var(--muted);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}}
     .arcade-stage{{min-width:0;display:flex;flex-direction:column;gap:12px}}
-    .mob-toggle{{display:none;background:#e10600;color:#fff;border:none;padding:7px 12px;border-radius:6px;font-size:12px;font-weight:800;cursor:pointer}}
+    .mob-toggle{{display:none;background:var(--f1-red);color:#fff;border:none;padding:7px 12px;border-radius:6px;font-size:12px;font-weight:800;cursor:pointer}}
     @media(max-width:1024px){{
       .arcade-shell{{grid-template-columns:1fr}}
       .arcade-sidebar{{position:static;display:none}}
@@ -380,97 +380,97 @@ def main():
       .game-list{{max-height:360px}}
       .mob-toggle{{display:inline-flex;align-items:center;gap:5px}}
     }}
-    .score-bar{{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;background:#161622;border:1px solid #28283c;border-radius:8px;padding:10px 14px;font-family:ui-monospace,monospace;font-size:12px}}
+    .score-bar{{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:10px 14px;font-family:ui-monospace,monospace;font-size:12px}}
     .sb-pills{{display:flex;flex-wrap:wrap;gap:8px;align-items:center}}
-    .sb-pill{{background:#0e0e14;border:1px solid #2a2a40;padding:4px 9px;border-radius:5px}}
-    .sb-pill b{{color:#00d2be}}
+    .sb-pill{{background:var(--bg);border:1px solid var(--border);padding:4px 9px;border-radius:5px}}
+    .sb-pill b{{color:var(--cyan)}}
     .sb-pill.fire b{{color:#ff8700}}
-    .sb-btn{{background:#1e1e30;color:#e0e0f0;border:1px solid #32324c;padding:6px 10px;border-radius:5px;cursor:pointer;font-size:11.5px;font-weight:700}}
-    .sb-btn:hover{{border-color:#e10600;color:#fff}}
-    .arena{{background:#161622;border:1px solid #28283c;border-radius:10px;padding:24px;min-height:460px}}
-    .q-kicker{{font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:#ff6b66;font-family:ui-monospace,monospace;margin-bottom:6px}}
+    .sb-btn{{background:var(--surface-hi);color:#e0e0f0;border:1px solid var(--border-hi);padding:6px 10px;border-radius:5px;cursor:pointer;font-size:11.5px;font-weight:700}}
+    .sb-btn:hover{{border-color:var(--f1-red);color:#fff}}
+    .arena{{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:24px;min-height:460px}}
+    .q-kicker{{font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--red-soft);font-family:ui-monospace,monospace;margin-bottom:6px}}
     .q-prompt{{font-size:22px;font-weight:900;margin:0 0 16px}}
-    .path-chain{{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:14px 0 22px;padding:16px;background:#101018;border:1px solid #252538;border-radius:8px}}
-    .team-node{{background:#1b1b2b;border:1px solid #343450;border-left:4px solid #e10600;border-radius:6px;padding:8px 12px}}
+    .path-chain{{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:14px 0 22px;padding:16px;background:var(--input-bg);border:1px solid var(--border);border-radius:8px}}
+    .team-node{{background:var(--surface-hi);border:1px solid #343450;border-left:4px solid var(--f1-red);border-radius:6px;padding:8px 12px}}
     .team-node .tn{{font-weight:800;font-size:14px;color:#fff}}
-    .team-node .ty{{font-size:11px;color:#9a9ab4;font-family:ui-monospace,monospace;margin-top:2px}}
-    .path-arrow{{color:#e10600;font-weight:900;font-size:16px}}
+    .team-node .ty{{font-size:11px;color:var(--muted);font-family:ui-monospace,monospace;margin-top:2px}}
+    .path-arrow{{color:var(--f1-red);font-weight:900;font-size:16px}}
     .opts{{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}}
     .opts.two{{grid-template-columns:repeat(2,minmax(0,1fr))}}
     @media(max-width:680px){{.opts,.opts.two{{grid-template-columns:1fr}}}}
-    .opt-btn{{background:#1c1c2c;border:2px solid #2f2f46;border-radius:8px;padding:15px 14px;color:#fff;font-size:15px;font-weight:800;cursor:pointer;text-align:center;transition:border-color .14s,transform .1s,background .14s}}
-    .opt-btn:hover:not(:disabled){{border-color:#00d2be;transform:translateY(-1px)}}
+    .opt-btn{{background:var(--surface-hi);border:2px solid #2f2f46;border-radius:8px;padding:15px 14px;color:#fff;font-size:15px;font-weight:800;cursor:pointer;text-align:center;transition:border-color .14s,transform .1s,background .14s}}
+    .opt-btn:hover:not(:disabled){{border-color:var(--cyan);transform:translateY(-1px)}}
     .opt-btn:disabled{{cursor:default;opacity:.88}}
-    .opt-btn.correct{{background:rgba(0,210,106,.18);border-color:#00e075;color:#00ff88}}
-    .opt-btn.wrong{{background:rgba(225,6,0,.22);border-color:#e10600;color:#ff807c}}
-    .track-stage{{background:#101018;border:1px solid #252538;border-radius:8px;padding:18px;text-align:center;margin:12px 0 18px}}
+    .opt-btn.correct{{background:rgba(0,210,106,.18);border-color:var(--green);color:#00ff88}}
+    .opt-btn.wrong{{background:rgba(225,6,0,.22);border-color:var(--f1-red);color:var(--red-soft)}}
+    .track-stage{{background:var(--input-bg);border:1px solid var(--border);border-radius:8px;padding:18px;text-align:center;margin:12px 0 18px}}
     .track-stage svg{{width:340px;max-width:100%;height:195px}}
-    .clue-row{{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:10px;font-family:ui-monospace,monospace;font-size:12px;color:#b8b8cc}}
+    .clue-row{{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:10px;font-family:ui-monospace,monospace;font-size:12px;color:var(--text-soft)}}
     .clue-chip{{background:#181826;border:1px solid #2b2b42;padding:5px 11px;border-radius:5px}}
     .duel-grid{{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:center;margin:16px 0}}
     @media(max-width:680px){{.duel-grid{{grid-template-columns:1fr}}}}
-    .duel-card{{background:#101018;border:1px solid #28283e;border-radius:9px;padding:18px;text-align:center}}
+    .duel-card{{background:var(--input-bg);border:1px solid var(--border);border-radius:9px;padding:18px;text-align:center}}
     .duel-name{{font-size:20px;font-weight:900;margin-bottom:4px}}
-    .duel-meta{{font-size:12px;color:#9a9ab4;margin-bottom:12px}}
-    .duel-val{{font-size:34px;font-weight:900;color:#00d2be;font-family:ui-monospace,monospace}}
-    .duel-vs{{font-weight:900;color:#e10600;font-size:18px;text-align:center}}
+    .duel-meta{{font-size:12px;color:var(--muted);margin-bottom:12px}}
+    .duel-val{{font-size:34px;font-weight:900;color:var(--cyan);font-family:ui-monospace,monospace}}
+    .duel-vs{{font-weight:900;color:var(--f1-red);font-size:18px;text-align:center}}
     .hl-btns{{display:flex;gap:10px;justify-content:center;margin-top:10px}}
-    .hl-btn{{flex:1;padding:12px;border-radius:7px;font-size:14px;font-weight:900;cursor:pointer;border:2px solid #32324c;background:#1c1c2c;color:#fff}}
-    .hl-btn.hi:hover:not(:disabled){{border-color:#00e075;color:#00e075}}
+    .hl-btn{{flex:1;padding:12px;border-radius:7px;font-size:14px;font-weight:900;cursor:pointer;border:2px solid var(--border-hi);background:var(--surface-hi);color:#fff}}
+    .hl-btn.hi:hover:not(:disabled){{border-color:var(--green);color:var(--green)}}
     .hl-btn.lo:hover:not(:disabled){{border-color:#ff8700;color:#ff8700}}
-    .trophy-box{{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:9px;background:#101018;border:1px solid #252538;border-radius:8px;padding:14px;margin:12px 0 18px}}
-    .tb-item{{background:#171724;border:1px solid #26263a;border-radius:6px;padding:10px;text-align:center}}
-    .tb-item .tk{{font-size:10.5px;color:#8e8ea8;text-transform:uppercase}}
+    .trophy-box{{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:9px;background:var(--input-bg);border:1px solid var(--border);border-radius:8px;padding:14px;margin:12px 0 18px}}
+    .tb-item{{background:var(--surface);border:1px solid #26263a;border-radius:6px;padding:10px;text-align:center}}
+    .tb-item .tk{{font-size:10.5px;color:var(--muted);text-transform:uppercase}}
     .tb-item .tv{{font-size:20px;font-weight:900;margin-top:2px}}
     /* F1 Start Lights Game */
     .lights-gantry{{display:flex;justify-content:center;gap:16px;padding:24px 12px;background:#0a0a10;border:2px solid #262638;border-radius:10px;margin:14px 0 18px;cursor:pointer;user-select:none}}
     .light-pod{{background:#181822;border:2px solid #2c2c3e;border-radius:8px;padding:10px;display:flex;flex-direction:column;gap:8px}}
     .bulb{{width:34px;height:34px;border-radius:50%;background:#261418;border:2px solid #3a2024;transition:background .05s,box-shadow .05s}}
     .bulb.red{{background:#ff1800;border-color:#ff6b57;box-shadow:0 0 22px #ff1800,0 0 42px rgba(255,24,0,.6)}}
-    .react-readout{{font-family:ui-monospace,monospace;font-size:36px;font-weight:900;text-align:center;margin:10px 0;color:#00d2be}}
+    .react-readout{{font-family:ui-monospace,monospace;font-size:36px;font-weight:900;text-align:center;margin:10px 0;color:var(--cyan)}}
     /* Paddock Games: 3x3 Grid, Wordle, Grill the Grid, Pit Stop, 10s Blind */
     .ig-grid{{display:grid;grid-template-columns:130px repeat(3,minmax(0,1fr));gap:8px;max-width:760px;margin:14px auto}}
     @media(max-width:640px){{.ig-grid{{grid-template-columns:86px repeat(3,minmax(0,1fr));gap:5px}}}}
     .ig-hdr{{background:#12121d;border:1px solid #2b2b42;border-radius:7px;padding:10px 6px;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:800;font-size:12px;color:#e6e6f6}}
-    .ig-cell{{background:#1a1a2a;border:2px solid #30304a;border-radius:8px;min-height:86px;padding:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;cursor:pointer;transition:border-color .14s,background .14s}}
-    .ig-cell:hover:not(.locked){{border-color:#00d2be;background:#202034}}
-    .ig-cell.sel{{border-color:#ffd600;box-shadow:0 0 0 2px rgba(255,214,0,.25)}}
-    .ig-cell.ok{{background:rgba(0,210,106,.16);border-color:#00e075;cursor:default}}
-    .ig-cell.rev{{background:rgba(225,6,0,.12);border-color:#e10600;cursor:default}}
+    .ig-cell{{background:#1a1a2a;border:2px solid var(--border-hi);border-radius:8px;min-height:86px;padding:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;cursor:pointer;transition:border-color .14s,background .14s}}
+    .ig-cell:hover:not(.locked){{border-color:var(--cyan);background:#202034}}
+    .ig-cell.sel{{border-color:var(--yellow);box-shadow:0 0 0 2px rgba(255,214,0,.25)}}
+    .ig-cell.ok{{background:rgba(0,210,106,.16);border-color:var(--green);cursor:default}}
+    .ig-cell.rev{{background:rgba(225,6,0,.12);border-color:var(--f1-red);cursor:default}}
     .ig-cell .cn{{font-weight:800;font-size:13px;color:#fff}}
-    .ig-cell .cs{{font-size:10.5px;color:#9a9ab4;margin-top:2px}}
+    .ig-cell .cs{{font-size:10.5px;color:var(--muted);margin-top:2px}}
     .ac-box{{position:relative;max-width:460px;margin:12px auto}}
-    .ac-box input{{width:100%;background:#0e0e16;color:#fff;border:2px solid #32324c;border-radius:7px;padding:10px 13px;font-size:14px;outline:none}}
-    .ac-box input:focus{{border-color:#00d2be}}
-    .ac-list{{position:absolute;left:0;right:0;top:100%;margin-top:4px;background:#161624;border:1px solid #353552;border-radius:7px;max-height:220px;overflow-y:auto;z-index:20}}
-    .ac-item{{padding:8px 12px;cursor:pointer;font-size:13px;display:flex;justify-content:space-between;border-bottom:1px solid #232336}}
-    .ac-item:hover{{background:#222236;color:#00d2be}}
+    .ac-box input{{width:100%;background:var(--input-bg);color:#fff;border:2px solid var(--border-hi);border-radius:7px;padding:10px 13px;font-size:14px;outline:none}}
+    .ac-box input:focus{{border-color:var(--cyan)}}
+    .ac-list{{position:absolute;left:0;right:0;top:100%;margin-top:4px;background:#161624;border:1px solid var(--border-hi);border-radius:7px;max-height:220px;overflow-y:auto;z-index:20}}
+    .ac-item{{padding:8px 12px;cursor:pointer;font-size:13px;display:flex;justify-content:space-between;border-bottom:1px solid var(--border)}}
+    .ac-item:hover{{background:var(--surface-hi);color:var(--cyan)}}
     .wd-table{{width:100%;border-collapse:separate;border-spacing:6px;margin-top:14px}}
-    .wd-table th{{font-size:10.5px;text-transform:uppercase;color:#9a9ab4;padding:4px;background:transparent}}
-    .wd-cell{{padding:10px 8px;border-radius:6px;text-align:center;font-weight:800;font-size:12.5px;background:#1d1d2e;border:1px solid #2e2e46}}
-    .wd-cell.g{{background:rgba(0,210,106,.22);border-color:#00e075;color:#00ff88}}
-    .wd-cell.y{{background:rgba(255,214,0,.2);border-color:#ffd600;color:#ffe45c}}
-    .wd-cell.r{{background:rgba(225,6,0,.18);border-color:#e10600;color:#ff8a86}}
+    .wd-table th{{font-size:10.5px;text-transform:uppercase;color:var(--muted);padding:4px;background:transparent}}
+    .wd-cell{{padding:10px 8px;border-radius:6px;text-align:center;font-weight:800;font-size:12.5px;background:#1d1d2e;border:1px solid var(--border-hi)}}
+    .wd-cell.g{{background:rgba(0,210,106,.22);border-color:var(--green);color:#00ff88}}
+    .wd-cell.y{{background:rgba(255,214,0,.2);border-color:var(--yellow);color:#ffe45c}}
+    .wd-cell.r{{background:rgba(225,6,0,.18);border-color:var(--f1-red);color:#ff8a86}}
     .blitz-top{{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:12px}}
-    .blitz-timer{{font-family:ui-monospace,monospace;font-size:32px;font-weight:900;color:#ffd600}}
+    .blitz-timer{{font-family:ui-monospace,monospace;font-size:32px;font-weight:900;color:var(--yellow)}}
     .blitz-chips{{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}}
-    .b-chip{{background:#12121d;border:1px solid #2a2a40;border-radius:5px;padding:5px 9px;font-size:12px;color:#6e6e88}}
-    .b-chip.hit{{background:rgba(0,210,106,.18);border-color:#00e075;color:#fff;font-weight:700}}
-    .b-chip.miss{{background:rgba(225,6,0,.14);border-color:#e10600;color:#ff9e9b}}
-    .pit-box{{max-width:480px;margin:14px auto;background:#101018;border:2px solid #28283e;border-radius:12px;padding:18px;text-align:center}}
+    .b-chip{{background:#12121d;border:1px solid var(--border);border-radius:5px;padding:5px 9px;font-size:12px;color:#6e6e88}}
+    .b-chip.hit{{background:rgba(0,210,106,.18);border-color:var(--green);color:#fff;font-weight:700}}
+    .b-chip.miss{{background:rgba(225,6,0,.14);border-color:var(--f1-red);color:#ff9e9b}}
+    .pit-box{{max-width:480px;margin:14px auto;background:var(--input-bg);border:2px solid var(--border);border-radius:12px;padding:18px;text-align:center}}
     .pit-car-grid{{display:grid;grid-template-columns:1fr 120px 1fr;gap:12px;align-items:center;margin:14px 0}}
-    .wheel-btn{{padding:18px 10px;border-radius:10px;border:2px solid #343450;background:#1c1c2c;color:#fff;font-weight:900;font-size:14px;cursor:pointer;transition:transform .08s,background .1s}}
-    .wheel-btn.target{{border-color:#ffd600;background:rgba(255,214,0,.22);color:#ffd600;transform:scale(1.04);box-shadow:0 0 18px rgba(255,214,0,.35)}}
-    .wheel-btn.done{{border-color:#00e075;background:rgba(0,210,106,.2);color:#00ff88;cursor:default}}
-    .pit-chassis{{background:linear-gradient(180deg,#e10600,#8a0400);border:2px solid #ff5b57;border-radius:26px 26px 12px 12px;height:150px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:12px;letter-spacing:1px;color:#fff}}
-    .blind-clock{{font-family:ui-monospace,monospace;font-size:56px;font-weight:900;text-align:center;padding:28px 14px;background:#0b0b12;border:2px solid #2a2a40;border-radius:12px;margin:14px auto;max-width:440px;color:#00d2be}}
+    .wheel-btn{{padding:18px 10px;border-radius:10px;border:2px solid #343450;background:var(--surface-hi);color:#fff;font-weight:900;font-size:14px;cursor:pointer;transition:transform .08s,background .1s}}
+    .wheel-btn.target{{border-color:var(--yellow);background:rgba(255,214,0,.22);color:var(--yellow);transform:scale(1.04);box-shadow:0 0 18px rgba(255,214,0,.35)}}
+    .wheel-btn.done{{border-color:var(--green);background:rgba(0,210,106,.2);color:#00ff88;cursor:default}}
+    .pit-chassis{{background:linear-gradient(180deg,var(--f1-red),#8a0400);border:2px solid var(--red-soft);border-radius:26px 26px 12px 12px;height:150px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:12px;letter-spacing:1px;color:#fff}}
+    .blind-clock{{font-family:ui-monospace,monospace;font-size:56px;font-weight:900;text-align:center;padding:28px 14px;background:var(--input-bg);border:2px solid var(--border);border-radius:12px;margin:14px auto;max-width:440px;color:var(--cyan)}}
     .feedback{{margin-top:18px;padding:14px 16px;border-radius:8px;display:none;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}}
     .feedback.show{{display:flex}}
     .feedback.ok{{background:rgba(0,210,106,.12);border:1px solid rgba(0,210,106,.45)}}
     .feedback.no{{background:rgba(225,6,0,.14);border:1px solid rgba(225,6,0,.45)}}
-    .next-btn{{background:#e10600;color:#fff;border:none;padding:10px 18px;border-radius:6px;font-weight:800;font-size:13.5px;cursor:pointer}}
+    .next-btn{{background:var(--f1-red);color:#fff;border:none;padding:10px 18px;border-radius:6px;font-weight:800;font-size:13.5px;cursor:pointer}}
     .next-btn:hover{{filter:brightness(1.1)}}
-    footer{{margin-top:36px;padding-top:16px;border-top:1px solid #242436;font-size:12px;color:#8e8ea8;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}}
+    footer{{margin-top:36px;padding-top:16px;border-top:1px solid var(--border);font-size:12px;color:var(--muted);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}}
   </style>
   {THEME_HEAD}
 </head>
@@ -548,7 +548,7 @@ def main():
         </div>
       </section>
 
-      <main class="arena" id="arena"><p style="color:#9a9ab4">Loading F1 database...</p></main>
+      <main class="arena" id="arena"><p style="color:var(--muted)">Loading F1 database...</p></main>
     </div>
   </div>
 
@@ -669,7 +669,7 @@ def main():
       <h2 class="q-prompt">Which Formula 1 circuit is shown on the radar?</h2>
       <div class="track-stage"><svg viewBox="0 0 ${{w}} ${{h}}"><polygon points="${{poly}}" fill="none" stroke="#2c2c44" stroke-width="11" stroke-linejoin="round" stroke-linecap="round"/><polygon points="${{poly}}" fill="none" stroke="#E10600" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${{sx}}" cy="${{sy}}" r="5" fill="#00D2BE" stroke="#0e0e14" stroke-width="2"/></svg>
       <div class="clue-row"><span class="clue-chip">Cyan dot = Start/Finish</span></div></div>
-      <div class="opts">${{options.map(o => `<button class="opt-btn" data-id="${{o.slug}}">${{esc(o.name)}}<div style="font-size:11.5px;color:#9a9ab4;font-weight:500;margin-top:3px">${{esc(o.country)}}</div></button>`).join('')}}</div>
+      <div class="opts">${{options.map(o => `<button class="opt-btn" data-id="${{o.slug}}">${{esc(o.name)}}<div style="font-size:11.5px;color:var(--muted);font-weight:500;margin-top:3px">${{esc(o.country)}}</div></button>`).join('')}}</div>
       <div class="feedback" id="fb"></div>`;
 
     arena.querySelectorAll('.opt-btn').forEach(btn => btn.onclick = () => {{
@@ -690,7 +690,7 @@ def main():
     arena.innerHTML = `<div class="q-kicker">GAME 3 · WHO WON THIS GRAND PRIX?</div>
       <h2 class="q-prompt">Who took the chequered flag at the ${{target.yr}} ${{esc(target.gp)}}?</h2>
       <div class="track-stage"><div style="font-size:24px;font-weight:900;color:#fff">🏁 ${{target.yr}} ${{esc(target.gp)}}</div>
-      <div style="color:#00d2be;font-size:14px;margin-top:5px">${{esc(target.circuit)}} · Round ${{target.rd}}</div>
+      <div style="color:var(--cyan);font-size:14px;margin-top:5px">${{esc(target.circuit)}} · Round ${{target.rd}}</div>
       <div class="clue-row">${{target.pole ? `<span class="clue-chip">⚡ Pole: ${{esc(target.pole)}}</span>` : ''}}<span class="clue-chip">🏭 Winning Team: ${{esc(target.team)}}</span></div></div>
       <div class="opts">${{options.map(o => `<button class="opt-btn" data-id="${{esc(o)}}">${{esc(o)}}</button>`).join('')}}</div>
       <div class="feedback" id="fb"></div>`;
@@ -719,7 +719,7 @@ def main():
     arena.innerHTML = `<div class="q-kicker">GAME 4 · HIGHER OR LOWER STATS DUEL</div>
       <h2 class="q-prompt">Does ${{esc(b.name)}} have HIGHER or LOWER ${{m.label}} than ${{esc(a.name)}}?</h2>
       <div class="duel-grid">
-        <div class="duel-card"><div class="duel-name">${{a.flag}} <a href="${{BASE}}/drivers/${{a.id}}/" target="_blank">${{esc(a.name)}}</a></div><div class="duel-meta">${{a.era[0]}}–${{a.era[1]}} · ${{esc(a.nat)}}</div><div class="duel-val">${{a[m.key]}}</div><div style="font-size:11.5px;color:#8e8ea8;margin-top:4px">${{m.label}}</div></div>
+        <div class="duel-card"><div class="duel-name">${{a.flag}} <a href="${{BASE}}/drivers/${{a.id}}/" target="_blank">${{esc(a.name)}}</a></div><div class="duel-meta">${{a.era[0]}}–${{a.era[1]}} · ${{esc(a.nat)}}</div><div class="duel-val">${{a[m.key]}}</div><div style="font-size:11.5px;color:var(--muted);margin-top:4px">${{m.label}}</div></div>
         <div class="duel-vs">VS</div>
         <div class="duel-card"><div class="duel-name">${{b.flag}} <a href="${{BASE}}/drivers/${{b.id}}/" target="_blank">${{esc(b.name)}}</a></div><div class="duel-meta">${{b.era[0]}}–${{b.era[1]}} · ${{esc(b.nat)}}</div><div class="duel-val" id="b-val">?</div><div class="hl-btns"><button class="hl-btn hi" data-ch="hi">▲ HIGHER</button><button class="hl-btn lo" data-ch="lo">▼ LOWER</button></div></div>
       </div><div class="feedback" id="fb"></div>`;
@@ -742,10 +742,10 @@ def main():
     arena.innerHTML = `<div class="q-kicker">GAME 5 · TROPHY CABINET · #${{draw.num}} / ${{draw.total}}</div>
       <h2 class="q-prompt">Which Formula 1 legend owns this career trophy cabinet?</h2>
       <div class="trophy-box">
-        <div class="tb-item"><div class="tk">🏁 GP Starts</div><div class="tv">${{target.starts}}</div><div style="font-size:11px;color:#9a9ab4">Era ${{target.era[0]}}–${{target.era[1]}}</div></div>
-        <div class="tb-item"><div class="tk">🏆 World Titles</div><div class="tv" style="color:#ffd600">${{target.wdc}}</div></div>
-        <div class="tb-item"><div class="tk">🥇 GP Wins</div><div class="tv" style="color:#e10600">${{target.wins}}</div></div>
-        <div class="tb-item"><div class="tk">🏅 Podiums</div><div class="tv" style="color:#00d2be">${{target.pods}}</div></div>
+        <div class="tb-item"><div class="tk">🏁 GP Starts</div><div class="tv">${{target.starts}}</div><div style="font-size:11px;color:var(--muted)">Era ${{target.era[0]}}–${{target.era[1]}}</div></div>
+        <div class="tb-item"><div class="tk">🏆 World Titles</div><div class="tv" style="color:var(--yellow)">${{target.wdc}}</div></div>
+        <div class="tb-item"><div class="tk">🥇 GP Wins</div><div class="tv" style="color:var(--f1-red)">${{target.wins}}</div></div>
+        <div class="tb-item"><div class="tk">🏅 Podiums</div><div class="tv" style="color:var(--cyan)">${{target.pods}}</div></div>
         <div class="tb-item"><div class="tk">⚡ Poles</div><div class="tv">${{target.poles}}</div></div>
         <div class="tb-item"><div class="tk">🟣 Fastest Laps</div><div class="tv" style="color:#d29aff">${{target.fls}}</div></div>
       </div>
@@ -813,7 +813,7 @@ def main():
     arena.innerHTML = `<div class="q-kicker">GAME 7 · GUESS THE WORLD CHAMPION (1950–2026)</div>
       <h2 class="q-prompt">Who won the ${{target.yr}} Formula 1 Drivers' World Championship?</h2>
       <div class="track-stage">
-        <div style="font-size:38px;font-weight:900;color:#ffd600">🏆 ${{target.yr}} F1 SEASON</div>
+        <div style="font-size:38px;font-weight:900;color:var(--yellow)">🏆 ${{target.yr}} F1 SEASON</div>
         <div class="clue-row">
           ${{target.wcc !== '—' ? `<span class="clue-chip">🏭 Constructors' Champion: ${{esc(target.wcc)}}</span>` : ''}}
           <span class="clue-chip">📊 Winning Points Total: ${{target.pts}} pts</span>
@@ -875,7 +875,7 @@ def main():
       <h2 class="q-prompt">Did ${{esc(target.pole)}} convert Pole Position into Victory?</h2>
       <div class="track-stage">
         <div style="font-size:24px;font-weight:900;color:#fff">⚡ ${{target.yr}} ${{esc(target.gp)}}</div>
-        <div style="color:#00d2be;font-size:14px;margin-top:4px">${{esc(target.circuit)}}</div>
+        <div style="color:var(--cyan);font-size:14px;margin-top:4px">${{esc(target.circuit)}}</div>
         <div class="clue-row"><span class="clue-chip">⚡ Pole Sitter: ${{esc(target.pole)}}</span></div>
       </div>
       <div class="opts two"><button class="opt-btn" data-ans="yes">✅ YES — WON FROM POLE</button><button class="opt-btn" data-ans="no">❌ NO — SOMEONE ELSE WON</button></div>
@@ -908,7 +908,7 @@ def main():
         ${{[0,1,2,3,4].map(i => `<div class="light-pod" data-pod="${{i}}"><div class="bulb"></div><div class="bulb"></div></div>`).join('')}}
       </div>
       <div class="react-readout" id="r-out">Click the lights gantry to start!</div>
-      <p style="text-align:center;color:#9a9ab4;font-size:12.5px">Average F1 driver reaction time: <b>200–250 ms</b> · Under 200 ms = World Champion reflexes!</p>`;
+      <p style="text-align:center;color:var(--muted);font-size:12.5px">Average F1 driver reaction time: <b>200–250 ms</b> · Under 200 ms = World Champion reflexes!</p>`;
 
     const gantry = document.getElementById('gantry');
     const out = document.getElementById('r-out');
@@ -1003,7 +1003,7 @@ def main():
     function drawGrid() {{
       let htmlG = `<div class="q-kicker">PADDOCK GAME 1 · 3×3 F1 IMMACULATE GRID</div>
         <h2 class="q-prompt">Fill all 9 cells with 9 unique F1 drivers matching BOTH row &amp; column!</h2>
-        <div style="text-align:center;font-size:12.5px;color:#9ea0bc;margin:-6px 0 10px">⚠️ <b>Rule:</b> Each driver can only be used <b>once</b> per grid (no duplicates). Click <b>✕</b> on a filled cell to free up a driver for another square.</div>
+        <div style="text-align:center;font-size:12.5px;color:var(--muted);margin:-6px 0 10px">⚠️ <b>Rule:</b> Each driver can only be used <b>once</b> per grid (no duplicates). Click <b>✕</b> on a filled cell to free up a driver for another square.</div>
         <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:8px;font-family:ui-monospace,monospace;font-size:12.5px">
           <span class="sb-pill">SOLVED: <b>${{solved}} / 9</b></span>
           <span class="sb-pill">GUESSES LEFT: <b>${{lives}}</b></span>
@@ -1011,7 +1011,7 @@ def main():
           <button class="sb-btn" id="ig-new">🔀 New 3×3 Grid</button>
         </div>
         <div class="ig-grid">
-          <div class="ig-hdr" style="color:#e10600">F1 GRID</div>
+          <div class="ig-hdr" style="color:var(--f1-red)">F1 GRID</div>
           ${{cols.map(c => `<div class="ig-hdr">${{c.label}}</div>`).join('')}}`;
       for (let r = 0; r < 3; r++) {{
         htmlG += `<div class="ig-hdr">${{rows[r].label}}</div>`;
@@ -1020,7 +1020,7 @@ def main():
           const st = state[idx];
           const cls = st ? (st.rev ? 'ig-cell rev locked' : 'ig-cell ok locked') : (selCell === idx ? 'ig-cell sel' : 'ig-cell');
           htmlG += `<div class="${{cls}}" data-cell="${{idx}}" style="position:relative">${{
-            st ? `${{!st.rev ? `<button type="button" class="ig-rm" data-rm="${{idx}}" title="Remove driver &amp; reuse elsewhere" style="position:absolute;top:4px;right:4px;background:rgba(14,14,22,.82);border:1px solid #3c3e5a;color:#ff7874;border-radius:4px;font-size:11px;font-weight:900;padding:1px 5px;cursor:pointer;line-height:1.2">✕</button>` : ''}}<span class="cn">${{st.d.flag}} ${{esc(st.d.name)}}</span><span class="cs">${{st.rev ? 'Revealed' : '✅ Correct'}}</span>`
+            st ? `${{!st.rev ? `<button type="button" class="ig-rm" data-rm="${{idx}}" title="Remove driver &amp; reuse elsewhere" style="position:absolute;top:4px;right:4px;background:rgba(14,14,22,.82);border:1px solid #3c3e5a;color:var(--red-soft);border-radius:4px;font-size:11px;font-weight:900;padding:1px 5px;cursor:pointer;line-height:1.2">✕</button>` : ''}}<span class="cn">${{st.d.flag}} ${{esc(st.d.name)}}</span><span class="cs">${{st.rev ? 'Revealed' : '✅ Correct'}}</span>`
                : `<span class="cs">${{selCell === idx ? '👇 Type below' : 'Click to pick'}}</span>`
           }}</div>`;
         }}
@@ -1030,7 +1030,7 @@ def main():
           <input type="search" id="ig-in" placeholder="${{selCell >= 0 ? `Driver for ${{rows[Math.floor(selCell/3)].label}} × ${{cols[selCell%3].label}}...` : 'Grid complete!'}}" ${{selCell < 0 ? 'disabled' : ''}} autocomplete="off">
           <div class="ac-list" id="ig-ac" style="display:none"></div>
         </div>
-        <div id="ig-msg" style="text-align:center;font-size:13px;color:#ffd600;min-height:20px"></div>`;
+        <div id="ig-msg" style="text-align:center;font-size:13px;color:var(--yellow);min-height:20px"></div>`;
       arena.innerHTML = htmlG;
 
       arena.querySelectorAll('.ig-cell:not(.locked)').forEach(el => {{
@@ -1077,7 +1077,7 @@ def main():
             return;
           }}
           msg.textContent = '';
-          ac.innerHTML = hits.map(d => `<div class="ac-item" data-did="${{d.id}}"><span>${{d.flag}} <b>${{esc(d.name)}}</b></span><span style="color:#9a9ab4">${{d.era[0]}}–${{d.era[1]}}</span></div>`).join('');
+          ac.innerHTML = hits.map(d => `<div class="ac-item" data-did="${{d.id}}"><span>${{d.flag}} <b>${{esc(d.name)}}</b></span><span style="color:var(--muted)">${{d.era[0]}}–${{d.era[1]}}</span></div>`).join('');
           ac.style.display = 'block';
           ac.querySelectorAll('.ac-item').forEach(it => it.onclick = () => {{
             const drv = DRV_BY_ID[it.dataset.did];
@@ -1176,7 +1176,7 @@ def main():
           const used = new Set(guesses.map(x => x.id));
           const hits = DATA.drivers.filter(d => !used.has(d.id) && d.name.toLowerCase().includes(q)).slice(0, 8);
           if (!hits.length) {{ ac.style.display = 'none'; return; }}
-          ac.innerHTML = hits.map(d => `<div class="ac-item" data-did="${{d.id}}"><span>${{d.flag}} <b>${{esc(d.name)}}</b></span><span style="color:#9a9ab4">${{d.era[0]}}–${{d.era[1]}}</span></div>`).join('');
+          ac.innerHTML = hits.map(d => `<div class="ac-item" data-did="${{d.id}}"><span>${{d.flag}} <b>${{esc(d.name)}}</b></span><span style="color:var(--muted)">${{d.era[0]}}–${{d.era[1]}}</span></div>`).join('');
           ac.style.display = 'block';
           ac.querySelectorAll('.ac-item').forEach(it => it.onclick = () => {{
             const g = DRV_BY_ID[it.dataset.did];
@@ -1220,7 +1220,7 @@ def main():
       arena.innerHTML = `<div class="q-kicker">PADDOCK GAME 3 · GRILL THE GRID (60s BLITZ)</div>
         <h2 class="q-prompt">${{cat.label}} — Type surnames as fast as you can!</h2>
         <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px">
-          ${{CATS.map((c, i) => `<button class="sb-btn" style="${{i === catIdx ? 'border-color:#e10600;color:#fff' : ''}}" data-gcat="${{i}}">${{c.label}}</button>`).join('')}}
+          ${{CATS.map((c, i) => `<button class="sb-btn" style="${{i === catIdx ? 'border-color:var(--f1-red);color:#fff' : ''}}" data-gcat="${{i}}">${{c.label}}</button>`).join('')}}
         </div>
         <div class="blitz-top">
           <div class="ac-box" style="margin:0;flex:1;min-width:220px"><input type="text" id="gr-in" placeholder="Start typing any driver surname (e.g. Verstappen, Senna, Prost)..." autocomplete="off"></div>
@@ -1294,13 +1294,13 @@ def main():
       <h2 class="q-prompt">Tap the highlighted tyre corners in order, then smash GREEN RELEASE! Beat Red Bull's 1.80s!</h2>
       <div class="pit-box">
         <div class="react-readout" id="pit-t" style="font-size:40px;margin:4px 0">0.00 s</div>
-        <div style="font-size:12px;color:#9a9ab4;margin-bottom:10px" id="pit-sub">Best Pit Stop: <b>${{bestPit ? (bestPit/1000).toFixed(2) + 's' : '--'}}</b> · World Record: <b style="color:#ffd600">1.80s (Red Bull)</b></div>
+        <div style="font-size:12px;color:var(--muted);margin-bottom:10px" id="pit-sub">Best Pit Stop: <b>${{bestPit ? (bestPit/1000).toFixed(2) + 's' : '--'}}</b> · World Record: <b style="color:var(--yellow)">1.80s (Red Bull)</b></div>
         <div class="pit-car-grid">
           <button class="wheel-btn" id="w-fl">🛞 FL<br><span style="font-size:11px;font-weight:600">Front Left</span></button>
           <div class="pit-chassis">F1 PIT<br>BOX</div>
           <button class="wheel-btn" id="w-fr">🛞 FR<br><span style="font-size:11px;font-weight:600">Front Right</span></button>
           <button class="wheel-btn" id="w-rl">🛞 RL<br><span style="font-size:11px;font-weight:600">Rear Left</span></button>
-          <div style="font-size:11px;color:#9a9ab4;font-family:ui-monospace,monospace">DIFFUSER</div>
+          <div style="font-size:11px;color:var(--muted);font-family:ui-monospace,monospace">DIFFUSER</div>
           <button class="wheel-btn" id="w-rr">🛞 RR<br><span style="font-size:11px;font-weight:600">Rear Right</span></button>
         </div>
         <button class="next-btn" id="pit-go" style="width:100%;font-size:15px;padding:13px">🏁 BOX, BOX! START PIT STOP</button>
@@ -1365,7 +1365,7 @@ def main():
           localStorage.setItem('f1games_pit_ms', String(bestPit));
         }}
         const rank = ms <= 1800 ? '🏆 NEW WORLD RECORD!! FASTER THAN RED BULL!' : ms <= 2300 ? '⚡ CHAMPIONSHIP PIT CREW!' : ms <= 3000 ? '👍 SOLID MIDFIELD STOP' : '🔧 STICKY WHEEL NUT! TRY AGAIN';
-        subEl.innerHTML = `<b style="color:#00e075">${{rank}}</b> · Best: <b>${{(bestPit/1000).toFixed(2)}}s</b>`;
+        subEl.innerHTML = `<b style="color:var(--green)">${{rank}}</b> · Best: <b>${{(bestPit/1000).toFixed(2)}}s</b>`;
         goBtn.style.background = '#e10600';
         goBtn.style.color = '#fff';
         goBtn.textContent = '↺ BOX AGAIN (RETRY)';
@@ -1383,7 +1383,7 @@ def main():
       <div style="text-align:center">
         <button class="next-btn" id="bl-btn" style="font-size:16px;padding:13px 32px">▶ START TIMER (or press SPACE)</button>
       </div>
-      <p id="bl-res" style="text-align:center;margin-top:14px;font-size:14px;color:#9a9ab4">Click START or press SPACE. After 2 seconds the clock goes blind — count to 10 in your head!</p>`;
+      <p id="bl-res" style="text-align:center;margin-top:14px;font-size:14px;color:var(--muted)">Click START or press SPACE. After 2 seconds the clock goes blind — count to 10 in your head!</p>`;
 
     const clk = document.getElementById('bl-clk');
     const btn = document.getElementById('bl-btn');
@@ -1416,7 +1416,7 @@ def main():
         clk.textContent = el.toFixed(3) + ' s';
         clk.style.color = err <= 0.15 ? '#00ff88' : err <= 0.45 ? '#00d2be' : '#ff6b66';
         const rank = err <= 0.08 ? '🏆 GODLIKE F1 TELEMETRY BRAIN!!' : err <= 0.2 ? '🏎️ VERSTAPPEN / ALONSO PRECISION!' : err <= 0.5 ? '⚡ SOLID PADDOCK REFLEXES!' : '😅 NEED MORE SIMULATOR LAPS!';
-        res.innerHTML = `Error: <b style="color:#fff">±${{err.toFixed(3)}}s</b> (${{el > 10 ? 'late' : 'early'}}) · <b style="color:#ffd600">${{rank}}</b>`;
+        res.innerHTML = `Error: <b style="color:#fff">±${{err.toFixed(3)}}s</b> (${{el > 10 ? 'late' : 'early'}}) · <b style="color:var(--yellow)">${{rank}}</b>`;
         btn.style.background = '#00d2be';
         btn.style.color = '#0a0a10';
         btn.textContent = '↺ TRY AGAIN (SPACE)';
@@ -1446,7 +1446,7 @@ def main():
     const opts = shuffle([target, ...dist]);
     arena.innerHTML = `<div class="q-kicker">GAME 16 · F1 CAR NUMBER QUIZ</div>
       <h2 class="q-prompt">Which Formula 1 driver raced with permanent car number:</h2>
-      <div style="text-align:center;font-family:ui-monospace,monospace;font-size:84px;font-weight:900;color:#e10600;background:#101018;border:2px solid #2b2b42;border-radius:12px;padding:18px;max-width:280px;margin:12px auto 20px">#${{target.num}}</div>
+      <div style="text-align:center;font-family:ui-monospace,monospace;font-size:84px;font-weight:900;color:var(--f1-red);background:var(--input-bg);border:2px solid #2b2b42;border-radius:12px;padding:18px;max-width:280px;margin:12px auto 20px">#${{target.num}}</div>
       <div class="opts">${{opts.map(o => `<button class="opt-btn" data-id="${{o.id}}">${{esc(o.name)}}</button>`).join('')}}</div>
       <div class="feedback" id="fb"></div>`;
     arena.querySelectorAll('.opt-btn').forEach(b => b.onclick = () => {{
@@ -1496,7 +1496,7 @@ def main():
     let step = 0, failed = false;
     arena.innerHTML = `<div class="q-kicker">GAME 18 · F1 TIMELINE CHRONOLOGY</div>
       <h2 class="q-prompt">Click these 4 World Championships in chronological order (OLDEST → NEWEST)!</h2>
-      <div class="opts two" id="tl-opts">${{picked.map((c, i) => `<button class="opt-btn" data-yr="${{c.yr}}" data-i="${{i}}">👑 ${{esc(c.name)}}<br><span style="font-size:12px;color:#9a9ab4">WCC: ${{esc(c.wcc)}} · ${{c.pts}} pts</span></button>`).join('')}}</div>
+      <div class="opts two" id="tl-opts">${{picked.map((c, i) => `<button class="opt-btn" data-yr="${{c.yr}}" data-i="${{i}}">👑 ${{esc(c.name)}}<br><span style="font-size:12px;color:var(--muted)">WCC: ${{esc(c.wcc)}} · ${{c.pts}} pts</span></button>`).join('')}}</div>
       <div class="feedback" id="fb"></div>`;
     arena.querySelectorAll('.opt-btn').forEach(b => b.onclick = () => {{
       if (failed || b.disabled) return;
@@ -1504,13 +1504,13 @@ def main():
       if (yr === ordered[step].yr) {{
         b.disabled = true;
         b.classList.add('correct');
-        b.innerHTML += `<br><span style="color:#ffd600;font-size:13px">#${{step+1}} · ${{yr}}</span>`;
+        b.innerHTML += `<br><span style="color:var(--yellow);font-size:13px">#${{step+1}} · ${{yr}}</span>`;
         step++;
         if (step === 4) showFeedback(true, `Perfect chronology: ${{ordered.map(c => `<b>${{c.yr}}</b> ${{esc(c.name)}}`).join(' → ')}}`);
       }} else {{
         failed = true;
         b.classList.add('wrong');
-        arena.querySelectorAll('.opt-btn').forEach(x => {{ x.disabled = true; x.innerHTML += `<br><span style="color:#ffd600;font-size:12px">${{x.dataset.yr}}</span>`; }});
+        arena.querySelectorAll('.opt-btn').forEach(x => {{ x.disabled = true; x.innerHTML += `<br><span style="color:var(--yellow);font-size:12px">${{x.dataset.yr}}</span>`; }});
         showFeedback(false, `Correct order: ${{ordered.map(c => `<b>${{c.yr}}</b> ${{esc(c.name)}}`).join(' → ')}}`);
       }}
     }});
@@ -1579,7 +1579,7 @@ def main():
     const opts = shuffle([...q.opts]);
     arena.innerHTML = `<div class="q-kicker">NEW PADDOCK GAME · FAMOUS TEAM RADIO</div>
       <h2 class="q-prompt">Who said this iconic Formula 1 team radio?</h2>
-      <div class="path-chain" style="display:block;font-size:19px;font-weight:800;color:#ffd600;line-height:1.5;border-left:4px solid #e10600">📻 “${{esc(q.q)}}”</div>
+      <div class="path-chain" style="display:block;font-size:19px;font-weight:800;color:var(--yellow);line-height:1.5;border-left:4px solid var(--f1-red)">📻 “${{esc(q.q)}}”</div>
       <div class="opts two">${{opts.map(o => `<button class="opt-btn" data-v="${{esc(o)}}">${{esc(o)}}</button>`).join('')}}</div>
       <div class="feedback" id="fb"></div>`;
     arena.querySelectorAll('.opt-btn').forEach(b => b.onclick = () => {{
@@ -1605,7 +1605,7 @@ def main():
     arena.innerHTML = `<div class="q-kicker">NEW PADDOCK GAME · GUESS THAT REAL F1 ENGINE</div>
       <h2 class="q-prompt">Listen to this real track-recorded F1 audio — which engine is it?</h2>
       <div class="path-chain" style="display:flex;flex-wrap:wrap;align-items:center;gap:12px">
-        <span style="font-size:14px;color:#4de8d8;font-weight:800">🎙️ Real F1 Recording:</span>
+        <span style="font-size:14px;color:var(--cyan);font-weight:800">🎙️ Real F1 Recording:</span>
         <audio id="sq-audio" controls preload="auto" style="flex:1;min-width:220px;height:38px;filter:invert(.92) hue-rotate(180deg)"><source src="${{item.mp3}}" type="audio/mpeg"></audio>
       </div>
       <div class="opts two">${{opts.map(o => `<button class="opt-btn" data-v="${{esc(o)}}">🔊 ${{esc(o)}}</button>`).join('')}}</div>
@@ -1702,7 +1702,7 @@ def main():
         htmlOut += `<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0 12px" id="conn-grid">` +
           remaining.map((it, idx) => {{
             const isSel = selected.includes(idx);
-            return `<button type="button" class="opt-btn" data-ci="${{idx}}" style="text-align:center;padding:12px 6px;font-size:13px;font-weight:800;${{isSel ? 'border-color:#00d2be;background:rgba(0,210,190,.22);color:#fff' : ''}}">${{esc(it.txt)}}</button>`;
+            return `<button type="button" class="opt-btn" data-ci="${{idx}}" style="text-align:center;padding:12px 6px;font-size:13px;font-weight:800;${{isSel ? 'border-color:var(--cyan);background:rgba(0,210,190,.22);color:#fff' : ''}}">${{esc(it.txt)}}</button>`;
           }}).join('') + `</div>
           <div style="display:flex;gap:8px;flex-wrap:wrap">
             <button type="button" class="btn-next" id="conn-sub" style="margin:0;${{selected.length === 4 ? '' : 'opacity:.45'}}" ${{selected.length === 4 ? '' : 'disabled'}}>✅ Submit Group (${{selected.length}}/4)</button>
@@ -1774,10 +1774,10 @@ def main():
     const tr = pick(tracks);
     arena.innerHTML = `<div class="q-kicker">NEW REFLEX GAME · PERFECT BRAKING POINT</div>
       <h2 class="q-prompt">🛑 ${{tr.name}} (${{tr.topKph}} km/h) — Hit BRAKE in the green zone (${{tr.sweetMin}}–${{tr.sweetMax}}m)!</h2>
-      <canvas id="brk-cv" width="800" height="210" style="width:100%;height:210px;background:#0b0c14;border:1px solid #2b2d46;border-radius:10px;display:block;margin-bottom:12px"></canvas>
+      <canvas id="brk-cv" width="800" height="210" style="width:100%;height:210px;background:var(--input-bg);border:1px solid #2b2d46;border-radius:10px;display:block;margin-bottom:12px"></canvas>
       <div style="display:flex;gap:10px;flex-wrap:wrap">
         <button type="button" class="btn-next" id="brk-go" style="margin:0;flex:1;font-size:16px;padding:14px">🚦 Start Approach (340+ km/h)</button>
-        <button type="button" class="opt-btn" id="brk-hit" style="flex:1;text-align:center;font-size:17px;font-weight:900;border-color:#e10600;background:rgba(225,6,0,.2);color:#fff" disabled>🛑 SLAM BRAKES! (Space)</button>
+        <button type="button" class="opt-btn" id="brk-hit" style="flex:1;text-align:center;font-size:17px;font-weight:900;border-color:var(--f1-red);background:rgba(225,6,0,.2);color:#fff" disabled>🛑 SLAM BRAKES! (Space)</button>
       </div>
       <div class="feedback" id="fb"></div>`;
 
@@ -1876,7 +1876,7 @@ def main():
       </div>
       <div style="display:flex;gap:10px;flex-wrap:wrap">
         <button type="button" class="btn-next" id="drs-go" style="margin:0;flex:1;font-size:16px;padding:14px">🏎️ Catch the Slipstream</button>
-        <button type="button" class="opt-btn" id="drs-hit" style="flex:1;text-align:center;font-size:17px;font-weight:900;border-color:#00d2be;background:rgba(0,210,190,.18);color:#fff" disabled>⚡ OPEN DRS + PASS! (Space)</button>
+        <button type="button" class="opt-btn" id="drs-hit" style="flex:1;text-align:center;font-size:17px;font-weight:900;border-color:var(--cyan);background:rgba(0,210,190,.18);color:#fff" disabled>⚡ OPEN DRS + PASS! (Space)</button>
       </div>
       <div class="feedback" id="fb"></div>`;
 
@@ -1946,14 +1946,14 @@ def main():
     arena.innerHTML = `<div class="q-kicker">NEW REFLEX GAME · F1 BATON DROP CATCH (DRIVER TRAINING)</div>
       <h2 class="q-prompt">🥢 6 batons hang above — catch each one BEFORE it hits the floor! (Click/Tap or Keys 1–6)</h2>
       <div style="display:flex;justify-content:center;gap:12px;margin-bottom:10px;font-family:ui-monospace,monospace;font-size:13px">
-        <span class="sb-pill">CAUGHT: <b id="bt-cnt" style="color:#00e676">0 / 6</b></span>
-        <span class="sb-pill">AVG REFLEX: <b id="bt-avg" style="color:#ffd600">—</b></span>
+        <span class="sb-pill">CAUGHT: <b id="bt-cnt" style="color:var(--green)">0 / 6</b></span>
+        <span class="sb-pill">AVG REFLEX: <b id="bt-avg" style="color:var(--yellow)">—</b></span>
       </div>
-      <div id="bt-rig" style="position:relative;height:270px;background:linear-gradient(180deg,#121320,#0a0b12);border:1px solid #2b2d46;border-radius:12px;overflow:hidden;margin-bottom:12px;display:grid;grid-template-columns:repeat(6,1fr);padding:10px 8px;gap:8px">
+      <div id="bt-rig" style="position:relative;height:270px;background:linear-gradient(180deg,var(--surface),#0a0b12);border:1px solid #2b2d46;border-radius:12px;overflow:hidden;margin-bottom:12px;display:grid;grid-template-columns:repeat(6,1fr);padding:10px 8px;gap:8px">
         <div style="position:absolute;left:0;right:0;top:14px;height:6px;background:#2f324d;z-index:1"></div>
-        <div style="position:absolute;left:0;right:0;bottom:0;height:10px;background:repeating-linear-gradient(90deg,#e10600 0 18px,#fff 18px 36px);opacity:.65"></div>
+        <div style="position:absolute;left:0;right:0;bottom:0;height:10px;background:repeating-linear-gradient(90deg,var(--f1-red) 0 18px,#fff 18px 36px);opacity:.65"></div>
         ${{[0,1,2,3,4,5].map(i => `<div class="bt-lane" data-li="${{i}}" style="position:relative;height:100%;cursor:pointer;z-index:2;display:flex;justify-content:center">
-          <div id="bt-stick-${{i}}" style="position:absolute;top:14px;width:24px;height:78px;border-radius:12px;background:linear-gradient(180deg,#00d2be,#008c80);border:2px solid #80fff2;box-shadow:0 6px 18px rgba(0,210,190,.35);display:flex;align-items:center;justify-content:center;font-family:ui-monospace,monospace;font-weight:900;font-size:14px;color:#091016;user-select:none">${{i+1}}</div>
+          <div id="bt-stick-${{i}}" style="position:absolute;top:14px;width:24px;height:78px;border-radius:12px;background:linear-gradient(180deg,var(--cyan),#008c80);border:2px solid #80fff2;box-shadow:0 6px 18px rgba(0,210,190,.35);display:flex;align-items:center;justify-content:center;font-family:ui-monospace,monospace;font-weight:900;font-size:14px;color:#091016;user-select:none">${{i+1}}</div>
         </div>`).join('')}}
       </div>
       <button type="button" class="btn-next" id="bt-start" style="margin:0;width:100%;font-size:16px;padding:13px">🚦 Start Baton Drop Drill!</button>
@@ -2051,12 +2051,12 @@ def main():
     arena.innerHTML = `<div class="q-kicker">NEW REFLEX GAME · BATAK REFLEX WALL (30 SECONDS)</div>
       <h2 class="q-prompt">💡 Tap the glowing LED pod as fast as possible — beat 40 hits in 30s!</h2>
       <div style="display:flex;justify-content:center;gap:12px;margin-bottom:10px;font-family:ui-monospace,monospace;font-size:13px">
-        <span class="sb-pill">TIME: <b id="bk-t" style="color:#ffd600">30.0s</b></span>
-        <span class="sb-pill">HITS: <b id="bk-h" style="color:#00e676">0</b></span>
-        <span class="sb-pill">AVG: <b id="bk-ms" style="color:#00d2be">—</b></span>
+        <span class="sb-pill">TIME: <b id="bk-t" style="color:var(--yellow)">30.0s</b></span>
+        <span class="sb-pill">HITS: <b id="bk-h" style="color:var(--green)">0</b></span>
+        <span class="sb-pill">AVG: <b id="bk-ms" style="color:var(--cyan)">—</b></span>
       </div>
       <div id="bk-wall" style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:520px;margin:0 auto 14px">
-        ${{Array.from({{length: 12}}, (_, i) => `<button type="button" class="bk-pod" data-pi="${{i}}" style="height:68px;border-radius:12px;background:#121320;border:2px solid #2b2d46;color:#4a4d6a;font-family:ui-monospace,monospace;font-weight:900;font-size:16px;cursor:pointer;transition:transform .06s">${{i+1}}</button>`).join('')}}
+        ${{Array.from({{length: 12}}, (_, i) => `<button type="button" class="bk-pod" data-pi="${{i}}" style="height:68px;border-radius:12px;background:var(--surface);border:2px solid #2b2d46;color:#4a4d6a;font-family:ui-monospace,monospace;font-weight:900;font-size:16px;cursor:pointer;transition:transform .06s">${{i+1}}</button>`).join('')}}
       </div>
       <button type="button" class="btn-next" id="bk-start" style="margin:0;width:100%;font-size:16px;padding:13px">🚦 Start 30-Second Batak Test</button>
       <div class="feedback" id="fb"></div>`;
@@ -2174,15 +2174,15 @@ def main():
     arena.innerHTML = `<div class="q-kicker">NEW REFLEX GAME · GEAR SHIFT TIMING (0 → 300 KM/H)</div>
       <h2 class="q-prompt">🏎️ Shift 1st → 8th right in the glowing BLUE LED zone (91%–98% RPM)!</h2>
       <div style="display:flex;justify-content:center;gap:10px;margin-bottom:10px;font-family:ui-monospace,monospace;font-size:13px">
-        <span class="sb-pill">GEAR: <b id="gs-g" style="color:#ffd600">1</b> / 8</span>
-        <span class="sb-pill">SPEED: <b id="gs-sp" style="color:#00d2be">0 km/h</b></span>
+        <span class="sb-pill">GEAR: <b id="gs-g" style="color:var(--yellow)">1</b> / 8</span>
+        <span class="sb-pill">SPEED: <b id="gs-sp" style="color:var(--cyan)">0 km/h</b></span>
         <span class="sb-pill">TIME: <b id="gs-tm" style="color:#fff">0.000s</b></span>
       </div>
-      <div style="background:#0b0c14;border:1px solid #2b2d46;border-radius:12px;padding:16px;margin-bottom:12px">
-        <div id="gs-leds" style="display:flex;justify-content:center;gap:7px;margin-bottom:14px">${{Array.from({{length: 12}}, () => `<span style="width:18px;height:18px;border-radius:50%;background:#1e2030;border:1px solid #323452;display:inline-block"></span>`).join('')}}</div>
+      <div style="background:var(--input-bg);border:1px solid #2b2d46;border-radius:12px;padding:16px;margin-bottom:12px">
+        <div id="gs-leds" style="display:flex;justify-content:center;gap:7px;margin-bottom:14px">${{Array.from({{length: 12}}, () => `<span style="width:18px;height:18px;border-radius:50%;background:#1e2030;border:1px solid var(--border-hi);display:inline-block"></span>`).join('')}}</div>
         <div style="position:relative;height:26px;background:#161826;border-radius:99px;overflow:hidden;border:1px solid #2e304c">
           <div style="position:absolute;left:90%;width:8%;top:0;bottom:0;background:rgba(41,121,255,.35);border-left:2px solid #2979ff;border-right:2px solid #2979ff"></div>
-          <div id="gs-bar" style="height:100%;width:0%;background:linear-gradient(90deg,#00e676 0%,#ffd600 68%,#ff1744 88%,#2979ff 94%);transition:width .02s linear"></div>
+          <div id="gs-bar" style="height:100%;width:0%;background:linear-gradient(90deg,var(--green) 0%,var(--yellow) 68%,#ff1744 88%,#2979ff 94%);transition:width .02s linear"></div>
         </div>
         <div id="gs-note" style="text-align:center;font-family:ui-monospace,monospace;font-size:12.5px;color:#9a9cb8;margin-top:8px">Press START, then hit Space / SHIFT UP when the bar hits the BLUE zone!</div>
       </div>
@@ -2271,12 +2271,12 @@ def main():
       <h2 class="q-prompt">🌧️ Watch the storm front hit the circuit — hit BOX FOR INTERS in the golden 40%–75% wetness window!</h2>
       <div style="display:flex;justify-content:center;gap:10px;margin-bottom:10px;font-family:ui-monospace,monospace;font-size:13px">
         <span class="sb-pill">LAP: <b id="rd-lap">1 / 12</b></span>
-        <span class="sb-pill">TRACK WETNESS: <b id="rd-wet" style="color:#00d2be">0%</b></span>
+        <span class="sb-pill">TRACK WETNESS: <b id="rd-wet" style="color:var(--cyan)">0%</b></span>
       </div>
       <canvas id="rd-cv" width="760" height="220" style="width:100%;height:220px;background:#090b14;border:1px solid #2b2d46;border-radius:10px;display:block;margin-bottom:12px"></canvas>
       <div style="display:flex;gap:10px;flex-wrap:wrap">
         <button type="button" class="btn-next" id="rd-go" style="margin:0;flex:1;font-size:16px;padding:14px">📡 Start Live Weather Radar</button>
-        <button type="button" class="opt-btn" id="rd-box" style="flex:1;text-align:center;font-size:17px;font-weight:900;border-color:#00e676;background:rgba(0,230,118,.18);color:#fff" disabled>🟢 BOX FOR INTERS! (Space)</button>
+        <button type="button" class="opt-btn" id="rd-box" style="flex:1;text-align:center;font-size:17px;font-weight:900;border-color:var(--green);background:rgba(0,230,118,.18);color:#fff" disabled>🟢 BOX FOR INTERS! (Space)</button>
       </div>
       <div class="feedback" id="fb"></div>`;
 
@@ -2365,9 +2365,9 @@ def main():
         <h2 class="q-prompt">⛽ Finish Lap 5 in P1 (Gap &gt; 0s) with Fuel ≥ 0.00 kg!</h2>
         <div class="trophy-box">
           <div class="tb-item"><div class="tk">🏁 Lap</div><div class="tv">${{Math.min(5, lap)}} / 5</div></div>
-          <div class="tb-item"><div class="tk">⏱️ Lead Over P2</div><div class="tv" style="color:${{gap > 0.6 ? '#00e676' : '#ff5b57'}}">+${{Math.max(0, gap).toFixed(2)}}s</div></div>
-          <div class="tb-item"><div class="tk">⛽ Fuel Delta</div><div class="tv" style="color:${{fuel >= 0 ? '#00e676' : '#ffd600'}}">${{fuel >= 0 ? '+' : ''}}${{fuel.toFixed(2)}} kg</div></div>
-          <div class="tb-item"><div class="tk">🔋 Battery</div><div class="tv" style="color:#00d2be">${{bat}}%</div></div>
+          <div class="tb-item"><div class="tk">⏱️ Lead Over P2</div><div class="tv" style="color:${{gap > 0.6 ? 'var(--green)' : 'var(--red-soft)'}}">+${{Math.max(0, gap).toFixed(2)}}s</div></div>
+          <div class="tb-item"><div class="tk">⛽ Fuel Delta</div><div class="tv" style="color:${{fuel >= 0 ? 'var(--green)' : 'var(--yellow)'}}">${{fuel >= 0 ? '+' : ''}}${{fuel.toFixed(2)}} kg</div></div>
+          <div class="tb-item"><div class="tk">🔋 Battery</div><div class="tv" style="color:var(--cyan)">${{bat}}%</div></div>
         </div>
         ${{!done ? `<div class="opts">
           <button type="button" class="opt-btn" data-m="push" ${{bat < 25 ? 'disabled' : ''}}>🔥 Full Push + Battery Deploy (Gain +0.75s · -0.25kg Fuel · -25% Bat)</button>
@@ -2401,7 +2401,7 @@ def main():
     const opts = shuffle([...q.opts]);
     arena.innerHTML = `<div class="q-kicker">NEW VISUAL GAME · GUESS THE ICONIC LIVERY · #${{draw.num}} / ${{draw.total}}</div>
       <h2 class="q-prompt">🎨 Which legendary Formula 1 car wore this livery in ${{esc(q.era)}}?</h2>
-      <div style="display:flex;height:96px;border-radius:12px;overflow:hidden;border:2px solid #323452;margin:12px 0 16px;box-shadow:0 10px 28px rgba(0,0,0,.45)">
+      <div style="display:flex;height:96px;border-radius:12px;overflow:hidden;border:2px solid var(--border-hi);margin:12px 0 16px;box-shadow:0 10px 28px rgba(0,0,0,.45)">
         <div style="flex:2;background:${{q.colors[0]}}"></div>
         <div style="flex:1;background:${{q.colors[1]}}"></div>
         <div style="flex:1;background:${{q.colors[2]}}"></div>
@@ -2434,12 +2434,12 @@ def main():
       const letters = target.word.split('');
       const won = letters.every(ch => ch === ' ' || guessed.has(ch));
       const lost = tyres <= 0;
-      const display = letters.map(ch => ch === ' ' ? '&nbsp;&nbsp;&nbsp;' : (guessed.has(ch) || lost ? `<span style="display:inline-block;min-width:24px;border-bottom:2px solid #00d2be;margin:0 3px;color:${{guessed.has(ch)?'#fff':'#ff5b57'}}">${{ch}}</span>` : `<span style="display:inline-block;min-width:24px;border-bottom:2px solid #444768;margin:0 3px">&nbsp;</span>`)).join('');
+      const display = letters.map(ch => ch === ' ' ? '&nbsp;&nbsp;&nbsp;' : (guessed.has(ch) || lost ? `<span style="display:inline-block;min-width:24px;border-bottom:2px solid var(--cyan);margin:0 3px;color:${{guessed.has(ch)?'#fff':'var(--red-soft)'}}">${{ch}}</span>` : `<span style="display:inline-block;min-width:24px;border-bottom:2px solid #444768;margin:0 3px">&nbsp;</span>`)).join('');
       const alpha = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
 
       arena.innerHTML = `<div class="q-kicker">NEW WORD GAME · F1 HANGMAN · TYRES LEFT: ${{'🛞'.repeat(Math.max(0,tyres)) + '💥'.repeat(4 - Math.max(0,tyres))}}</div>
         <h2 class="q-prompt">🔤 Guess the hidden F1 Driver or Circuit before all 4 tyres puncture!</h2>
-        <div class="path-chain" style="display:block;text-align:center;font-size:13.5px;color:#ffd600;margin-bottom:12px">💡 <b>Clue:</b> ${{esc(target.clue)}}</div>
+        <div class="path-chain" style="display:block;text-align:center;font-size:13.5px;color:var(--yellow);margin-bottom:12px">💡 <b>Clue:</b> ${{esc(target.clue)}}</div>
         <div style="text-align:center;font-family:ui-monospace,monospace;font-size:26px;font-weight:900;letter-spacing:2px;margin:14px 0 18px;line-height:1.8">${{display}}</div>
         <div style="display:flex;flex-wrap:wrap;gap:6px;justify-content:center;max-width:640px;margin:0 auto 12px">
           ${{alpha.map(ch => {{

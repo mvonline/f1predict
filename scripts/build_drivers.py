@@ -310,52 +310,52 @@ def main():
   <script type="application/ld+json">{json.dumps(ld_crumb, separators=(",", ":"))}</script>
   <style>
     *{{box-sizing:border-box}}
-    body{{margin:0;background:#0e0e14;color:#f1f1f5;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.55}}
+    body{{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.55}}
     .wrap{{width:100%;max-width:1640px;margin:0 auto;padding:16px 18px 48px}}
-    a{{color:#00d2be;text-decoration:none}} a:hover{{text-decoration:underline}}
+    a{{color:var(--cyan);text-decoration:none}} a:hover{{text-decoration:underline}}
     {TOP_NAV_CSS}
-    .crumb{{font-size:12px;color:#8e8ea8;margin-bottom:12px}}
-    .hero{{background:#161622;border:1px solid #28283c;border-radius:10px;padding:22px}}
+    .crumb{{font-size:12px;color:var(--muted);margin-bottom:12px}}
+    .hero{{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:22px}}
     .badges{{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}}
     .badge{{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.6px;padding:4px 10px;border-radius:99px;font-family:ui-monospace,monospace}}
-    .badge.wdc{{background:rgba(255,214,0,.18);color:#ffd600;border:1px solid rgba(255,214,0,.5)}}
-    .badge.active{{background:rgba(0,210,106,.14);color:#00e075;border:1px solid rgba(0,210,106,.38)}}
-    .badge.historic{{background:rgba(154,154,176,.14);color:#b8b8cc;border:1px solid rgba(154,154,176,.32)}}
-    .badge.num-b{{background:#101018;color:#00d2be;border:1px solid #2e2e44}}
+    .badge.wdc{{background:rgba(255,214,0,.18);color:var(--yellow);border:1px solid rgba(255,214,0,.5)}}
+    .badge.active{{background:rgba(0,210,106,.14);color:var(--green);border:1px solid rgba(0,210,106,.38)}}
+    .badge.historic{{background:rgba(154,154,176,.14);color:var(--text-soft);border:1px solid rgba(154,154,176,.32)}}
+    .badge.num-b{{background:var(--input-bg);color:var(--cyan);border:1px solid #2e2e44}}
     h1{{margin:0 0 6px;font-size:30px}}
-    .full-n{{color:#9a9ab4;font-size:14px;margin:0 0 14px}}
-    .bio-grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;padding-top:12px;border-top:1px solid #242436}}
-    .bio-item .bk{{font-size:10.5px;color:#8e8ea8;text-transform:uppercase;letter-spacing:.5px}}
-    .bio-item .bv{{font-size:14px;font-weight:700;color:#f1f1f5;margin-top:2px}}
+    .full-n{{color:var(--muted);font-size:14px;margin:0 0 14px}}
+    .bio-grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;padding-top:12px;border-top:1px solid var(--border)}}
+    .bio-item .bk{{font-size:10.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}}
+    .bio-item .bv{{font-size:14px;font-weight:700;color:var(--text);margin-top:2px}}
     .kpis{{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin:18px 0}}
-    .kpi{{background:#181824;border:1px solid #28283a;border-radius:8px;padding:12px 14px}}
-    .kpi .k{{font-size:10.5px;color:#8e8ea8;text-transform:uppercase;letter-spacing:.5px}}
+    .kpi{{background:var(--surface);border:1px solid #28283a;border-radius:8px;padding:12px 14px}}
+    .kpi .k{{font-size:10.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}}
     .kpi .v{{font-size:22px;font-weight:900;margin-top:3px}}
-    .kpi .s{{font-size:11px;color:#9a9ab4;margin-top:2px}}
-    h2{{font-size:17px;margin:26px 0 12px;color:#fff;border-left:3px solid #e10600;padding-left:10px}}
-    .table-wrap{{overflow-x:auto;border:1px solid #28283c;border-radius:8px}}
-    table{{width:100%;border-collapse:collapse;background:#161622;font-size:12.5px}}
-    th,td{{padding:8px 10px;border-bottom:1px solid #232336;text-align:left;vertical-align:middle}}
-    th{{background:#1c1c2c;color:#9a9ab4;font-size:11px;text-transform:uppercase;white-space:nowrap}}
+    .kpi .s{{font-size:11px;color:var(--muted);margin-top:2px}}
+    h2{{font-size:17px;margin:26px 0 12px;color:#fff;border-left:3px solid var(--f1-red);padding-left:10px}}
+    .table-wrap{{overflow-x:auto;border:1px solid var(--border);border-radius:8px}}
+    table{{width:100%;border-collapse:collapse;background:var(--surface);font-size:12.5px}}
+    th,td{{padding:8px 10px;border-bottom:1px solid var(--border);text-align:left;vertical-align:middle}}
+    th{{background:var(--surface-hi);color:var(--muted);font-size:11px;text-transform:uppercase;white-space:nowrap}}
     tr:last-child td{{border-bottom:none}} tr:hover td{{background:#1c1c2b}}
     .num,.mono{{font-family:ui-monospace,monospace;font-size:12px;white-space:nowrap}}
-    .num{{font-weight:700;color:#00d2be}}
-    .sub-c{{display:block;font-size:11px;color:#8e8ea8}}
+    .num{{font-weight:700;color:var(--cyan)}}
+    .sub-c{{display:block;font-size:11px;color:var(--muted)}}
     .pb{{display:inline-block;padding:2px 7px;border-radius:4px;font-family:ui-monospace,monospace;font-size:11px;font-weight:800;white-space:nowrap}}
-    .pb.p1{{background:rgba(255,214,0,.2);color:#ffd600;border:1px solid rgba(255,214,0,.45)}}
-    .pb.p2{{background:rgba(210,210,225,.16);color:#e6e6f4;border:1px solid rgba(210,210,225,.35)}}
+    .pb.p1{{background:rgba(255,214,0,.2);color:var(--yellow);border:1px solid rgba(255,214,0,.45)}}
+    .pb.p2{{background:rgba(210,210,225,.16);color:var(--text);border:1px solid rgba(210,210,225,.35)}}
     .pb.p3{{background:rgba(205,127,50,.2);color:#f0a860;border:1px solid rgba(205,127,50,.45)}}
-    .pb.pts{{background:rgba(0,210,190,.12);color:#00d2be}}
-    .pb.fin{{background:#1e1e30;color:#c2c2d6}}
-    .pb.dnf{{background:rgba(225,6,0,.2);color:#ff6b66;border:1px solid rgba(225,6,0,.4)}}
+    .pb.pts{{background:rgba(0,210,190,.12);color:var(--cyan)}}
+    .pb.fin{{background:var(--surface-hi);color:#c2c2d6}}
+    .pb.dnf{{background:rgba(225,6,0,.2);color:var(--red-soft);border:1px solid rgba(225,6,0,.4)}}
     .pb.dns{{background:rgba(255,135,0,.18);color:#ffaa44;border:1px solid rgba(255,135,0,.4)}}
     .pb.dsq{{background:rgba(190,40,220,.2);color:#e288ff;border:1px solid rgba(190,40,220,.45)}}
-    .pb.nc{{background:#202032;color:#8e8ea8}}
+    .pb.nc{{background:#202032;color:var(--muted)}}
     .t-tag{{display:inline-block;padding:1px 5px;border-radius:3px;font-size:10px;font-weight:800;font-family:ui-monospace,monospace;margin-right:3px}}
-    .t-tag.pole{{background:rgba(255,214,0,.15);color:#ffd600}}
+    .t-tag.pole{{background:rgba(255,214,0,.15);color:var(--yellow)}}
     .t-tag.fl{{background:rgba(175,80,255,.2);color:#d29aff}}
-    .t-tag.dotd{{background:rgba(0,210,190,.15);color:#00d2be}}
-    footer{{margin-top:36px;padding-top:16px;border-top:1px solid #242436;font-size:12px;color:#8e8ea8;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}}
+    .t-tag.dotd{{background:rgba(0,210,190,.15);color:var(--cyan)}}
+    footer{{margin-top:36px;padding-top:16px;border-top:1px solid var(--border);font-size:12px;color:var(--muted);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}}
   </style>
   {THEME_HEAD}
 </head>
@@ -378,12 +378,12 @@ def main():
   </section>
 
   <section class="kpis" aria-label="Career Trophies and Honours">
-    <div class="kpi"><div class="k">🏆 World Titles</div><div class="v" style="color:#ffd600">{wdc_cnt}</div><div class="s">{html.escape(', '.join(str(y) for y in wdc_yrs) if wdc_yrs else (f'Best WDC: P{best_wdc}' if best_wdc else '—'))}</div></div>
-    <div class="kpi"><div class="k">🥇 GP Wins</div><div class="v" style="color:#e10600">{wins}</div><div class="s">{f'Sprint Wins: {sprint_wins}' if sprint_wins else (f'Best Finish: P{best_res}' if best_res else '—')}</div></div>
-    <div class="kpi"><div class="k">🏅 Podiums</div><div class="v" style="color:#00d2be">{podiums}</div><div class="s">{f'Grand Slams: {grand_slams}' if grand_slams else f'Points: {pts:g}'}</div></div>
+    <div class="kpi"><div class="k">🏆 World Titles</div><div class="v" style="color:var(--yellow)">{wdc_cnt}</div><div class="s">{html.escape(', '.join(str(y) for y in wdc_yrs) if wdc_yrs else (f'Best WDC: P{best_wdc}' if best_wdc else '—'))}</div></div>
+    <div class="kpi"><div class="k">🥇 GP Wins</div><div class="v" style="color:var(--f1-red)">{wins}</div><div class="s">{f'Sprint Wins: {sprint_wins}' if sprint_wins else (f'Best Finish: P{best_res}' if best_res else '—')}</div></div>
+    <div class="kpi"><div class="k">🏅 Podiums</div><div class="v" style="color:var(--cyan)">{podiums}</div><div class="s">{f'Grand Slams: {grand_slams}' if grand_slams else f'Points: {pts:g}'}</div></div>
     <div class="kpi"><div class="k">⚡ Pole Positions</div><div class="v">{poles}</div><div class="s">{f'Best Grid: P{best_grid}' if best_grid else '—'}</div></div>
     <div class="kpi"><div class="k">🟣 Fastest Laps</div><div class="v" style="color:#d29aff">{fls}</div><div class="s">{f'Driver of Day: {dotd}' if dotd else f'Laps raced: {laps_total:,}'}</div></div>
-    <div class="kpi"><div class="k">🏁 Starts / Entries</div><div class="v">{starts} <span style="font-size:13px;color:#8e8ea8">/ {entries}</span></div><div class="s">Finished: {fin_cnt} · DNF: {dnf_cnt} · DNS: {dns_cnt}{f' · DSQ: {dsq_cnt}' if dsq_cnt else ''}</div></div>
+    <div class="kpi"><div class="k">🏁 Starts / Entries</div><div class="v">{starts} <span style="font-size:13px;color:var(--muted)">/ {entries}</span></div><div class="s">Finished: {fin_cnt} · DNF: {dnf_cnt} · DNS: {dns_cnt}{f' · DSQ: {dsq_cnt}' if dsq_cnt else ''}</div></div>
   </section>
 
   <h2>📅 Season-by-Season Career Breakdown ({len(season_rows)} Seasons)</h2>
@@ -462,35 +462,35 @@ def main():
   <meta property="og:image" content="{BASE_URL}/og-card.png">
   <style>
     *{{box-sizing:border-box}}
-    body{{margin:0;background:#0e0e14;color:#f1f1f5;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.55}}
+    body{{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.55}}
     .wrap{{width:100%;max-width:1640px;margin:0 auto;padding:16px 18px 48px}}
-    a{{color:#00d2be;text-decoration:none}} a:hover{{text-decoration:underline}}
+    a{{color:var(--cyan);text-decoration:none}} a:hover{{text-decoration:underline}}
     {TOP_NAV_CSS}
     h1{{margin:0 0 8px;font-size:30px}}
-    h2{{font-size:18px;margin:26px 0 12px;border-left:3px solid #e10600;padding-left:10px}}
-    .lead{{color:#b8b8cc;max-width:900px;margin:0 0 18px}}
+    h2{{font-size:18px;margin:26px 0 12px;border-left:3px solid var(--f1-red);padding-left:10px}}
+    .lead{{color:var(--text-soft);max-width:900px;margin:0 0 18px}}
     .kpis{{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px;margin:14px 0 20px}}
-    .kpi{{background:#161622;border:1px solid #28283c;border-radius:8px;padding:13px 15px}}
-    .kpi .k{{font-size:11px;color:#8e8ea8;text-transform:uppercase}} .kpi .v{{font-size:24px;font-weight:900;margin-top:3px}}
-    .filters{{background:#161622;border:1px solid #28283c;border-radius:8px;padding:14px;margin-bottom:14px;display:flex;flex-wrap:wrap;gap:9px;align-items:center}}
-    .filters input,.filters select{{background:#0e0e14;color:#fff;border:1px solid #303048;border-radius:6px;padding:8px 11px;font-size:13px}}
+    .kpi{{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:13px 15px}}
+    .kpi .k{{font-size:11px;color:var(--muted);text-transform:uppercase}} .kpi .v{{font-size:24px;font-weight:900;margin-top:3px}}
+    .filters{{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:14px;margin-bottom:14px;display:flex;flex-wrap:wrap;gap:9px;align-items:center}}
+    .filters input,.filters select{{background:var(--bg);color:#fff;border:1px solid var(--border-hi);border-radius:6px;padding:8px 11px;font-size:13px}}
     .filters input{{flex:1 1 220px;min-width:190px}}
-    .f-btn{{background:#1e1e30;color:#c8c8de;border:1px solid #303048;border-radius:6px;padding:7px 11px;font-size:12px;font-weight:700;cursor:pointer}}
-    .f-btn.on{{background:#e10600;border-color:#e10600;color:#fff}}
-    .count-bar{{font-size:12.5px;color:#9a9ab4;margin:0 0 10px;font-family:ui-monospace,monospace}}
+    .f-btn{{background:var(--surface-hi);color:var(--text-soft);border:1px solid var(--border-hi);border-radius:6px;padding:7px 11px;font-size:12px;font-weight:700;cursor:pointer}}
+    .f-btn.on{{background:var(--f1-red);border-color:var(--f1-red);color:#fff}}
+    .count-bar{{font-size:12.5px;color:var(--muted);margin:0 0 10px;font-family:ui-monospace,monospace}}
     .grid{{display:grid;grid-template-columns:repeat(auto-fill,minmax(275px,1fr));gap:11px}}
-    .d-card{{display:block;background:#161622;border:1px solid #28283c;border-radius:8px;padding:13px 14px;color:#fff}}
-    .d-card:hover{{border-color:#e10600;text-decoration:none}}
+    .d-card{{display:block;background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:13px 14px;color:#fff}}
+    .d-card:hover{{border-color:var(--f1-red);text-decoration:none}}
     .d-top{{display:flex;justify-content:space-between;align-items:center;gap:6px}}
-    .d-sub{{font-size:12px;color:#9a9ab4;margin-top:4px}}
-    .d-stats{{display:flex;flex-wrap:wrap;gap:10px;margin-top:9px;padding-top:8px;border-top:1px solid #242436;font-family:ui-monospace,monospace;font-size:11.5px;color:#d0d0e4}}
+    .d-sub{{font-size:12px;color:var(--muted);margin-top:4px}}
+    .d-stats{{display:flex;flex-wrap:wrap;gap:10px;margin-top:9px;padding-top:8px;border-top:1px solid var(--border);font-family:ui-monospace,monospace;font-size:11.5px;color:#d0d0e4}}
     .pill{{font-size:10px;font-weight:800;padding:2px 6px;border-radius:4px;font-family:ui-monospace,monospace;white-space:nowrap}}
-    .pill.wdc{{background:rgba(255,214,0,.18);color:#ffd600;border:1px solid rgba(255,214,0,.45)}}
-    .pill.active{{background:rgba(0,210,106,.14);color:#00e075;border:1px solid rgba(0,210,106,.38)}}
-    .pill.win{{background:rgba(225,6,0,.18);color:#ff6b66;border:1px solid rgba(225,6,0,.4)}}
-    .pill.std{{background:#1e1e30;color:#9a9ab4}}
+    .pill.wdc{{background:rgba(255,214,0,.18);color:var(--yellow);border:1px solid rgba(255,214,0,.45)}}
+    .pill.active{{background:rgba(0,210,106,.14);color:var(--green);border:1px solid rgba(0,210,106,.38)}}
+    .pill.win{{background:rgba(225,6,0,.18);color:var(--red-soft);border:1px solid rgba(225,6,0,.4)}}
+    .pill.std{{background:var(--surface-hi);color:var(--muted)}}
     .pager{{display:flex;gap:8px;align-items:center;margin-top:14px}}
-    footer{{margin-top:36px;padding-top:16px;border-top:1px solid #242436;font-size:12px;color:#8e8ea8;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}}
+    footer{{margin-top:36px;padding-top:16px;border-top:1px solid var(--border);font-size:12px;color:var(--muted);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}}
   </style>
   {THEME_HEAD}
 </head>
@@ -502,10 +502,10 @@ def main():
 
   <section class="kpis">
     <div class="kpi"><div class="k">Total F1 Drivers</div><div class="v">{len(drivers)}</div></div>
-    <div class="kpi"><div class="k">🏆 World Champions</div><div class="v" style="color:#ffd600">{wdc_total}</div></div>
-    <div class="kpi"><div class="k">🥇 GP Winners</div><div class="v" style="color:#e10600">{win_total}</div></div>
-    <div class="kpi"><div class="k">🏅 Podium Finishers</div><div class="v" style="color:#00d2be">{pod_total}</div></div>
-    <div class="kpi"><div class="k">🟢 2026 Grid</div><div class="v" style="color:#00e075">{act_total}</div></div>
+    <div class="kpi"><div class="k">🏆 World Champions</div><div class="v" style="color:var(--yellow)">{wdc_total}</div></div>
+    <div class="kpi"><div class="k">🥇 GP Winners</div><div class="v" style="color:var(--f1-red)">{win_total}</div></div>
+    <div class="kpi"><div class="k">🏅 Podium Finishers</div><div class="v" style="color:var(--cyan)">{pod_total}</div></div>
+    <div class="kpi"><div class="k">🟢 2026 Grid</div><div class="v" style="color:var(--green)">{act_total}</div></div>
   </section>
 
   <section class="filters">

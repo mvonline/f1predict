@@ -208,41 +208,41 @@ def main():
     .snd-hero{{background:radial-gradient(circle at 85% 15%,rgba(225,6,0,.22),transparent 46%),radial-gradient(circle at 12% 85%,rgba(0,210,190,.16),transparent 46%),#141522;border:1px solid #2b2d44;border-radius:14px;padding:24px;margin-bottom:20px}}
     .snd-hero h1{{margin:0 0 8px;font-size:30px;letter-spacing:-.4px}}
     .snd-hero p{{margin:0;color:#b4b6d0;font-size:14.5px;max-width:880px}}
-    .player-deck{{background:linear-gradient(180deg,#131422,#0b0c14);border:1px solid #2d2f4a;border-radius:14px;padding:18px 20px;margin-bottom:20px;box-shadow:0 16px 38px rgba(0,0,0,.48)}}
+    .player-deck{{background:linear-gradient(180deg,#131422,var(--input-bg));border:1px solid #2d2f4a;border-radius:14px;padding:18px 20px;margin-bottom:20px;box-shadow:0 16px 38px rgba(0,0,0,.48)}}
     .deck-top{{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:12px}}
     .deck-title{{font-size:20px;font-weight:900;color:#fff}}
-    .deck-meta{{font-size:13px;color:#9ea0bc;margin-top:3px}}
-    .deck-badge{{background:rgba(0,210,190,.14);border:1px solid rgba(0,210,190,.45);color:#4de8d8;font-family:ui-monospace,monospace;font-size:11px;font-weight:800;padding:4px 10px;border-radius:99px}}
+    .deck-meta{{font-size:13px;color:var(--muted);margin-top:3px}}
+    .deck-badge{{background:rgba(0,210,190,.14);border:1px solid rgba(0,210,190,.45);color:var(--cyan);font-family:ui-monospace,monospace;font-size:11px;font-weight:800;padding:4px 10px;border-radius:99px}}
     .spec-canvas{{width:100%;height:106px;background:#090a11;border:1px solid #25273e;border-radius:10px;display:block;margin-bottom:12px}}
     .deck-controls{{display:flex;flex-wrap:wrap;gap:10px;align-items:center}}
-    .pbtn{{background:#181a2a;border:1px solid #323452;color:#e6e8f8;padding:9px 15px;border-radius:9px;font-weight:800;font-size:13.5px;cursor:pointer;transition:all .15s}}
-    .pbtn:hover{{border-color:#00d2be;color:#fff}}
-    .pbtn.pri{{background:linear-gradient(135deg,#e10600,#b30000);border-color:#ff3b30;color:#fff}}
+    .pbtn{{background:#181a2a;border:1px solid var(--border-hi);color:#e6e8f8;padding:9px 15px;border-radius:9px;font-weight:800;font-size:13.5px;cursor:pointer;transition:all .15s}}
+    .pbtn:hover{{border-color:var(--cyan);color:#fff}}
+    .pbtn.pri{{background:linear-gradient(135deg,var(--f1-red),#b30000);border-color:#ff3b30;color:#fff}}
     .deck-audio{{flex:1;min-width:240px;height:38px;filter:invert(.92) hue-rotate(180deg)}}
     .deck-links{{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px;font-size:12px;color:#8e90ae}}
-    .deck-links a{{color:#4de8d8;text-decoration:none;font-weight:700}}
+    .deck-links a{{color:var(--cyan);text-decoration:none;font-weight:700}}
     .deck-links a:hover{{text-decoration:underline}}
     .filter-bar{{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:16px}}
     .pills{{display:flex;flex-wrap:wrap;gap:6px}}
-    .pill{{background:#121320;border:1px solid #2c2e48;color:#c8cae0;padding:6px 12px;border-radius:99px;font-size:12.5px;font-weight:800;cursor:pointer}}
-    .pill:hover,.pill.on{{border-color:#e10600;background:rgba(225,6,0,.18);color:#fff}}
-    .pill.gold.on,.pill.gold:hover{{border-color:#ffd600;background:rgba(255,214,0,.16);color:#fff}}
+    .pill{{background:var(--surface);border:1px solid #2c2e48;color:#c8cae0;padding:6px 12px;border-radius:99px;font-size:12.5px;font-weight:800;cursor:pointer}}
+    .pill:hover,.pill.on{{border-color:var(--f1-red);background:rgba(225,6,0,.18);color:#fff}}
+    .pill.gold.on,.pill.gold:hover{{border-color:var(--yellow);background:rgba(255,214,0,.16);color:#fff}}
     .f-search{{background:#0d0e17;border:1px solid #2e304c;color:#fff;padding:8px 12px;border-radius:8px;font-size:13px;min-width:230px;outline:none}}
-    .f-search:focus{{border-color:#00d2be}}
+    .f-search:focus{{border-color:var(--cyan)}}
     .snd-grid{{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}}
     .scard{{background:#141522;border:1px solid #282a42;border-radius:12px;padding:15px;display:flex;flex-direction:column;gap:8px;transition:all .16s;cursor:pointer}}
-    .scard:hover{{border-color:#00d2be;transform:translateY(-2px)}}
-    .scard.playing{{border-color:#e10600;box-shadow:0 0 0 1px rgba(225,6,0,.45),0 10px 26px rgba(225,6,0,.16)}}
+    .scard:hover{{border-color:var(--cyan);transform:translateY(-2px)}}
+    .scard.playing{{border-color:var(--f1-red);box-shadow:0 0 0 1px rgba(225,6,0,.45),0 10px 26px rgba(225,6,0,.16)}}
     .scard-top{{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}}
     .scard-name{{font-weight:900;font-size:15.5px;color:#fff}}
-    .scard-yr{{font-family:ui-monospace,monospace;font-size:11px;font-weight:900;padding:3px 8px;border-radius:99px;background:#0e0f18;border:1px solid #323450;color:#ffd600;white-space:nowrap}}
+    .scard-yr{{font-family:ui-monospace,monospace;font-size:11px;font-weight:900;padding:3px 8px;border-radius:99px;background:#0e0f18;border:1px solid #323450;color:var(--yellow);white-space:nowrap}}
     .scard-tags{{display:flex;flex-wrap:wrap;gap:5px;font-family:ui-monospace,monospace;font-size:11px;color:#a4a6c2}}
     .scard-tags span{{background:#0d0e17;padding:2px 7px;border-radius:5px;border:1px solid #23253a}}
     .scard-desc{{font-size:12.5px;color:#b2b4ce;line-height:1.45;margin:0}}
     .scard-foot{{margin-top:auto;display:flex;gap:7px;align-items:center;flex-wrap:wrap;padding-top:6px}}
     .scard-foot button,.scard-foot a{{font-size:12px;font-weight:800;padding:6px 11px;border-radius:7px;border:1px solid #30324c;background:#0f101a;color:#e0e2f6;cursor:pointer;text-decoration:none}}
     .scard-foot button.play-btn{{background:rgba(225,6,0,.16);border-color:rgba(225,6,0,.5);color:#fff}}
-    .scard-foot button:hover,.scard-foot a:hover{{border-color:#00d2be;color:#fff}}
+    .scard-foot button:hover,.scard-foot a:hover{{border-color:var(--cyan);color:#fff}}
     .enc-head{{margin:34px 0 14px;padding-top:20px;border-top:1px solid #26283e;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:10px}}
     .enc-head h2{{margin:0;font-size:23px}}
     .enc-head p{{margin:4px 0 0;color:#9a9cb8;font-size:13.5px}}
@@ -305,9 +305,9 @@ def main():
   <div class="snd-grid" id="enc-grid"></div>
 </main>
 
-<footer style="margin:32px auto 0;max-width:1280px;padding:16px 20px 28px;border-top:1px solid #242436;font-size:12px;color:#8e8ea8;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px">
-  <span>F1 Battle Radar · Real F1 Audio Archive (CC BY / CC BY-SA via Wikimedia Commons) · <a href="https://www.instagram.com/f1zerotoengineer/" target="_blank" rel="noopener me" style="color:#4de8d8">📸 @f1zerotoengineer</a></span>
-  <span><a href="{BASE_URL}/" style="color:#4de8d8">Home</a> · <a href="{BASE_URL}/constructors/" style="color:#4de8d8">Constructors</a> · <a href="{BASE_URL}/circuits/" style="color:#4de8d8">3D Circuits</a> · <a href="{BASE_URL}/query/" style="color:#4de8d8">SQL Lab</a></span>
+<footer style="margin:32px auto 0;max-width:1280px;padding:16px 20px 28px;border-top:1px solid var(--border);font-size:12px;color:var(--muted);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px">
+  <span>F1 Battle Radar · Real F1 Audio Archive (CC BY / CC BY-SA via Wikimedia Commons) · <a href="https://www.instagram.com/f1zerotoengineer/" target="_blank" rel="noopener me" style="color:var(--cyan)">📸 @f1zerotoengineer</a></span>
+  <span><a href="{BASE_URL}/" style="color:var(--cyan)">Home</a> · <a href="{BASE_URL}/constructors/" style="color:var(--cyan)">Constructors</a> · <a href="{BASE_URL}/circuits/" style="color:var(--cyan)">3D Circuits</a> · <a href="{BASE_URL}/query/" style="color:var(--cyan)">SQL Lab</a></span>
 </footer>
 {CF_BEACON}
 

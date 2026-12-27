@@ -63,22 +63,22 @@ def main():
   <script type="application/ld+json">{json.dumps({"@context":"https://schema.org","@type":"WebApplication","name":title,"url":f"{BASE_URL}/tierlist/","applicationCategory":"GameApplication","operatingSystem":"Web","description":desc}, separators=(",", ":"))}</script>
   <style>
     h1{{margin:0 0 6px;font-size:28px}}
-    .lead{{color:#9a9ab4;margin:0 0 16px;font-size:14px}}
+    .lead{{color:var(--muted);margin:0 0 16px;font-size:14px}}
     .tl-bar{{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:16px}}
-    .tl-btn{{background:#181824;border:1px solid #30304a;color:#e0e0f2;padding:7px 13px;border-radius:7px;font-size:12.5px;font-weight:800;cursor:pointer}}
-    .tl-btn.on,.tl-btn.pri{{background:#e10600;border-color:#e10600;color:#fff}}
-    .tl-btn:hover{{border-color:#00d2be}}
+    .tl-btn{{background:var(--surface);border:1px solid var(--border-hi);color:var(--text);padding:7px 13px;border-radius:7px;font-size:12.5px;font-weight:800;cursor:pointer}}
+    .tl-btn.on,.tl-btn.pri{{background:var(--f1-red);border-color:var(--f1-red);color:#fff}}
+    .tl-btn:hover{{border-color:var(--cyan)}}
     .tier-board{{display:flex;flex-direction:column;gap:8px;margin-bottom:18px}}
-    .tier-row{{display:grid;grid-template-columns:72px 1fr;min-height:66px;background:#161622;border:1px solid #2b2b40;border-radius:8px;overflow:hidden}}
-    .tier-row.over{{border-color:#00d2be;box-shadow:0 0 0 2px rgba(0,210,190,.25)}}
-    .tier-lbl{{display:flex;align-items:center;justify-content:center;font-weight:900;font-size:24px;color:#101018;font-family:ui-monospace,monospace}}
-    .t-S{{background:#ff4d47}} .t-A{{background:#ff9f2e}} .t-B{{background:#ffd600}} .t-C{{background:#00d26a}} .t-D{{background:#00a8e8}}
+    .tier-row{{display:grid;grid-template-columns:72px 1fr;min-height:66px;background:var(--surface);border:1px solid var(--border);border-radius:8px;overflow:hidden}}
+    .tier-row.over{{border-color:var(--cyan);box-shadow:0 0 0 2px rgba(0,210,190,.25)}}
+    .tier-lbl{{display:flex;align-items:center;justify-content:center;font-weight:900;font-size:24px;color:var(--input-bg);font-family:ui-monospace,monospace}}
+    .t-S{{background:#ff4d47}} .t-A{{background:#ff9f2e}} .t-B{{background:var(--yellow)}} .t-C{{background:var(--green)}} .t-D{{background:#00a8e8}}
     .tier-zone{{display:flex;flex-wrap:wrap;gap:7px;padding:10px;align-items:center}}
-    .pool-box{{background:#181824;border:1px dashed #353552;border-radius:10px;padding:14px}}
-    .pool-box h3{{margin:0 0 10px;font-size:13px;color:#9a9ab4;text-transform:uppercase;letter-spacing:.7px}}
+    .pool-box{{background:var(--surface);border:1px dashed var(--border-hi);border-radius:10px;padding:14px}}
+    .pool-box h3{{margin:0 0 10px;font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.7px}}
     .tl-chip{{background:#202034;border:1px solid #383858;border-radius:6px;padding:6px 11px;font-size:13px;font-weight:800;color:#fff;cursor:grab;user-select:none;display:inline-flex;align-items:center;gap:6px}}
-    .tl-chip:hover{{border-color:#00d2be}}
-    .tl-chip.sel{{border-color:#ffd600;background:#2b2614;color:#ffd600}}
+    .tl-chip:hover{{border-color:var(--cyan)}}
+    .tl-chip.sel{{border-color:var(--yellow);background:#2b2614;color:var(--yellow)}}
   </style>
   {THEME_HEAD}
 </head>

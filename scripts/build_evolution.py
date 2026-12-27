@@ -123,17 +123,17 @@ def main():
   <script type="application/ld+json">{json.dumps({"@context":"https://schema.org","@type":"CollectionPage","name":title,"url":f"{BASE_URL}/evolution/","description":desc}, separators=(",", ":"))}</script>
   <style>
     h1{{margin:0 0 6px;font-size:28px}}
-    .lead{{color:#9a9ab4;margin:0 0 16px;font-size:14px}}
+    .lead{{color:var(--muted);margin:0 0 16px;font-size:14px}}
     .ev-bar{{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:16px}}
-    .ev-btn{{background:#181824;border:1px solid #2e2e46;color:#d6d6ec;padding:7px 12px;border-radius:99px;font-size:12px;font-weight:700;cursor:pointer}}
-    .ev-btn.on,.ev-btn:hover{{background:#e10600;border-color:#e10600;color:#fff}}
-    .panel{{background:#181824;border:1px solid #2b2b40;border-radius:10px;padding:18px;margin-bottom:18px}}
-    .panel h2{{margin:0 0 12px;font-size:16px;border-left:3px solid #e10600;padding-left:10px}}
-    .ev-svg svg{{width:100%;height:300px;display:block;background:#101018;border:1px solid #252538;border-radius:8px}}
-    .era-legend{{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px;font-size:11.5px;color:#b8b8d0;font-family:ui-monospace,monospace}}
+    .ev-btn{{background:var(--surface);border:1px solid var(--border-hi);color:var(--text-soft);padding:7px 12px;border-radius:99px;font-size:12px;font-weight:700;cursor:pointer}}
+    .ev-btn.on,.ev-btn:hover{{background:var(--f1-red);border-color:var(--f1-red);color:#fff}}
+    .panel{{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:18px;margin-bottom:18px}}
+    .panel h2{{margin:0 0 12px;font-size:16px;border-left:3px solid var(--f1-red);padding-left:10px}}
+    .ev-svg svg{{width:100%;height:300px;display:block;background:var(--input-bg);border:1px solid var(--border);border-radius:8px}}
+    .era-legend{{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px;font-size:11.5px;color:var(--text-soft);font-family:ui-monospace,monospace}}
     table{{width:100%;border-collapse:collapse;font-size:12.5px}}
-    th,td{{padding:7px 10px;border-bottom:1px solid #232336;text-align:left}}
-    th{{font-size:10.5px;text-transform:uppercase;color:#9a9ab4}}
+    th,td{{padding:7px 10px;border-bottom:1px solid var(--border);text-align:left}}
+    th{{font-size:10.5px;text-transform:uppercase;color:var(--muted)}}
     .mono{{font-family:ui-monospace,monospace}}
   </style>
   {THEME_HEAD}
@@ -147,7 +147,7 @@ def main():
 
   <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px">
     <label for="ev-sel" style="font-size:13px;font-weight:800;color:#b8bad6">🗺️ Select Any F1 Circuit ({len(data)} tracks):</label>
-    <select id="ev-sel" style="flex:1;min-width:260px;max-width:460px;background:#121320;color:#fff;border:1.5px solid #323452;border-radius:8px;padding:9px 12px;font-size:13.5px;font-weight:700">{opts}</select>
+    <select id="ev-sel" style="flex:1;min-width:260px;max-width:460px;background:var(--surface);color:#fff;border:1.5px solid var(--border-hi);border-radius:8px;padding:9px 12px;font-size:13.5px;font-weight:700">{opts}</select>
     <a id="ev-wiki" href="{BASE_URL}/circuits/monza/" class="ev-btn" style="text-decoration:none">🗺️ Open 3D Circuit Wiki →</a>
   </div>
   <div class="ev-bar">{btns}</div>
@@ -156,10 +156,10 @@ def main():
     <h2 id="ev-h">Loading speed evolution...</h2>
     <div id="ev-chart"></div>
     <div class="era-legend">
-      <span>● <b style="color:#ffd600">1989–2005</b> V10 Era</span>
+      <span>● <b style="color:var(--yellow)">1989–2005</b> V10 Era</span>
       <span>● <b style="color:#ff8700">2006–2013</b> V8 Era</span>
-      <span>● <b style="color:#00d2be">2014–2021</b> Turbo Hybrid</span>
-      <span>● <b style="color:#e10600">2022–2025</b> Ground Effect</span>
+      <span>● <b style="color:var(--cyan)">2014–2021</b> Turbo Hybrid</span>
+      <span>● <b style="color:var(--f1-red)">2022–2025</b> Ground Effect</span>
       <span>● <b style="color:#00ff88">2026</b> Active Aero Regs</span>
     </div>
   </section>

@@ -178,33 +178,33 @@ def main():
   <script type="application/ld+json">{json.dumps({"@context":"https://schema.org","@type":"CollectionPage","name":title,"url":f"{BASE_URL}/records/","description":desc}, separators=(",", ":"))}</script>
   <style>
     h1{{margin:0 0 6px;font-size:28px}}
-    .lead{{color:#9a9ab4;margin:0 0 18px;font-size:14px}}
-    h2{{font-size:17px;margin:26px 0 12px;color:#fff;border-left:3px solid #e10600;padding-left:10px}}
-    .race-panel{{background:#181824;border:1px solid #2b2b40;border-radius:10px;padding:18px;margin-bottom:22px}}
+    .lead{{color:var(--muted);margin:0 0 18px;font-size:14px}}
+    h2{{font-size:17px;margin:26px 0 12px;color:#fff;border-left:3px solid var(--f1-red);padding-left:10px}}
+    .race-panel{{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:18px;margin-bottom:22px}}
     .rc-controls{{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}}
-    .rc-controls select,.rc-btn{{background:#0e0e16;color:#fff;border:1px solid #32324c;border-radius:6px;padding:7px 11px;font-size:12.5px;font-weight:700;cursor:pointer}}
-    .rc-btn.primary{{background:#e10600;border-color:#e10600}}
-    .rc-btn:hover{{border-color:#00d2be}}
-    .rc-slider{{flex:1;min-width:160px;accent-color:#e10600}}
-    .rc-round{{font-family:ui-monospace,monospace;font-size:13px;font-weight:800;color:#ffd600;margin-bottom:10px}}
+    .rc-controls select,.rc-btn{{background:var(--input-bg);color:#fff;border:1px solid var(--border-hi);border-radius:6px;padding:7px 11px;font-size:12.5px;font-weight:700;cursor:pointer}}
+    .rc-btn.primary{{background:var(--f1-red);border-color:var(--f1-red)}}
+    .rc-btn:hover{{border-color:var(--cyan)}}
+    .rc-slider{{flex:1;min-width:160px;accent-color:var(--f1-red)}}
+    .rc-round{{font-family:ui-monospace,monospace;font-size:13px;font-weight:800;color:var(--yellow);margin-bottom:10px}}
     .bar-list{{position:relative;min-height:360px;overflow:hidden}}
     .cr-row{{position:absolute;left:0;right:0;top:0;height:36px;display:grid;grid-template-columns:34px 205px 1fr 76px;gap:8px;align-items:center;transition:transform .45s cubic-bezier(.22,1,.36,1);will-change:transform}}
     @media(max-width:640px){{.cr-row{{grid-template-columns:28px 135px 1fr 58px;font-size:12px}}}}
-    .cr-pos{{font-family:ui-monospace,monospace;font-size:11.5px;font-weight:800;color:#8e8ea8;text-align:right}}
+    .cr-pos{{font-family:ui-monospace,monospace;font-size:11.5px;font-weight:800;color:var(--muted);text-align:right}}
     .cr-name{{font-weight:800;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.2}}
-    .cr-sub{{font-size:10px;color:#8e8ea8;display:block;font-weight:600}}
-    .cr-track{{height:20px;background:#101018;border-radius:5px;overflow:hidden;border:1px solid #242438}}
+    .cr-sub{{font-size:10px;color:var(--muted);display:block;font-weight:600}}
+    .cr-track{{height:20px;background:var(--input-bg);border-radius:5px;overflow:hidden;border:1px solid var(--border)}}
     .cr-fill{{height:100%;border-radius:5px;transition:width .55s cubic-bezier(.22,1,.36,1);will-change:width}}
-    .cr-pts{{font-family:ui-monospace,monospace;font-weight:900;color:#00d2be;text-align:right;font-variant-numeric:tabular-nums}}
+    .cr-pts{{font-family:ui-monospace,monospace;font-weight:900;color:var(--cyan);text-align:right;font-variant-numeric:tabular-nums}}
     .rec-grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(460px,1fr));gap:16px}}
     @media(max-width:540px){{.rec-grid{{grid-template-columns:1fr}}}}
-    .rec-card{{background:#181824;border:1px solid #2b2b40;border-radius:10px;padding:16px}}
+    .rec-card{{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:16px}}
     .rec-card h3{{margin:0 0 10px;font-size:15px;color:#fff}}
     table{{width:100%;border-collapse:collapse;font-size:12.5px}}
-    th,td{{padding:7px 9px;border-bottom:1px solid #232336;text-align:left}}
-    th{{font-size:10.5px;text-transform:uppercase;color:#9a9ab4}}
+    th,td{{padding:7px 9px;border-bottom:1px solid var(--border);text-align:left}}
+    th{{font-size:10.5px;text-transform:uppercase;color:var(--muted)}}
     .mono,.num{{font-family:ui-monospace,monospace;font-size:12px;white-space:nowrap}}
-    .num{{font-weight:800;color:#00d2be}}
+    .num{{font-weight:800;color:var(--cyan)}}
   </style>
   {THEME_HEAD}
 </head>

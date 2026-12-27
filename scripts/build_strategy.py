@@ -51,16 +51,16 @@ def main():
   <script type="application/ld+json">{json.dumps({"@context":"https://schema.org","@type":"WebApplication","name":title,"url":f"{BASE_URL}/strategy/","applicationCategory":"SportsApplication","operatingSystem":"Web","description":desc}, separators=(",", ":"))}</script>
   <style>
     h1{{margin:0 0 6px;font-size:28px}}
-    .lead{{color:#9a9ab4;margin:0 0 18px;font-size:14px}}
+    .lead{{color:var(--muted);margin:0 0 18px;font-size:14px}}
     .st-grid{{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}}
     @media(max-width:780px){{.st-grid{{grid-template-columns:1fr}}}}
-    .panel{{background:#181824;border:1px solid #2b2b40;border-radius:10px;padding:16px}}
-    .panel.a{{border-top:3px solid #e10600}} .panel.b{{border-top:3px solid #00d2be}}
+    .panel{{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:16px}}
+    .panel.a{{border-top:3px solid var(--f1-red)}} .panel.b{{border-top:3px solid var(--cyan)}}
     .panel h2{{margin:0 0 12px;font-size:16px}}
     .fld{{display:grid;grid-template-columns:130px 1fr;gap:8px;align-items:center;margin-bottom:9px;font-size:12.5px}}
-    .fld select,.fld input{{background:#0e0e16;color:#fff;border:1px solid #32324c;border-radius:6px;padding:7px 9px;font-size:13px}}
-    .verdict{{background:#181824;border:2px solid #00d2be;border-radius:10px;padding:16px 18px;margin-bottom:16px;font-size:16px;font-weight:800}}
-    .chart-wrap svg{{width:100%;height:260px;display:block;background:#101018;border:1px solid #26263a;border-radius:8px}}
+    .fld select,.fld input{{background:var(--input-bg);color:#fff;border:1px solid var(--border-hi);border-radius:6px;padding:7px 9px;font-size:13px}}
+    .verdict{{background:var(--surface);border:2px solid var(--cyan);border-radius:10px;padding:16px 18px;margin-bottom:16px;font-size:16px;font-weight:800}}
+    .chart-wrap svg{{width:100%;height:260px;display:block;background:var(--input-bg);border:1px solid #26263a;border-radius:8px}}
   </style>
   {THEME_HEAD}
 </head>
@@ -73,7 +73,7 @@ def main():
 
   <section class="panel" style="margin-bottom:16px">
     <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center">
-      <label style="font-weight:800;font-size:13px">Circuit: <select id="sc-tr" style="background:#0e0e16;color:#fff;border:1px solid #32324c;border-radius:6px;padding:7px 10px;margin-left:6px">{tr_opts}</select></label>
+      <label style="font-weight:800;font-size:13px">Circuit: <select id="sc-tr" style="background:var(--input-bg);color:#fff;border:1px solid var(--border-hi);border-radius:6px;padding:7px 10px;margin-left:6px">{tr_opts}</select></label>
       <label style="font-weight:700;font-size:13px;cursor:pointer"><input type="checkbox" id="sc-flag"> 🟡 Safety Car during 1st Pit Window (-45% pit loss)</label>
     </div>
   </section>
@@ -154,8 +154,8 @@ def main():
     const diff = Math.abs(resA.total - resB.total).toFixed(2);
     const aWins = resA.total <= resB.total;
     document.getElementById('st-out').innerHTML = aWins
-      ? `🏆 <span style="color:#ff6b66">Strategy A (1-Stop)</span> is faster by <span style="color:#ffd600">${{diff}}s</span>! (1-Stop: ${{fmtTime(resA.total)}} vs 2-Stop: ${{fmtTime(resB.total)}})`
-      : `🏆 <span style="color:#00d2be">Strategy B (2-Stop)</span> is faster by <span style="color:#ffd600">${{diff}}s</span>! (2-Stop: ${{fmtTime(resB.total)}} vs 1-Stop: ${{fmtTime(resA.total)}})`;
+      ? `🏆 <span style="color:var(--red-soft)">Strategy A (1-Stop)</span> is faster by <span style="color:var(--yellow)">${{diff}}s</span>! (1-Stop: ${{fmtTime(resA.total)}} vs 2-Stop: ${{fmtTime(resB.total)}})`
+      : `🏆 <span style="color:var(--cyan)">Strategy B (2-Stop)</span> is faster by <span style="color:var(--yellow)">${{diff}}s</span>! (2-Stop: ${{fmtTime(resB.total)}} vs 1-Stop: ${{fmtTime(resA.total)}})`;
 
     // Render SVG pace chart
     const allV = [...resA.lapTimes, ...resB.lapTimes];

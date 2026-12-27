@@ -77,87 +77,87 @@ def main():
   <style>
     /* Mobile-First Styles for Six Degrees of F1 */
     h1{{margin:0 0 6px;font-size:22px;line-height:1.22}}
-    .lead{{color:#9a9ab4;margin:0 0 14px;font-size:13.5px;line-height:1.5}}
+    .lead{{color:var(--muted);margin:0 0 14px;font-size:13.5px;line-height:1.5}}
 
     /* Clean wrapping preset chips (zero horizontal overflow on mobile) */
     .presets{{
       display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px;padding:0;max-width:100%;
     }}
     .pre-btn{{
-      background:#181824;border:1px solid #2e2e46;color:#d6d6ec;
+      background:var(--surface);border:1px solid var(--border-hi);color:var(--text-soft);
       padding:7px 10px;border-radius:99px;font-size:12px;font-weight:700;cursor:pointer;
       min-height:36px;max-width:100%;transition:border-color .15s,color .15s,background .15s;
     }}
-    .pre-btn:hover,.pre-btn:active{{border-color:#e10600;color:#fff;background:rgba(225,6,0,.14)}}
+    .pre-btn:hover,.pre-btn:active{{border-color:var(--f1-red);color:#fff;background:rgba(225,6,0,.14)}}
 
     /* Mobile-first stacked picker with compact Swap button */
     .pick-grid{{
       display:grid;grid-template-columns:1fr;gap:8px;align-items:center;
-      background:#181824;border:1px solid #2b2b40;border-radius:12px;padding:12px;margin-bottom:12px;
+      background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:12px;margin-bottom:12px;
     }}
     .pick-box{{position:relative}}
-    .pick-lbl{{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.7px;margin-bottom:4px;font-family:ui-monospace,monospace;color:#00d2be}}
+    .pick-lbl{{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.7px;margin-bottom:4px;font-family:ui-monospace,monospace;color:var(--cyan)}}
     .pick-in{{
-      width:100%;background:#0e0e16;color:#fff;border:1.5px solid #30304a;border-radius:9px;
+      width:100%;background:var(--input-bg);color:#fff;border:1.5px solid var(--border-hi);border-radius:9px;
       padding:9px 12px;font-size:16px;font-weight:700;outline:none;min-height:42px;
     }}
-    .pick-in:focus{{border-color:#e10600}}
+    .pick-in:focus{{border-color:var(--f1-red)}}
     .pick-ac{{
-      position:absolute;left:0;right:0;top:100%;margin-top:4px;background:#141422;
-      border:1px solid #353552;border-radius:9px;max-height:240px;overflow-y:auto;
+      position:absolute;left:0;right:0;top:100%;margin-top:4px;background:var(--surface);
+      border:1px solid var(--border-hi);border-radius:9px;max-height:240px;overflow-y:auto;
       z-index:40;display:none;box-shadow:0 16px 36px rgba(0,0,0,.6);
     }}
     .pick-it{{
       padding:11px 13px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;
-      font-size:14px;border-bottom:1px solid #232336;min-height:44px;
+      font-size:14px;border-bottom:1px solid var(--border);min-height:44px;
     }}
-    .pick-it:hover,.pick-it:active{{background:#222236;color:#00d2be}}
+    .pick-it:hover,.pick-it:active{{background:var(--surface-hi);color:var(--cyan)}}
     .swap-wrap{{display:flex;justify-content:center;margin:-4px 0}}
     .swap-btn{{
-      height:32px;padding:0 14px;border-radius:99px;background:#121320;border:1px solid #343656;
-      color:#e10600;font-size:13px;font-weight:900;cursor:pointer;display:inline-flex;
+      height:32px;padding:0 14px;border-radius:99px;background:var(--surface);border:1px solid var(--border-hi);
+      color:var(--f1-red);font-size:13px;font-weight:900;cursor:pointer;display:inline-flex;
       align-items:center;gap:5px;justify-content:center;transition:border-color .15s,background .15s;
     }}
-    .swap-btn:hover,.swap-btn:active{{border-color:#e10600;background:rgba(225,6,0,.15)}}
+    .swap-btn:hover,.swap-btn:active{{border-color:var(--f1-red);background:rgba(225,6,0,.15)}}
 
     /* Result panel: centered vertical timeline stepper on mobile */
-    .chain-panel{{background:#181824;border:1px solid #2b2b40;border-radius:12px;padding:14px}}
+    .chain-panel{{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:14px}}
     .chain-top{{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:14px}}
     .deg-badge{{
       display:inline-flex;align-items:center;gap:5px;background:rgba(0,210,190,.16);
-      border:1px solid rgba(0,210,190,.45);color:#00d2be;font-family:ui-monospace,monospace;
+      border:1px solid rgba(0,210,190,.45);color:var(--cyan);font-family:ui-monospace,monospace;
       font-size:12px;font-weight:900;padding:5px 10px;border-radius:99px;white-space:nowrap;
     }}
     .copy-btn{{
-      background:#121320;border:1px solid #323452;color:#d6d8f0;padding:6px 11px;
+      background:var(--surface);border:1px solid var(--border-hi);color:#d6d8f0;padding:6px 11px;
       border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;min-height:32px;white-space:nowrap;
     }}
-    .copy-btn:hover{{border-color:#00d2be;color:#fff}}
+    .copy-btn:hover{{border-color:var(--cyan);color:#fff}}
 
     .chain-flow{{display:flex;flex-direction:column;align-items:stretch;gap:0}}
     .drv-node{{
-      background:#11111a;border:1.5px solid #32324c;border-left:4px solid #e10600;
+      background:var(--surface-hi);border:1.5px solid var(--border-hi);border-left:4px solid var(--f1-red);
       border-radius:10px;padding:11px 13px;display:flex;align-items:center;
       justify-content:space-between;gap:8px;position:relative;z-index:2;min-width:0;max-width:100%;
     }}
     .drv-node a{{color:#fff;font-weight:900;font-size:14.5px;line-height:1.25;min-width:0;overflow-wrap:anywhere}}
-    .drv-node span{{font-size:11.5px;color:#ffd600;font-family:ui-monospace,monospace;white-space:nowrap}}
+    .drv-node span{{font-size:11.5px;color:var(--yellow);font-family:ui-monospace,monospace;white-space:nowrap}}
 
     .edge-link{{
       display:flex;align-items:center;justify-content:center;
-      padding:8px 0;position:relative;font-size:12px;color:#00d2be;font-family:ui-monospace,monospace;
+      padding:8px 0;position:relative;font-size:12px;color:var(--cyan);font-family:ui-monospace,monospace;
     }}
     .edge-link::before{{
       content:"";position:absolute;left:50%;transform:translateX(-50%);top:0;bottom:0;width:2px;
-      background:linear-gradient(180deg,#e10600,#00d2be);opacity:.65;
+      background:linear-gradient(180deg,var(--f1-red),var(--cyan));opacity:.65;
     }}
     .edge-pill{{
       display:inline-flex;align-items:center;gap:6px;background:#10121e;
       border:1px solid #2b2d48;border-radius:99px;padding:4px 12px;position:relative;z-index:2;
     }}
-    .edge-link a{{color:#00d2be;font-weight:800}}
-    .edge-yr{{color:#9ea0bc;font-size:11px}}
-    .edge-arr{{font-size:14px;color:#e10600;font-weight:900;line-height:1}}
+    .edge-link a{{color:var(--cyan);font-weight:800}}
+    .edge-yr{{color:var(--muted);font-size:11px}}
+    .edge-arr{{font-size:14px;color:var(--f1-red);font-weight:900;line-height:1}}
 
     /* Desktop enhancement (min-width: 760px) */
     @media(min-width:760px){{
@@ -173,7 +173,7 @@ def main():
       .chain-flow{{flex-direction:row;flex-wrap:wrap;align-items:center;gap:10px}}
       .drv-node{{
         flex-direction:column;justify-content:center;text-align:center;
-        min-width:160px;border-left:1.5px solid #32324c;border-top:3px solid #e10600;padding:12px 15px;
+        min-width:160px;border-left:1.5px solid var(--border-hi);border-top:3px solid var(--f1-red);padding:12px 15px;
       }}
       .edge-link{{flex-direction:column;gap:2px;padding:0 4px}}
       .edge-link::before{{display:none}}
@@ -213,7 +213,7 @@ def main():
     </div>
   </section>
 
-  <section class="chain-panel" id="ch-out"><p style="color:#9a9ab4">Loading F1 teammate graph...</p></section>
+  <section class="chain-panel" id="ch-out"><p style="color:var(--muted)">Loading F1 teammate graph...</p></section>
 
   <footer>
     <span>F1 Battle Radar · Six Degrees of F1 (1950–2026) · <a href="https://www.instagram.com/f1zerotoengineer/" target="_blank" rel="noopener me">📸 @f1zerotoengineer</a></span>
@@ -236,7 +236,7 @@ def main():
         if (DATA.d[i][1].toLowerCase().includes(q)) hits.push([i, DATA.d[i]]);
       }}
       if (!hits.length) {{ ac.style.display = 'none'; return; }}
-      ac.innerHTML = hits.map(([i, d]) => `<div class="pick-it" data-i="${{i}}"><span><b>${{esc(d[1])}}</b></span><span style="color:#9a9ab4;font-size:12px">${{d[2] ? `🏆${{d[2]}} · ` : ''}}${{d[3]}}W</span></div>`).join('');
+      ac.innerHTML = hits.map(([i, d]) => `<div class="pick-it" data-i="${{i}}"><span><b>${{esc(d[1])}}</b></span><span style="color:var(--muted);font-size:12px">${{d[2] ? `🏆${{d[2]}} · ` : ''}}${{d[3]}}W</span></div>`).join('');
       ac.style.display = 'block';
       ac.querySelectorAll('.pick-it').forEach(it => it.onclick = () => {{
         if (side === 'a') idxA = Number(it.dataset.i); else idxB = Number(it.dataset.i);
@@ -273,7 +273,7 @@ def main():
       }}
     }}
     if (!found) {{
-      out.innerHTML = `<p style="color:#ff807c">No teammate chain connects <b>${{esc(dA[1])}}</b> and <b>${{esc(dB[1])}}</b> in official championship Grands Prix.</p>`;
+      out.innerHTML = `<p style="color:var(--red-soft)">No teammate chain connects <b>${{esc(dA[1])}}</b> and <b>${{esc(dB[1])}}</b> in official championship Grands Prix.</p>`;
       return;
     }}
     const steps = [];

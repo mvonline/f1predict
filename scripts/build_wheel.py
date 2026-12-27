@@ -212,23 +212,23 @@ def main():
     .wh-hero p{{margin:0;color:#b4b6d0;font-size:14.5px;max-width:860px}}
     .wh-tabs{{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;align-items:center}}
     .wh-tab{{background:#131420;border:1.5px solid #2d2f48;color:#d6d8f0;padding:9px 15px;border-radius:9px;font-weight:800;font-size:13.5px;cursor:pointer;transition:all .15s}}
-    .wh-tab:hover,.wh-tab.on{{border-color:var(--ac,#e10600);background:color-mix(in srgb,var(--ac,#e10600) 22%,#131420);color:#fff}}
+    .wh-tab:hover,.wh-tab.on{{border-color:var(--ac,var(--f1-red));background:color-mix(in srgb,var(--ac,var(--f1-red)) 22%,#131420);color:#fff}}
     .wh-grid{{display:grid;grid-template-columns:1.35fr 1fr;gap:18px;align-items:start}}
     @media(max-width:960px){{.wh-grid{{grid-template-columns:1fr}}}}
-    .wh-stage{{background:radial-gradient(ellipse at 50% 45%,#1a1d2e 0%,#0b0c14 78%);border:1px solid #2b2d44;border-radius:14px;padding:16px;text-align:center}}
+    .wh-stage{{background:radial-gradient(ellipse at 50% 45%,#1a1d2e 0%,var(--input-bg) 78%);border:1px solid #2b2d44;border-radius:14px;padding:16px;text-align:center}}
     .wh-stage svg{{width:100%;max-width:600px;height:auto;display:block;margin:0 auto;user-select:none}}
     .wh-btn-g{{cursor:pointer;transition:filter .12s}}
     .wh-btn-g:hover{{filter:brightness(1.25) drop-shadow(0 0 6px rgba(255,255,255,.55))}}
     .wh-panel{{background:#141522;border:1px solid #2b2d44;border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:12px}}
-    .wh-badge{{display:inline-block;font-family:ui-monospace,monospace;font-size:11px;font-weight:900;padding:3px 9px;border-radius:99px;background:rgba(0,210,190,.16);border:1px solid rgba(0,210,190,.45);color:#4de8d8;text-transform:uppercase}}
+    .wh-badge{{display:inline-block;font-family:ui-monospace,monospace;font-size:11px;font-weight:900;padding:3px 9px;border-radius:99px;background:rgba(0,210,190,.16);border:1px solid rgba(0,210,190,.45);color:var(--cyan);text-transform:uppercase}}
     .wh-panel h2{{margin:0;font-size:20px;color:#fff}}
     .wh-desc{{margin:0;font-size:14px;color:#cfd2ec;line-height:1.6}}
     .wh-phil{{background:#0e0f18;border:1px solid #26283e;border-radius:9px;padding:12px 14px;font-size:13px;color:#a8aac4;line-height:1.55}}
     .wh-list{{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-top:4px}}
     .wh-chip{{text-align:left;background:#0e0f18;border:1px solid #272940;color:#d6d8f0;padding:7px 9px;border-radius:7px;font-size:12px;cursor:pointer}}
-    .wh-chip:hover,.wh-chip.on{{border-color:#00d2be;color:#fff;background:rgba(0,210,190,.12)}}
-    .wh-flip{{background:#181a2c;border:1px solid #323452;color:#e0e2f6;padding:7px 13px;border-radius:8px;font-size:12.5px;font-weight:800;cursor:pointer;margin-left:auto}}
-    .wh-flip:hover,.wh-flip.on{{border-color:#00d2be;color:#fff}}
+    .wh-chip:hover,.wh-chip.on{{border-color:var(--cyan);color:#fff;background:rgba(0,210,190,.12)}}
+    .wh-flip{{background:#181a2c;border:1px solid var(--border-hi);color:#e0e2f6;padding:7px 13px;border-radius:8px;font-size:12.5px;font-weight:800;cursor:pointer;margin-left:auto}}
+    .wh-flip:hover,.wh-flip.on{{border-color:var(--cyan);color:#fff}}
   </style>
 </head>
 <body>
@@ -261,9 +261,9 @@ def main():
   </div>
 </main>
 
-<footer style="margin:32px auto 0;max-width:1280px;padding:16px 20px 28px;border-top:1px solid #242436;font-size:12px;color:#8e8ea8;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px">
-  <span>F1 Battle Radar · Interactive F1 Steering Wheel Lab · <a href="https://www.instagram.com/f1zerotoengineer/" target="_blank" rel="noopener me" style="color:#4de8d8">📸 @f1zerotoengineer</a></span>
-  <span><a href="{BASE_URL}/" style="color:#4de8d8">Home</a> · <a href="{BASE_URL}/glossary/" style="color:#4de8d8">F1 Knowledge</a> · <a href="{BASE_URL}/sounds/" style="color:#4de8d8">Real Sounds</a> · <a href="{BASE_URL}/games/" style="color:#4de8d8">30 Games</a></span>
+<footer style="margin:32px auto 0;max-width:1280px;padding:16px 20px 28px;border-top:1px solid var(--border);font-size:12px;color:var(--muted);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px">
+  <span>F1 Battle Radar · Interactive F1 Steering Wheel Lab · <a href="https://www.instagram.com/f1zerotoengineer/" target="_blank" rel="noopener me" style="color:var(--cyan)">📸 @f1zerotoengineer</a></span>
+  <span><a href="{BASE_URL}/" style="color:var(--cyan)">Home</a> · <a href="{BASE_URL}/glossary/" style="color:var(--cyan)">F1 Knowledge</a> · <a href="{BASE_URL}/sounds/" style="color:var(--cyan)">Real Sounds</a> · <a href="{BASE_URL}/games/" style="color:var(--cyan)">30 Games</a></span>
 </footer>
 {CF_BEACON}
 

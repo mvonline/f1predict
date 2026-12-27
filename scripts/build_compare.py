@@ -197,50 +197,50 @@ def main():
   <script type="application/ld+json">{json.dumps({"@context":"https://schema.org","@type":"WebApplication","name":title,"url":f"{BASE_URL}/compare/","applicationCategory":"SportsApplication","operatingSystem":"Web","description":desc}, separators=(",", ":"))}</script>
   <style>
     h1{{margin:0 0 6px;font-size:28px}}
-    .lead{{color:#9a9ab4;margin:0 0 16px;font-size:14px}}
+    .lead{{color:var(--muted);margin:0 0 16px;font-size:14px}}
     .mode-tabs{{display:flex;gap:8px;margin-bottom:14px}}
-    .m-tab{{background:#181824;border:1px solid #30304a;color:#d2d2e8;padding:9px 16px;border-radius:7px;font-size:13.5px;font-weight:800;cursor:pointer}}
-    .m-tab.on{{background:#e10600;border-color:#e10600;color:#fff}}
+    .m-tab{{background:var(--surface);border:1px solid var(--border-hi);color:#d2d2e8;padding:9px 16px;border-radius:7px;font-size:13.5px;font-weight:800;cursor:pointer}}
+    .m-tab.on{{background:var(--f1-red);border-color:var(--f1-red);color:#fff}}
     .presets{{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:16px}}
-    .pre-btn{{background:#181824;border:1px solid #2e2e46;color:#d6d6ec;padding:6px 11px;border-radius:99px;font-size:12px;font-weight:700;cursor:pointer}}
-    .pre-btn:hover{{border-color:#e10600;color:#fff}}
-    .pick-grid{{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:center;background:#181824;border:1px solid #2b2b40;border-radius:10px;padding:16px;margin-bottom:18px}}
+    .pre-btn{{background:var(--surface);border:1px solid var(--border-hi);color:var(--text-soft);padding:6px 11px;border-radius:99px;font-size:12px;font-weight:700;cursor:pointer}}
+    .pre-btn:hover{{border-color:var(--f1-red);color:#fff}}
+    .pick-grid{{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:center;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:16px;margin-bottom:18px}}
     @media(max-width:720px){{.pick-grid{{grid-template-columns:1fr}}}}
     .pick-box{{position:relative}}
     .pick-lbl{{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.7px;margin-bottom:5px;font-family:ui-monospace,monospace}}
-    .pick-lbl.a{{color:#e10600}} .pick-lbl.b{{color:#00d2be}}
-    .pick-in{{width:100%;background:#0e0e16;color:#fff;border:2px solid #30304a;border-radius:7px;padding:10px 12px;font-size:14px;font-weight:700;outline:none}}
-    .pick-in.a:focus{{border-color:#e10600}} .pick-in.b:focus{{border-color:#00d2be}}
-    .pick-ac{{position:absolute;left:0;right:0;top:100%;margin-top:4px;background:#141422;border:1px solid #353552;border-radius:7px;max-height:240px;overflow-y:auto;z-index:30;display:none}}
-    .pick-it{{padding:8px 12px;cursor:pointer;display:flex;justify-content:space-between;font-size:13px;border-bottom:1px solid #232336}}
-    .pick-it:hover{{background:#222236;color:#00d2be}}
-    .vs-badge{{font-weight:900;font-size:18px;color:#ffd600;text-align:center;font-family:ui-monospace,monospace}}
+    .pick-lbl.a{{color:var(--f1-red)}} .pick-lbl.b{{color:var(--cyan)}}
+    .pick-in{{width:100%;background:var(--input-bg);color:#fff;border:2px solid var(--border-hi);border-radius:7px;padding:10px 12px;font-size:14px;font-weight:700;outline:none}}
+    .pick-in.a:focus{{border-color:var(--f1-red)}} .pick-in.b:focus{{border-color:var(--cyan)}}
+    .pick-ac{{position:absolute;left:0;right:0;top:100%;margin-top:4px;background:var(--surface);border:1px solid var(--border-hi);border-radius:7px;max-height:240px;overflow-y:auto;z-index:30;display:none}}
+    .pick-it{{padding:8px 12px;cursor:pointer;display:flex;justify-content:space-between;font-size:13px;border-bottom:1px solid var(--border)}}
+    .pick-it:hover{{background:var(--surface-hi);color:var(--cyan)}}
+    .vs-badge{{font-weight:900;font-size:18px;color:var(--yellow);text-align:center;font-family:ui-monospace,monospace}}
     .cards-2{{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:18px}}
     @media(max-width:720px){{.cards-2{{grid-template-columns:1fr}}}}
-    .d-card{{background:#181824;border:1px solid #2b2b40;border-top:4px solid #e10600;border-radius:10px;padding:16px}}
-    .d-card.b{{border-top-color:#00d2be}}
+    .d-card{{background:var(--surface);border:1px solid var(--border);border-top:4px solid var(--f1-red);border-radius:10px;padding:16px}}
+    .d-card.b{{border-top-color:var(--cyan)}}
     .d-name{{font-size:22px;font-weight:900;margin:0 0 4px}}
-    .d-meta{{font-size:12.5px;color:#9a9ab4;margin-bottom:8px}}
+    .d-meta{{font-size:12.5px;color:var(--muted);margin-bottom:8px}}
     .d-teams{{display:flex;flex-wrap:wrap;gap:5px}}
-    .tm-chip{{background:#101018;border:1px solid #28283e;padding:3px 8px;border-radius:4px;font-size:11px;color:#d2d2e8}}
-    .panel{{background:#181824;border:1px solid #2b2b40;border-radius:10px;padding:18px;margin-bottom:18px}}
-    .panel h2{{margin:0 0 14px;font-size:16px;border-left:3px solid #e10600;padding-left:10px}}
+    .tm-chip{{background:var(--input-bg);border:1px solid var(--border);padding:3px 8px;border-radius:4px;font-size:11px;color:#d2d2e8}}
+    .panel{{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:18px;margin-bottom:18px}}
+    .panel h2{{margin:0 0 14px;font-size:16px;border-left:3px solid var(--f1-red);padding-left:10px}}
     .bar-row{{display:grid;grid-template-columns:90px 1fr 130px 1fr 90px;gap:10px;align-items:center;margin-bottom:10px;font-family:ui-monospace,monospace;font-size:13px}}
     @media(max-width:680px){{.bar-row{{grid-template-columns:64px 1fr 96px 1fr 64px;font-size:11.5px;gap:6px}}}}
-    .bv-a{{text-align:right;font-weight:900;color:#ff6b66}} .bv-b{{text-align:left;font-weight:900;color:#00d2be}}
-    .bv-win{{color:#ffd600!important}}
-    .b-lbl{{text-align:center;font-size:11px;color:#b8b8d0;text-transform:uppercase;font-weight:700}}
-    .track-l{{height:12px;background:#101018;border-radius:6px;overflow:hidden;display:flex;justify-content:flex-end}}
-    .track-r{{height:12px;background:#101018;border-radius:6px;overflow:hidden;display:flex;justify-content:flex-start}}
-    .fill-a{{height:100%;background:linear-gradient(90deg,#ff4d47,#e10600);border-radius:6px}}
-    .fill-b{{height:100%;background:linear-gradient(90deg,#00d2be,#0099a8);border-radius:6px}}
+    .bv-a{{text-align:right;font-weight:900;color:var(--red-soft)}} .bv-b{{text-align:left;font-weight:900;color:var(--cyan)}}
+    .bv-win{{color:var(--yellow)!important}}
+    .b-lbl{{text-align:center;font-size:11px;color:var(--text-soft);text-transform:uppercase;font-weight:700}}
+    .track-l{{height:12px;background:var(--input-bg);border-radius:6px;overflow:hidden;display:flex;justify-content:flex-end}}
+    .track-r{{height:12px;background:var(--input-bg);border-radius:6px;overflow:hidden;display:flex;justify-content:flex-start}}
+    .fill-a{{height:100%;background:linear-gradient(90deg,#ff4d47,var(--f1-red));border-radius:6px}}
+    .fill-b{{height:100%;background:linear-gradient(90deg,var(--cyan),#0099a8);border-radius:6px}}
     .h2h-grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}}
-    .h2h-box{{background:#12121d;border:1px solid #28283e;border-radius:8px;padding:14px;text-align:center}}
-    .h2h-k{{font-size:11px;text-transform:uppercase;color:#9a9ab4;letter-spacing:.6px;margin-bottom:6px}}
+    .h2h-box{{background:#12121d;border:1px solid var(--border);border-radius:8px;padding:14px;text-align:center}}
+    .h2h-k{{font-size:11px;text-transform:uppercase;color:var(--muted);letter-spacing:.6px;margin-bottom:6px}}
     .h2h-score{{font-family:ui-monospace,monospace;font-size:28px;font-weight:900}}
-    .h2h-score .ca{{color:#ff6b66}} .h2h-score .cb{{color:#00d2be}}
-    .h2h-sub{{font-size:11.5px;color:#8e8ea8;margin-top:4px}}
-    .chart-box svg{{width:100%;height:260px;display:block;background:#101018;border-radius:8px;border:1px solid #252538}}
+    .h2h-score .ca{{color:var(--red-soft)}} .h2h-score .cb{{color:var(--cyan)}}
+    .h2h-sub{{font-size:11.5px;color:var(--muted);margin-top:4px}}
+    .chart-box svg{{width:100%;height:260px;display:block;background:var(--input-bg);border-radius:8px;border:1px solid var(--border)}}
   </style>
   {THEME_HEAD}
 </head>
@@ -287,7 +287,7 @@ def main():
     </div>
   </section>
 
-  <div id="cmp-out"><p style="color:#9a9ab4">Loading 921 Formula 1 drivers...</p></div>
+  <div id="cmp-out"><p style="color:var(--muted)">Loading 921 Formula 1 drivers...</p></div>
 
   <footer>
     <span>F1 Battle Radar · Head-to-Head Comparator (1950–2026) · <a href="https://www.instagram.com/f1zerotoengineer/" target="_blank" rel="noopener me">📸 @f1zerotoengineer</a></span>
@@ -309,7 +309,7 @@ def main():
       const list = mode === 'teams' ? DATA.constructors : DATA.drivers;
       const hits = list.filter(d => d.n.toLowerCase().includes(q)).slice(0, 10);
       if (!hits.length) {{ ac.style.display = 'none'; return; }}
-      ac.innerHTML = hits.map(d => `<div class="pick-it" data-id="${{d.id}}"><span>${{d.f}} <b>${{esc(d.n)}}</b></span><span style="color:#9a9ab4">${{d.w}}W · ${{d.st}} starts</span></div>`).join('');
+      ac.innerHTML = hits.map(d => `<div class="pick-it" data-id="${{d.id}}"><span>${{d.f}} <b>${{esc(d.n)}}</b></span><span style="color:var(--muted)">${{d.w}}W · ${{d.st}} starts</span></div>`).join('');
       ac.style.display = 'block';
       ac.querySelectorAll('.pick-it').forEach(it => it.onclick = () => {{
         if (mode === 'teams') {{ if (side === 'a') tidA = it.dataset.id; else tidB = it.dataset.id; }}
@@ -434,7 +434,7 @@ def main():
     // H2H lookup
     let key = a.id < b.id ? `${{a.id}}|${{b.id}}` : `${{b.id}}|${{a.id}}`;
     let rec = DATA.h2h[key];
-    let h2hHtml = '<p style="color:#9a9ab4;margin:0">These two drivers did not share the Formula 1 grid in the same Grands Prix.</p>';
+    let h2hHtml = '<p style="color:var(--muted);margin:0">These two drivers did not share the Formula 1 grid in the same Grands Prix.</p>';
     if (rec) {{
       const flip = a.id > b.id;
       const rA = flip ? rec[1] : rec[0], rB = flip ? rec[0] : rec[1];
@@ -444,8 +444,8 @@ def main():
       h2hHtml = `<div class="h2h-grid">
         <div class="h2h-box"><div class="h2h-k">🏁 Shared-Grid Race H2H</div><div class="h2h-score"><span class="ca">${{rA}}</span> – <span class="cb">${{rB}}</span></div><div class="h2h-sub">${{rA + rB}} Grands Prix together</div></div>
         <div class="h2h-box"><div class="h2h-k">⏱️ Shared-Grid Qualifying H2H</div><div class="h2h-score"><span class="ca">${{qA}}</span> – <span class="cb">${{qB}}</span></div><div class="h2h-sub">${{qA + qB}} Qualifying sessions together</div></div>
-        ${{(trA + trB) > 0 ? `<div class="h2h-box" style="border-color:#ffd600"><div class="h2h-k">🤝 Teammate Race H2H</div><div class="h2h-score"><span class="ca">${{trA}}</span> – <span class="cb">${{trB}}</span></div><div class="h2h-sub">Same car · ${{trA + trB}} races</div></div>` : ''}}
-        ${{(tqA + tqB) > 0 ? `<div class="h2h-box" style="border-color:#ffd600"><div class="h2h-k">⚡ Teammate Qualifying H2H</div><div class="h2h-score"><span class="ca">${{tqA}}</span> – <span class="cb">${{tqB}}</span></div><div class="h2h-sub">Same car · ${{tqA + tqB}} sessions</div></div>` : ''}}
+        ${{(trA + trB) > 0 ? `<div class="h2h-box" style="border-color:var(--yellow)"><div class="h2h-k">🤝 Teammate Race H2H</div><div class="h2h-score"><span class="ca">${{trA}}</span> – <span class="cb">${{trB}}</span></div><div class="h2h-sub">Same car · ${{trA + trB}} races</div></div>` : ''}}
+        ${{(tqA + tqB) > 0 ? `<div class="h2h-box" style="border-color:var(--yellow)"><div class="h2h-k">⚡ Teammate Qualifying H2H</div><div class="h2h-score"><span class="ca">${{tqA}}</span> – <span class="cb">${{tqB}}</span></div><div class="h2h-sub">Same car · ${{tqA + tqB}} sessions</div></div>` : ''}}
       </div>`;
     }}
 

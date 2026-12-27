@@ -192,28 +192,28 @@ def main():
   <script type="application/ld+json">{json.dumps(ld_gl, separators=(",", ":"))}</script>
   <style>
     h1{{margin:0 0 6px;font-size:28px}}
-    .lead{{color:#9a9ab4;margin:0 0 16px;font-size:14px}}
-    .gl-bar{{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#181824;border:1px solid #2b2b40;border-radius:10px;padding:12px 14px;margin-bottom:18px}}
-    .gl-bar input{{flex:1 1 220px;background:#0e0e16;color:#fff;border:1px solid #32324c;border-radius:6px;padding:8px 11px;font-size:13px;outline:none}}
-    .gl-bar input:focus{{border-color:#00d2be}}
-    .gl-pill{{background:#11111a;color:#c8c8de;border:1px solid #2e2e46;border-radius:99px;padding:6px 12px;font-size:12px;font-weight:700;cursor:pointer}}
-    .gl-pill.on,.gl-pill:hover{{background:#e10600;border-color:#e10600;color:#fff}}
+    .lead{{color:var(--muted);margin:0 0 16px;font-size:14px}}
+    .gl-bar{{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:12px 14px;margin-bottom:18px}}
+    .gl-bar input{{flex:1 1 220px;background:var(--input-bg);color:#fff;border:1px solid var(--border-hi);border-radius:6px;padding:8px 11px;font-size:13px;outline:none}}
+    .gl-bar input:focus{{border-color:var(--cyan)}}
+    .gl-pill{{background:var(--surface-hi);color:var(--text-soft);border:1px solid var(--border-hi);border-radius:99px;padding:6px 12px;font-size:12px;font-weight:700;cursor:pointer}}
+    .gl-pill.on,.gl-pill:hover{{background:var(--f1-red);border-color:var(--f1-red);color:#fff}}
     .gl-grid{{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:14px}}
     @media(max-width:520px){{.gl-grid{{grid-template-columns:1fr}}}}
-    .gl-card{{background:#181824;border:1px solid #2b2b40;border-radius:10px;padding:16px 18px;display:flex;flex-direction:column;gap:8px}}
+    .gl-card{{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:16px 18px;display:flex;flex-direction:column;gap:8px}}
     .gl-card.hide{{display:none}}
     .gl-top{{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}}
     .gl-card h3{{margin:0;font-size:16.5px;color:#fff}}
     .gl-tag{{font-family:ui-monospace,monospace;font-size:10px;font-weight:800;text-transform:uppercase;padding:3px 7px;border-radius:4px;white-space:nowrap}}
-    .gl-tag.strategy{{background:rgba(225,6,0,.18);color:#ff7874}}
-    .gl-tag.aero{{background:rgba(0,210,190,.16);color:#00d2be}}
-    .gl-tag.power{{background:rgba(255,214,0,.18);color:#ffd600}}
+    .gl-tag.strategy{{background:rgba(225,6,0,.18);color:var(--red-soft)}}
+    .gl-tag.aero{{background:rgba(0,210,190,.16);color:var(--cyan)}}
+    .gl-tag.power{{background:rgba(255,214,0,.18);color:var(--yellow)}}
     .gl-tag.telemetry{{background:rgba(165,110,255,.2);color:#d2a8ff}}
     .gl-tag.rules{{background:rgba(255,135,0,.18);color:#ffaa44}}
-    .gl-tag.flags{{background:rgba(0,230,118,.16);color:#00e676}}
+    .gl-tag.flags{{background:rgba(0,230,118,.16);color:var(--green)}}
     .gl-tag.penalties{{background:rgba(255,60,90,.2);color:#ff6b81}}
-    .gl-body{{margin:0;font-size:13.5px;color:#d2d2e4;flex:1}}
-    .gl-foot{{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-top:8px;border-top:1px solid #242438;font-size:11.5px;color:#9898b2}}
+    .gl-body{{margin:0;font-size:13.5px;color:var(--text-soft);flex:1}}
+    .gl-foot{{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-top:8px;border-top:1px solid var(--border);font-size:11.5px;color:var(--muted)}}
     .gl-foot a{{font-weight:800;white-space:nowrap}}
   </style>
   {THEME_HEAD}

@@ -414,15 +414,15 @@ def build_page(stats):
     .ql-hero h1{{margin:0 0 8px;font-size:30px;letter-spacing:-.4px}}
     .ql-hero p{{margin:0 0 14px;color:#b2b4ce;font-size:14.5px;max-width:860px}}
     .ql-badges{{display:flex;flex-wrap:wrap;gap:8px;align-items:center}}
-    .ql-badge{{font-family:ui-monospace,monospace;font-size:11.5px;font-weight:800;padding:4px 10px;border-radius:99px;background:#0e0f18;border:1px solid #2c2e48;color:#d0d2ea}}
+    .ql-badge{{font-family:ui-monospace,monospace;font-size:11.5px;font-weight:800;padding:4px 10px;border-radius:99px;background:#0e0f18;border:1px solid #2c2e48;color:var(--text-soft)}}
     .ql-badge.live{{border-color:rgba(0,210,190,.55);color:#00e5cf;background:rgba(0,210,190,.1)}}
     .ql-ask-wrap{{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}}
-    .ql-ask-input{{flex:1;min-width:260px;background:#0c0d15;border:1.5px solid #323452;border-radius:10px;padding:12px 15px;color:#fff;font-size:15px;outline:none;transition:border-color .18s}}
-    .ql-ask-input:focus{{border-color:#00d2be}}
-    .ql-btn{{background:linear-gradient(135deg,#e10600,#b80000);border:1px solid #ff3b30;color:#fff;font-weight:800;font-size:13.5px;padding:11px 18px;border-radius:10px;cursor:pointer;white-space:nowrap}}
+    .ql-ask-input{{flex:1;min-width:260px;background:#0c0d15;border:1.5px solid var(--border-hi);border-radius:10px;padding:12px 15px;color:#fff;font-size:15px;outline:none;transition:border-color .18s}}
+    .ql-ask-input:focus{{border-color:var(--cyan)}}
+    .ql-btn{{background:linear-gradient(135deg,var(--f1-red),#b80000);border:1px solid #ff3b30;color:#fff;font-weight:800;font-size:13.5px;padding:11px 18px;border-radius:10px;cursor:pointer;white-space:nowrap}}
     .ql-btn:hover{{filter:brightness(1.12)}}
-    .ql-btn.sec{{background:#181928;border:1px solid #323452;color:#d6d8f0}}
-    .ql-btn.sec:hover{{border-color:#00d2be;color:#fff}}
+    .ql-btn.sec{{background:#181928;border:1px solid var(--border-hi);color:#d6d8f0}}
+    .ql-btn.sec:hover{{border-color:var(--cyan);color:#fff}}
     .ql-btn.cyan{{background:rgba(0,210,190,.16);border:1px solid rgba(0,210,190,.55);color:#00f0d8}}
     .ql-grid{{display:grid;grid-template-columns:280px 1fr;gap:16px;align-items:start}}
     @media(max-width:960px){{.ql-grid{{grid-template-columns:1fr}}}}
@@ -430,14 +430,14 @@ def build_page(stats):
     .ql-panel h2{{margin:0 0 10px;font-size:14px;text-transform:uppercase;letter-spacing:.7px;color:#9fa1be;display:flex;align-items:center;justify-content:space-between}}
     .ql-presets{{display:flex;flex-direction:column;gap:6px;max-height:420px;overflow:auto;padding-right:2px}}
     .ql-preset{{text-align:left;background:#0f101a;border:1px solid #26283e;color:#d8daf0;padding:8px 10px;border-radius:8px;font-size:12.5px;cursor:pointer;line-height:1.35;transition:all .15s}}
-    .ql-preset:hover{{border-color:#e10600;background:rgba(225,6,0,.1);color:#fff}}
+    .ql-preset:hover{{border-color:var(--f1-red);background:rgba(225,6,0,.1);color:#fff}}
     .ql-preset small{{display:block;color:#8688a8;font-size:11px;margin-top:2px}}
     .ql-schema{{margin-top:14px;border-top:1px solid #26283e;padding-top:12px}}
     .ql-tbl{{margin-bottom:8px}}
-    .ql-tbl-name{{font-family:ui-monospace,monospace;font-size:12px;font-weight:900;color:#00d2be;cursor:pointer;display:flex;justify-content:space-between}}
+    .ql-tbl-name{{font-family:ui-monospace,monospace;font-size:12px;font-weight:900;color:var(--cyan);cursor:pointer;display:flex;justify-content:space-between}}
     .ql-tbl-cols{{font-family:ui-monospace,monospace;font-size:10.5px;color:#8a8ca8;line-height:1.5;margin-top:2px}}
-    .ql-sql{{width:100%;min-height:118px;background:#0b0c14;border:1px solid #2d2f48;border-radius:9px;padding:11px 13px;color:#8be9fd;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:13px;line-height:1.5;resize:vertical;outline:none;box-sizing:border-box}}
-    .ql-sql:focus{{border-color:#00d2be}}
+    .ql-sql{{width:100%;min-height:118px;background:var(--input-bg);border:1px solid #2d2f48;border-radius:9px;padding:11px 13px;color:#8be9fd;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:13px;line-height:1.5;resize:vertical;outline:none;box-sizing:border-box}}
+    .ql-sql:focus{{border-color:var(--cyan)}}
     .ql-bar{{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin:10px 0 12px}}
     .ql-meta{{font-family:ui-monospace,monospace;font-size:12px;color:#9a9cb8}}
     .ql-err{{background:rgba(225,6,0,.14);border:1px solid rgba(225,6,0,.5);color:#ff9490;padding:10px 13px;border-radius:8px;font-family:ui-monospace,monospace;font-size:12.5px;margin-bottom:12px;display:none}}
@@ -447,7 +447,7 @@ def build_page(stats):
     .ql-table th{{position:sticky;top:0;background:#1a1c2e;color:#cfd2ee;text-align:left;padding:9px 11px;font-family:ui-monospace,monospace;font-size:11.5px;border-bottom:1px solid #2f314a;white-space:nowrap}}
     .ql-table td{{padding:8px 11px;border-bottom:1px solid #1e2032;color:#e6e8f8;white-space:nowrap}}
     .ql-table tr:nth-child(even) td{{background:rgba(255,255,255,.018)}}
-    .ql-table a{{color:#4de8d8;text-decoration:none;font-weight:700}}
+    .ql-table a{{color:var(--cyan);text-decoration:none;font-weight:700}}
     .ql-table a:hover{{text-decoration:underline}}
     .ql-byok{{margin-top:12px;padding:11px 13px;background:#0f101a;border:1px solid #26283e;border-radius:9px;font-size:12.5px;color:#a5a7c2}}
     .ql-byok summary{{cursor:pointer;font-weight:800;color:#d8daf2}}
@@ -456,7 +456,7 @@ def build_page(stats):
     .ql-byok input{{flex:1;min-width:220px}}
     .ql-chips{{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}}
     .ql-chip{{background:#0e0f18;border:1px solid #2a2c44;color:#b8bad6;padding:4px 10px;border-radius:99px;font-size:12px;cursor:pointer}}
-    .ql-chip:hover{{border-color:#00d2be;color:#fff}}
+    .ql-chip:hover{{border-color:var(--cyan);color:#fff}}
   </style>
 </head>
 <body>
@@ -496,7 +496,7 @@ def build_page(stats):
 
   <div class="ql-grid">
     <aside class="ql-panel">
-      <h2>📚 Pro Analyst Queries <span style="font-size:11px;color:#00d2be">1-Click</span></h2>
+      <h2>📚 Pro Analyst Queries <span style="font-size:11px;color:var(--cyan)">1-Click</span></h2>
       <div class="ql-presets" id="preset-list"></div>
 
       <div class="ql-schema">
@@ -536,9 +536,9 @@ LIMIT 25;</textarea>
     </section>
   </div>
 </main>
-<footer style="margin:32px auto 0;max-width:1280px;padding:16px 20px 28px;border-top:1px solid #242436;font-size:12px;color:#8e8ea8;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px">
-  <span>F1 Battle Radar · 100% Client-Side SQLite (WebAssembly) · <a href="https://www.instagram.com/f1zerotoengineer/" target="_blank" rel="noopener me" style="color:#4de8d8">📸 @f1zerotoengineer</a></span>
-  <span><a href="{BASE_URL}/" style="color:#4de8d8">Home</a> · <a href="{BASE_URL}/standings/" style="color:#4de8d8">Standings</a> · <a href="{BASE_URL}/records/" style="color:#4de8d8">Records</a> · <a href="{BASE_URL}/races/" style="color:#4de8d8">Races</a></span>
+<footer style="margin:32px auto 0;max-width:1280px;padding:16px 20px 28px;border-top:1px solid var(--border);font-size:12px;color:var(--muted);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px">
+  <span>F1 Battle Radar · 100% Client-Side SQLite (WebAssembly) · <a href="https://www.instagram.com/f1zerotoengineer/" target="_blank" rel="noopener me" style="color:var(--cyan)">📸 @f1zerotoengineer</a></span>
+  <span><a href="{BASE_URL}/" style="color:var(--cyan)">Home</a> · <a href="{BASE_URL}/standings/" style="color:var(--cyan)">Standings</a> · <a href="{BASE_URL}/records/" style="color:var(--cyan)">Records</a> · <a href="{BASE_URL}/races/" style="color:var(--cyan)">Races</a></span>
 </footer>
 {CF_BEACON}
 

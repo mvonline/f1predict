@@ -131,35 +131,35 @@ def main():
   <script type="application/ld+json">{json.dumps({"@context":"https://schema.org","@type":"CollectionPage","name":title,"url":f"{BASE_URL}/atlas/","description":desc}, separators=(",", ":"))}</script>
   <style>
     h1{{margin:0 0 6px;font-size:28px}}
-    .lead{{color:#9a9ab4;margin:0 0 16px;font-size:14px}}
-    .globe-card{{background:radial-gradient(circle at 50% 45%,#0b1020 0%,#05070e 75%);border:1px solid #2b2b40;border-radius:14px;padding:14px 18px;margin-bottom:18px;position:relative;overflow:hidden}}
+    .lead{{color:var(--muted);margin:0 0 16px;font-size:14px}}
+    .globe-card{{background:radial-gradient(circle at 50% 45%,#0b1020 0%,#05070e 75%);border:1px solid var(--border);border-radius:14px;padding:14px 18px;margin-bottom:18px;position:relative;overflow:hidden}}
     .globe-head{{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;position:relative;z-index:3}}
-    .globe-legend{{display:flex;flex-wrap:wrap;gap:12px;font-size:11.5px;color:#b8b8d0;font-family:ui-monospace,monospace}}
+    .globe-legend{{display:flex;flex-wrap:wrap;gap:12px;font-size:11.5px;color:var(--text-soft);font-family:ui-monospace,monospace}}
     .globe-btns{{display:flex;gap:6px;flex-wrap:wrap}}
-    .globe-btn{{background:#121320;border:1px solid #323452;color:#e6e6f6;padding:5px 11px;border-radius:6px;font-size:12px;font-weight:700;cursor:pointer;transition:all .15s}}
-    .globe-btn:hover,.globe-btn.on{{border-color:#00d2be;background:rgba(0,210,190,.16);color:#fff}}
+    .globe-btn{{background:var(--surface);border:1px solid var(--border-hi);color:#e6e6f6;padding:5px 11px;border-radius:6px;font-size:12px;font-weight:700;cursor:pointer;transition:all .15s}}
+    .globe-btn:hover,.globe-btn.on{{border-color:var(--cyan);background:rgba(0,210,190,.16);color:#fff}}
     #f1-globe{{width:100%;height:460px;display:block;cursor:grab;touch-action:none;border-radius:10px;overflow:hidden;position:relative}}
     @media(max-width:680px){{#f1-globe{{height:340px}}}}
     #f1-globe:active{{cursor:grabbing}}
     #f1-globe canvas{{display:block;width:100%!important;height:100%!important}}
-    .globe-tip{{position:absolute;pointer-events:none;background:rgba(10,12,22,.94);border:1px solid #00d2be;color:#fff;padding:6px 11px;border-radius:7px;font-size:12.5px;font-weight:700;display:none;z-index:6;white-space:nowrap;box-shadow:0 8px 20px rgba(0,0,0,.55)}}
+    .globe-tip{{position:absolute;pointer-events:none;background:rgba(10,12,22,.94);border:1px solid var(--cyan);color:#fff;padding:6px 11px;border-radius:7px;font-size:12.5px;font-weight:700;display:none;z-index:6;white-space:nowrap;box-shadow:0 8px 20px rgba(0,0,0,.55)}}
     .at-shell{{display:grid;grid-template-columns:340px minmax(0,1fr);gap:18px;align-items:start}}
     @media(max-width:900px){{.at-shell{{grid-template-columns:1fr}}}}
-    .at-side{{background:#181824;border:1px solid #2b2b40;border-radius:10px;padding:12px}}
-    .at-side input{{width:100%;background:#0e0e16;color:#fff;border:1px solid #32324c;border-radius:6px;padding:8px 10px;font-size:13px;margin-bottom:10px;outline:none}}
+    .at-side{{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:12px}}
+    .at-side input{{width:100%;background:var(--input-bg);color:#fff;border:1px solid var(--border-hi);border-radius:6px;padding:8px 10px;font-size:13px;margin-bottom:10px;outline:none}}
     .at-list{{max-height:560px;overflow-y:auto;display:flex;flex-direction:column;gap:5px}}
-    .at-btn{{display:flex;align-items:center;justify-content:space-between;background:#11111a;border:1px solid #26263a;border-left:3px solid transparent;border-radius:6px;padding:8px 10px;color:#e0e0f2;cursor:pointer;text-align:left;width:100%}}
+    .at-btn{{display:flex;align-items:center;justify-content:space-between;background:var(--surface-hi);border:1px solid #26263a;border-left:3px solid transparent;border-radius:6px;padding:8px 10px;color:var(--text);cursor:pointer;text-align:left;width:100%}}
     .at-btn:hover{{border-color:#3a3a58;background:#1a1a2a}}
-    .at-btn.on{{border-left-color:#e10600;background:rgba(225,6,0,.15);color:#fff}}
-    .at-detail{{background:#181824;border:1px solid #2b2b40;border-radius:10px;padding:20px}}
+    .at-btn.on{{border-left-color:var(--f1-red);background:rgba(225,6,0,.15);color:#fff}}
+    .at-detail{{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:20px}}
     .kpis{{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:10px;margin:14px 0 18px}}
-    .kpi{{background:#11111a;border:1px solid #28283e;border-radius:8px;padding:11px 13px}}
-    .kpi .k{{font-size:10.5px;color:#8e8ea8;text-transform:uppercase}} .kpi .v{{font-size:22px;font-weight:900;margin-top:2px}}
+    .kpi{{background:var(--surface-hi);border:1px solid var(--border);border-radius:8px;padding:11px 13px}}
+    .kpi .k{{font-size:10.5px;color:var(--muted);text-transform:uppercase}} .kpi .v{{font-size:22px;font-weight:900;margin-top:2px}}
     .at-detail h2{{margin:0 0 4px;font-size:24px}}
-    .at-detail h3{{margin:20px 0 10px;font-size:15px;border-left:3px solid #e10600;padding-left:9px}}
+    .at-detail h3{{margin:20px 0 10px;font-size:15px;border-left:3px solid var(--f1-red);padding-left:9px}}
     .chip-wrap{{display:flex;flex-wrap:wrap;gap:7px}}
-    .chip{{background:#11111a;border:1px solid #2a2a42;padding:5px 10px;border-radius:6px;font-size:12.5px;color:#e6e6f6;text-decoration:none}}
-    .chip:hover{{border-color:#00d2be;color:#fff;text-decoration:none}}
+    .chip{{background:var(--surface-hi);border:1px solid #2a2a42;padding:5px 10px;border-radius:6px;font-size:12.5px;color:#e6e6f6;text-decoration:none}}
+    .chip:hover{{border-color:var(--cyan);color:#fff;text-decoration:none}}
   </style>
   {THEME_HEAD}
 </head>
@@ -173,10 +173,10 @@ def main():
   <section class="globe-card">
     <div class="globe-head">
       <div class="globe-legend">
-        <span>🟡 <b style="color:#ffd600">WDC Champion Nation</b></span>
-        <span>🔴 <b style="color:#ff5b57">GP Winner Nation</b></span>
-        <span>🔵 <b style="color:#00d2be">F1 Nation</b></span>
-        <span style="color:#8e8ea8">· Drag to rotate · Scroll to zoom · Click any glowing pin</span>
+        <span>🟡 <b style="color:var(--yellow)">WDC Champion Nation</b></span>
+        <span>🔴 <b style="color:var(--red-soft)">GP Winner Nation</b></span>
+        <span>🔵 <b style="color:var(--cyan)">F1 Nation</b></span>
+        <span style="color:var(--muted)">· Drag to rotate · Scroll to zoom · Click any glowing pin</span>
       </div>
       <div class="globe-btns">
         <button type="button" class="globe-btn on" id="gl-theme">🌙 Night Lights</button>
@@ -192,7 +192,7 @@ def main():
       <input type="search" id="at-q" placeholder="🔍 Search country (e.g. United Kingdom, Italy, Brazil)..." autocomplete="off">
       <div class="at-list" id="at-list"></div>
     </aside>
-    <main class="at-detail" id="at-detail"><p style="color:#9a9ab4">Loading F1 Nations Atlas...</p></main>
+    <main class="at-detail" id="at-detail"><p style="color:var(--muted)">Loading F1 Nations Atlas...</p></main>
   </div>
 
   <footer>
@@ -221,25 +221,25 @@ def main():
     listEl.querySelectorAll('.at-btn').forEach(b => b.classList.toggle('on', b.dataset.id === curId));
     detEl.innerHTML = `<h2>${{c.flag}} ${{esc(c.name)}}</h2>
       <div class="kpis">
-        <div class="kpi"><div class="k">🏆 WDC Titles</div><div class="v" style="color:#ffd600">${{c.wdc}}</div></div>
-        <div class="kpi"><div class="k">🥇 GP Wins</div><div class="v" style="color:#e10600">${{c.wins}}</div></div>
-        <div class="kpi"><div class="k">🏅 Podiums</div><div class="v" style="color:#00d2be">${{c.pods}}</div></div>
+        <div class="kpi"><div class="k">🏆 WDC Titles</div><div class="v" style="color:var(--yellow)">${{c.wdc}}</div></div>
+        <div class="kpi"><div class="k">🥇 GP Wins</div><div class="v" style="color:var(--f1-red)">${{c.wins}}</div></div>
+        <div class="kpi"><div class="k">🏅 Podiums</div><div class="v" style="color:var(--cyan)">${{c.pods}}</div></div>
         <div class="kpi"><div class="k">🏎️ Drivers</div><div class="v">${{c.dcnt}}</div></div>
         <div class="kpi"><div class="k">🏭 Teams</div><div class="v">${{c.tcnt}}</div></div>
         <div class="kpi"><div class="k">🗺️ Circuits</div><div class="v">${{c.ccnt}}</div></div>
       </div>
       <h3>🏎️ Top Formula 1 Drivers (${{c.dcnt}} total)</h3>
-      <div class="chip-wrap">${{c.drvs.length ? c.drvs.map(([id, n, wdc, w]) => `<a class="chip" href="${{BASE}}/drivers/${{id}}/"><b>${{esc(n)}}</b>${{wdc ? ` · 🏆${{wdc}}` : ''}}${{w ? ` · 🥇${{w}}W` : ''}}</a>`).join('') : '<span style="color:#8e8ea8">None recorded</span>'}}</div>
+      <div class="chip-wrap">${{c.drvs.length ? c.drvs.map(([id, n, wdc, w]) => `<a class="chip" href="${{BASE}}/drivers/${{id}}/"><b>${{esc(n)}}</b>${{wdc ? ` · 🏆${{wdc}}` : ''}}${{w ? ` · 🥇${{w}}W` : ''}}</a>`).join('') : '<span style="color:var(--muted)">None recorded</span>'}}</div>
       <h3>🏭 Formula 1 Constructors (${{c.tcnt}} total)</h3>
-      <div class="chip-wrap">${{c.teams.length ? c.teams.map(([id, n, wcc, w]) => `<a class="chip" href="${{BASE}}/constructors/${{id}}/"><b>${{esc(n)}}</b>${{wcc ? ` · 🏆${{wcc}}` : ''}}${{w ? ` · ${{w}}W` : ''}}</a>`).join('') : '<span style="color:#8e8ea8">None recorded</span>'}}</div>
+      <div class="chip-wrap">${{c.teams.length ? c.teams.map(([id, n, wcc, w]) => `<a class="chip" href="${{BASE}}/constructors/${{id}}/"><b>${{esc(n)}}</b>${{wcc ? ` · 🏆${{wcc}}` : ''}}${{w ? ` · ${{w}}W` : ''}}</a>`).join('') : '<span style="color:var(--muted)">None recorded</span>'}}</div>
       <h3>🗺️ Formula 1 Circuits (${{c.ccnt}} total)</h3>
-      <div class="chip-wrap">${{c.circs.length ? c.circs.map(([id, n]) => `<a class="chip" href="${{BASE}}/circuits/${{id}}/">${{esc(n)}}</a>`).join('') : '<span style="color:#8e8ea8">No GP circuit hosted</span>'}}</div>`;
+      <div class="chip-wrap">${{c.circs.length ? c.circs.map(([id, n]) => `<a class="chip" href="${{BASE}}/circuits/${{id}}/">${{esc(n)}}</a>`).join('') : '<span style="color:var(--muted)">No GP circuit hosted</span>'}}</div>`;
   }}
 
   function renderList() {{
     const q = qEl.value.trim().toLowerCase();
     const filt = ALL.filter(c => !q || c.name.toLowerCase().includes(q));
-    listEl.innerHTML = filt.map(c => `<button class="at-btn ${{c.id === curId ? 'on' : ''}}" data-id="${{c.id}}"><span>${{c.flag}} <b>${{esc(c.name)}}</b></span><span style="font-family:ui-monospace,monospace;font-size:11px;color:#00d2be">${{c.wins}}W · ${{c.dcnt}}D</span></button>`).join('');
+    listEl.innerHTML = filt.map(c => `<button class="at-btn ${{c.id === curId ? 'on' : ''}}" data-id="${{c.id}}"><span>${{c.flag}} <b>${{esc(c.name)}}</b></span><span style="font-family:ui-monospace,monospace;font-size:11px;color:var(--cyan)">${{c.wins}}W · ${{c.dcnt}}D</span></button>`).join('');
     listEl.querySelectorAll('.at-btn').forEach(b => b.onclick = () => show(ALL.find(x => x.id === b.dataset.id)));
   }}
 
@@ -496,7 +496,7 @@ def main():
       if (curId) globeApi.highlight(curId);
     }} catch (err) {{
       console.warn('3D Earth init failed:', err);
-      globeWrap.innerHTML = '<p style="color:#9a9ab4;padding:40px;text-align:center">3D WebGL Globe unavailable on this device.</p>';
+      globeWrap.innerHTML = '<p style="color:var(--muted);padding:40px;text-align:center">3D WebGL Globe unavailable on this device.</p>';
     }}
   }});
 }})();
