@@ -20,23 +20,10 @@
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2312121A'/%3E%3Cpolygon points='10,6 22,6 18,26 6,26' fill='%23E10600'/%3E%3Ccircle cx='22' cy='22' r='4' fill='%2300D2BE'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="./site-theme.css">
 <style>
-  :root {
-    --bg: #15151E;
-    --card: #1F1F2B;
-    --card-hi: #272736;
-    --border: #2E2E3F;
-    --f1-red: #E10600;
-    --text: #F4F4F8;
-    --muted: #9A9AB0;
-    --green: #00D26A;
-    --yellow: #FFD600;
-    --cyan: #00D2BE;
-    --orange: #FF8700;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; scrollbar-width: thin; scrollbar-color: #3A3A52 #15151E; }
+  * { box-sizing: border-box; margin: 0; padding: 0; scrollbar-width: thin; scrollbar-color: var(--border-hi) var(--bg); }
   ::-webkit-scrollbar { width: 6px; height: 6px; }
-  ::-webkit-scrollbar-track { background: #15151E; border-radius: 3px; }
-  ::-webkit-scrollbar-thumb { background: #3A3A52; border-radius: 3px; }
+  ::-webkit-scrollbar-track { background: var(--bg); border-radius: 3px; }
+  ::-webkit-scrollbar-thumb { background: var(--border-hi); border-radius: 3px; }
   ::-webkit-scrollbar-thumb:hover { background: var(--f1-red); }
   body {
     background: var(--bg);
@@ -60,7 +47,7 @@
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   }
   select:focus, button.btn:hover { border-color: var(--f1-red); outline: none; }
-  button.btn.on { border-color: var(--f1-red); color: #ff5b57; }
+  button.btn.on { border-color: var(--f1-red); color: var(--red-soft); }
   button.icon-btn { width: 30px; height: 28px; padding: 0; display: inline-flex; align-items: center; justify-content: center; font-size: 14px; }
   .drv-row { cursor: pointer; transition: background .25s ease; will-change: transform; }
   .drv-row:hover { background: var(--card-hi); }
@@ -76,16 +63,16 @@
     100% { background: transparent; box-shadow: none; }
   }
   .row-focused { background: rgba(0,210,190,.10) !important; border-left: 3px solid var(--cyan); }
-  .sim-btn { background: #171722; color: var(--muted); border: 1px solid var(--border); padding: 1px 5px; border-radius: 3px; font-size: 10px; cursor: pointer; font-family: ui-monospace, monospace; }
+  .sim-btn { background: var(--surface); color: var(--muted); border: 1px solid var(--border); padding: 1px 5px; border-radius: 3px; font-size: 10px; cursor: pointer; font-family: ui-monospace, monospace; }
   .sim-btn:hover { border-color: var(--cyan); color: var(--cyan); }
-  .sim-card { background: #171722; border: 1px solid var(--border); border-radius: 6px; padding: 10px 12px; margin-bottom: 8px; font-family: ui-monospace, monospace; font-size: 12px; }
+  .sim-card { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 10px 12px; margin-bottom: 8px; font-family: ui-monospace, monospace; font-size: 12px; }
   .sim-card.best { border-color: var(--green); background: rgba(0,210,106,.07); }
   .pill { background: var(--card); border: 1px solid var(--border); padding: 5px 9px; border-radius: 4px; color: var(--muted); }
   .pill strong { color: var(--text); }
   .pill.lap-pill { border-color: var(--f1-red); color: var(--text); font-weight: 800; background: rgba(225,6,0,.14); }
   .pill.flag-GREEN { border-color: var(--green); color: var(--green); }
   .pill.flag-SC { border-color: var(--yellow); color: var(--yellow); background: rgba(255,214,0,.08); }
-  .pill.flag-RED { border-color: var(--f1-red); color: #ff5b57; background: rgba(225,6,0,.14); }
+  .pill.flag-RED { border-color: var(--f1-red); color: var(--red-soft); background: rgba(225,6,0,.14); }
   .pill.sse-ok { border-color: var(--cyan); color: var(--cyan); }
   .pill.sse-warn { border-color: var(--yellow); color: var(--yellow); }
 
@@ -146,10 +133,10 @@
   }
   .widget.dragging { opacity: 0.45; border-style: dashed; border-color: var(--f1-red); }
   .widget.drag-over { border-color: var(--cyan); box-shadow: 0 0 0 2px rgba(0,210,190,.28); }
-  .drag-handle { cursor: grab; color: #6e6e86; margin-right: 6px; user-select: none; font-size: 13px; }
+  .drag-handle { cursor: grab; color: var(--muted); margin-right: 6px; user-select: none; font-size: 13px; }
   .drag-handle:active { cursor: grabbing; }
   .q-btn {
-    background: #171722; color: var(--muted); border: 1px solid var(--border);
+    background: var(--surface); color: var(--muted); border: 1px solid var(--border);
     width: 19px; height: 19px; border-radius: 50%; font-size: 11px; font-weight: 800;
     cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
     font-family: ui-monospace, monospace; flex-shrink: 0;
@@ -161,7 +148,7 @@
     font-size: 11px; letter-spacing: 1.4px; text-transform: uppercase;
     color: var(--muted); margin: 0 0 10px; display: flex; justify-content: space-between; align-items: center; gap: 8px;
   }
-  #track-canvas { width: 100%; height: 340px; display: block; border-radius: 4px; background: #12121a; }
+  #track-canvas { width: 100%; height: 340px; display: block; border-radius: 4px; background: var(--input-bg); }
 
   .top-stack { display: flex; flex-direction: column; gap: 11px; }
   .empty {
@@ -181,13 +168,13 @@
     padding: 2px 8px; border-radius: 4px; background: rgba(0,210,190,.12); color: var(--cyan);
   }
   .prob.med { background: rgba(255,214,0,.14); color: var(--yellow); }
-  .prob.high { background: rgba(225,6,0,.22); color: #ff524d; }
+  .prob.high { background: rgba(225,6,0,.22); color: var(--red-soft); }
   .matchup { display: flex; align-items: center; gap: 9px; margin-bottom: 7px; }
   .drv { display: flex; align-items: center; gap: 6px; font-weight: 800; font-size: 18px; letter-spacing: .5px; }
   .stripe { width: 4px; height: 18px; border-radius: 2px; background: #fff; flex-shrink: 0; }
   .arrow { color: var(--f1-red); font-weight: 900; font-size: 15px; }
   .reason { font-family: ui-monospace, monospace; font-size: 12px; color: var(--muted); margin-bottom: 5px; }
-  .meta { display: flex; justify-content: space-between; font-size: 11px; color: #75758d; font-family: ui-monospace, monospace; }
+  .meta { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); font-family: ui-monospace, monospace; }
 
   /* Outcome badges */
   .badge {
@@ -197,7 +184,7 @@
   .b-PENDING { background: rgba(154,154,176,.15); color: var(--muted); }
   .b-OVERTAKE { background: rgba(0,210,106,.18); color: var(--green); border: 1px solid rgba(0,210,106,.4); }
   .b-DEFENDED { background: rgba(255,214,0,.15); color: var(--yellow); border: 1px solid rgba(255,214,0,.35); }
-  .b-FAILED { background: rgba(225,6,0,.18); color: #ff6b66; border: 1px solid rgba(225,6,0,.35); }
+  .b-FAILED { background: rgba(225,6,0,.18); color: var(--red-soft); border: 1px solid rgba(225,6,0,.35); }
 
   /* Recent Alerts & All Overtakes (both scrollable with #no) */
   .lists-grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 16px; }
@@ -217,16 +204,16 @@
   }
   .ov-row:last-child { border-bottom: none; }
   .ov-row:hover { background: var(--card-hi); }
-  .row-no { color: #6e6e86; font-weight: 700; }
+  .row-no { color: var(--muted); font-weight: 700; }
 
   /* 2026 Energy & Clipping Radar Panel */
   .energy-panel { margin-top: 16px; background: var(--card); border: 1px solid var(--border); border-radius: 6px; padding: 14px; }
   .energy-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; font-family: ui-monospace, monospace; font-size: 12px; }
   .energy-stats { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
-  #energy-canvas { width: 100%; height: 170px; display: block; border-radius: 4px; background: #12121a; margin-bottom: 8px; }
+  #energy-canvas { width: 100%; height: 170px; display: block; border-radius: 4px; background: var(--input-bg); margin-bottom: 8px; }
   .clip-list { display: flex; flex-wrap: wrap; gap: 6px; font-family: ui-monospace, monospace; font-size: 11px; }
   .clip-chip { padding: 4px 8px; border-radius: 4px; background: rgba(255,214,0,.12); border: 1px solid rgba(255,214,0,.4); color: var(--yellow); }
-  .clip-chip.hard { background: rgba(225,6,0,.18); border-color: rgba(225,6,0,.5); color: #ff6b66; }
+  .clip-chip.hard { background: rgba(225,6,0,.18); border-color: rgba(225,6,0,.5); color: var(--red-soft); }
 
   /* Pit Window / Undercut badges & Threat Cards */
   .pit-line { display: flex; align-items: center; gap: 6px; padding-left: 32px; margin-top: 3px; font-size: 10.5px; color: var(--muted); }
@@ -236,40 +223,40 @@
   .pit-OVERCUT { background: rgba(0,210,190,.16); color: var(--cyan); border: 1px solid rgba(0,210,190,.4); }
   .pit-CLEAR { background: rgba(0,210,190,.12); color: var(--cyan); }
   .pit-TRAFFIC { background: rgba(255,135,0,.16); color: var(--orange); }
-  .pit-CLIFF { background: rgba(225,6,0,.22); color: #ff524d; border: 1px solid rgba(225,6,0,.55); }
+  .pit-CLIFF { background: rgba(225,6,0,.22); color: var(--red-soft); border: 1px solid rgba(225,6,0,.55); }
   .tab-bar { display: flex; gap: 5px; margin-bottom: 8px; }
   .tab-btn {
-    flex: 1; background: #15151E; color: var(--muted); border: 1px solid var(--border);
+    flex: 1; background: var(--bg); color: var(--muted); border: 1px solid var(--border);
     border-radius: 4px; padding: 5px 8px; font-size: 10.5px; font-weight: 700;
     letter-spacing: 0.6px; cursor: pointer; text-transform: uppercase;
   }
   .tab-btn.active { background: rgba(225,6,0,0.16); color: var(--text); border-color: var(--f1-red); }
   .scope-bar { display: flex; gap: 4px; margin-bottom: 8px; }
   .scope-btn {
-    flex: 1; background: #12121a; color: var(--muted); border: 1px solid #252536;
+    flex: 1; background: var(--input-bg); color: var(--muted); border: 1px solid var(--surface-hi);
     border-radius: 4px; padding: 3px 6px; font-size: 10px; font-weight: 700; cursor: pointer;
   }
   .scope-btn.active { background: rgba(0,210,190,0.14); color: var(--cyan); border-color: var(--cyan); }
   .team-row {
-    background: #171722; border: 1px solid #262636; border-radius: 5px;
+    background: var(--surface); border: 1px solid var(--surface-hi); border-radius: 5px;
     padding: 8px 10px; margin-bottom: 6px; display: flex; justify-content: space-between; align-items: center;
   }
   .report-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
-  .report-kpi { background: #15151E; border: 1px solid #282838; border-radius: 5px; padding: 10px 12px; }
+  .report-kpi { background: var(--bg); border: 1px solid var(--border); border-radius: 5px; padding: 10px 12px; }
   .report-kpi .k { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.8px; }
   .report-kpi .v { font-size: 20px; font-weight: 800; font-family: ui-monospace, monospace; margin-top: 3px; }
-  .report-kpi .s { font-size: 10.5px; color: #9A9AB0; margin-top: 2px; }
-  .pts-pill { font-size: 10px; font-weight: 800; color: #00D26A; background: rgba(0,210,106,0.12); border: 1px solid rgba(0,210,106,0.35); border-radius: 3px; padding: 0 4px; font-family: ui-monospace, monospace; }
-  .delta-up { color: #00D26A; font-size: 10px; font-weight: 700; font-family: ui-monospace, monospace; }
-  .delta-dn { color: #ff524d; font-size: 10px; font-weight: 700; font-family: ui-monospace, monospace; }
-  .summary-box { background: #15151E; border-left: 3px solid var(--f1-red); border-radius: 4px; padding: 10px 12px; margin-bottom: 12px; font-size: 12.5px; line-height: 1.55; color: #e2e2ee; }
+  .report-kpi .s { font-size: 10.5px; color: var(--muted); margin-top: 2px; }
+  .pts-pill { font-size: 10px; font-weight: 800; color: var(--green); background: rgba(0,210,106,0.12); border: 1px solid rgba(0,210,106,0.35); border-radius: 3px; padding: 0 4px; font-family: ui-monospace, monospace; }
+  .delta-up { color: var(--green); font-size: 10px; font-weight: 700; font-family: ui-monospace, monospace; }
+  .delta-dn { color: var(--red-soft); font-size: 10px; font-weight: 700; font-family: ui-monospace, monospace; }
+  .summary-box { background: var(--bg); border-left: 3px solid var(--f1-red); border-radius: 4px; padding: 10px 12px; margin-bottom: 12px; font-size: 12.5px; line-height: 1.55; color: var(--text); }
   .res-table { width: 100%; border-collapse: collapse; font-family: ui-monospace, monospace; font-size: 11px; margin-top: 10px; }
-  .res-table th { text-align: left; color: var(--muted); font-size: 9.5px; text-transform: uppercase; padding: 5px 6px; border-bottom: 1px solid #2b2b3d; }
-  .res-table td { padding: 5px 6px; border-bottom: 1px solid #1e1e2c; vertical-align: middle; }
+  .res-table th { text-align: left; color: var(--muted); font-size: 9.5px; text-transform: uppercase; padding: 5px 6px; border-bottom: 1px solid var(--border); }
+  .res-table td { padding: 5px 6px; border-bottom: 1px solid var(--surface-hi); vertical-align: middle; }
   .res-table tr:hover { background: rgba(255,255,255,0.03); }
   @media (max-width: 640px) { .report-grid { grid-template-columns: 1fr 1fr; } }
   .radio-panel { margin-top: 16px; background: var(--card); border: 1px solid var(--border); border-radius: 6px; padding: 14px; }
-  .radio-feed { max-height: 210px; overflow-y: auto; border: 1px solid var(--border); border-radius: 4px; background: #181824; }
+  .radio-feed { max-height: 210px; overflow-y: auto; border: 1px solid var(--border); border-radius: 4px; background: var(--surface); }
   .radio-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 7px 10px; border-bottom: 1px solid var(--border); font-family: ui-monospace, monospace; font-size: 11.5px; }
   .radio-row:last-child { border-bottom: none; }
   .radio-btn { background: rgba(0,210,190,.14); color: var(--cyan); border: 1px solid rgba(0,210,190,.4); padding: 2px 8px; border-radius: 4px; cursor: pointer; font-size: 11px; font-family: ui-monospace, monospace; }
@@ -282,14 +269,14 @@
   .footer-links { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
   a.coffee-btn {
     display: inline-flex; align-items: center; gap: 6px; text-decoration: none;
-    background: #FFDD00; color: #15151E; font-weight: 800; padding: 6px 12px; border-radius: 5px; font-size: 12px;
+    background: #FFDD00; color: var(--bg); font-weight: 800; padding: 6px 12px; border-radius: 5px; font-size: 12px;
   }
   a.coffee-btn:hover { filter: brightness(1.06); }
   a.support-link { color: var(--cyan); text-decoration: none; border: 1px solid var(--border); padding: 5px 10px; border-radius: 5px; background: var(--card); }
   a.support-link:hover { border-color: var(--cyan); }
   .uc-panel { margin-top: 16px; background: var(--card); border: 1px solid var(--border); border-radius: 6px; padding: 14px; }
   .uc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 10px; }
-  .uc-card { background: #181824; border: 1px solid var(--border); border-radius: 6px; padding: 11px 13px; font-family: ui-monospace, monospace; font-size: 11.5px; }
+  .uc-card { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 11px 13px; font-family: ui-monospace, monospace; font-size: 11.5px; }
   .uc-card.on { border-color: var(--green); }
   .uc-card.marginal { border-color: var(--yellow); }
   .uc-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; font-weight: 800; }
@@ -303,13 +290,13 @@
   .sc-banner.open { display: block; }
   .sc-banner h3 { color: var(--yellow); font-size: 12px; letter-spacing: 1px; margin-bottom: 6px; text-transform: uppercase; }
   .sc-chips { display: flex; flex-wrap: wrap; gap: 8px; }
-  .sc-chip { background: #181824; border: 1px solid rgba(255,214,0,.4); padding: 5px 9px; border-radius: 4px; color: var(--text); }
+  .sc-chip { background: var(--surface); border: 1px solid rgba(255,214,0,.4); padding: 5px 9px; border-radius: 4px; color: var(--text); }
   .worm-panel { margin-top: 16px; background: var(--card); border: 1px solid var(--border); border-radius: 6px; padding: 14px; }
-  #worm-canvas { width: 100%; height: 155px; display: block; border-radius: 4px; background: #12121a; }
-  #timeline-canvas { width: 100%; height: 92px; display: block; border-radius: 4px; background: #12121a; cursor: pointer; }
-  #pos-canvas { width: 100%; height: 185px; display: block; border-radius: 4px; background: #12121a; }
-  #tyredeg-canvas { width: 100%; height: 160px; display: block; border-radius: 4px; background: #12121a; }
-  #energy-delta-canvas { width: 100%; height: 94px; display: block; border-radius: 4px; background: #12121a; margin-top: 6px; }
+  #worm-canvas { width: 100%; height: 155px; display: block; border-radius: 4px; background: var(--input-bg); }
+  #timeline-canvas { width: 100%; height: 92px; display: block; border-radius: 4px; background: var(--input-bg); cursor: pointer; }
+  #pos-canvas { width: 100%; height: 185px; display: block; border-radius: 4px; background: var(--input-bg); }
+  #tyredeg-canvas { width: 100%; height: 160px; display: block; border-radius: 4px; background: var(--input-bg); }
+  #energy-delta-canvas { width: 100%; height: 94px; display: block; border-radius: 4px; background: var(--input-bg); margin-top: 6px; }
 
   /* Right Sidebar: Driver Tyre & Stint History (full height, no scroll, bigger) */
   .sidebar { background: var(--card); border: 1px solid var(--border); border-radius: 6px; padding: 14px 16px; }
@@ -328,19 +315,19 @@
     width: 24px; height: 24px; border-radius: 50%; font-weight: 800; font-size: 12px;
     border: 2px solid #888; color: #fff;
   }
-  .t-S { border-color: #E10600; color: #ff524d; }
-  .t-M { border-color: #FFD600; color: #FFD600; }
-  .t-H { border-color: #F4F4F8; color: #F4F4F8; }
+  .t-S { border-color: var(--f1-red); color: var(--red-soft); }
+  .t-M { border-color: var(--yellow); color: var(--yellow); }
+  .t-H { border-color: var(--text); color: var(--text); }
   .t-W { border-color: #0090FF; color: #4db3ff; }
   .stint-list { display: flex; flex-wrap: wrap; gap: 5px; padding-left: 32px; }
   .stint-chip {
     font-size: 11px; padding: 2px 6px; border-radius: 3px;
-    background: #171722; border: 1px solid var(--border); color: var(--muted);
+    background: var(--surface); border: 1px solid var(--border); color: var(--muted);
   }
-  .stint-chip.cur { border-color: #4f4f6e; color: var(--text); }
-  .stint-chip b.c-S { color: #ff524d; }
-  .stint-chip b.c-M { color: #FFD600; }
-  .stint-chip b.c-H { color: #F4F4F8; }
+  .stint-chip.cur { border-color: var(--border-hi); color: var(--text); }
+  .stint-chip b.c-S { color: var(--red-soft); }
+  .stint-chip b.c-M { color: var(--yellow); }
+  .stint-chip b.c-H { color: var(--text); }
 
   /* Modal (Alert Details & Help) */
   .modal-bg {
@@ -358,16 +345,16 @@
   .close-btn { background: none; border: none; color: var(--muted); font-size: 20px; cursor: pointer; line-height: 1; }
   .close-btn:hover { color: #fff; }
   .kv-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; font-family: ui-monospace, monospace; font-size: 12px; margin-top: 10px; }
-  .kv { background: #171722; border: 1px solid var(--border); padding: 8px 10px; border-radius: 4px; }
+  .kv { background: var(--surface); border: 1px solid var(--border); padding: 8px 10px; border-radius: 4px; }
   .kv span { display: block; font-size: 10px; color: var(--muted); text-transform: uppercase; margin-bottom: 2px; }
   .kv strong { font-size: 13px; color: var(--text); }
-  .help-body { font-size: 13px; line-height: 1.65; color: #d6d6e4; }
+  .help-body { font-size: 13px; line-height: 1.65; color: var(--text-soft); }
   .help-body h3 { font-size: 12px; text-transform: uppercase; letter-spacing: 1px; color: var(--f1-red); margin: 12px 0 4px; }
   .help-body ul { padding-left: 18px; }
   .help-body li { margin-bottom: 4px; }
   .site-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
   .site-nav a {
-    background: var(--card); border: 1px solid var(--border); color: #d6d6e8;
+    background: var(--card); border: 1px solid var(--border); color: var(--text-soft);
     padding: 4px 9px; border-radius: 4px; font-size: 11.5px; font-weight: 700;
     text-decoration: none; transition: border-color .15s, color .15s; white-space: nowrap;
   }
@@ -387,7 +374,7 @@
   }
   .explore-links { display: flex; flex-wrap: wrap; gap: 6px; }
   .explore-links a {
-    background: #171722; border: 1px solid var(--border); color: #d4d4e6;
+    background: var(--surface); border: 1px solid var(--border); color: var(--text-soft);
     padding: 4px 9px; border-radius: 4px; text-decoration: none; font-size: 11.5px;
     transition: border-color .15s, color .15s;
   }
@@ -479,8 +466,8 @@
         <span class="title-left"><span class="drag-handle" title="Drag to reorder">⋮⋮</span><span>DRIVERS · TYRE &amp; PIT WINDOW</span><button class="q-btn" onclick="openBlockHelp('drivers')" title="About Drivers & Pit Window">?</button></span>
         <span style="display:flex;align-items:center;gap:6px">
           <button class="sim-btn" id="btn-clear-focus" style="display:none;border-color:var(--cyan);color:var(--cyan)" onclick="setFocusedDriver(null)">🎯 Clear ✕</button>
-          <label for="pit-loss" style="font-size:10px;color:#9A9AB0">PIT</label>
-          <input id="pit-loss" type="number" min="15" max="35" value="22" style="width:46px;background:#15151E;color:#fff;border:1px solid #2E2E3F;padding:2px 5px;border-radius:3px;font-family:ui-monospace,monospace;font-size:11px" title="Pit lane time loss (seconds)">s
+          <label for="pit-loss" style="font-size:10px;color:var(--muted)">PIT</label>
+          <input id="pit-loss" type="number" min="15" max="35" value="22" style="width:46px;background:var(--bg);color:#fff;border:1px solid var(--border);padding:2px 5px;border-radius:3px;font-family:ui-monospace,monospace;font-size:11px" title="Pit lane time loss (seconds)">s
           <span id="drv-count">0</span>
         </span>
       </div>
@@ -570,7 +557,7 @@
       <div class="section-title">
         <span class="title-left"><span class="drag-handle" title="Drag to reorder">⋮⋮</span><span>🛞 TYRE DEGRADATION CURVE BY COMPOUND</span><button class="q-btn" onclick="openBlockHelp('tyredeg')" title="About Tyre Degradation Curve">?</button></span>
         <span id="tyredeg-legend" style="font-size:10.5px">
-          <b style="color:#E10600">● SOFT</b> · <b style="color:#FFD600">● MEDIUM</b> · <b style="color:#E5E7EB">● HARD</b>
+          <b style="color:var(--f1-red)">● SOFT</b> · <b style="color:var(--yellow)">● MEDIUM</b> · <b style="color:#E5E7EB">● HARD</b>
         </span>
       </div>
       <canvas id="tyredeg-canvas"></canvas>
@@ -593,22 +580,22 @@
       <div class="section-title">
         <span class="title-left"><span class="drag-handle" title="Drag to reorder">⋮⋮</span><span>⚡ ENERGY &amp; CLIPPING RADAR (2023–2026)</span><button class="q-btn" onclick="openBlockHelp('energy')" title="About Energy & Clipping Radar">?</button></span>
         <span id="en-legend" style="font-size:10px">
-          <b style="color:#00D2BE">■ DEPLOY</b> ·
-          <b style="color:#FFD600">■ SUPERCLIP</b> ·
-          <b style="color:#E10600">■ CLIP</b> ·
-          <b style="color:#00D26A">■ HARVEST</b>
+          <b style="color:var(--cyan)">■ DEPLOY</b> ·
+          <b style="color:var(--yellow)">■ SUPERCLIP</b> ·
+          <b style="color:var(--f1-red)">■ CLIP</b> ·
+          <b style="color:var(--green)">■ HARVEST</b>
         </span>
       </div>
       <div class="energy-bar">
         <select id="en-driver" title="Primary driver"></select>
-        <span style="color:#6e6e86">vs</span>
+        <span style="color:var(--muted)">vs</span>
         <select id="en-driver2" title="Compare second driver (dashed overlay)">
           <option value="">Compare: None</option>
         </select>
-        <input id="en-lap" type="number" min="2" max="78" value="5" style="width:68px;background:#15151E;color:#fff;border:1px solid #2E2E3F;padding:5px 8px;border-radius:4px;font-family:ui-monospace,monospace;font-size:12px" title="Lap number">
+        <input id="en-lap" type="number" min="2" max="78" value="5" style="width:68px;background:var(--bg);color:#fff;border:1px solid var(--border);padding:5px 8px;border-radius:4px;font-family:ui-monospace,monospace;font-size:12px" title="Lap number">
         <button class="btn" id="btn-energy" style="border-color:var(--yellow);color:var(--yellow)">⚡ ANALYZE</button>
         <button class="btn" id="btn-energy-auto" title="Auto-update Energy trace as race lap advances">AUTO LAP: OFF</button>
-        <span id="en-status" style="color:#9A9AB0">Pick drivers &amp; lap to compare clipping</span>
+        <span id="en-status" style="color:var(--muted)">Pick drivers &amp; lap to compare clipping</span>
       </div>
       <div class="energy-stats" id="en-stats"></div>
       <canvas id="energy-canvas"></canvas>
@@ -694,17 +681,17 @@
     </div>
     <div class="help-body">
       <h3>OpenF1 Live API Token</h3>
-      <p style="margin-bottom:8px;font-size:12px;color:#9A9AB0">Stored locally in <code>data/settings.json</code> (gitignored). Sent as <code>Authorization: Bearer &lt;token&gt;</code> for live OpenF1 sessions.</p>
+      <p style="margin-bottom:8px;font-size:12px;color:var(--muted)">Stored locally in <code>data/settings.json</code> (gitignored). Sent as <code>Authorization: Bearer &lt;token&gt;</code> for live OpenF1 sessions.</p>
       <div style="display:flex;gap:8px;margin-bottom:8px">
-        <input id="inp-token" type="password" placeholder="Paste OpenF1 bearer token..." style="flex:1;background:#15151E;color:#fff;border:1px solid #2E2E3F;padding:7px 10px;border-radius:4px;font-family:ui-monospace,monospace;font-size:12px">
+        <input id="inp-token" type="password" placeholder="Paste OpenF1 bearer token..." style="flex:1;background:var(--bg);color:#fff;border:1px solid var(--border);padding:7px 10px;border-radius:4px;font-family:ui-monospace,monospace;font-size:12px">
         <button class="btn" id="btn-save-token" style="border-color:var(--f1-red)">SAVE</button>
       </div>
-      <div id="token-status" style="font-family:ui-monospace,monospace;font-size:11.5px;color:#9A9AB0;margin-bottom:14px">Checking token...</div>
+      <div id="token-status" style="font-family:ui-monospace,monospace;font-size:11.5px;color:var(--muted);margin-bottom:14px">Checking token...</div>
 
       <h3>Start Live Session</h3>
-      <p style="margin-bottom:8px;font-size:12px;color:#9A9AB0">Enter an active OpenF1 <code>session_key</code> to switch from replay to live 4s polling.</p>
+      <p style="margin-bottom:8px;font-size:12px;color:var(--muted)">Enter an active OpenF1 <code>session_key</code> to switch from replay to live 4s polling.</p>
       <div style="display:flex;gap:8px">
-        <input id="inp-live-key" type="number" placeholder="e.g. 9693" style="flex:1;background:#15151E;color:#fff;border:1px solid #2E2E3F;padding:7px 10px;border-radius:4px;font-family:ui-monospace,monospace;font-size:12px">
+        <input id="inp-live-key" type="number" placeholder="e.g. 9693" style="flex:1;background:var(--bg);color:#fff;border:1px solid var(--border);padding:7px 10px;border-radius:4px;font-family:ui-monospace,monospace;font-size:12px">
         <button class="btn" id="btn-go-live" style="border-color:var(--green);color:var(--green)">GO LIVE</button>
       </div>
     </div>
@@ -761,7 +748,7 @@
       <p>Click any card in <strong>Top 3</strong> or any row in <strong>Recent Alerts</strong> to inspect the exact ML features: gap, 5s/15s/30s/60s closing rates, lap pace delta, tire compound/age delta, and decision threshold.</p>
       <h3>Right Sidebar (Drivers &amp; Stints)</h3>
       <ul>
-        <li>Circle badge = current tyre (<b style="color:#ff524d">S</b> Soft, <b style="color:#FFD600">M</b> Medium, <b style="color:#F4F4F8">H</b> Hard) + current tyre age in laps.</li>
+        <li>Circle badge = current tyre (<b style="color:var(--red-soft)">S</b> Soft, <b style="color:var(--yellow)">M</b> Medium, <b style="color:var(--text)">H</b> Hard) + current tyre age in laps.</li>
         <li>Chips below each driver = full stint history with laps and stint duration (<code>S 12L · 19:20</code>), measured causally from each stint's start lap timestamp.</li>
       </ul>
       <h3>Circuit Radar</h3>
@@ -770,10 +757,10 @@
       <ul>
         <li><strong>Data Source:</strong> 3.7 Hz OpenF1 <code>car_data</code> (<code>speed</code>, <code>throttle</code>, <code>brake</code>) for a single lap.</li>
         <li><strong>Why Qualitative (No Battery %):</strong> Teams never publish real battery SoC, and integrating 3.7 Hz speed traces over many laps causes cumulative drift. We report honest qualitative states instead:</li>
-        <li><b style="color:#00D2BE">DEPLOYING</b>: Full throttle (<code>≥98%</code>, <code>brake=0</code>) with strong positive acceleration (<code>≥2.5 km/h/s</code> above 240 km/h).</li>
-        <li><b style="color:#FFD600">SUPERCLIP</b>: Speed drops <code>≥4 km/h</code> below the straight's peak while still at <strong>100% throttle &amp; 0% brake</strong> at a controlled rate (<code>&lt;3.5 km/h/s</code>) — classic 2026 MGU-K harvesting at the end of long straights.</li>
-        <li><b style="color:#E10600">CLIP</b>: Sharp speed drop (<code>≥3.5 km/h/s</code>) at 100% throttle &amp; 0% brake (forced electrical cut-off).</li>
-        <li><b style="color:#00D26A">HARVESTING</b>: Braking or off-throttle regen (<code>brake &gt; 0</code> or <code>throttle &lt; 50%</code>).</li>
+        <li><b style="color:var(--cyan)">DEPLOYING</b>: Full throttle (<code>≥98%</code>, <code>brake=0</code>) with strong positive acceleration (<code>≥2.5 km/h/s</code> above 240 km/h).</li>
+        <li><b style="color:var(--yellow)">SUPERCLIP</b>: Speed drops <code>≥4 km/h</code> below the straight's peak while still at <strong>100% throttle &amp; 0% brake</strong> at a controlled rate (<code>&lt;3.5 km/h/s</code>) — classic 2026 MGU-K harvesting at the end of long straights.</li>
+        <li><b style="color:var(--f1-red)">CLIP</b>: Sharp speed drop (<code>≥3.5 km/h/s</code>) at 100% throttle &amp; 0% brake (forced electrical cut-off).</li>
+        <li><b style="color:var(--green)">HARVESTING</b>: Braking or off-throttle regen (<code>brake &gt; 0</code> or <code>throttle &lt; 50%</code>).</li>
         <li><b style="color:#8888A4">DERATING</b>: Flat speed plateau at full throttle above 260 km/h (electrical ramp-down).</li>
       </ul>
       <h3>Team Radio &amp; Tyre Cliff</h3>
@@ -781,7 +768,7 @@
         <li><strong>🎧 Team Radio:</strong> Real F1 driver/engineer MP3 clips from OpenF1 synced to the current race clock. Click <code>▶ Play</code> in the Radio panel or the <code>🎧</code> badge on a Battle Alert.</li>
         <li><strong>🔥 Tyre Cliff &amp; Deg:</strong> Tracks each driver's fuel-corrected lap degradation (<code>s/L</code>) per stint and flags <code>🔥 CLIFF</code> when pace drops <code>≥0.55s/lap</code> over 2 consecutive laps on tyres <code>≥10L</code> old.</li>
       </ul>
-      <p style="margin-top:12px;font-size:12px;color:#9A9AB0">Support: <a href="mailto:f1predict@vafa.one" style="color:#00D2BE">f1predict@vafa.one</a> · <a href="https://buymeacoffee.com/vafaone" target="_blank" rel="noopener" style="color:#FFDD00">☕ Buy Me a Coffee</a></p>
+      <p style="margin-top:12px;font-size:12px;color:var(--muted)">Support: <a href="mailto:f1predict@vafa.one" style="color:var(--cyan)">f1predict@vafa.one</a> · <a href="https://buymeacoffee.com/vafaone" target="_blank" rel="noopener" style="color:#FFDD00">☕ Buy Me a Coffee</a></p>
     </div>
   </div>
 </div>
@@ -884,10 +871,10 @@ function openStrategySim(drvNum) {
           <strong>${s.name}</strong>
           <span class="badge ${isBest ? "b-OVERTAKE" : "b-PENDING"}">${isBest ? "FASTEST ✓" : `+${delta.toFixed(1)}s`}</span>
         </div>
-        <div style="color:#9A9AB0;font-size:11px">${s.detail}</div>
+        <div style="color:var(--muted);font-size:11px">${s.detail}</div>
       </div>`;
     }).join("")}
-    <p style="font-size:11px;color:#75758d;margin-top:8px">Note: Causal estimate assuming green-flag running and circuit pit loss (${pitLoss.toFixed(1)}s), without SC/traffic randomness.</p>
+    <p style="font-size:11px;color:var(--muted);margin-top:8px">Note: Causal estimate assuming green-flag running and circuit pit loss (${pitLoss.toFixed(1)}s), without SC/traffic randomness.</p>
   `;
   document.getElementById("sim-modal").classList.add("open");
 }
@@ -1058,10 +1045,10 @@ const BLOCK_HELP = {
     html: `<p>Qualitative 3.7 Hz MGU-K energy state analyzer from OpenF1 <code>car_data</code> (<code>speed</code>, <code>throttle</code>, <code>brake</code>) for all 20 drivers and any lap.</p>
       <ul>
         <li><strong>Why Qualitative (No Battery %):</strong> Teams do not publish real battery SoC, and integrating 3.7 Hz traces over many laps drifts.</li>
-        <li><b style="color:#00D2BE">DEPLOYING:</b> Full throttle (≥98%, brake=0) with strong acceleration (≥2.5 km/h/s above 240 km/h).</li>
-        <li><b style="color:#FFD600">SUPERCLIP:</b> Speed drops ≥4 km/h below straight peak at 100% throttle &amp; 0% brake (&lt;3.5 km/h/s) — signature 2026 end-of-straight MGU-K harvest.</li>
-        <li><b style="color:#E10600">CLIP:</b> Sharp speed drop (≥3.5 km/h/s) at 100% throttle (forced electrical cut-off).</li>
-        <li><b style="color:#00D26A">HARVESTING:</b> Braking or off-throttle regen.</li>
+        <li><b style="color:var(--cyan)">DEPLOYING:</b> Full throttle (≥98%, brake=0) with strong acceleration (≥2.5 km/h/s above 240 km/h).</li>
+        <li><b style="color:var(--yellow)">SUPERCLIP:</b> Speed drops ≥4 km/h below straight peak at 100% throttle &amp; 0% brake (&lt;3.5 km/h/s) — signature 2026 end-of-straight MGU-K harvest.</li>
+        <li><b style="color:var(--f1-red)">CLIP:</b> Sharp speed drop (≥3.5 km/h/s) at 100% throttle (forced electrical cut-off).</li>
+        <li><b style="color:var(--green)">HARVESTING:</b> Braking or off-throttle regen.</li>
         <li><strong>Driver 1 vs Driver 2:</strong> Dashed overlay compares two drivers on the same lap; 60fps playhead tracks the car live; <code>AUTO LAP</code> follows the race lap automatically.</li>
       </ul>`
   },
@@ -1069,7 +1056,7 @@ const BLOCK_HELP = {
     title: "Drivers · Tyre, Pit Window & Tyre Cliff · Guide",
     html: `<p>Live 20-car order with current compound, stint history, projected pit rejoin, and tyre degradation.</p>
       <ul>
-        <li><strong>Tyre Circle &amp; Chips:</strong> <b style="color:#ff524d">S</b> Soft, <b style="color:#FFD600">M</b> Medium, <b style="color:#F4F4F8">H</b> Hard + current age in laps and full stint history (<code>S 12L · 19:20</code>).</li>
+        <li><strong>Tyre Circle &amp; Chips:</strong> <b style="color:var(--red-soft)">S</b> Soft, <b style="color:var(--yellow)">M</b> Medium, <b style="color:var(--text)">H</b> Hard + current age in laps and full stint history (<code>S 12L · 19:20</code>).</li>
         <li><strong>Pit→P# (CLEAR / TRAFFIC / UNDERCUT):</strong> Projected rejoin position using the editable <code>PIT</code> loss (auto-set per circuit).</li>
         <li><strong>deg +X.XXs/L &amp; 🔥 CLIFF:</strong> Fuel-corrected stint degradation rate; flags <code>🔥 CLIFF</code> when pace drops ≥0.55s/lap over 2 consecutive laps on tyres ≥10L old.</li>
       </ul>`
@@ -1220,7 +1207,7 @@ async function loadSettings() {
     const res = await fetch("/api/settings");
     const d = await res.json();
     document.getElementById("token-status").innerHTML = d.has_token
-      ? `<span style="color:#00D26A">✓ Token saved (${d.token_preview})</span>`
+      ? `<span style="color:var(--green)">✓ Token saved (${d.token_preview})</span>`
       : `No token set (free historical replay only)`;
   } catch {}
 }
@@ -1236,7 +1223,7 @@ document.getElementById("btn-save-token").onclick = async () => {
     const d = await res.json();
     document.getElementById("inp-token").value = "";
     document.getElementById("token-status").innerHTML = d.has_token
-      ? `<span style="color:#00D26A">✓ Token saved (${d.token_preview})</span>`
+      ? `<span style="color:var(--green)">✓ Token saved (${d.token_preview})</span>`
       : `Token cleared`;
   } catch {
     document.getElementById("token-status").textContent = "Failed to save token";
@@ -1288,9 +1275,9 @@ function openAlertDetail(id) {
   document.getElementById("dm-body").innerHTML = `
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
       <div class="matchup" style="margin:0">
-        <div class="drv"><span class="stripe" style="background:${colorHex(a.chaser_colour)}"></span>${a.chaser_code} <small style="color:#9A9AB0;font-size:12px">(${f.chaser_compound || "?"})</small></div>
+        <div class="drv"><span class="stripe" style="background:${colorHex(a.chaser_colour)}"></span>${a.chaser_code} <small style="color:var(--muted);font-size:12px">(${f.chaser_compound || "?"})</small></div>
         <span class="arrow">→</span>
-        <div class="drv"><span class="stripe" style="background:${colorHex(a.ahead_colour)}"></span>${a.ahead_code} <small style="color:#9A9AB0;font-size:12px">(${f.ahead_compound || "?"})</small></div>
+        <div class="drv"><span class="stripe" style="background:${colorHex(a.ahead_colour)}"></span>${a.ahead_code} <small style="color:var(--muted);font-size:12px">(${f.ahead_compound || "?"})</small></div>
       </div>
       <span class="badge b-${status}">${status}${o ? ` · ${o.elapsed_s.toFixed(0)}s` : ""}</span>
     </div>
@@ -1945,7 +1932,7 @@ function renderTeamRadio() {
       <span style="display:flex;align-items:center;gap:6px">
         <span class="stripe" style="height:12px;background:${col}"></span>
         <strong>${code}</strong>
-        <span style="color:#75758d">${tStr} UTC</span>
+        <span style="color:var(--muted)">${tStr} UTC</span>
       </span>
       <button class="radio-btn" onclick="playRadioUrl('${safeUrl}', '${code} @ ${tStr}')">▶ PLAY</button>
     </div>`;
@@ -2196,7 +2183,7 @@ function renderAlerts() {
     grid.innerHTML = top.map(a => {
       const pct = Math.round(a.probability * 100);
       const passHtml = a.pass_probability != null
-        ? `<span class="prob" style="font-size:12px;margin-left:5px;background:rgba(0,210,106,.14);color:#00D26A">PASS ${Math.round(a.pass_probability * 100)}%</span>`
+        ? `<span class="prob" style="font-size:12px;margin-left:5px;background:rgba(0,210,106,.14);color:var(--green)">PASS ${Math.round(a.pass_probability * 100)}%</span>`
         : "";
       const cls = probClass(a.probability);
       return `<div class="card ${cls}" onclick="openAlertDetail(${a.id})">
@@ -2223,7 +2210,7 @@ function renderAlerts() {
     else nFail++;
   }
   document.getElementById("p-tally").innerHTML =
-    `${history.length} alerts · <span style="color:#00D26A">✓ ${nPass} pass</span> · <span style="color:#FFD600">🛡 ${nDef} def</span> · <span style="color:#ff6b66">✕ ${nFail} fail</span>`;
+    `${history.length} alerts · <span style="color:var(--green)">✓ ${nPass} pass</span> · <span style="color:var(--yellow)">🛡 ${nDef} def</span> · <span style="color:var(--red-soft)">✕ ${nFail} fail</span>`;
 
   document.getElementById("feed").innerHTML = history.map(a => {
     const pct = Math.round(a.probability * 100);
@@ -2237,12 +2224,12 @@ function renderAlerts() {
     const focCls = (focusedDriver && (a.chaser === focusedDriver || a.ahead === focusedDriver)) ? " row-focused" : "";
     return `<div class="feed-row${focCls}" onclick="openAlertDetail(${a.id})">
       <span class="row-no">#${a.id}</span>
-      <span style="color:#75758d">L${a.lap}</span>
+      <span style="color:var(--muted)">L${a.lap}</span>
       <span>P${a.chaser_pos}→P${a.chaser_pos - 1}</span>
       <span><strong>${a.chaser_code}</strong>→<strong>${a.ahead_code}</strong></span>
-      <span style="color:${pct >= 72 ? '#ff524d' : '#00D2BE'}">${pct}%</span>
+      <span style="color:${pct >= 72 ? 'var(--red-soft)' : 'var(--cyan)'}">${pct}%</span>
       <span><span class="badge b-${st}">${st}</span></span>
-      <span style="color:#9A9AB0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${radIcon}${a.reason}</span>
+      <span style="color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${radIcon}${a.reason}</span>
     </div>`;
   }).join("");
 
@@ -2252,7 +2239,7 @@ function renderAlerts() {
 function renderOvertakes() {
   const predictedCount = overtakesList.filter(o => o.was_predicted).length;
   document.getElementById("p-ov-count").innerHTML =
-    `${overtakesList.length} total · <span style="color:#00D26A">${predictedCount} radar</span>`;
+    `${overtakesList.length} total · <span style="color:var(--green)">${predictedCount} radar</span>`;
   document.getElementById("overtakes-feed").innerHTML = overtakesList.map(o => {
     const tag = o.lap === 1
       ? `<span class="badge b-DEFENDED">LAP 1</span>`
@@ -2267,12 +2254,12 @@ function renderOvertakes() {
       : "";
     return `<div class="ov-row${focCls}">
       <span class="row-no">#${o.id}</span>
-      <span style="color:#75758d">L${o.lap}</span>
+      <span style="color:var(--muted)">L${o.lap}</span>
       <span>P${o.new_pos}</span>
       <span style="display:flex;align-items:center;gap:5px">
         <span class="stripe" style="height:12px;background:${colorHex(o.passer_colour)}"></span>
         <strong>${o.passer_code}</strong>
-        <span style="color:#E10600">→</span>
+        <span style="color:var(--f1-red)">→</span>
         <span class="stripe" style="height:12px;background:${colorHex(o.passed_colour)}"></span>
         <span>${o.passed_code}</span>
       </span>
@@ -2479,13 +2466,13 @@ function renderSeasonDrivers(rows) {
             <span class="drv-pos">${idx + 1}</span>
             <span class="stripe" style="height:14px;background:#${d.hex}"></span>
             <span class="drv-code">${d.code}</span>
-            ${d.livePos ? `<span style="font-size:10px;color:#9A9AB0">P${d.livePos}</span>` : ""}
+            ${d.livePos ? `<span style="font-size:10px;color:var(--muted)">P${d.livePos}</span>` : ""}
             ${d.livePts ? `<span class="pts-pill">+${d.livePts}</span>` : ""}
             ${d.wins ? `<span style="font-size:10px;color:var(--yellow)">🏆${d.wins}</span>` : ""}
           </div>
           <div style="font-family:ui-monospace,monospace;text-align:right">
             <strong style="font-size:13.5px;color:#fff">${tot}</strong>
-            <span style="font-size:10px;color:#9A9AB0;margin-left:4px">${diff}</span>
+            <span style="font-size:10px;color:var(--muted);margin-left:4px">${diff}</span>
           </div>
         </div>
       </div>`;
@@ -2517,7 +2504,7 @@ function renderSeasonTeams(rows) {
             <strong style="font-size:12.5px">${t.name}</strong>
             ${t.wins ? `<span style="font-size:10px;color:var(--yellow)">🏆${t.wins}</span>` : ""}
           </div>
-          <div style="font-size:11px;font-family:ui-monospace,monospace;margin-left:25px">${drvsHtml || '<span style="color:#6e6e86">Not in current race</span>'}</div>
+          <div style="font-size:11px;font-family:ui-monospace,monospace;margin-left:25px">${drvsHtml || '<span style="color:var(--muted)">Not in current race</span>'}</div>
           <div style="height:3px;background:#232333;border-radius:2px;margin:6px 0 0 25px;overflow:hidden">
             <div style="height:100%;width:${pct}%;background:#${t.hex}"></div>
           </div>
@@ -2605,7 +2592,7 @@ function buildResultTableHtml(finalRows, startPos, compact = false) {
   const body = finalRows.map(r => {
     const sp = startPos.get(r.driver);
     const d = sp != null ? (sp - r.pos) : 0;
-    const dHtml = d > 0 ? `<span class="delta-up">▲${d}</span>` : d < 0 ? `<span class="delta-dn">▼${Math.abs(d)}</span>` : `<span style="color:#6e6e86">–</span>`;
+    const dHtml = d > 0 ? `<span class="delta-up">▲${d}</span>` : d < 0 ? `<span class="delta-dn">▼${Math.abs(d)}</span>` : `<span style="color:var(--muted)">–</span>`;
     const pts = r.pos >= 1 && r.pos <= 10 ? F1_PTS[r.pos - 1] : 0;
     const gap = r.pos === 1 ? "WINNER" : (r.gap_to_leader_s != null ? `+${r.gap_to_leader_s.toFixed(1)}s` : "+1 LAP");
     const stops = Math.max(0, (r.stints || []).length - 1);
@@ -2631,7 +2618,7 @@ function renderResultSidebar() {
   document.getElementById("standings").innerHTML = `
     <div class="summary-box" style="font-size:11.5px;margin-bottom:8px">
       <b>🏆 Podium:</b> 🥇 ${p1} · 🥈 ${p2} · 🥉 ${p3}<br>
-      <span style="color:#9A9AB0">${s.maxLapSeen} laps · ${s.ovCount} overtakes · ${s.scLaps} SC laps · Gainer: ${s.gainer.code} (+${s.gainer.delta})</span>
+      <span style="color:var(--muted)">${s.maxLapSeen} laps · ${s.ovCount} overtakes · ${s.scLaps} SC laps · Gainer: ${s.gainer.code} (+${s.gainer.delta})</span>
     </div>
     ${buildResultTableHtml(s.finalRows, s.startPos, true)}
   `;
@@ -2685,7 +2672,7 @@ function renderTeamsStandings(rows) {
       </div>
       <div style="text-align:right;margin-left:10px;font-family:ui-monospace,monospace">
         <div style="font-size:16px;font-weight:800;color:${t.pts ? "#00D26A" : "#6e6e86"}">+${t.pts}</div>
-        <div style="font-size:9.5px;color:#9A9AB0">PTS</div>
+        <div style="font-size:9.5px;color:var(--muted)">PTS</div>
       </div>
     </div>`;
   }).join("");
@@ -2739,7 +2726,7 @@ document.getElementById("btn-report").onclick = () => {
       <div class="report-kpi"><div class="k">Fastest Lap</div><div class="v" style="font-size:15px;color:#c084fc">${isFinite(s.fastestLap.lap_s) ? fmtDur(s.fastestLap.lap_s) : "--"}</div><div class="s">${isFinite(s.fastestLap.lap_s) ? `${s.fastestLap.code} on Lap ${s.fastestLap.lap}` : "--"}</div></div>
       <div class="report-kpi"><div class="k">Longest Stint</div><div class="v" style="color:var(--yellow)">${s.bestStint.laps ? s.bestStint.laps + "L" : "--"}</div><div class="s">${s.bestStint.code} on ${s.bestStint.comp}</div></div>
     </div>
-    ${s.topPairs.length ? `<div style="background:#15151E;border:1px solid #282838;border-radius:5px;padding:8px 12px;font-size:11.5px;margin-bottom:10px">
+    ${s.topPairs.length ? `<div style="background:var(--bg);border:1px solid var(--border);border-radius:5px;padding:8px 12px;font-size:11.5px;margin-bottom:10px">
       <div style="color:var(--muted);font-size:9.5px;text-transform:uppercase;letter-spacing:0.8px;margin-bottom:4px">⚔ Most Active Overtake Matchups</div>
       <div style="display:flex;flex-wrap:wrap;gap:12px;font-family:ui-monospace,monospace">${s.topPairs.map(([k, v]) => `<span>${k} <b style="color:var(--yellow)">${v}×</b></span>`).join("")}</div>
     </div>` : ""}
@@ -2856,7 +2843,7 @@ function renderStandings(rows) {
         </div>
         <div style="display:flex;align-items:center;gap:5px">
           <button class="sim-btn" onclick="event.stopPropagation();openStrategySim(${r.driver})" title="Simulate 1-Stop vs 2-Stop strategy for ${r.code}">🧪 SIM</button>
-          <span style="color:#9A9AB0;font-size:10.5px">${ageTxt}</span>
+          <span style="color:var(--muted);font-size:10.5px">${ageTxt}</span>
           <span class="tyre-pill t-${r.compound}">${r.compound}</span>
         </div>
       </div>
@@ -3103,9 +3090,9 @@ function renderEnergyPanel(d, d2 = null) {
     : "";
   document.getElementById("en-stats").innerHTML = `
     <span class="pill">MAX <strong>${d.max_speed} km/h</strong></span>
-    <span class="pill" style="border-color:#00D2BE;color:#00D2BE">DEPLOY <strong>${d.deploy_pct}%</strong></span>
-    <span class="pill" style="border-color:#FFD600;color:#FFD600">CLIP <strong>${d.clip_pct}%</strong></span>
-    <span class="pill" style="border-color:#00D26A;color:#00D26A">HARVEST <strong>${d.harvest_pct}%</strong></span>
+    <span class="pill" style="border-color:var(--cyan);color:var(--cyan)">DEPLOY <strong>${d.deploy_pct}%</strong></span>
+    <span class="pill" style="border-color:var(--yellow);color:var(--yellow)">CLIP <strong>${d.clip_pct}%</strong></span>
+    <span class="pill" style="border-color:var(--green);color:var(--green)">HARVEST <strong>${d.harvest_pct}%</strong></span>
     <span class="pill">FULL THR <strong>${d.full_throttle_pct}%</strong></span>
     ${deltaPill}
   `;
@@ -3113,7 +3100,7 @@ function renderEnergyPanel(d, d2 = null) {
     ? d.clips.map(c =>
         `<span class="clip-chip ${c.kind === "CLIP" ? "hard" : ""}">⚡ ${d.driver_code} ${c.kind} (${c.confidence}): ${c.peak_speed}→${c.min_speed} km/h (-${c.speed_drop} km/h · ${c.duration_s}s · track ${Math.round(c.start_frac*100)}%–${Math.round(c.end_frac*100)}%)</span>`
       ).join("")
-    : `<span style="color:#9A9AB0">No sustained full-throttle clipping detected on this lap for ${d.driver_code}.</span>`;
+    : `<span style="color:var(--muted)">No sustained full-throttle clipping detected on this lap for ${d.driver_code}.</span>`;
   drawEnergyTrace();
 }
 

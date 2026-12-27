@@ -3,6 +3,10 @@
 while the new F1 Super-Platform Hub lives at / (docs/index.html).
 """
 import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from site_layout import THEME_HEAD
 
 
 def main():
@@ -13,9 +17,9 @@ def main():
     replacements = [
         ('<link rel="canonical" href="https://f1predict.vafa.one/">', '<link rel="canonical" href="https://f1predict.vafa.one/telemetry/">'),
         ('<meta property="og:url" content="https://f1predict.vafa.one/">', '<meta property="og:url" content="https://f1predict.vafa.one/telemetry/">'),
-        ('<link rel="stylesheet" href="./site-theme.css">', '<link rel="stylesheet" href="/site-theme.css">'),
-        ('<script defer src="./table-tools.js"></script>', '<script defer src="/table-tools.js"></script>'),
-        ('<script defer src="./global-search.js"></script>', '<script defer src="/global-search.js"></script>'),
+        ('<link rel="stylesheet" href="./site-theme.css">', THEME_HEAD),
+        ('<script defer src="./table-tools.js"></script>', '<script defer src="/table-tools.js?v=th8"></script>'),
+        ('<script defer src="./global-search.js"></script>', '<script defer src="/global-search.js?v=th8"></script>'),
         ('<a class="brand" href="./">', '<a class="brand" href="/">'),
         ('<a class="nav-link active" href="./">', '<a class="nav-link active" href="/telemetry/">'),
         ('href="./games/"', 'href="/games/"'),
