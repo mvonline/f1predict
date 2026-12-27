@@ -163,8 +163,31 @@ def render_team_logo(cid: str, name: str, logos_db: dict, size: int = 64, year: 
     )
 
 
+def render_season_car(cid: str, name: str, year: int, ch_items: list, car_photos_db: dict) -> str:
+    """Render the real Wikipedia/Commons photo of this season's F1 car when available,
+    falling back seamlessly to the painted livery SVG if unavailable or offline.
+    """
+    ch_label = ", ".join(nm for _, nm in ch_items) if ch_items else f"{name} {year}"
+    fallback = car_livery_svg(cid, name, year, ch_label)
+    img_url = ""
+    for ch_id, _ in ch_items:
+        if car_photos_db.get(ch_id):
+            img_url = car_photos_db[ch_id]
+            break
+    if not img_url:
+        return fallback
+    return (
+        f'<span class="car-wrap">'
+        f'<img class="car-photo" src="{html.escape(img_url)}" alt="{year} {html.escape(ch_label)} Formula 1 car" loading="lazy" '
+        f'onerror="this.parentNode.classList.add(\'fb\')">'
+        f'<span class="car-fb">{fallback}</span>'
+        f"</span>"
+    )
+
+
 def main():
     logos_db = json.load(open("data/constructor_logos.json", encoding="utf-8")) if os.path.exists("data/constructor_logos.json") else {}
+    car_photos_db = json.load(open("data/chassis_photos.json", encoding="utf-8")) if os.path.exists("data/chassis_photos.json") else {}
     constructors = json.load(open(f"{F1DB}/f1db-constructors.json", encoding="utf-8"))
     countries = {c["id"]: c for c in json.load(open(f"{F1DB}/f1db-countries.json", encoding="utf-8"))}
     drivers_map = {d["id"]: d["name"] for d in json.load(open(f"{F1DB}/f1db-drivers.json", encoding="utf-8"))}
@@ -179,11 +202,14 @@ def main():
 
     # Index chassis & engine specs by (constructorId, year)
     chassis_by_cy = defaultdict(list)
+    seen_cy_ch = set()
     for ec in ent_chassis:
+        key = (ec["constructorId"], ec["year"], ec["chassisId"])
+        if key in seen_cy_ch:
+            continue
+        seen_cy_ch.add(key)
         cname = chassis_map.get(ec["chassisId"], ec["chassisId"])
-        lst = chassis_by_cy[(ec["constructorId"], ec["year"])]
-        if cname not in lst:
-            lst.append(cname)
+        chassis_by_cy[(ec["constructorId"], ec["year"])].append((ec["chassisId"], cname))
 
     engines_by_cy = defaultdict(list)
     for ee in ent_engines:
@@ -278,8 +304,8 @@ def main():
         season_cards = []
         for yr in sorted(by_yr.keys(), reverse=True):
             sy = by_yr[yr]
-            ch_list = chassis_by_cy.get((cid, yr), [])
-            ch_label = ", ".join(ch_list) if ch_list else f"{name} {yr}"
+            ch_items = chassis_by_cy.get((cid, yr), [])
+            ch_label = ", ".join(nm for _, nm in ch_items) if ch_items else f"{name} {yr}"
             eng_list = engines_by_cy.get((cid, yr), [])
             eng_txt = eng_list[0][0] if eng_list else (", ".join(sy["engines"]) or "—")
             eng_spec = eng_list[0][1] if eng_list else ""
@@ -293,7 +319,7 @@ def main():
             season_cards.append(
                 f'<article class="sc-card">'
                 f'<div class="sc-left">'
-                f'{car_livery_svg(cid, name, yr, ch_label)}'
+                f'{render_season_car(cid, name, yr, ch_items, car_photos_db)}'
                 f'<div class="sc-chassis">{html.escape(ch_label)}</div>'
                 f"</div>"
                 f'<div class="sc-right">'
@@ -409,10 +435,15 @@ def main():
     .kpi .s{{font-size:11px;color:#9a9ab4;margin-top:2px}}
     h2{{font-size:17px;margin:26px 0 12px;color:#fff;border-left:3px solid #e10600;padding-left:10px}}
     .sc-list{{display:flex;flex-direction:column;gap:10px}}
-    .sc-card{{display:grid;grid-template-columns:250px 1fr;gap:16px;align-items:center;background:#161622;border:1px solid #28283c;border-radius:8px;padding:13px 16px}}
+    .sc-card{{display:grid;grid-template-columns:270px 1fr;gap:16px;align-items:center;background:#161622;border:1px solid #28283c;border-radius:8px;padding:13px 16px}}
     @media(max-width:720px){{.sc-card{{grid-template-columns:1fr}}}}
-    .sc-left{{background:#101018;border:1px solid #242438;border-radius:7px;padding:8px;text-align:center}}
-    .car-svg{{width:100%;max-width:230px;height:auto;display:block;margin:0 auto}}
+    .sc-left{{background:#101018;border:1px solid #242438;border-radius:7px;padding:8px;text-align:center;overflow:hidden}}
+    .car-wrap{{display:block;width:100%}}
+    .car-photo{{width:100%;height:132px;object-fit:cover;border-radius:5px;display:block;background:#0a0a10}}
+    .car-wrap .car-fb{{display:none}}
+    .car-wrap.fb .car-photo{{display:none}}
+    .car-wrap.fb .car-fb{{display:block}}
+    .car-svg{{width:100%;max-width:240px;height:auto;display:block;margin:0 auto}}
     .sc-chassis{{font-family:ui-monospace,monospace;font-size:11.5px;font-weight:800;color:#fff;margin-top:5px}}
     .sc-head{{display:flex;align-items:center;gap:10px;margin-bottom:6px}}
     .sc-yr{{font-size:17px;font-weight:900;color:#fff}}
@@ -583,7 +614,7 @@ def main():
 <div class="wrap">
   {nav_bar("constructors")}
   <h1>🏭 Formula 1 Constructors Wiki (1950–2026)</h1>
-  <p class="lead">Complete encyclopedia of all <strong>{len(constructors)} Formula 1 constructors</strong> — team logos, leadership &amp; Team Principals, season-by-season F1 car liveries &amp; chassis/engine specs, drivers, and World Championship trophies.</p>
+  <p class="lead">Complete encyclopedia of all <strong>{len(constructors)} Formula 1 constructors</strong> — official team logos &amp; historical logo evolution, leadership &amp; Team Principals, real season-by-season F1 car photos &amp; chassis/engine specs, drivers, and World Championship trophies.</p>
 
   <section class="kpis">
     <div class="kpi"><div class="k">Total Constructors</div><div class="v">{len(constructors)}</div></div>

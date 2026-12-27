@@ -65,10 +65,15 @@
     .kpi .s{font-size:11px;color:#9a9ab4;margin-top:2px}
     h2{font-size:17px;margin:26px 0 12px;color:#fff;border-left:3px solid #e10600;padding-left:10px}
     .sc-list{display:flex;flex-direction:column;gap:10px}
-    .sc-card{display:grid;grid-template-columns:250px 1fr;gap:16px;align-items:center;background:#161622;border:1px solid #28283c;border-radius:8px;padding:13px 16px}
+    .sc-card{display:grid;grid-template-columns:270px 1fr;gap:16px;align-items:center;background:#161622;border:1px solid #28283c;border-radius:8px;padding:13px 16px}
     @media(max-width:720px){.sc-card{grid-template-columns:1fr}}
-    .sc-left{background:#101018;border:1px solid #242438;border-radius:7px;padding:8px;text-align:center}
-    .car-svg{width:100%;max-width:230px;height:auto;display:block;margin:0 auto}
+    .sc-left{background:#101018;border:1px solid #242438;border-radius:7px;padding:8px;text-align:center;overflow:hidden}
+    .car-wrap{display:block;width:100%}
+    .car-photo{width:100%;height:132px;object-fit:cover;border-radius:5px;display:block;background:#0a0a10}
+    .car-wrap .car-fb{display:none}
+    .car-wrap.fb .car-photo{display:none}
+    .car-wrap.fb .car-fb{display:block}
+    .car-svg{width:100%;max-width:240px;height:auto;display:block;margin:0 auto}
     .sc-chassis{font-family:ui-monospace,monospace;font-size:11.5px;font-weight:800;color:#fff;margin-top:5px}
     .sc-head{display:flex;align-items:center;gap:10px;margin-bottom:6px}
     .sc-yr{font-size:17px;font-weight:900;color:#fff}
