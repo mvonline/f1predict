@@ -30,30 +30,46 @@ CF_BEACON = (
     "<!-- End Cloudflare Web Analytics -->"
 )
 
-NAV_ITEMS = [
-    (f"{BASE_URL}/telemetry/", "⚡ Telemetry", "live"),
-    (f"{BASE_URL}/standings/", "📊 Standings", "standings"),
-    (f"{BASE_URL}/compare/", "⚔️ Compare", "compare"),
-    (f"{BASE_URL}/records/", "🏆 Records", "records"),
-    (f"{BASE_URL}/games/", "🎮 Games (20)", "games"),
-    (f"{BASE_URL}/predict/", "🔮 Predict", "predict"),
-    (f"{BASE_URL}/glossary/", "🧠 Knowledge", "glossary"),
-    (f"{BASE_URL}/calendar/", "📅 2027", "calendar"),
-    (f"{BASE_URL}/races/", "🏁 Races", "races"),
-    (f"{BASE_URL}/drivers/", "🏎️ Drivers", "drivers"),
-    (f"{BASE_URL}/constructors/", "🏭 Teams", "constructors"),
-    (f"{BASE_URL}/circuits/", "🗺️ Circuits", "circuits"),
+NAV_GROUPS = [
+    ("LIVE", [
+        (f"{BASE_URL}/telemetry/", "⚡ Telemetry", "live"),
+        (f"{BASE_URL}/games/", "🎮 Games", "games"),
+        (f"{BASE_URL}/predict/", "🔮 Predict", "predict"),
+    ]),
+    ("STATS", [
+        (f"{BASE_URL}/standings/", "📊 Standings", "standings"),
+        (f"{BASE_URL}/compare/", "⚔️ Compare", "compare"),
+        (f"{BASE_URL}/records/", "🏆 Records", "records"),
+        (f"{BASE_URL}/simulator/", "🔄 What-If", "simulator"),
+    ]),
+    ("WIKI", [
+        (f"{BASE_URL}/races/", "🏁 Races", "races"),
+        (f"{BASE_URL}/drivers/", "🏎️ Drivers", "drivers"),
+        (f"{BASE_URL}/constructors/", "🏭 Teams", "constructors"),
+        (f"{BASE_URL}/circuits/", "🗺️ Circuits", "circuits"),
+        (f"{BASE_URL}/atlas/", "🌍 Atlas", "atlas"),
+    ]),
+    ("GUIDE", [
+        (f"{BASE_URL}/glossary/", "🧠 Knowledge", "glossary"),
+        (f"{BASE_URL}/strategy/", "🛞 Strategy", "strategy"),
+        (f"{BASE_URL}/calendar/", "📅 2027", "calendar"),
+    ]),
 ]
 
 
 def nav_bar(active: str = "") -> str:
-    items = "".join(
-        f'<a class="nav-link{" active" if key == active else ""}" href="{href}">{label}</a>'
-        for href, label, key in NAV_ITEMS
-    )
+    groups_html = []
+    for grp_lbl, links in NAV_GROUPS:
+        items = "".join(
+            f'<a class="nav-link{" active" if key == active else ""}" href="{href}">{label}</a>'
+            for href, label, key in links
+        )
+        groups_html.append(
+            f'<div class="nav-group"><span class="nav-glbl">{grp_lbl}</span>{items}</div>'
+        )
     return (
         f'<header class="site-header">'
         f'<a class="brand" href="{BASE_URL}/"><span class="brand-dot"></span><span>F1 BATTLE RADAR</span></a>'
-        f'<nav class="nav-links" aria-label="Primary Navigation">{items}</nav>'
+        f'<nav class="nav-links" aria-label="Primary Navigation">{"".join(groups_html)}</nav>'
         f"</header>"
     )

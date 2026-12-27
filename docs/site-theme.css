@@ -124,22 +124,44 @@ header.top-nav .nav-links {
   display: flex !important;
   flex-wrap: wrap !important;
   align-items: center !important;
-  gap: 6px !important;
+  gap: 8px 12px !important;
   padding-top: 10px !important;
   border-top: 1px solid rgba(255, 255, 255, 0.07) !important;
+}
+
+.nav-group {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 8px;
+  padding: 4px 6px 4px 8px;
+}
+
+.nav-glbl {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 9.5px;
+  font-weight: 900;
+  letter-spacing: 0.9px;
+  color: #7e7e9a;
+  text-transform: uppercase;
+  margin-right: 3px;
+  user-select: none;
 }
 
 header.site-header .nav-link,
 header.top-nav .nav-link {
   display: inline-flex !important;
   align-items: center !important;
-  gap: 5px;
+  gap: 4px;
   background: var(--surface) !important;
   border: 1px solid var(--border) !important;
   color: #d6d6ea !important;
-  padding: 6px 11px !important;
-  border-radius: 6px !important;
-  font-size: 12.5px !important;
+  padding: 5px 9px !important;
+  border-radius: 5px !important;
+  font-size: 12px !important;
   font-weight: 700 !important;
   line-height: 1.2 !important;
   text-decoration: none !important;
