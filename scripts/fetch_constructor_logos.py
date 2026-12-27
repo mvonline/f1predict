@@ -107,14 +107,14 @@ def extract_infobox_logo(wikitext: str) -> list:
     return hits
 
 
-def resolve_file_urls(filenames: list) -> dict:
-    """Resolve File:<name> -> thumburl/url on en.wikipedia (which falls back to Commons automatically!)."""
+def resolve_file_urls(filenames: list, wiki_host: str = "en.wikipedia.org") -> dict:
+    """Resolve File:<name> -> thumburl/url on given Wikipedia host (falls back to Commons automatically)."""
     out = {}
     unique = list(dict.fromkeys(filenames))
     for i in range(0, len(unique), 35):
         batch = "|".join("File:" + fn for fn in unique[i:i+35])
         url = (
-            "https://en.wikipedia.org/w/api.php?action=query&format=json"
+            f"https://{wiki_host}/w/api.php?action=query&format=json"
             "&prop=imageinfo&iiprop=url&iiurlwidth=240&titles=" + urllib.parse.quote(batch)
         )
         data = api_get(url)
@@ -194,52 +194,81 @@ def main():
         if u:
             logos[cid] = {"main": u, "file": fn, "eras": []}
 
-    # 2. Fetch historical era logos for major constructors from Wikipedia/Commons (verified filenames)
+    # 2. Fetch historical era logos for major constructors from en.wikipedia & it.wikipedia (verified filenames)
+    # Format: (from_yr, to_yr, filename, label, wiki_host)
     ERA_QUERIES = {
         "ferrari": [
-            (1950, 2023, "Logo della Scuderia Ferrari (vecchio).svg", "1950–2023 Scuderia Ferrari"),
-            (2024, 2026, "Scuderia Ferrari HP logo 24.svg", "2024–2026 Scuderia Ferrari HP"),
+            (1950, 1988, "Ferrari logo 1931.svg", "1950–1988 Enzo Ferrari Classic Shield", "it.wikipedia.org"),
+            (1989, 2001, "Logo della Scuderia Ferrari (vecchio).svg", "1989–2001 Classic Scuderia Shield", "it.wikipedia.org"),
+            (2002, 2023, "Ferrari.svg", "2002–2023 Modern Scuderia Ferrari", "it.wikipedia.org"),
+            (2024, 2026, "Scuderia Ferrari HP logo 24.svg", "2024–2026 Scuderia Ferrari HP", "en.wikipedia.org"),
         ],
         "mclaren": [
-            (1966, 1980, "McLaren's Speedy Kiwi 1967.svg", "1966–1980 Bruce McLaren Speedy Kiwi"),
-            (1981, 1996, "Mclaren logo (old).png", "1981–1996 Marlboro Era"),
-            (1997, 2006, "McLaren Speedmark.svg", "1997–2006 West / Speedmark Era"),
-            (2007, 2013, "Vodafone McLaren Mercedes Logo.svg", "2007–2013 Vodafone McLaren Mercedes"),
-            (2014, 2020, "McLaren 2018 logo.svg", "2014–2020 McLaren Honda / Renault"),
-            (2021, 2026, "Mclaren Logo 2021.svg", "2021–2026 McLaren Racing Papaya Era"),
+            (1966, 1980, "McLaren's Speedy Kiwi 1967.svg", "1966–1980 Bruce McLaren Speedy Kiwi", "en.wikipedia.org"),
+            (1981, 1996, "Mclaren logo (old).png", "1981–1996 Marlboro Era", "en.wikipedia.org"),
+            (1997, 2006, "McLaren Speedmark.svg", "1997–2006 West / Speedmark Era", "en.wikipedia.org"),
+            (2007, 2013, "Vodafone McLaren Mercedes Logo.svg", "2007–2013 Vodafone McLaren Mercedes", "en.wikipedia.org"),
+            (2014, 2020, "McLaren 2018 logo.svg", "2014–2020 McLaren Honda / Renault", "en.wikipedia.org"),
+            (2021, 2026, "Mclaren Logo 2021.svg", "2021–2026 McLaren Racing Papaya Era", "en.wikipedia.org"),
         ],
         "mercedes": [
-            (1954, 1955, "Mercedes-Logo.svg", "1954–1955 Classic Silver Arrows"),
-            (2010, 2026, "Mercedes AMG Petronas F1 Logo.svg", "2010–2026 Mercedes-AMG Petronas"),
+            (1954, 1955, "Mercedes-Logo.svg", "1954–1955 Classic Silver Arrows", "en.wikipedia.org"),
+            (2010, 2026, "Mercedes AMG Petronas F1 Logo.svg", "2010–2026 Mercedes-AMG Petronas", "en.wikipedia.org"),
         ],
         "red-bull": [
-            (2005, 2015, "Red Bull Racing - 2005 Logo.png", "2005–2015 Red Bull Racing"),
-            (2016, 2025, "Red Bull Racing logo.svg", "2016–2025 Oracle Red Bull Racing"),
-            (2026, 2026, "Red Bull Racing Logo 2026.svg", "2026 Red Bull Ford Era"),
+            (2005, 2015, "Red Bull Racing - 2005 Logo.png", "2005–2015 Red Bull Racing", "en.wikipedia.org"),
+            (2016, 2025, "Red Bull Racing logo.svg", "2016–2025 Oracle Red Bull Racing", "en.wikipedia.org"),
+            (2026, 2026, "Red Bull Racing Logo 2026.svg", "2026 Red Bull Ford Era", "en.wikipedia.org"),
         ],
         "williams": [
-            (1977, 2013, "Logo Williams F1.png", "1977–2013 Classic Williams Grand Prix"),
-            (2014, 2019, "20150130002217!Williams Martini Racing logo.png", "2014–2019 Williams Martini Racing"),
-            (2020, 2025, "Williams Racing 2020 logo.png", "2020–2025 Williams Racing"),
-            (2026, 2026, "Williams F1 logo 2026.png", "2026 Atlassian Williams F1"),
+            (1977, 2013, "Logo Williams F1.png", "1977–2013 Classic Williams Grand Prix", "en.wikipedia.org"),
+            (2014, 2019, "20150130002217!Williams Martini Racing logo.png", "2014–2019 Williams Martini Racing", "en.wikipedia.org"),
+            (2020, 2025, "Williams Racing 2020 logo.png", "2020–2025 Williams Racing", "en.wikipedia.org"),
+            (2026, 2026, "Williams F1 logo 2026.png", "2026 Atlassian Williams F1", "en.wikipedia.org"),
+        ],
+        "haas": [
+            (2016, 2018, "Haas F1 Team logo.png", "2016–2018 Haas F1 Team", "en.wikipedia.org"),
+            (2019, 2019, "Logo Rich Energy Haas F1 Team.png", "2019 Rich Energy Haas F1", "en.wikipedia.org"),
+            (2020, 2020, "Haas F1 Team logo 2019.svg", "2020 Haas F1 Team", "en.wikipedia.org"),
+            (2021, 2022, "Uralkali Haas F1 Team Logo.svg", "2021–2022 Haas F1 Team", "en.wikipedia.org"),
+            (2023, 2025, "MoneyGram Haas F1 Team Logo.svg", "2023–2025 MoneyGram Haas F1", "en.wikipedia.org"),
+            (2026, 2026, "TGR Haas F1 Team Logo (2026).svg", "2026 TGR Haas F1 Team", "en.wikipedia.org"),
+        ],
+        "aston-martin": [
+            (1959, 1960, "Aston Martin 1935.svg", "1959–1960 David Brown Aston Martin", "en.wikipedia.org"),
+            (2021, 2023, "Aston Martin AMR logo.png", "2021–2023 Aston Martin Cognizant", "en.wikipedia.org"),
+            (2024, 2026, "Aston Martin Aramco 2024 logo.png", "2024–2026 Aston Martin Aramco", "en.wikipedia.org"),
+        ],
+        "alpine": [
+            (2021, 2021, "Alpine F1 Team Logo.svg", "2021 Alpine F1 Team", "en.wikipedia.org"),
+            (2022, 2026, "BWT Alpine F1 Team Logo.png", "2022–2026 BWT Alpine F1 Team", "en.wikipedia.org"),
+        ],
+        "alfa-romeo": [
+            (1950, 2022, "Alfa Romeo logo.png", "1950–2022 Alfa Romeo Racing", "en.wikipedia.org"),
+            (2023, 2023, "AlfaRomeoF1Stake.svg", "2023 Alfa Romeo F1 Team Stake", "en.wikipedia.org"),
         ],
         "renault": [
-            (1977, 2011, "Logo Renault F1.png", "1977–2011 Renault F1 Team"),
-            (2016, 2018, "Renault Sport F1 logo as of 2016.png", "2016–2018 Renault Sport F1"),
-            (2019, 2020, "Renault F1 Team logo 2019.png", "2019–2020 Renault F1 Team"),
+            (1977, 2011, "Logo Renault F1.png", "1977–2011 Renault F1 Team", "en.wikipedia.org"),
+            (2016, 2018, "Renault Sport F1 logo as of 2016.png", "2016–2018 Renault Sport F1", "en.wikipedia.org"),
+            (2019, 2020, "Renault F1 Team logo 2019.png", "2019–2020 Renault F1 Team", "en.wikipedia.org"),
         ],
         "sauber": [
-            (1993, 2018, "Sauber F1 Team logo.svg", "1993–2018 Sauber F1 Team"),
-            (2024, 2025, "2023 Stake F1 Team Kick Sauber logo.png", "2024–2025 Stake F1 Team Kick Sauber"),
+            (1993, 2018, "Sauber F1 Team logo.svg", "1993–2018 Sauber F1 Team", "en.wikipedia.org"),
+            (2024, 2025, "2023 Stake F1 Team Kick Sauber logo.png", "2024–2025 Stake F1 Team Kick Sauber", "en.wikipedia.org"),
         ],
     }
 
-    era_files = [fn for lst in ERA_QUERIES.values() for _, _, fn, _ in lst]
-    era_resolved = resolve_file_urls(era_files)
+    by_host = {}
+    for lst in ERA_QUERIES.values():
+        for _, _, fn, _, host in lst:
+            by_host.setdefault(host, []).append(fn)
+    era_resolved = {}
+    for host, fns in by_host.items():
+        era_resolved.update(resolve_file_urls(fns, wiki_host=host))
     for cid, lst in ERA_QUERIES.items():
         if cid not in logos:
             logos[cid] = {"main": "", "file": "", "eras": []}
-        for y0, y1, fn, lbl in lst:
+        for y0, y1, fn, lbl, _ in lst:
             u = era_resolved.get(fn) or era_resolved.get(fn.replace("_", " "))
             if u:
                 logos[cid]["eras"].append({"from": y0, "to": y1, "url": u, "label": lbl})

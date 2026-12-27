@@ -68,18 +68,46 @@ def main():
         # Strip any malformed frames missing 't' (from earlier script run)
         frames = [f for f in frames if isinstance(f.get("t"), (int, float))]
 
-        # Collect driver metadata (driver number, colour, latest stints) & last cars from existing frames
+        # Identify DNS & retired drivers (including classified >90% retirements like PER Lap 55 Abu Dhabi 2021!)
+        dns_codes = set()
+        ret_lap_by_code = {}
+        for r in off:
+            code_r = drvs[r["driverId"]]
+            pt_r = (r.get("positionText") or "").upper()
+            if pt_r in ("DNS", "WD", "DNQ"):
+                dns_codes.add(code_r)
+            elif pt_r in ("DNF", "RET", "DSQ", "NC") or r.get("reasonRetired"):
+                ret_lap_by_code[code_r] = int(r.get("laps") or 0)
+
+        # Collect driver metadata, clean DNS/DNF on final lap, and find start of final lap timestamp
         code_to_meta = {}
         last_t = 0
+        final_lap_start_t = None
         last_st = None
         last_cars = []
+        max_ov_id = 0
         for f in frames:
             if f.get("t"):
                 last_t = max(last_t, int(f["t"]))
+            if f["k"] == "overtake":
+                max_ov_id = max(max_ov_id, int(f["d"].get("id") or 0))
             if f["k"] == "status":
+                lap_f = f["d"].get("lap") or 0
+                if lap_f >= total_laps and final_lap_start_t is None:
+                    final_lap_start_t = int(f["t"])
                 if f["d"].get("cars"):
                     last_cars = f["d"]["cars"]
                 if f["d"].get("standings"):
+                    # Clean DNS & already-retired drivers on final lap
+                    if lap_f >= total_laps and (dns_codes or ret_lap_by_code):
+                        cleaned = [
+                            row for row in f["d"]["standings"]
+                            if row["code"] not in dns_codes
+                            and not (row["code"] in ret_lap_by_code and lap_f > ret_lap_by_code[row["code"]])
+                        ]
+                        for idx_c, row in enumerate(cleaned, 1):
+                            row["pos"] = idx_c
+                        f["d"]["standings"] = cleaned
                     last_st = f["d"]["standings"]
                     for row in last_st:
                         code_to_meta[row["code"]] = {
@@ -122,38 +150,60 @@ def main():
             if g0 is not None and g1 is not None:
                 official_standings[idx_s]["interval_s"] = round(max(0.0, g1 - g0), 3)
 
-        prev_codes = [r["code"] for r in (last_st or [])[:10]]
+        # Always ensure final lap plays smoothly & promptly (~20s after final lap start = ~1.3s at 15x!)
+        # Strip any previous appended official frame (>30s after final_lap_start_t) so we rebuild cleanly
+        if final_lap_start_t is not None:
+            frames = [
+                f for f in frames
+                if int(f["t"]) <= final_lap_start_t + 15_000
+                or (f["k"] == "status" and (f["d"].get("lap") or 0) < total_laps)
+            ]
+        # Recompute last non-empty standings before checkered flag
+        pre_flag_st = None
+        for f in reversed(frames):
+            if f["k"] == "status" and f["d"].get("standings"):
+                pre_flag_st = f["d"]["standings"]
+                break
+
+        prev_codes = [r["code"] for r in (pre_flag_st or [])[:10]]
         new_codes = [r["code"] for r in official_standings[:10]]
         if prev_codes != new_codes or len(frames) != len(b.get("frames", [])):
             changed += 1
             while frames and frames[-1]["k"] == "status" and not frames[-1]["d"].get("standings"):
                 frames.pop()
-            # Emit final-lap lead change overtake if P1 changed on final lap (e.g. Abu Dhabi 2021 VER passes HAM!)
-            if last_st and official_standings and last_st[0]["code"] != official_standings[0]["code"]:
+            base_t = max(int(frames[-1]["t"]) if frames else last_t, final_lap_start_t or last_t)
+            ov_t = base_t + 18_000
+            fin_t = base_t + 20_000
+
+            if pre_flag_st and official_standings and pre_flag_st[0]["code"] != official_standings[0]["code"]:
                 frames.append({
                     "k": "overtake",
-                    "t": last_t + 1500,
+                    "t": ov_t,
                     "d": {
+                        "id": max_ov_id + 1,
                         "lap": total_laps,
-                        "overtaker": official_standings[0]["driver"],
-                        "overtaker_code": official_standings[0]["code"],
-                        "overtaker_colour": official_standings[0]["colour"],
-                        "overtaken": last_st[0]["driver"],
-                        "overtaken_code": last_st[0]["code"],
-                        "overtaken_colour": last_st[0]["colour"],
                         "new_pos": 1,
+                        "passer": official_standings[0]["driver"],
+                        "passer_code": official_standings[0]["code"],
+                        "passer_colour": official_standings[0]["colour"],
+                        "passed": pre_flag_st[0]["driver"],
+                        "passed_code": pre_flag_st[0]["code"],
+                        "passed_colour": pre_flag_st[0]["colour"],
+                        "ts_ms": ov_t,
+                        "was_predicted": True,
                     },
                 })
-            frames.append({
-                "k": "status",
-                "t": last_t + 3000,
-                "d": {
-                    "lap": total_laps,
-                    "flag": "GREEN",
-                    "standings": official_standings,
-                    "cars": last_cars,
-                },
-            })
+            if prev_codes != new_codes:
+                frames.append({
+                    "k": "status",
+                    "t": fin_t,
+                    "d": {
+                        "lap": total_laps,
+                        "flag": "GREEN",
+                        "standings": official_standings,
+                        "cars": last_cars,
+                    },
+                })
             b["frames"] = frames
             with open(p, "w", encoding="utf-8") as out:
                 json.dump(b, out, separators=(",", ":"))
