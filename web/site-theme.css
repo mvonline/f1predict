@@ -189,6 +189,20 @@ footer.site-footer {
   justify-content: space-between;
   gap: 10px;
 }
+a.coffee-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none !important;
+  background: #ffdd00;
+  color: #12121a !important;
+  font-weight: 800;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+a.coffee-btn:hover { filter: brightness(1.06); }
 
 @media (max-width: 720px) {
   .wrap { padding: 12px 12px 40px !important; }

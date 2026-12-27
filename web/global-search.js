@@ -42,6 +42,16 @@
       btn.onclick = openModal;
       nav.appendChild(btn);
     }
+    const foot = document.querySelector("footer");
+    if (foot && !foot.querySelector('a[href*="buymeacoffee.com"]')) {
+      const cb = document.createElement("a");
+      cb.className = "coffee-btn";
+      cb.href = "https://buymeacoffee.com/vafaone";
+      cb.target = "_blank";
+      cb.rel = "noopener";
+      cb.textContent = "☕ Buy Me a Coffee";
+      foot.appendChild(cb);
+    }
     if (!document.getElementById("gs-ov")) {
       ov = document.createElement("div");
       ov.id = "gs-ov";
