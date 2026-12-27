@@ -529,24 +529,34 @@
     pillsEl.querySelectorAll('.cine-pill').forEach(b => b.onclick = () => loadCine(Number(b.dataset.ci)));
     loadCine(0);
 
-    const offsets = [0, 0.34, 0.67];
-    const speeds = [0.115, 0.112, 0.109];
-    const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let lastT = performance.now();
+    const cars = [
+      { code: 'ANT', col: '#00f5dc', pos: 0.05, base: 0.145, amp: 0.022, freq: 0.9, ph: 0.0 },
+      { code: 'LEC', col: '#ff3b30', pos: 0.025, base: 0.146, amp: 0.026, freq: 1.15, ph: 2.1 },
+      { code: 'NOR', col: '#ff9500', pos: 0.00, base: 0.145, amp: 0.024, freq: 1.02, ph: 4.2 },
+    ];
+    let lastT = performance.now(), tSec = 0;
     function cineTick(now) {
-      const dt = Math.min(0.05, (now - lastT) / 1000);
+      const dt = Math.min(0.05, Math.max(0.001, (now - lastT) / 1000));
       lastT = now;
-      if (!reduceMotion) phase += dt;
+      tSec += dt;
+      const tailLen = Math.max(38, totalLen * 0.13);
       for (let i = 0; i < 3; i++) {
-        const f = (offsets[i] + phase * speeds[i]) % 1;
+        const c = cars[i];
+        // Dynamic slipstream/DRS surges so the 3 cars genuinely battle & overtake each other!
+        const spd = c.base + Math.sin(tSec * c.freq + c.ph) * c.amp;
+        c.pos += spd * dt;
+        const f = ((c.pos % 1) + 1) % 1;
         const dist = f * totalLen;
         const pt = pLine.getPointAtLength(dist);
         dots[i].setAttribute('cx', pt.x.toFixed(1));
         dots[i].setAttribute('cy', pt.y.toFixed(1));
-        const tailLen = Math.max(42, totalLen * 0.14);
         trails[i].setAttribute('stroke-dashoffset', (-(dist - tailLen)).toFixed(1));
       }
-      if (!reduceMotion) requestAnimationFrame(cineTick);
+      // Update live P1/P2/P3 battle order in HUD
+      const order = [...cars].sort((a, b) => b.pos - a.pos);
+      const trLbl = CINE_TRACKS[curTrack].lbl;
+      hud.innerHTML = `${trLbl} · <span style="color:${order[0].col}">P1 ${order[0].code}</span> <span style="color:${order[1].col}">P2 ${order[1].code}</span> <span style="color:${order[2].col}">P3 ${order[2].code}</span>`;
+      requestAnimationFrame(cineTick);
     }
     requestAnimationFrame(cineTick);
   }
