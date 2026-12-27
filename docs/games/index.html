@@ -1366,8 +1366,15 @@
 
   /* 25. PERFECT BRAKING POINT (60FPS CANVAS REFLEX) */
   let animFrameId = null;
+  let activeKeyHandler = null;
+  function setKeyHandler(fn) {
+    if (activeKeyHandler) window.removeEventListener('keydown', activeKeyHandler);
+    activeKeyHandler = fn;
+    if (fn) window.addEventListener('keydown', fn);
+  }
   function renderBrakeGame() {
     if (animFrameId) { cancelAnimationFrame(animFrameId); animFrameId = null; }
+    setKeyHandler(null);
     const tracks = [
       { name: "Monza · Turn 1 Chicane", topKph: 352, sweetMin: 64, sweetMax: 78 },
       { name: "Bahrain · Turn 1 Hairpin", topKph: 328, sweetMin: 60, sweetMax: 74 },
@@ -1456,12 +1463,20 @@
       animFrameId = requestAnimationFrame(loop);
     };
     hitBtn.onclick = triggerBrake;
+    setKeyHandler(e => {
+      if (e.code === 'Space' && e.target.tagName !== 'INPUT' && e.target.tagName !== 'TEXTAREA') {
+        e.preventDefault();
+        if (running && !done) triggerBrake();
+        else if (!running && !done && !goBtn.disabled) goBtn.click();
+      }
+    });
     drawRoad();
   }
 
   /* 26. DRS OVERTAKE TIMING (60FPS REFLEX) */
   function renderDrsGame() {
     if (animFrameId) { cancelAnimationFrame(animFrameId); animFrameId = null; }
+    setKeyHandler(null);
     arena.innerHTML = `<div class="q-kicker">NEW REFLEX GAME · DRS OVERTAKE TIMING</div>
       <h2 class="q-prompt">⚡ Watch the gap drop — hit OPEN DRS inside the golden 0.150s–1.000s window!</h2>
       <div class="path-chain" style="display:flex;justify-content:space-around;align-items:center;padding:20px">
@@ -1470,7 +1485,7 @@
       </div>
       <div style="display:flex;gap:10px;flex-wrap:wrap">
         <button type="button" class="btn-next" id="drs-go" style="margin:0;flex:1;font-size:16px;padding:14px">🏎️ Catch the Slipstream</button>
-        <button type="button" class="opt-btn" id="drs-hit" style="flex:1;text-align:center;font-size:17px;font-weight:900;border-color:#00d2be;background:rgba(0,210,190,.18);color:#fff" disabled>⚡ OPEN DRS + PASS!</button>
+        <button type="button" class="opt-btn" id="drs-hit" style="flex:1;text-align:center;font-size:17px;font-weight:900;border-color:#00d2be;background:rgba(0,210,190,.18);color:#fff" disabled>⚡ OPEN DRS + PASS! (Space)</button>
       </div>
       <div class="feedback" id="fb"></div>`;
 
@@ -1524,10 +1539,18 @@
       animFrameId = requestAnimationFrame(loop);
     };
     hitBtn.onclick = fireDrs;
+    setKeyHandler(e => {
+      if (e.code === 'Space' && e.target.tagName !== 'INPUT' && e.target.tagName !== 'TEXTAREA') {
+        e.preventDefault();
+        if (running) fireDrs();
+        else if (!goBtn.disabled) goBtn.click();
+      }
+    });
   }
 
   function nextQuestion() {
     clearAllTimers();
+    setKeyHandler(null);
     if (animFrameId) { cancelAnimationFrame(animFrameId); animFrameId = null; }
     if (activeQuizAudio) { try { activeQuizAudio.pause(); } catch (e) {} activeQuizAudio = null; }
     if (!DATA) return;
