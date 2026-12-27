@@ -207,7 +207,7 @@ def main():
     .cr-name{{font-weight:800;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
     .cr-sub{{font-size:10.5px;color:#8e8ea8;display:block;font-weight:600}}
     .cr-track{{height:24px;background:#101018;border-radius:5px;overflow:hidden;border:1px solid #242438}}
-    .cr-fill{{height:100%;border-radius:5px;will-change:width}}
+    .cr-fill{{height:100%;border-radius:5px;transition:width .55s cubic-bezier(.22,1,.36,1);will-change:width}}
     .cr-pts{{font-family:ui-monospace,monospace;font-weight:900;color:#00d2be;text-align:right;font-variant-numeric:tabular-nums}}
     .rec-grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(460px,1fr));gap:16px}}
     @media(max-width:540px){{.rec-grid{{grid-template-columns:1fr}}}}
@@ -233,17 +233,17 @@ def main():
     <div class="rc-controls">
       <select id="rc-yr" title="Select Season">{yr_opts}</select>
       <button class="rc-btn primary" id="rc-play">▶ Play</button>
-      <select id="rc-spd" title="Animation Speed">
-        <option value="0.55">0.5× Smooth</option>
-        <option value="0.95" selected>1× Normal</option>
-        <option value="1.8">2× Fast</option>
+      <select id="rc-spd" title="Pause per race">
+        <option value="1600">0.6× Slow (1.6s)</option>
+        <option value="1100" selected>1× Normal (1.1s)</option>
+        <option value="650">1.7× Fast (0.65s)</option>
       </select>
       <button class="rc-btn" data-yr="2021">🔥 2021 VER vs HAM</button>
       <button class="rc-btn" data-yr="2008">🌧️ 2008 HAM vs MAS</button>
       <button class="rc-btn" data-yr="2012">⚡ 2012 VET vs ALO</button>
       <button class="rc-btn" data-yr="2025">🏁 2025</button>
       <button class="rc-btn" data-yr="2026">🚀 2026</button>
-      <input type="range" class="rc-slider" id="rc-sl" min="0" max="22" step="0.02" value="0">
+      <input type="range" class="rc-slider" id="rc-sl" min="0" max="22" step="1" value="0">
     </div>
     <div class="rc-round" id="rc-lbl">Loading championship data...</div>
     <div class="bar-list" id="rc-bars"></div>
@@ -324,7 +324,7 @@ def main():
   const colOf = t => {{ for (const [k, v] of Object.entries(COLORS)) if ((t||'').includes(k)) return v; return "#e10600"; }};
   const esc = s => String(s||'').replace(/[&<>"]/g, c => ({{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}}[c]));
 
-  let ALL = null, yr = "2021", prog = 0, rafId = null, lastTs = 0;
+  let ALL = null, yr = "2021", roundIdx = 0, stepTimer = null;
   let rowNodes = new Map(), seasonDrivers = new Map();
   const ROW_H = 48;
   const yrSel = document.getElementById('rc-yr');
@@ -335,7 +335,7 @@ def main():
   const playBtn = document.getElementById('rc-play');
 
   function stop() {{
-    if (rafId) {{ cancelAnimationFrame(rafId); rafId = null; }}
+    if (stepTimer) {{ clearTimeout(stepTimer); stepTimer = null; }}
     playBtn.textContent = '▶ Play';
   }}
 
@@ -368,38 +368,31 @@ def main():
     }}
   }}
 
-  function renderAt(p) {{
+  function fmtPts(v) {{
+    return Number.isInteger(v) ? String(v) : String(Math.round(v * 10) / 10);
+  }}
+
+  function renderRound(idx) {{
     const frames = ALL[yr] || [];
     if (!frames.length) return;
     const maxIdx = frames.length - 1;
-    prog = Math.max(0, Math.min(maxIdx, p));
+    roundIdx = Math.max(0, Math.min(maxIdx, idx));
     sl.max = String(maxIdx);
-    sl.value = prog.toFixed(2);
+    sl.value = String(roundIdx);
 
-    const i0 = Math.floor(prog);
-    const i1 = Math.min(maxIdx, i0 + 1);
-    const frac = prog - i0;
-    const f0 = frames[i0], f1 = frames[i1];
-
-    const map0 = new Map(f0.top.map(r => [r[0], r[3]]));
-    const map1 = new Map(f1.top.map(r => [r[0], r[3]]));
-
+    const fr = frames[roundIdx];
+    const ptsMap = new Map(fr.top.map(r => [r[0], r[3]]));
     const scored = [];
     for (const did of seasonDrivers.keys()) {{
-      const p0 = map0.has(did) ? map0.get(did) : 0;
-      const p1 = map1.has(did) ? map1.get(did) : p0;
-      const val = p0 + (p1 - p0) * frac;
-      scored.push([did, val]);
+      scored.push([did, ptsMap.has(did) ? ptsMap.get(did) : 0]);
     }}
     scored.sort((a, b) => b[1] - a[1]);
 
     const leaderPts = scored[0]?.[1] || 0;
     const scaleMax = Math.max(leaderPts, 25);
-    const activeFrame = frac > 0.5 ? f1 : f0;
-    const totalRounds = maxIdx;
-    lbl.textContent = activeFrame.r === 0
+    lbl.textContent = fr.r === 0
       ? `${{yr}} Season · Pre-Season Grid (0 pts — Ready for Lights Out)`
-      : `${{yr}} Season · Round ${{activeFrame.r}} / ${{totalRounds}} — ${{activeFrame.gp}} GP`;
+      : `${{yr}} Season · Round ${{fr.r}} / ${{maxIdx}} — ${{fr.gp}} GP`;
 
     scored.forEach(([did, val], rank) => {{
       const node = rowNodes.get(did);
@@ -408,10 +401,9 @@ def main():
       node.el.style.transform = `translateY(${{(visible ? rank : 8) * ROW_H}}px)`;
       node.el.style.opacity = visible ? '1' : '0';
       node.el.style.pointerEvents = visible ? 'auto' : 'none';
-      const pct = leaderPts <= 0.01 ? 0 : Math.max(1.5, (val / scaleMax) * 100);
+      const pct = leaderPts <= 0 ? 0 : Math.max(2, (val / scaleMax) * 100);
       node.fill.style.width = pct.toFixed(2) + '%';
-      const shown = Math.abs(val - Math.round(val)) < 0.05 ? String(Math.round(val)) : val.toFixed(1);
-      node.pts.textContent = `${{shown}} pts`;
+      node.pts.textContent = `${{fmtPts(val)}} pts`;
       node.crown.textContent = (rank === 0 && val > 0) ? '👑 ' : '';
     }});
   }}
@@ -422,36 +414,30 @@ def main():
     yrSel.value = yr;
     const frames = ALL[yr] || [];
     buildSeasonRows(frames);
-    renderAt(0);
+    renderRound(0);
   }}
 
-  function tick(ts) {{
-    if (!lastTs) lastTs = ts;
-    const dt = Math.min(0.08, (ts - lastTs) / 1000);
-    lastTs = ts;
-    const speed = parseFloat(spdSel.value) || 0.95;
+  function scheduleNext() {{
     const frames = ALL[yr] || [];
     const maxIdx = Math.max(0, frames.length - 1);
-    const nextP = prog + dt * speed;
-    if (nextP >= maxIdx) {{
-      renderAt(maxIdx);
-      stop();
-      return;
-    }}
-    renderAt(nextP);
-    rafId = requestAnimationFrame(tick);
+    const holdMs = Number(spdSel.value) || 1100;
+    stepTimer = setTimeout(() => {{
+      if (roundIdx >= maxIdx) {{ stop(); return; }}
+      renderRound(roundIdx + 1);
+      if (roundIdx < maxIdx) scheduleNext();
+      else stop();
+    }}, holdMs);
   }}
 
   yrSel.onchange = () => setYear(yrSel.value);
-  sl.oninput = () => {{ stop(); renderAt(parseFloat(sl.value) || 0); }};
+  sl.oninput = () => {{ stop(); renderRound(Number(sl.value) || 0); }};
   document.querySelectorAll('[data-yr]').forEach(b => b.onclick = () => {{ setYear(b.dataset.yr); playBtn.click(); }});
   playBtn.onclick = () => {{
-    if (rafId) {{ stop(); return; }}
+    if (stepTimer) {{ stop(); return; }}
     const frames = ALL[yr] || [];
-    if (prog >= frames.length - 1) renderAt(0);
+    if (roundIdx >= frames.length - 1) renderRound(0);
     playBtn.textContent = '⏸ Pause';
-    lastTs = 0;
-    rafId = requestAnimationFrame(tick);
+    scheduleNext();
   }};
 
   fetch('./championship_races.json').then(r => r.json()).then(d => {{
