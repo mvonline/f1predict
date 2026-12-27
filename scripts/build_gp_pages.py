@@ -448,7 +448,7 @@ def main():
   {fl_section}
 
   <footer>
-    <span>F1 Battle Radar · Complete 1950–2026 Grand Prix Archive · Classification data via F1DB</span>
+    <span>F1 Battle Radar · Complete 1950–2026 Grand Prix Archive · <a href="https://www.instagram.com/f1zerotoengineer/" target="_blank" rel="noopener me">📸 @f1zerotoengineer</a></span>
     <span><a href="{BASE_URL}/races/season/{yr}/">{yr} Season</a> · <a href="{BASE_URL}/drivers/">Drivers Wiki</a> · <a href="{BASE_URL}/circuits/">3D Circuits Wiki</a></span>
   </footer>
 </div>

@@ -986,8 +986,8 @@ def render_circuit_page(c: dict, wiki: dict, tech: dict, races: list, sessions: 
   </section>
 
   <footer>
-    <span>F1 Battle Radar · F1 Circuits Encyclopedia (1950–2026) · Historical results via Jolpica/Ergast F1 API</span>
-    <span><a href="{BASE_URL}/circuits/">All 78 F1 Circuits</a> · <a href="{BASE_URL}/races/">Races (1950–2026)</a> · <a href="{BASE_URL}/classic/">Classic 2021–2022</a></span>
+    <span>F1 Battle Radar · F1 Circuits Encyclopedia (1950–2026) · <a href="https://www.instagram.com/f1zerotoengineer/" target="_blank" rel="noopener me">📸 @f1zerotoengineer</a></span>
+    <span><a href="{BASE_URL}/circuits/">All 78 F1 Circuits</a> · <a href="{BASE_URL}/races/">Races (1950–2026)</a> · <a href="{BASE_URL}/drivers/">Drivers Wiki</a></span>
   </footer>
 </div>
 <script>window.__TRACK3D__={json.dumps(track3d_payload, separators=(",", ":"))};</script>
@@ -1225,8 +1225,8 @@ def render_directory_page(entries: list) -> str:
   </div>
 
   <footer>
-    <span>F1 Battle Radar · Complete F1 Circuits Encyclopedia (1950–2026)</span>
-    <span><a href="{BASE_URL}/">Live Telemetry</a> · <a href="{BASE_URL}/races/">Races (1950–2026)</a> · <a href="{BASE_URL}/classic/">Classic 2021–2022</a></span>
+    <span>F1 Battle Radar · Complete F1 Circuits Encyclopedia (1950–2026) · <a href="https://www.instagram.com/f1zerotoengineer/" target="_blank" rel="noopener me">📸 @f1zerotoengineer</a></span>
+    <span><a href="{BASE_URL}/">Live Telemetry</a> · <a href="{BASE_URL}/races/">Races (1950–2026)</a> · <a href="{BASE_URL}/drivers/">Drivers Wiki</a></span>
   </footer>
 </div>
 <script>

@@ -415,7 +415,7 @@ def main():
   </div>
 
   <footer>
-    <span>F1 Battle Radar · Formula 1 Drivers Wiki (1950–2026) · Data via F1DB</span>
+    <span>F1 Battle Radar · Formula 1 Drivers Wiki (1950–2026) · <a href="https://www.instagram.com/f1zerotoengineer/" target="_blank" rel="noopener me">📸 @f1zerotoengineer</a></span>
     <span><a href="{BASE_URL}/drivers/">All {len(drivers)} Drivers</a> · <a href="{BASE_URL}/races/">Races (1950–2026)</a> · <a href="{BASE_URL}/circuits/">3D Circuits Wiki</a></span>
   </footer>
 </div>
@@ -548,7 +548,7 @@ def main():
   </div>
 
   <footer>
-    <span>F1 Battle Radar · Complete Formula 1 Drivers Encyclopedia (1950–2026)</span>
+    <span>F1 Battle Radar · Complete Formula 1 Drivers Encyclopedia (1950–2026) · <a href="https://www.instagram.com/f1zerotoengineer/" target="_blank" rel="noopener me">📸 @f1zerotoengineer</a></span>
     <span><a href="{BASE_URL}/calendar/">2027 Calendar</a> · <a href="{BASE_URL}/races/">Races (1950–2026)</a> · <a href="{BASE_URL}/circuits/">3D Circuits Wiki</a></span>
   </footer>
 </div>

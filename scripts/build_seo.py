@@ -271,6 +271,7 @@ def render_race_page(s: dict, slug: str, stats: dict, season_links: list) -> str
 
   <h2>More {year} Season Grand Prix Replays</h2>
   <div class="chips">{other_links}</div>
+  <footer style="margin-top:32px;padding-top:14px;border-top:1px solid #242436;font-size:12px;color:#8e8ea8;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px"><span>F1 Battle Radar · <a href="https://www.instagram.com/f1zerotoengineer/" target="_blank" rel="noopener me">📸 @f1zerotoengineer</a></span><span><a href="{BASE_URL}/races/">All Races (1950–2026)</a> · <a href="{BASE_URL}/drivers/">Drivers Wiki</a> · <a href="{BASE_URL}/circuits/">3D Circuits</a></span></footer>
 </div>
 {CF_BEACON}
 </body>
@@ -416,6 +417,7 @@ def render_season_page(year: int, races: list, all_years: list) -> str:
       <tbody>{"".join(rows)}</tbody>
     </table>
   </div>
+  <footer style="margin-top:32px;padding-top:14px;border-top:1px solid #242436;font-size:12px;color:#8e8ea8;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px"><span>F1 Battle Radar · <a href="https://www.instagram.com/f1zerotoengineer/" target="_blank" rel="noopener me">📸 @f1zerotoengineer</a></span><span><a href="{BASE_URL}/races/">All Seasons (1950–2026)</a> · <a href="{BASE_URL}/drivers/">Drivers Wiki</a> · <a href="{BASE_URL}/circuits/">3D Circuits</a></span></footer>
 </div>
 {CF_BEACON}
 </body>
@@ -727,6 +729,7 @@ def main():
 
   <h2>📡 Featured Interactive Telemetry Reports (2023–2026)</h2>
   {"".join(featured_sections)}
+  <footer style="margin-top:36px;padding-top:16px;border-top:1px solid #242436;font-size:12px;color:#8e8ea8;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px"><span>F1 Battle Radar · 1950–2026 Complete Archive · <a href="https://www.instagram.com/f1zerotoengineer/" target="_blank" rel="noopener me">📸 @f1zerotoengineer</a></span><span><a href="{BASE_URL}/calendar/">2027 Calendar</a> · <a href="{BASE_URL}/drivers/">Drivers Wiki</a> · <a href="{BASE_URL}/circuits/">3D Circuits</a></span></footer>
 </div>
 <script>
 (function(){{

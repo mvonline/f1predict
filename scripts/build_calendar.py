@@ -324,8 +324,8 @@ def main():
   <section class="grid" id="cal-grid">{"".join(cards_html)}</section>
 
   <footer>
-    <span>F1 Battle Radar · 2027 FIA Formula One World Championship Schedule (Session times follow standard FIA slots; subject to final FIA broadcast confirmation)</span>
-    <span><a href="{BASE_URL}/circuits/">3D Circuits Wiki (78)</a> · <a href="{BASE_URL}/races/">Races Archive (1950–2026)</a></span>
+    <span>F1 Battle Radar · 2027 FIA Formula One World Championship Schedule · <a href="https://www.instagram.com/f1zerotoengineer/" target="_blank" rel="noopener me">📸 @f1zerotoengineer</a></span>
+    <span><a href="{BASE_URL}/circuits/">3D Circuits Wiki (78)</a> · <a href="{BASE_URL}/races/">Races Archive (1950–2026)</a> · <a href="{BASE_URL}/drivers/">Drivers Wiki</a></span>
   </footer>
 </div>
 <script>
