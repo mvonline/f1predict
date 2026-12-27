@@ -137,6 +137,9 @@ def main():
     .stat-strip{{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px}}
     .st-box{{background:rgba(14,14,22,.72);border:1px solid #2a2a40;border-radius:9px;padding:12px 14px}}
     .st-box .v{{font-family:ui-monospace,monospace;font-size:24px;font-weight:900;color:#fff}}
+    .st-box .v.st-red{{color:#e10600}}
+    .st-box .v.st-gold{{color:#ffd600}}
+    .st-box .v.st-teal{{color:#00d2be}}
     .st-box .k{{font-size:11px;color:#9898b2;text-transform:uppercase;letter-spacing:.5px;margin-top:2px}}
 
     /* Tokyo / Suzuka Japanese Neon Blade Side Countdown */
@@ -252,9 +255,9 @@ def main():
     </div>
 
     <div class="stat-strip">
-      <div class="st-box"><div class="v" style="color:#e10600">{sessions_cnt}</div><div class="k">Live Telemetry Replays</div></div>
-      <div class="st-box"><div class="v" style="color:#ffd600">{GAME_COUNT}</div><div class="k">F1 Paddock Games</div></div>
-      <div class="st-box"><div class="v" style="color:#00d2be">1,172</div><div class="k">GPs + Q1/Q2/Q3</div></div>
+      <div class="st-box"><div class="v st-red">{sessions_cnt}</div><div class="k">Live Telemetry Replays</div></div>
+      <div class="st-box"><div class="v st-gold">{GAME_COUNT}</div><div class="k">F1 Paddock Games</div></div>
+      <div class="st-box"><div class="v st-teal">1,172</div><div class="k">GPs + Q1/Q2/Q3</div></div>
       <div class="st-box"><div class="v">921</div><div class="k">F1 Drivers Wiki</div></div>
       <div class="st-box"><div class="v">187</div><div class="k">Teams &amp; 947 Car Photos</div></div>
       <div class="st-box"><div class="v">78</div><div class="k">3D Elevation Circuits</div></div>
@@ -295,7 +298,7 @@ def main():
     <article class="hub-card gold">
       <div class="hc-top">
         <a class="hc-title" href="/games/">🎮 {GAME_COUNT} F1 Paddock Games</a>
-        <span class="hc-badge">20 GAMES</span>
+        <span class="hc-badge">{GAME_COUNT} GAMES</span>
       </div>
       <p class="hc-desc">Play viral paddock classics powered by real 1950–2026 F1 data — 3×3 Immaculate Grid, F1 Wordle, Grill the Grid 60s Blitz, Pit Stop Wheel-Gun, 10s Blind Stop, Lights-Out &amp; Strategy Boss.</p>
       <div class="hc-links">
