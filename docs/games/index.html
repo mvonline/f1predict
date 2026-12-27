@@ -268,10 +268,14 @@
     document.getElementById('react-best').textContent = bestReact ? `${bestReact} ms` : '-- ms';
   }
 
-  function showFeedback(ok, msgHtml, extraLinks = []) {
+  function recordResult(ok) {
     totalCnt++;
     if (ok) { correctCnt++; streak++; } else { streak = 0; }
     updateScore();
+  }
+
+  function showFeedback(ok, msgHtml, extraLinks = []) {
+    recordResult(ok);
     const fb = document.getElementById('fb');
     const linksHtml = extraLinks.map(([u, l]) => `<a href="${u}" target="_blank" style="margin-left:8px;font-weight:700">${l} ↗</a>`).join('');
     fb.className = 'feedback show ' + (ok ? 'ok' : 'no');
