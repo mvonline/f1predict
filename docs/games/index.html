@@ -677,7 +677,8 @@
 
     function drawGrid() {
       let htmlG = `<div class="q-kicker">PADDOCK GAME 1 · 3×3 F1 IMMACULATE GRID</div>
-        <h2 class="q-prompt">Fill all 9 cells with an F1 driver matching BOTH row &amp; column!</h2>
+        <h2 class="q-prompt">Fill all 9 cells with 9 unique F1 drivers matching BOTH row &amp; column!</h2>
+        <div style="text-align:center;font-size:12.5px;color:#9ea0bc;margin:-6px 0 10px">⚠️ <b>Rule:</b> Each driver can only be used <b>once</b> per grid (no duplicates). Click <b>✕</b> on a filled cell to free up a driver for another square.</div>
         <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:8px;font-family:ui-monospace,monospace;font-size:12.5px">
           <span class="sb-pill">SOLVED: <b>${solved} / 9</b></span>
           <span class="sb-pill">GUESSES LEFT: <b>${lives}</b></span>
@@ -693,8 +694,8 @@
           const idx = r * 3 + c;
           const st = state[idx];
           const cls = st ? (st.rev ? 'ig-cell rev locked' : 'ig-cell ok locked') : (selCell === idx ? 'ig-cell sel' : 'ig-cell');
-          htmlG += `<div class="${cls}" data-cell="${idx}">${
-            st ? `<span class="cn">${st.d.flag} ${esc(st.d.name)}</span><span class="cs">${st.rev ? 'Revealed' : '✅ Correct'}</span>`
+          htmlG += `<div class="${cls}" data-cell="${idx}" style="position:relative">${
+            st ? `${!st.rev ? `<button type="button" class="ig-rm" data-rm="${idx}" title="Remove driver &amp; reuse elsewhere" style="position:absolute;top:4px;right:4px;background:rgba(14,14,22,.82);border:1px solid #3c3e5a;color:#ff7874;border-radius:4px;font-size:11px;font-weight:900;padding:1px 5px;cursor:pointer;line-height:1.2">✕</button>` : ''}<span class="cn">${st.d.flag} ${esc(st.d.name)}</span><span class="cs">${st.rev ? 'Revealed' : '✅ Correct'}</span>`
                : `<span class="cs">${selCell === idx ? '👇 Type below' : 'Click to pick'}</span>`
           }</div>`;
         }
@@ -709,6 +710,20 @@
 
       arena.querySelectorAll('.ig-cell:not(.locked)').forEach(el => {
         el.onclick = () => { selCell = Number(el.dataset.cell); drawGrid(); document.getElementById('ig-in')?.focus(); };
+      });
+      arena.querySelectorAll('.ig-rm').forEach(btn => {
+        btn.onclick = (ev) => {
+          ev.stopPropagation();
+          const idx = Number(btn.dataset.rm);
+          if (state[idx] && !state[idx].rev) {
+            usedIds.delete(state[idx].d.id);
+            state[idx] = null;
+            solved = Math.max(0, solved - 1);
+            selCell = idx;
+            drawGrid();
+            document.getElementById('ig-in')?.focus();
+          }
+        };
       });
       document.getElementById('ig-new').onclick = renderGridGame;
       document.getElementById('ig-reveal').onclick = () => {
@@ -728,9 +743,15 @@
       if (inp && selCell >= 0) {
         inp.oninput = () => {
           const q = inp.value.trim().toLowerCase();
-          if (q.length < 2) { ac.style.display = 'none'; return; }
-          const hits = DATA.drivers.filter(d => !usedIds.has(d.id) && d.name.toLowerCase().includes(q)).slice(0, 8);
-          if (!hits.length) { ac.style.display = 'none'; return; }
+          if (q.length < 2) { ac.style.display = 'none'; msg.textContent = ''; return; }
+          const allMatches = DATA.drivers.filter(d => d.name.toLowerCase().includes(q));
+          const hits = allMatches.filter(d => !usedIds.has(d.id)).slice(0, 8);
+          if (!hits.length) {
+            ac.style.display = 'none';
+            msg.textContent = allMatches.length ? '⚠️ Already used in another square — no duplicate drivers allowed! Click ✕ on that cell to free them.' : '';
+            return;
+          }
+          msg.textContent = '';
           ac.innerHTML = hits.map(d => `<div class="ac-item" data-did="${d.id}"><span>${d.flag} <b>${esc(d.name)}</b></span><span style="color:#9a9ab4">${d.era[0]}–${d.era[1]}</span></div>`).join('');
           ac.style.display = 'block';
           ac.querySelectorAll('.ac-item').forEach(it => it.onclick = () => {
