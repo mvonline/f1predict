@@ -219,8 +219,32 @@
       tBtn.onclick = toggleTheme;
       if (drThemeBtn) drThemeBtn.onclick = toggleTheme;
 
-      function openDrawer() { drOv.classList.add("open"); dr.classList.add("open"); document.body.style.overflow = "hidden"; }
-      function closeDrawer() { drOv.classList.remove("open"); dr.classList.remove("open"); document.body.style.overflow = ""; }
+      let lockedScrollY = 0;
+      function openDrawer() {
+        lockedScrollY = window.scrollY || document.documentElement.scrollTop || 0;
+        drOv.classList.add("open");
+        dr.classList.add("open");
+        document.documentElement.classList.add("f1-lock");
+        document.body.classList.add("f1-lock");
+        document.body.style.position = "fixed";
+        document.body.style.top = `-${lockedScrollY}px`;
+        document.body.style.left = "0";
+        document.body.style.right = "0";
+        document.body.style.width = "100%";
+      }
+      function closeDrawer() {
+        if (!dr.classList.contains("open")) return;
+        drOv.classList.remove("open");
+        dr.classList.remove("open");
+        document.documentElement.classList.remove("f1-lock");
+        document.body.classList.remove("f1-lock");
+        document.body.style.position = "";
+        document.body.style.top = "";
+        document.body.style.left = "";
+        document.body.style.right = "";
+        document.body.style.width = "";
+        window.scrollTo(0, lockedScrollY);
+      }
       mBtn.onclick = openDrawer;
       drOv.onclick = closeDrawer;
       dr.querySelector(".f1-drawer-x").onclick = closeDrawer;
