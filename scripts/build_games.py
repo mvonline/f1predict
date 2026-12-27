@@ -230,14 +230,23 @@ def build_games_dataset() -> dict:
             "pole": pole_name, "pole_id": pole_id, "alts": distractors[:4],
         })
 
-    # Permanent F1 driver numbers (modern era + iconic numbers)
+    # Permanent + iconic F1 driver numbers (100+ real numbers from 1974-2026)
     num_quiz = []
-    seen_num = set()
-    for d in sorted(drivers, key=lambda x: (-(x.get("totalRaceWins") or 0), -(x.get("totalRaceStarts") or 0))):
+    seen_num_drv = set()
+    num_counts_by_drv = defaultdict(lambda: defaultdict(int))
+    for r in results:
+        if r.get("year", 0) >= 1974 and r.get("driverNumber") and str(r["driverNumber"]).isdigit():
+            num_counts_by_drv[r["driverId"]][int(r["driverNumber"])] += 1
+    for d in sorted(drivers, key=lambda x: (-(x.get("totalRaceWins") or 0), -(x.get("totalPodiums") or 0), -(x.get("totalRaceStarts") or 0))):
         pn = d.get("permanentNumber")
-        if pn and str(pn).isdigit() and int(pn) not in seen_num and (d.get("totalRaceStarts") or 0) >= 15:
-            seen_num.add(int(pn))
-            num_quiz.append({"num": int(pn), "id": d["id"], "name": d["name"]})
+        num_val = None
+        if pn and str(pn).isdigit():
+            num_val = int(pn)
+        elif ((d.get("totalRaceWins") or 0) >= 1 or (d.get("totalPodiums") or 0) >= 3) and num_counts_by_drv.get(d["id"]):
+            num_val = max(num_counts_by_drv[d["id"]].items(), key=lambda kv: kv[1])[0]
+        if num_val is not None and d["id"] not in seen_num_drv:
+            seen_num_drv.add(d["id"])
+            num_quiz.append({"num": num_val, "id": d["id"], "name": d["name"]})
 
     # Circuit showdown stats (length km, turns) from F1DB circuits
     c_stats = []
@@ -720,10 +729,11 @@ def main():
 
   // 5. Trophy Cabinet
   function renderTrophyGame() {{
-    const pool = DATA.drivers.filter(d => d.wins >= 2);
-    const target = pick(pool);
+    const pool = DATA.drivers.filter(d => d.wins >= 1 || d.pods >= 3);
+    const draw = drawFromDeck('trophy', pool);
+    const target = draw.item;
     const options = shuffle([target, ...shuffle(pool.filter(d => d.id !== target.id)).slice(0, 2)]);
-    arena.innerHTML = `<div class="q-kicker">GAME 5 · TROPHY CABINET</div>
+    arena.innerHTML = `<div class="q-kicker">GAME 5 · TROPHY CABINET · #${{draw.num}} / ${{draw.total}}</div>
       <h2 class="q-prompt">Which Formula 1 legend owns this career trophy cabinet?</h2>
       <div class="trophy-box">
         <div class="tb-item"><div class="tk">🏁 GP Starts</div><div class="tv">${{target.starts}}</div><div style="font-size:11px;color:#9a9ab4">Era ${{target.era[0]}}–${{target.era[1]}}</div></div>
@@ -1089,10 +1099,22 @@ def main():
     drawGrid();
   }}
 
-  /* 12. F1 WORDLE (Stewordle Mystery Driver) */
+  const _decks = {{}};
+  function drawFromDeck(key, pool) {{
+    if (!pool || !pool.length) return null;
+    if (!_decks[key] || !_decks[key].length) {{
+      _decks[key] = shuffle(pool.map((_, i) => i));
+      _decks[key + '_seen'] = 0;
+    }}
+    _decks[key + '_seen'] = (_decks[key + '_seen'] || 0) + 1;
+    return {{ item: pool[_decks[key].pop()], num: _decks[key + '_seen'], total: pool.length }};
+  }}
+
+  /* 12. F1 WORDLE (Stewordle Mystery Driver — 240+ Drivers Non-Repeating Deck!) */
   function renderWordleGame() {{
-    const pool = DATA.drivers.filter(d => d.wins >= 1 || d.starts >= 80);
-    const target = pick(pool);
+    const pool = DATA.drivers.filter(d => d.wins >= 1 || d.pods >= 1 || d.starts >= 30);
+    const draw = drawFromDeck('wordle', pool);
+    const target = draw.item;
     const targetTeams = new Set(target.path.map(p => p[0]));
     const guesses = [];
     let won = false, over = false;
@@ -1122,7 +1144,7 @@ def main():
         </tr>`;
       }}).join('');
 
-      arena.innerHTML = `<div class="q-kicker">PADDOCK GAME 2 · F1 WORDLE (STEWORDLE)</div>
+      arena.innerHTML = `<div class="q-kicker">PADDOCK GAME 2 · F1 WORDLE · MYSTERY DRIVER #${{draw.num}} / ${{draw.total}}</div>
         <h2 class="q-prompt">Guess the Mystery F1 Driver in 6 tries! (🟩 Exact · 🟨 Close / Shared Team · ⬆️⬇️ Higher/Lower)</h2>
         <div class="ac-box">
           <input type="search" id="wd-in" placeholder="${{over ? 'Game over!' : `Guess ${{guesses.length + 1}} of 6 — type any F1 driver...`}}" ${{over ? 'disabled' : ''}} autocomplete="off">
@@ -1408,11 +1430,12 @@ def main():
     }}
   }});
 
-  /* 16. CAR NUMBER QUIZ */
+  /* 16. CAR NUMBER QUIZ (100+ Real F1 Numbers!) */
   function renderNumberGame() {{
     const pool = DATA.numbers || [];
     if (pool.length < 3) return renderPathGame();
-    const target = pick(pool);
+    const draw = drawFromDeck('number', pool);
+    const target = draw.item;
     const dist = shuffle(pool.filter(x => x.id !== target.id)).slice(0, 2);
     const opts = shuffle([target, ...dist]);
     arena.innerHTML = `<div class="q-kicker">GAME 16 · F1 CAR NUMBER QUIZ</div>
@@ -1617,11 +1640,43 @@ def main():
     }});
   }}
 
-  /* 24. F1 CONNECTIONS (4x4 GROUPS) */
+  /* 24. F1 CONNECTIONS (4x4 GROUPS — Curated + Dynamic Unlimited Boards!) */
   let connIdx = 0;
+  function buildDynamicConnectionsBoard() {{
+    const used = new Set();
+    const pick4 = (arr) => {{
+      const avail = shuffle(arr.filter(d => !used.has(d.name)));
+      if (avail.length < 4) return null;
+      const chosen = avail.slice(0, 4);
+      chosen.forEach(d => used.add(d.name));
+      return chosen.map(d => d.name);
+    }};
+    const pools = shuffle([
+      {{ cat: "Ferrari Drivers", col: "#ffd600", arr: DATA.drivers.filter(d => d.path.some(p => p[0] === "Ferrari")) }},
+      {{ cat: "McLaren Drivers", col: "#00d2be", arr: DATA.drivers.filter(d => d.path.some(p => p[0] === "McLaren")) }},
+      {{ cat: "Williams Drivers", col: "#ff6b66", arr: DATA.drivers.filter(d => d.path.some(p => p[0] === "Williams")) }},
+      {{ cat: "Red Bull Drivers", col: "#c084fc", arr: DATA.drivers.filter(d => d.path.some(p => p[0] === "Red Bull")) }},
+      {{ cat: "Mercedes Drivers", col: "#00d2be", arr: DATA.drivers.filter(d => d.path.some(p => p[0] === "Mercedes")) }},
+      {{ cat: "British F1 Drivers", col: "#ffd600", arr: DATA.drivers.filter(d => d.nat === "United Kingdom" && d.starts >= 40) }},
+      {{ cat: "German F1 Drivers", col: "#ff6b66", arr: DATA.drivers.filter(d => d.nat === "Germany" && d.starts >= 30) }},
+      {{ cat: "French F1 Drivers", col: "#c084fc", arr: DATA.drivers.filter(d => d.nat === "France" && d.starts >= 30) }},
+      {{ cat: "Italian F1 Drivers", col: "#00d2be", arr: DATA.drivers.filter(d => d.nat === "Italy" && d.starts >= 30) }},
+      {{ cat: "Brazilian F1 Drivers", col: "#ffd600", arr: DATA.drivers.filter(d => d.nat === "Brazil" && d.starts >= 30) }},
+      {{ cat: "F1 World Champions", col: "#ffd600", arr: DATA.drivers.filter(d => d.wdc > 0) }},
+      {{ cat: "150+ GP Start Veterans", col: "#c084fc", arr: DATA.drivers.filter(d => d.starts >= 150) }},
+    ]);
+    const colors = ["#ffd600", "#00d2be", "#ff6b66", "#c084fc"];
+    const out = [];
+    for (const p of pools) {{
+      const items = pick4(p.arr);
+      if (items) out.push({{ cat: p.cat, col: colors[out.length], items }});
+      if (out.length === 4) break;
+    }}
+    return out.length === 4 ? out : null;
+  }}
   function renderConnectionsGame() {{
     const boards = DATA.connections || [];
-    const groups = boards[connIdx % boards.length];
+    const groups = (connIdx < boards.length) ? boards[connIdx] : (buildDynamicConnectionsBoard() || boards[connIdx % boards.length]);
     connIdx++;
     let remaining = shuffle(groups.flatMap((g, gi) => g.items.map(txt => ({{ txt, gi }}))));
     let solved = [];

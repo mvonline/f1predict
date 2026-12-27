@@ -36,6 +36,20 @@ RADIO_QUOTES = [
     {"q": "Honestly, what are we doing here? Racing or ping pong?", "who": "Sebastian Vettel", "ctx": "2016 Russian GP (after Daniil Kvyat hit him twice)", "opts": ["Sebastian Vettel", "Fernando Alonso", "Max Verstappen", "Lewis Hamilton"]},
     {"q": "Get in there, Lewis!", "who": "Peter Bonnington (Bono)", "ctx": "Signature Mercedes victory call", "opts": ["Peter Bonnington (Bono)", "Toto Wolff", "Gianpiero Lambiase", "Will Joseph"]},
     {"q": "Not bad for a number two driver!", "who": "Mark Webber", "ctx": "2010 British GP Victory (Red Bull)", "opts": ["Mark Webber", "Rubens Barrichello", "Valtteri Bottas", "Sergio Pérez"]},
+    {"q": "Bwoah, it's the same for everyone.", "who": "Kimi Räikkönen", "ctx": "Signature Kimi Räikkönen interview & radio", "opts": ["Kimi Räikkönen", "Valtteri Bottas", "Mika Häkkinen", "Max Verstappen"]},
+    {"q": "Is the race over? Yes, you won!", "who": "Max Verstappen & GP", "ctx": "2022 Japanese GP Championship Confusion", "opts": ["Max Verstappen & GP", "Charles Leclerc", "Lando Norris", "Lewis Hamilton"]},
+    {"q": "I've got damage! No, wait, I'm fine!", "who": "Lando Norris", "ctx": "McLaren race radio", "opts": ["Lando Norris", "Oscar Piastri", "Daniel Ricciardo", "Carlos Sainz"]},
+    {"q": "Valtteri, it's James...", "who": "James Vowles", "ctx": "2018 Russian GP (Mercedes team order to Bottas)", "opts": ["James Vowles", "Toto Wolff", "Peter Bonnington", "Andrew Shovlin"]},
+    {"q": "I'm moving up and down, side to side, like a rollercoaster!", "who": "Lando Norris", "ctx": "2020 Austrian GP celebration radio", "opts": ["Lando Norris", "Daniel Ricciardo", "Alex Albon", "George Russell"]},
+    {"q": "Yes boys! Come on! What a win!", "who": "Daniel Ricciardo", "ctx": "2021 Italian GP Victory (McLaren 1-2 at Monza)", "opts": ["Daniel Ricciardo", "Lando Norris", "Max Verstappen", "Pierre Gasly"]},
+    {"q": "Oh my God! What did we just do?!", "who": "Pierre Gasly", "ctx": "2020 Italian GP Maiden Victory (AlphaTauri)", "opts": ["Pierre Gasly", "Esteban Ocon", "Sergio Pérez", "Carlos Sainz"]},
+    {"q": "Let's go!! First win in Formula 1!!", "who": "Oscar Piastri", "ctx": "2024 Hungarian GP Maiden Victory (McLaren)", "opts": ["Oscar Piastri", "Lando Norris", "George Russell", "Kimi Antonelli"]},
+    {"q": "Blue flags! Honestly, what is he doing?!", "who": "Sebastian Vettel", "ctx": "Classic Sebastian Vettel lapping traffic radio", "opts": ["Sebastian Vettel", "Fernando Alonso", "Max Verstappen", "Lewis Hamilton"]},
+    {"q": "Mein seat is full of water! Must be the water.", "who": "Charles Leclerc & Ferrari", "ctx": "2025 Australian GP (Ferrari instant classic radio)", "opts": ["Charles Leclerc & Ferrari", "Lewis Hamilton", "Carlos Sainz", "Lando Norris"]},
+    {"q": "Yabba Dabba Doo!!", "who": "Jenson Button", "ctx": "2009 World Championship Victory (Brawn GP)", "opts": ["Jenson Button", "Lewis Hamilton", "Rubens Barrichello", "Damon Hill"]},
+    {"q": "Ring-a-ding-ding-ding-ding!", "who": "Sebastian Vettel", "ctx": "Red Bull V8 victory celebration radio", "opts": ["Sebastian Vettel", "Mark Webber", "Daniel Ricciardo", "Max Verstappen"]},
+    {"q": "I have no power! No power!", "who": "Charles Leclerc", "ctx": "2019 Bahrain GP (losing maiden win from P1)", "opts": ["Charles Leclerc", "Carlos Sainz", "Max Verstappen", "Lando Norris"]},
+    {"q": "Copy, we are looking into it.", "who": "Ferrari Race Engineer", "ctx": "Classic Scuderia Ferrari telemetry radio", "opts": ["Ferrari Race Engineer", "Red Bull Race Engineer", "Mercedes Race Engineer", "Williams Race Engineer"]},
 ]
 
 STEWARD_CASES = [
@@ -174,6 +188,14 @@ SOUND_QUIZ_CLIPS = [
     {"name": "2021 Turkish GP Trackside", "ans": "1.6L V6 Turbo-Hybrid", "mp3": "/assets/audio/turkish_gp_2021_v6.mp3", "opts": ["1.6L V6 Turbo-Hybrid", "3.0L V12", "3.0L V10", "1950s Straight-8"]},
     {"name": "Renault F1 Brno Flyby (2010)", "ans": "2.4L V8 (Renault RS27)", "mp3": "/assets/audio/renault_f1_brno_2010.mp3", "opts": ["2.4L V8 (Renault RS27)", "1950s Straight-8", "1.6L V6 Hybrid", "Cosworth DFV"]},
     {"name": "McLaren-Mercedes MP4-23 Burnout (2008)", "ans": "2.4L V8 (Mercedes)", "mp3": "/assets/audio/mclaren_mp4_23_burnout_2008.mp3", "opts": ["2.4L V8 (Mercedes)", "3.0L V12", "1950s Straight-8", "1.6L V6 Hybrid"]},
+    {"name": "Renault R29 Pit Lane Warm-Up (2009)", "ans": "2.4L V8 (Renault RS27)", "mp3": "/assets/audio/renault_r29_piquet_2009.mp3", "opts": ["2.4L V8 (Renault RS27)", "3.0L V12", "1.6L V6 Hybrid", "Cosworth DFV"]},
+    {"name": "2011 Australian GP V8 Grid Flyby", "ans": "2.4L V8 Pack (2011)", "mp3": "/assets/audio/aus_gp_2011_v8.mp3", "opts": ["2.4L V8 Pack (2011)", "1.6L V6 Hybrid", "1950s Straight-8", "1.5L 1980s Turbo"]},
+    {"name": "Ferrari V8 Drift & Revs (2011)", "ans": "2.4L V8 (Ferrari 056)", "mp3": "/assets/audio/ferrari_v8_fisichella_2011.mp3", "opts": ["2.4L V8 (Ferrari 056)", "1.6L V6 Hybrid", "1950s Straight-8", "Cosworth DFV"]},
+    {"name": "2021 Turkish GP Corner Exit", "ans": "1.6L V6 Turbo-Hybrid", "mp3": "/assets/audio/turkish_gp_2021_v6_2.mp3", "opts": ["1.6L V6 Turbo-Hybrid", "3.0L V10", "2.4L V8", "3.0L V12"]},
+    {"name": "Red Bull-Renault RB5 (2009)", "ans": "2.4L V8 (Renault RS27)", "mp3": "https://upload.wikimedia.org/wikipedia/commons/transcoded/3/3e/Red_Bull-Renault_RB5_%282009%29.ogg/Red_Bull-Renault_RB5_%282009%29.ogg.mp3", "opts": ["2.4L V8 (Renault RS27)", "1950s Straight-8", "1.6L V6 Hybrid", "1.5L 1980s Turbo"]},
+    {"name": "Benetton-Ford B192 (1992)", "ans": "3.5L V8 (Ford HB)", "mp3": "https://upload.wikimedia.org/wikipedia/commons/transcoded/5/5b/Benetton-Ford_B192_%281992%29.ogg/Benetton-Ford_B192_%281992%29.ogg.mp3", "opts": ["3.5L V8 (Ford HB)", "1.6L V6 Hybrid", "1950s Straight-8", "1.5L 1980s Turbo"]},
+    {"name": "Tyrrell-Cosworth P34 6-Wheeler (1976)", "ans": "3.0L Cosworth DFV V8", "mp3": "https://upload.wikimedia.org/wikipedia/commons/transcoded/f/fb/Tyrrell-Cosworth_P34_%281976%29.ogg/Tyrrell-Cosworth_P34_%281976%29.ogg.mp3", "opts": ["3.0L Cosworth DFV V8", "3.0L V10", "2.4L V8", "1.6L V6 Hybrid"]},
+    {"name": "BRM P578 (1962)", "ans": "1.5L BRM V8 (1960s)", "mp3": "https://upload.wikimedia.org/wikipedia/commons/transcoded/4/4c/BRM_P578_%281962%29.ogg/BRM_P578_%281962%29.ogg.mp3", "opts": ["1.5L BRM V8 (1960s)", "3.0L V10", "1.6L V6 Hybrid", "2.4L V8"]},
 ]
 
 CONNECTIONS_BOARDS = [
@@ -252,4 +274,18 @@ TYRE_QUIZ = [
     {"track": "Singapore · 18-Lap Opening Stint on Smooth Street Tarmac", "clue": "Need good launch traction and stability without graining early in humid heat.", "ans": "🟡 Medium (C4)", "opts": ["🟡 Medium (C4)", "⚪ Hard (C3)", "🟢 Intermediate", "🔵 Full Wet"]},
     {"track": "Melbourne · Final 5-Lap Restart Shootout (Dry)", "clue": "Only 5 laps left after Red Flag — pure peak grip and standing-start launch matters most.", "ans": "🔴 Soft (C5)", "opts": ["🔴 Soft (C5)", "⚪ Hard (C3)", "🟢 Intermediate", "🔵 Full Wet"]},
 ]
+
+# Expand Tyre Compound Detective to 108+ unique realistic circuit/weather/stint scenarios
+_TYRE_CIRCUITS = [
+    "Monza", "Monaco", "Silverstone", "Spa-Francorchamps", "Suzuka", "Interlagos",
+    "Bahrain", "Jeddah", "Melbourne", "Barcelona", "Montreal", "Red Bull Ring",
+    "Hungaroring", "Zandvoort", "Baku", "Singapore", "COTA", "Mexico City",
+    "Las Vegas", "Lusail", "Yas Marina", "Imola", "Miami", "Shanghai",
+]
+for _c in _TYRE_CIRCUITS:
+    TYRE_QUIZ.append({"track": f"{_c} · Q3 Shootout (Dry, 1 Flying Lap)", "clue": f"Track is dry and rubbered in at {_c}. Maximum single-lap peak grip required for Pole Position.", "ans": "🔴 Soft", "opts": ["🔴 Soft", "🟡 Medium", "⚪ Hard", "🟢 Intermediate"]})
+    TYRE_QUIZ.append({"track": f"{_c} · Long 30-Lap Final Stint (Dry, High Fuel/Deg)", "clue": f"You need maximum durability to reach the chequered flag at {_c} without a second pit stop.", "ans": "⚪ Hard", "opts": ["⚪ Hard", "🔴 Soft", "🟢 Intermediate", "🔵 Full Wet"]})
+    TYRE_QUIZ.append({"track": f"{_c} · Light Rain Shower, Greasy Surface", "clue": f"Steady drizzle at {_c} — slicks are sliding everywhere, no deep standing water yet.", "ans": "🟢 Intermediate", "opts": ["🟢 Intermediate", "🔵 Full Wet", "🔴 Soft", "⚪ Hard"]})
+    TYRE_QUIZ.append({"track": f"{_c} · Torrential Cloudburst & Aquaplaning", "clue": f"Rivers of standing water crossing the racing line at {_c}; extreme aquaplaning risk.", "ans": "🔵 Full Wet", "opts": ["🔵 Full Wet", "🟢 Intermediate", "🟡 Medium", "🔴 Soft"]})
+
 
