@@ -248,8 +248,9 @@ def nav_bar(active: str = "circuits") -> str:
         (f"{BASE_URL}/", "⚡ Live Telemetry", "live"),
         (f"{BASE_URL}/calendar/", "📅 2027 Calendar", "calendar"),
         (f"{BASE_URL}/races/", "🏁 Races (1950–2026)", "races"),
-        (f"{BASE_URL}/classic/", "📼 Classic 2021–2022", "classic"),
-        (f"{BASE_URL}/circuits/", "🗺️ F1 Circuits Wiki", "circuits"),
+        (f"{BASE_URL}/drivers/", "🏎️ Drivers Wiki", "drivers"),
+        (f"{BASE_URL}/circuits/", "🗺️ Circuits Wiki", "circuits"),
+        (f"{BASE_URL}/classic/", "📼 Classic 21–22", "classic"),
     ]
     items = []
     for href, label, key in links:
@@ -749,8 +750,9 @@ def render_circuit_page(c: dict, wiki: dict, tech: dict, races: list, sessions: 
             else "—"
         )
         yr_link = f'<a href="{BASE_URL}/races/season/{r["year"]}/"><b>{r["year"]}</b></a>'
+        gp_link = f'<a href="{BASE_URL}/races/gp/{r["year"]}-r{r["round"]:02d}/">{html.escape(r["raceName"])}</a>'
         race_rows.append(
-            f"<tr><td>{yr_link}</td><td>{html.escape(r['raceName'])}</td><td><b>{html.escape(r['winner'])}</b></td>"
+            f"<tr><td>{yr_link}</td><td>{gp_link}</td><td><b>{html.escape(r['winner'])}</b></td>"
             f"<td>{html.escape(r['constructor'])}</td><td>{pole_txt}</td><td>{html.escape(str(r.get('laps') or '—'))}</td>"
             f"<td class='mono'>{html.escape(r.get('time') or '—')}</td><td class='mono'>{fl_txt}</td></tr>"
         )

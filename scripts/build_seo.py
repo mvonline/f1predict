@@ -58,8 +58,9 @@ def top_nav_html(active: str = "races") -> str:
         (f"{BASE_URL}/", "⚡ Live Telemetry", "live"),
         (f"{BASE_URL}/calendar/", "📅 2027 Calendar", "calendar"),
         (f"{BASE_URL}/races/", "🏁 Races (1950–2026)", "races"),
-        (f"{BASE_URL}/classic/", "📼 Classic 2021–2022", "classic"),
-        (f"{BASE_URL}/circuits/", "🗺️ F1 Circuits Wiki", "circuits"),
+        (f"{BASE_URL}/drivers/", "🏎️ Drivers Wiki", "drivers"),
+        (f"{BASE_URL}/circuits/", "🗺️ Circuits Wiki", "circuits"),
+        (f"{BASE_URL}/classic/", "📼 Classic 21–22", "classic"),
     ]
     items = "".join(
         f'<a class="nav-link{" active" if k == active else ""}" href="{u}">{lbl}</a>'
@@ -319,20 +320,19 @@ def render_season_page(year: int, races: list, all_years: list) -> str:
         c_href = f"{BASE_URL}/circuits/{circuit_slug(r['cid'])}/"
         pole = html.escape(r["pole"]) if r.get("pole") else "—"
         fl = html.escape(r["fl"]) if r.get("fl") else "—"
-        action_bits = []
-        if r.get("report_url"):
-            action_bits.append(f'<a class="act-btn rep" href="{r["report_url"]}">Report</a>')
+        gp_full_url = f"{BASE_URL}/races/gp/{year}-r{r['round']:02d}/"
+        action_bits = [f'<a class="act-btn rep" href="{gp_full_url}">Full Results</a>']
         if r.get("replay_url"):
             lbl = "▶ Classic" if r.get("is_classic") else "▶ Replay"
             cls = "act-btn classic" if r.get("is_classic") else "act-btn live"
             action_bits.append(f'<a class="{cls}" href="{r["replay_url"]}">{lbl}</a>')
-        act_html = " ".join(action_bits) if action_bits else f'<a class="act-btn wiki" href="{c_href}">3D Track</a>'
+        act_html = " ".join(action_bits)
 
         rows.append(
             f"<tr>"
             f"<td><b>R{r['round']}</b></td>"
             f"<td class='mono'>{html.escape(r['date'])}</td>"
-            f"<td><b>{html.escape(r['raceName'])}</b></td>"
+            f"<td><a href='{gp_full_url}'><b>{html.escape(r['raceName'])}</b></a></td>"
             f"<td><a href='{c_href}'>{html.escape(r['circuitName'])}</a></td>"
             f"<td><b>{html.escape(r['winner'])}</b></td>"
             f"<td>{html.escape(r['constructor'])}</td>"
@@ -454,14 +454,24 @@ def main():
         (f"{BASE_URL}/", "1.0", "daily"),
         (f"{BASE_URL}/calendar/", "0.95", "weekly"),
         (f"{BASE_URL}/races/", "0.9", "weekly"),
-        (f"{BASE_URL}/classic/", "0.8", "monthly"),
+        (f"{BASE_URL}/drivers/", "0.9", "weekly"),
         (f"{BASE_URL}/circuits/", "0.9", "weekly"),
+        (f"{BASE_URL}/classic/", "0.8", "monthly"),
     ]
     if os.path.exists("data/circuits_sitemap_urls.json"):
         with open("data/circuits_sitemap_urls.json") as cf:
             for cu in json.load(cf):
                 if cu != f"{BASE_URL}/circuits/":
                     sitemap_urls.append((cu, "0.8", "monthly"))
+    if os.path.exists("data/drivers_sitemap_urls.json"):
+        with open("data/drivers_sitemap_urls.json") as df:
+            for du in json.load(df):
+                if du != f"{BASE_URL}/drivers/":
+                    sitemap_urls.append((du, "0.75", "monthly"))
+    if os.path.exists("data/gp_sitemap_urls.json"):
+        with open("data/gp_sitemap_urls.json") as gf:
+            for gu in json.load(gf):
+                sitemap_urls.append((gu, "0.75", "monthly"))
 
     featured_sections = []
     gp_page_count = 0
@@ -710,14 +720,13 @@ def main():
     tbody.innerHTML = slice.map(r => {{
       const [yr, rd, dt, name, cid, cname, win, con, pole, laps, tm, repUrl, repPage, isCls] = r;
       const cSlug = cid.replace(/_/g, '-');
-      let acts = '';
-      if (repPage) acts += `<a class="act-btn rep" href="${{repPage}}">Report</a>`;
+      const gpUrl = `${{BASE}}/races/gp/${{yr}}-r${{String(rd).padStart(2,'0')}}/`;
+      let acts = `<a class="act-btn rep" href="${{gpUrl}}">Full Results</a>`;
       if (repUrl) acts += `<a class="act-btn ${{isCls ? 'cls' : 'live'}}" href="${{repUrl}}">${{isCls ? '▶ Classic' : '▶ Replay'}}</a>`;
-      if (!acts) acts = `<a class="act-btn rep" href="${{BASE}}/circuits/${{cSlug}}/">3D Track</a>`;
       return `<tr>` +
         `<td><a href="${{BASE}}/races/season/${{yr}}/"><b>${{yr}}</b></a></td>` +
         `<td class="mono">R${{rd}}</td>` +
-        `<td><b>${{esc(name)}}</b></td>` +
+        `<td><a href="${{gpUrl}}"><b>${{esc(name)}}</b></a></td>` +
         `<td><a href="${{BASE}}/circuits/${{cSlug}}/">${{esc(cname)}}</a></td>` +
         `<td><b>${{esc(win)}}</b></td>` +
         `<td>${{esc(con)}}</td>` +

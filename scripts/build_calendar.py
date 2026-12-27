@@ -282,8 +282,9 @@ def main():
       <a class="nav-link" href="{BASE_URL}/">⚡ Live Telemetry</a>
       <a class="nav-link active" href="{BASE_URL}/calendar/">📅 2027 Calendar</a>
       <a class="nav-link" href="{BASE_URL}/races/">🏁 Races (1950–2026)</a>
-      <a class="nav-link" href="{BASE_URL}/classic/">📼 Classic 2021–2022</a>
-      <a class="nav-link" href="{BASE_URL}/circuits/">🗺️ F1 Circuits Wiki</a>
+      <a class="nav-link" href="{BASE_URL}/drivers/">🏎️ Drivers Wiki</a>
+      <a class="nav-link" href="{BASE_URL}/circuits/">🗺️ Circuits Wiki</a>
+      <a class="nav-link" href="{BASE_URL}/classic/">📼 Classic 21–22</a>
     </nav>
   </header>
 

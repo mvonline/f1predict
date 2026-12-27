@@ -129,6 +129,7 @@ def main():
     html = html.replace("loadTeamRadio(sKey);", "// classic mode: no OpenF1 radio")
     html = html.replace('href="./races/"', 'href="../races/"')
     html = html.replace('href="./calendar/"', 'href="../calendar/"')
+    html = html.replace('href="./drivers/"', 'href="../drivers/"')
     html = html.replace('href="./circuits/', 'href="../circuits/')
     html = html.replace('href="./classic/"', 'href="../"')
     html = html.replace('>📼 Classic 21–22<', '>⚡ Live 2023–2026<')
