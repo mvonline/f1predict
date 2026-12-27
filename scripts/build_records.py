@@ -84,7 +84,25 @@ def main():
                 ],
             })
         if frames:
-            champ_data[str(yr)] = frames
+            # Prepend Round 0 (Pre-Season) where every driver starts at 0 pts
+            top_ids = []
+            for fr in frames:
+                for row in fr["top"]:
+                    if row[0] not in top_ids:
+                        top_ids.append(row[0])
+                    if len(top_ids) >= 8:
+                        break
+                if len(top_ids) >= 8:
+                    break
+            pre = {
+                "r": 0,
+                "gp": "Pre-Season",
+                "top": [
+                    [did, drivers.get(did, {}).get("name", did), team_by_yr_drv.get((yr, did), ""), 0.0]
+                    for did in top_ids
+                ],
+            }
+            champ_data[str(yr)] = [pre] + frames
 
     with open("docs/records/championship_races.json", "w", encoding="utf-8") as out:
         json.dump(champ_data, out, separators=(",", ":"), ensure_ascii=False)
@@ -183,14 +201,14 @@ def main():
     .rc-btn:hover{{border-color:#00d2be}}
     .rc-slider{{flex:1;min-width:160px;accent-color:#e10600}}
     .rc-round{{font-family:ui-monospace,monospace;font-size:13px;font-weight:800;color:#ffd600;margin-bottom:10px}}
-    .bar-list{{display:flex;flex-direction:column;gap:8px}}
-    .cr-row{{display:grid;grid-template-columns:180px 1fr 72px;gap:10px;align-items:center}}
-    @media(max-width:640px){{.cr-row{{grid-template-columns:130px 1fr 56px;font-size:12px}}}}
+    .bar-list{{position:relative;height:384px;overflow:hidden}}
+    .cr-row{{position:absolute;left:0;right:0;top:0;height:42px;display:grid;grid-template-columns:195px 1fr 78px;gap:10px;align-items:center;transition:transform .42s cubic-bezier(.22,1,.36,1),opacity .28s ease;will-change:transform}}
+    @media(max-width:640px){{.cr-row{{grid-template-columns:135px 1fr 60px;font-size:12px}}}}
     .cr-name{{font-weight:800;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
     .cr-sub{{font-size:10.5px;color:#8e8ea8;display:block;font-weight:600}}
     .cr-track{{height:24px;background:#101018;border-radius:5px;overflow:hidden;border:1px solid #242438}}
-    .cr-fill{{height:100%;border-radius:5px;transition:width .25s ease}}
-    .cr-pts{{font-family:ui-monospace,monospace;font-weight:900;color:#00d2be;text-align:right}}
+    .cr-fill{{height:100%;border-radius:5px;will-change:width}}
+    .cr-pts{{font-family:ui-monospace,monospace;font-weight:900;color:#00d2be;text-align:right;font-variant-numeric:tabular-nums}}
     .rec-grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(460px,1fr));gap:16px}}
     @media(max-width:540px){{.rec-grid{{grid-template-columns:1fr}}}}
     .rec-card{{background:#181824;border:1px solid #2b2b40;border-radius:10px;padding:16px}}
@@ -215,12 +233,17 @@ def main():
     <div class="rc-controls">
       <select id="rc-yr" title="Select Season">{yr_opts}</select>
       <button class="rc-btn primary" id="rc-play">▶ Play</button>
+      <select id="rc-spd" title="Animation Speed">
+        <option value="0.55">0.5× Smooth</option>
+        <option value="0.95" selected>1× Normal</option>
+        <option value="1.8">2× Fast</option>
+      </select>
       <button class="rc-btn" data-yr="2021">🔥 2021 VER vs HAM</button>
       <button class="rc-btn" data-yr="2008">🌧️ 2008 HAM vs MAS</button>
       <button class="rc-btn" data-yr="2012">⚡ 2012 VET vs ALO</button>
       <button class="rc-btn" data-yr="2025">🏁 2025</button>
       <button class="rc-btn" data-yr="2026">🚀 2026</button>
-      <input type="range" class="rc-slider" id="rc-sl" min="0" max="21" value="0">
+      <input type="range" class="rc-slider" id="rc-sl" min="0" max="22" step="0.02" value="0">
     </div>
     <div class="rc-round" id="rc-lbl">Loading championship data...</div>
     <div class="bar-list" id="rc-bars"></div>
@@ -301,55 +324,134 @@ def main():
   const colOf = t => {{ for (const [k, v] of Object.entries(COLORS)) if ((t||'').includes(k)) return v; return "#e10600"; }};
   const esc = s => String(s||'').replace(/[&<>"]/g, c => ({{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}}[c]));
 
-  let ALL = null, yr = "2021", idx = 0, timer = null;
+  let ALL = null, yr = "2021", prog = 0, rafId = null, lastTs = 0;
+  let rowNodes = new Map(), seasonDrivers = new Map();
+  const ROW_H = 48;
   const yrSel = document.getElementById('rc-yr');
+  const spdSel = document.getElementById('rc-spd');
   const sl = document.getElementById('rc-sl');
   const lbl = document.getElementById('rc-lbl');
   const bars = document.getElementById('rc-bars');
   const playBtn = document.getElementById('rc-play');
 
-  function stop() {{ if (timer) {{ clearInterval(timer); timer = null; }} playBtn.textContent = '▶ Play'; }}
+  function stop() {{
+    if (rafId) {{ cancelAnimationFrame(rafId); rafId = null; }}
+    playBtn.textContent = '▶ Play';
+  }}
 
-  function drawFrame() {{
+  function buildSeasonRows(frames) {{
+    bars.innerHTML = '';
+    rowNodes.clear();
+    seasonDrivers.clear();
+    for (const fr of frames) {{
+      for (const [did, name, tm] of fr.top) {{
+        if (!seasonDrivers.has(did)) seasonDrivers.set(did, {{ did, name, tm }});
+      }}
+    }}
+    let initIdx = 0;
+    for (const [did, info] of seasonDrivers.entries()) {{
+      const el = document.createElement('div');
+      el.className = 'cr-row';
+      el.style.transform = `translateY(${{Math.min(initIdx, 8) * ROW_H}}px)`;
+      el.style.opacity = initIdx < 8 ? '1' : '0';
+      el.innerHTML = `<div class="cr-name"><span class="cr-crown"></span><a href="${{BASE}}/drivers/${{did}}/" style="color:#fff">${{esc(info.name)}}</a><span class="cr-sub">${{esc(info.tm)}}</span></div>
+        <div class="cr-track"><div class="cr-fill" style="width:0%;background:${{colOf(info.tm)}}"></div></div>
+        <div class="cr-pts">0 pts</div>`;
+      bars.appendChild(el);
+      rowNodes.set(did, {{
+        el,
+        crown: el.querySelector('.cr-crown'),
+        fill: el.querySelector('.cr-fill'),
+        pts: el.querySelector('.cr-pts'),
+      }});
+      initIdx++;
+    }}
+  }}
+
+  function renderAt(p) {{
     const frames = ALL[yr] || [];
     if (!frames.length) return;
-    if (idx >= frames.length) idx = frames.length - 1;
-    sl.max = String(frames.length - 1);
-    sl.value = String(idx);
-    const fr = frames[idx];
-    const maxP = Math.max(fr.top[0]?.[3] || 1, 1);
-    lbl.textContent = `${{yr}} Season · Round ${{fr.r}} / ${{frames.length}} — ${{fr.gp}} GP`;
-    bars.innerHTML = fr.top.map(([did, name, tm, pts], i) => {{
-      const pct = Math.max(3, (pts / maxP) * 100);
-      return `<div class="cr-row">
-        <div class="cr-name"><a href="${{BASE}}/drivers/${{did}}/" style="color:#fff">${{i === 0 ? '👑 ' : ''}}${{esc(name)}}</a><span class="cr-sub">${{esc(tm)}}</span></div>
-        <div class="cr-track"><div class="cr-fill" style="width:${{pct}}%;background:${{colOf(tm)}}"></div></div>
-        <div class="cr-pts">${{pts}} pts</div>
-      </div>`;
-    }}).join('');
+    const maxIdx = frames.length - 1;
+    prog = Math.max(0, Math.min(maxIdx, p));
+    sl.max = String(maxIdx);
+    sl.value = prog.toFixed(2);
+
+    const i0 = Math.floor(prog);
+    const i1 = Math.min(maxIdx, i0 + 1);
+    const frac = prog - i0;
+    const f0 = frames[i0], f1 = frames[i1];
+
+    const map0 = new Map(f0.top.map(r => [r[0], r[3]]));
+    const map1 = new Map(f1.top.map(r => [r[0], r[3]]));
+
+    const scored = [];
+    for (const did of seasonDrivers.keys()) {{
+      const p0 = map0.has(did) ? map0.get(did) : 0;
+      const p1 = map1.has(did) ? map1.get(did) : p0;
+      const val = p0 + (p1 - p0) * frac;
+      scored.push([did, val]);
+    }}
+    scored.sort((a, b) => b[1] - a[1]);
+
+    const leaderPts = scored[0]?.[1] || 0;
+    const scaleMax = Math.max(leaderPts, 25);
+    const activeFrame = frac > 0.5 ? f1 : f0;
+    const totalRounds = maxIdx;
+    lbl.textContent = activeFrame.r === 0
+      ? `${{yr}} Season · Pre-Season Grid (0 pts — Ready for Lights Out)`
+      : `${{yr}} Season · Round ${{activeFrame.r}} / ${{totalRounds}} — ${{activeFrame.gp}} GP`;
+
+    scored.forEach(([did, val], rank) => {{
+      const node = rowNodes.get(did);
+      if (!node) return;
+      const visible = rank < 8;
+      node.el.style.transform = `translateY(${{(visible ? rank : 8) * ROW_H}}px)`;
+      node.el.style.opacity = visible ? '1' : '0';
+      node.el.style.pointerEvents = visible ? 'auto' : 'none';
+      const pct = leaderPts <= 0.01 ? 0 : Math.max(1.5, (val / scaleMax) * 100);
+      node.fill.style.width = pct.toFixed(2) + '%';
+      const shown = Math.abs(val - Math.round(val)) < 0.05 ? String(Math.round(val)) : val.toFixed(1);
+      node.pts.textContent = `${{shown}} pts`;
+      node.crown.textContent = (rank === 0 && val > 0) ? '👑 ' : '';
+    }});
   }}
 
   function setYear(y) {{
     stop();
     yr = String(y);
     yrSel.value = yr;
-    idx = 0;
-    drawFrame();
+    const frames = ALL[yr] || [];
+    buildSeasonRows(frames);
+    renderAt(0);
+  }}
+
+  function tick(ts) {{
+    if (!lastTs) lastTs = ts;
+    const dt = Math.min(0.08, (ts - lastTs) / 1000);
+    lastTs = ts;
+    const speed = parseFloat(spdSel.value) || 0.95;
+    const frames = ALL[yr] || [];
+    const maxIdx = Math.max(0, frames.length - 1);
+    const nextP = prog + dt * speed;
+    if (nextP >= maxIdx) {{
+      renderAt(maxIdx);
+      stop();
+      return;
+    }}
+    renderAt(nextP);
+    rafId = requestAnimationFrame(tick);
   }}
 
   yrSel.onchange = () => setYear(yrSel.value);
-  sl.oninput = () => {{ stop(); idx = Number(sl.value); drawFrame(); }};
+  sl.oninput = () => {{ stop(); renderAt(parseFloat(sl.value) || 0); }};
   document.querySelectorAll('[data-yr]').forEach(b => b.onclick = () => {{ setYear(b.dataset.yr); playBtn.click(); }});
   playBtn.onclick = () => {{
-    if (timer) {{ stop(); return; }}
+    if (rafId) {{ stop(); return; }}
     const frames = ALL[yr] || [];
-    if (idx >= frames.length - 1) idx = 0;
+    if (prog >= frames.length - 1) renderAt(0);
     playBtn.textContent = '⏸ Pause';
-    timer = setInterval(() => {{
-      idx++;
-      if (idx >= frames.length) {{ stop(); return; }}
-      drawFrame();
-    }}, 420);
+    lastTs = 0;
+    rafId = requestAnimationFrame(tick);
   }};
 
   fetch('./championship_races.json').then(r => r.json()).then(d => {{
