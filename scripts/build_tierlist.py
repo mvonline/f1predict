@@ -9,7 +9,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from site_layout import BASE_URL, CF_BEACON, THEME_HEAD, nav_bar as shared_nav_bar
+from site_layout import BASE_URL, CF_BEACON, THEME_HEAD, GAME_COUNT, nav_bar as shared_nav_bar
 
 DECKS = {
     "drivers": {
@@ -112,7 +112,7 @@ def main():
 
   <footer>
     <span>F1 Battle Radar · F1 Tier List Maker · <a href="https://www.instagram.com/f1zerotoengineer/" target="_blank" rel="noopener me">📸 @f1zerotoengineer</a></span>
-    <span><a href="{BASE_URL}/games/">🎮 20 F1 Games</a> · <a href="{BASE_URL}/compare/">⚔️ Compare</a> · <a href="{BASE_URL}/chain/">🔗 Six Degrees</a></span>
+    <span><a href="{BASE_URL}/games/">🎮 {GAME_COUNT} F1 Games</a> · <a href="{BASE_URL}/compare/">⚔️ Compare</a> · <a href="{BASE_URL}/chain/">🔗 Six Degrees</a></span>
   </footer>
 </div>
 <script>

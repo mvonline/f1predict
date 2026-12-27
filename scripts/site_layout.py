@@ -4,7 +4,22 @@ Provides the unified stylesheet link, favicon, canonical top navigation header,
 footer, and analytics/table-tools scripts so every page shares one exact design system.
 """
 
+import os as _os
+import re as _re
+
 BASE_URL = "https://f1predict.vafa.one"
+
+
+def _detect_game_count() -> int:
+    try:
+        src = open(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "build_games.py"), encoding="utf-8").read()
+        cnt = len(_re.findall(r'class="g-tab[^"]*"\s+data-game="', src))
+        return cnt if cnt > 0 else 26
+    except Exception:
+        return 26
+
+
+GAME_COUNT = _detect_game_count()
 
 FAVICON_TAG = (
     "<link rel=\"icon\" type=\"image/svg+xml\" href=\"data:image/svg+xml,"

@@ -12,7 +12,7 @@ import sys
 from collections import defaultdict
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from site_layout import BASE_URL, CF_BEACON, THEME_HEAD, nav_bar as shared_nav_bar
+from site_layout import BASE_URL, CF_BEACON, THEME_HEAD, GAME_COUNT, nav_bar as shared_nav_bar
 
 
 def build_on_this_day():
@@ -52,10 +52,10 @@ def main():
     if os.path.exists("docs/demos/sessions.json"):
         sessions_cnt = len(json.load(open("docs/demos/sessions.json", encoding="utf-8")).get("sessions", []))
 
-    title = "F1 Battle Radar · Complete Formula 1 Telemetry, 20 Paddock Games, 3D Circuits & Encyclopedia (1950–2027)"
+    title = f"F1 Battle Radar · Complete Formula 1 Telemetry, {GAME_COUNT} Paddock Games, 3D Circuits & Encyclopedia (1950–2027)"
     desc = (
-        "The complete Formula 1 data & interactive hub: 137 Live Telemetry Replays (2021–2026), "
-        "20 F1 Paddock Games, Head-to-Head Driver Comparator, All-Time Records & Chart Race, "
+        f"The complete Formula 1 data & interactive hub: {sessions_cnt} Live Telemetry Replays (2021–2026), "
+        f"{GAME_COUNT} F1 Paddock Games, Head-to-Head Driver Comparator, All-Time Records & Chart Race, "
         "Official 2027 Calendar, 1,172 Grands Prix with Q1/Q2/Q3, 921 Drivers, 187 Constructors & 78 3D Circuits."
     )
 
@@ -163,16 +163,16 @@ def main():
   <section class="hero-hub">
     <div class="hero-kicker">🏁 FORMULA 1 TELEMETRY, GAMES &amp; ENCYCLOPEDIA (1950–2027)</div>
     <h1>Everything Formula 1 in One Fast, Data-Driven Platform</h1>
-    <p class="hero-sub">Explore <strong>{sessions_cnt} full interactive telemetry replays</strong> (2021–2026), play <strong>20 F1 Paddock games</strong>, compare any two drivers head-to-head, replay <strong>77 championship battles</strong>, and dive into every race, driver, constructor, car photo, and 3D circuit since 1950.</p>
+    <p class="hero-sub">Explore <strong>{sessions_cnt} full interactive telemetry replays</strong> (2021–2026), play <strong>{GAME_COUNT} F1 Paddock games</strong>, compare any two drivers head-to-head, replay <strong>77 championship battles</strong>, and dive into every race, driver, constructor, car photo, and 3D circuit since 1950.</p>
 
     <button type="button" class="hero-search-btn" onclick="document.getElementById('gs-open-btn')?.click()">
-      <span>🔍 Search 921 drivers, 187 teams, 78 3D circuits, 20 games...</span>
+      <span>🔍 Search 921 drivers, 187 teams, 78 3D circuits, {GAME_COUNT} games...</span>
       <span class="gs-kbd">Ctrl+K</span>
     </button>
 
     <div class="hero-ctas">
       <a class="btn-primary" href="/telemetry/">⚡ Launch Live Telemetry Radar</a>
-      <a class="btn-sec" href="/games/">🎮 Play 20 Paddock Games</a>
+      <a class="btn-sec" href="/games/">🎮 Play {GAME_COUNT} Paddock Games</a>
       <a class="btn-sec" href="/compare/">⚔️ Compare Drivers H2H</a>
       <a class="btn-sec" href="/records/">🏆 Records &amp; Chart Race</a>
     </div>
@@ -224,7 +224,7 @@ def main():
 
     <article class="hub-card gold">
       <div class="hc-top">
-        <a class="hc-title" href="/games/">🎮 20 F1 Paddock Games</a>
+        <a class="hc-title" href="/games/">🎮 {GAME_COUNT} F1 Paddock Games</a>
         <span class="hc-badge">20 GAMES</span>
       </div>
       <p class="hc-desc">Play viral paddock classics powered by real 1950–2026 F1 data — 3×3 Immaculate Grid, F1 Wordle, Grill the Grid 60s Blitz, Pit Stop Wheel-Gun, 10s Blind Stop, Lights-Out &amp; Strategy Boss.</p>
@@ -481,7 +481,7 @@ def main():
 
   <footer>
     <span>F1 Battle Radar · Complete Formula 1 Data &amp; Telemetry Platform (1950–2027) · <a href="https://www.instagram.com/f1zerotoengineer/" target="_blank" rel="noopener me">📸 @f1zerotoengineer</a> · <a href="mailto:f1predict@vafa.one">f1predict@vafa.one</a></span>
-    <span style="display:flex;flex-wrap:wrap;gap:10px;align-items:center"><a href="/telemetry/">Live Telemetry</a> · <a href="/games/">20 Games</a> · <a href="/compare/">Compare</a> · <a href="/records/">Records</a> · <a class="coffee-btn" href="https://buymeacoffee.com/vafaone" target="_blank" rel="noopener">☕ Buy Me a Coffee</a></span>
+    <span style="display:flex;flex-wrap:wrap;gap:10px;align-items:center"><a href="/telemetry/">Live Telemetry</a> · <a href="/games/">{GAME_COUNT} Games</a> · <a href="/compare/">Compare</a> · <a href="/records/">Records</a> · <a class="coffee-btn" href="https://buymeacoffee.com/vafaone" target="_blank" rel="noopener">☕ Buy Me a Coffee</a></span>
   </footer>
 </div>
 <script>
