@@ -32,6 +32,12 @@
     .st-box .v{font-family:ui-monospace,monospace;font-size:24px;font-weight:900;color:#fff}
     .st-box .k{font-size:11px;color:#9898b2;text-transform:uppercase;letter-spacing:.5px;margin-top:2px}
 
+    .next-gp-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;background:linear-gradient(90deg,rgba(225,6,0,.15),#181824 55%,#141422);border:1px solid rgba(225,6,0,.42);border-radius:10px;padding:13px 18px;margin-bottom:20px}
+    .ngp-left{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+    .ngp-tag{background:#e10600;color:#fff;font-family:ui-monospace,monospace;font-size:10.5px;font-weight:900;padding:3px 8px;border-radius:4px;letter-spacing:.6px}
+    .ngp-name{font-weight:900;font-size:15px;color:#fff}
+    .ngp-meta{font-size:12.5px;color:#b2b2c8}
+    .ngp-cd{font-family:ui-monospace,monospace;font-size:16px;font-weight:900;color:#00d2be;white-space:nowrap}
     .sec-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:28px 0 14px}
     .sec-head h2{margin:0;font-size:19px;border-left:3px solid #e10600;padding-left:10px}
     .bento{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
@@ -90,8 +96,17 @@
     </div>
   </section>
 
+  <section class="next-gp-bar" aria-label="Next 2027 Grand Prix Countdown">
+    <div class="ngp-left">
+      <span class="ngp-tag">NEXT GRAND PRIX · 2027 R01</span>
+      <span class="ngp-name">🇧🇭 Bahrain Grand Prix · Sakhir</span>
+      <span class="ngp-meta">12–14 Mar 2027 · Sprint Weekend · <a href="/calendar/">Full 2027 Schedule →</a></span>
+    </div>
+    <div class="ngp-cd" id="home-cd">--d --h --m --s</div>
+  </section>
+
   <div class="sec-head">
-    <h2>🚀 Explore All 9 Modules</h2>
+    <h2>🏁 Pit Wall, Games &amp; F1 Encyclopedia</h2>
   </div>
 
   <section class="bento">
@@ -240,6 +255,18 @@
     <span style="display:flex;flex-wrap:wrap;gap:10px;align-items:center"><a href="/telemetry/">Live Telemetry</a> · <a href="/games/">20 Games</a> · <a href="/compare/">Compare</a> · <a href="/records/">Records</a> · <a class="coffee-btn" href="https://buymeacoffee.com/vafaone" target="_blank" rel="noopener">☕ Buy Me a Coffee</a></span>
   </footer>
 </div>
+<script>
+(function(){
+  const target = Date.parse('2027-03-14T15:00:00Z');
+  const el = document.getElementById('home-cd');
+  function tick(){
+    const d = Math.max(0, Math.floor((target - Date.now()) / 1000));
+    const days = Math.floor(d / 86400), hrs = Math.floor((d % 86400) / 3600), mins = Math.floor((d % 3600) / 60), secs = d % 60;
+    if (el) el.textContent = `${days}d ${String(hrs).padStart(2,'0')}h ${String(mins).padStart(2,'0')}m ${String(secs).padStart(2,'0')}s`;
+  }
+  tick(); setInterval(tick, 1000);
+})();
+</script>
 <script defer src='/table-tools.js'></script><script defer src='/global-search.js'></script><!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "8062e42f3ebc4730af98e3300bcddc65"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
