@@ -52,13 +52,15 @@ def main():
     if os.path.exists("docs/demos/sessions.json"):
         sessions_cnt = len(json.load(open("docs/demos/sessions.json", encoding="utf-8")).get("sessions", []))
 
-    # Extract 5 iconic real GPS circuit paths for the cinematic hero SVG animation
+    # Extract ALL 24 active 2027 F1 Calendar real GPS circuit paths for the cinematic hero SVG animation
     hero_tracks = []
     if os.path.exists("docs/games/games_data.json"):
+        import build_calendar as _bc
         gd = json.load(open("docs/games/games_data.json", encoding="utf-8"))
-        wanted = [("monza", "🇮🇹 Monza"), ("spa", "🇧🇪 Spa"), ("monaco", "🇲🇨 Monaco"), ("silverstone", "🇬🇧 Silverstone"), ("suzuka", "🇯🇵 Suzuka")]
         by_slug = {c.get("slug"): c for c in gd.get("circuits", [])}
-        for slug, lbl in wanted:
+        cals = getattr(_bc, "CALENDAR_2027", getattr(_bc, "RACES_2027", []))
+        for ev in cals:
+            slug = ev["cid"].replace("_", "-")
             c = by_slug.get(slug)
             if not c or not c.get("pts"):
                 continue
@@ -71,7 +73,9 @@ def main():
             ox = (360.0 - dx * sc) / 2.0
             oy = (220.0 - dy * sc) / 2.0
             d_str = "M " + " L ".join(f"{ox + (p[0]-min(xs))*sc:.1f} {oy + (p[1]-min(ys))*sc:.1f}" for p in pts) + " Z"
-            hero_tracks.append({"slug": slug, "lbl": lbl, "d": d_str})
+            short_lbl = f"{ev['flag']} {ev['gp'].replace(' Grand Prix', '')}"
+            opt_lbl = f"R{ev['r']:02d} · {ev['flag']} {ev['gp']} ({ev['circuit']})"
+            hero_tracks.append({"slug": slug, "lbl": short_lbl, "opt": opt_lbl, "d": d_str})
     hero_tracks_json = json.dumps(hero_tracks, ensure_ascii=False)
 
     title = f"F1 Battle Radar · Complete Formula 1 Telemetry, {GAME_COUNT} Paddock Games, 3D Circuits & Encyclopedia (1950–2027)"
@@ -181,7 +185,7 @@ def main():
     .ig-banner h3{{margin:0 0 4px;font-size:18px}}
     .ig-banner p{{margin:0;color:#b2b2c8;font-size:13.5px}}
     .hero-split{{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(290px,0.85fr);gap:22px;align-items:center}}
-    @media(max-width:940px){{.hero-split{{grid-template-columns:1fr}}}}
+    @media(max-width:940px){{.hero-split{{grid-template-columns:1fr}}.cine-box{{display:none}}}}
     .cine-box{{background:radial-gradient(circle at 50% 45%,rgba(0,210,190,.1),rgba(10,11,18,.92) 72%);border:1px solid #2c2e48;border-radius:12px;padding:12px 14px;position:relative;overflow:hidden}}
     .cine-top{{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;font-family:ui-monospace,monospace;font-size:10.5px;color:#9ea0bc}}
     .cine-lights{{display:flex;gap:4px;align-items:center}}
@@ -192,10 +196,8 @@ def main():
     .cine-lights span:nth-child(5){{animation-delay:.72s}}
     @keyframes cinePulse{{0%,100%{{opacity:.22;box-shadow:none}}40%,65%{{opacity:1;box-shadow:0 0 9px #e10600}}}}
     .cine-svg{{width:100%;height:auto;display:block}}
-    .cine-pills{{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;margin-top:6px}}
-    .cine-pill{{background:#0e0f18;border:1px solid #2b2d46;color:#b2b4ce;padding:3px 8px;border-radius:99px;font-size:11px;font-weight:700;cursor:pointer;transition:all .15s}}
-    .cine-pill:hover,.cine-pill.on{{border-color:#00d2be;color:#fff;background:rgba(0,210,190,.16)}}
-    @media(prefers-reduced-motion:reduce){{.cine-lights span{{animation:none}}}}
+    .cine-sel{{width:100%;margin-top:8px;background:#0e0f18;border:1px solid #2f324d;color:#e6e8f8;padding:7px 10px;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;outline:none}}
+    .cine-sel:focus,.cine-sel:hover{{border-color:#00d2be}}
   </style>
   {THEME_HEAD}
 </head>
@@ -241,7 +243,7 @@ def main():
           <circle id="cine-d2" r="4.5" fill="#ff3b30" filter="url(#glow-c)"/>
           <circle id="cine-d3" r="4.2" fill="#ff9500" filter="url(#glow-c)"/>
         </svg>
-        <div class="cine-pills" id="cine-pills"></div>
+        <select id="cine-sel" class="cine-sel" aria-label="Select 2027 Active F1 Circuit"></select>
       </div>
     </div>
 
@@ -621,8 +623,8 @@ def main():
     const trails = [document.getElementById('cine-t1'), document.getElementById('cine-t2'), document.getElementById('cine-t3')];
     const dots = [document.getElementById('cine-d1'), document.getElementById('cine-d2'), document.getElementById('cine-d3')];
     const hud = document.getElementById('cine-hud');
-    const pillsEl = document.getElementById('cine-pills');
-    let totalLen = 600, curTrack = 0, phase = 0;
+    const selEl = document.getElementById('cine-sel');
+    let totalLen = 600, curTrack = 0;
 
     function loadCine(idx) {{
       curTrack = idx % CINE_TRACKS.length;
@@ -631,14 +633,15 @@ def main():
       pLine.setAttribute('d', tr.d);
       trails.forEach(t => t.setAttribute('d', tr.d));
       totalLen = pLine.getTotalLength() || 600;
-      const tailLen = Math.max(42, totalLen * 0.14);
+      const tailLen = Math.max(38, totalLen * 0.13);
       trails.forEach(t => t.setAttribute('stroke-dasharray', `${{tailLen}} ${{totalLen}}`));
-      hud.textContent = `${{tr.lbl.toUpperCase()}} · REAL GPS`;
-      pillsEl.querySelectorAll('.cine-pill').forEach((b, i) => b.classList.toggle('on', i === curTrack));
+      if (selEl) selEl.value = String(curTrack);
     }}
 
-    pillsEl.innerHTML = CINE_TRACKS.map((tr, i) => `<button type="button" class="cine-pill${{i===0?' on':''}}" data-ci="${{i}}">${{tr.lbl}}</button>`).join('');
-    pillsEl.querySelectorAll('.cine-pill').forEach(b => b.onclick = () => loadCine(Number(b.dataset.ci)));
+    if (selEl) {{
+      selEl.innerHTML = CINE_TRACKS.map((tr, i) => `<option value="${{i}}">${{tr.opt}}</option>`).join('');
+      selEl.addEventListener('change', e => loadCine(Number(e.target.value)));
+    }}
     loadCine(0);
 
     const cars = [
