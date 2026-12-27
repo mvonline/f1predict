@@ -1277,6 +1277,10 @@ html[data-theme="light"] .std {
 html[data-theme="light"] .cr-pts {
   color: #0b7369 !important;
 }
+html[data-theme="light"] .pb.p3 { color: #9c5200 !important; }
+html[data-theme="light"] .pb.dns { color: #a85500 !important; }
+html[data-theme="light"] .pb.dsq,
+html[data-theme="light"] .t-tag.fl { color: #7a22b8 !important; }
 html[data-theme="light"] .drv-node a,
 html[data-theme="light"] .d-card a,
 html[data-theme="light"] .c-card a {
