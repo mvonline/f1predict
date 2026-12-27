@@ -41,6 +41,7 @@ def nav_bar(active: str = "drivers") -> str:
         (f"{BASE_URL}/calendar/", "📅 2027 Calendar", "calendar"),
         (f"{BASE_URL}/races/", "🏁 Races (1950–2026)", "races"),
         (f"{BASE_URL}/drivers/", "🏎️ Drivers Wiki", "drivers"),
+        (f"{BASE_URL}/constructors/", "🏭 Constructors", "constructors"),
         (f"{BASE_URL}/circuits/", "🗺️ Circuits Wiki", "circuits"),
     ]
     items = "".join(
@@ -169,22 +170,24 @@ def main():
         dsq_cnt = sum(1 for r in d_res if (r.get("positionText") or "").upper() in ("DSQ", "EX"))
         fin_cnt = sum(1 for r in d_res if r.get("positionNumber") is not None)
 
-        # Teams driven for (chronological unique)
+        # Teams driven for (chronological unique) -> (cid, name)
         teams_ordered = []
         seen_t = set()
         for r in reversed(d_res):
-            tname = constructors.get(r["constructorId"], r["constructorId"])
-            if tname not in seen_t:
-                seen_t.add(tname)
-                teams_ordered.append(tname)
+            cid_t = r["constructorId"]
+            tname = constructors.get(cid_t, cid_t)
+            if cid_t not in seen_t:
+                seen_t.add(cid_t)
+                teams_ordered.append((cid_t, tname))
 
         # Season-by-season aggregation
         by_yr = defaultdict(lambda: {"teams": [], "starts": 0, "wins": 0, "podiums": 0, "poles": 0, "fls": 0, "dnfs": 0, "pts": 0.0})
         for r in d_res:
             s = by_yr[r["year"]]
-            tname = constructors.get(r["constructorId"], r["constructorId"])
-            if tname not in s["teams"]:
-                s["teams"].append(tname)
+            cid_t = r["constructorId"]
+            tname = constructors.get(cid_t, cid_t)
+            if (cid_t, tname) not in s["teams"]:
+                s["teams"].append((cid_t, tname))
             pt = (r.get("positionText") or "").upper()
             if pt not in ("DNS", "DNQ", "DNPQ", "WD"):
                 s["starts"] += 1
@@ -205,10 +208,11 @@ def main():
             s = by_yr[yr]
             w_pos, w_pts, w_won = wdc_by_drv.get(did, {}).get(yr, ("—", s["pts"], False))
             w_badge = f'<span class="pb p1">🏆 P1</span>' if w_won else (f"P{w_pos}" if str(w_pos).isdigit() else str(w_pos))
+            team_links = ", ".join(f'<a href="{BASE_URL}/constructors/{tcid}/">{html.escape(tn)}</a>' for tcid, tn in s["teams"])
             season_rows.append(
                 f"<tr>"
                 f"<td><a href='{BASE_URL}/races/season/{yr}/'><b>{yr}</b></a></td>"
-                f"<td>{html.escape(', '.join(s['teams']))}</td>"
+                f"<td>{team_links}</td>"
                 f"<td class='num'>{s['starts']}</td>"
                 f"<td class='num'>{s['wins']}</td>"
                 f"<td class='num'>{s['podiums']}</td>"
@@ -248,7 +252,7 @@ def main():
                 f"<td><a href='{BASE_URL}/races/season/{r['year']}/'><b>{r['year']}</b></a></td>"
                 f"<td class='mono'>R{r['round']:02d}</td>"
                 f"<td><a href='{gp_url}'><b>{html.escape(gp_short)}</b></a> <span class='sub-c'>{html.escape(cname)}</span></td>"
-                f"<td>{html.escape(tname)}</td>"
+                f"<td><a href='{BASE_URL}/constructors/{r['constructorId']}/'>{html.escape(tname)}</a></td>"
                 f"<td class='mono'>{html.escape(str(grid))}</td>"
                 f"<td>{pos_badge(r.get('positionText'))}</td>"
                 f"<td class='mono'>{pg_txt}</td>"
@@ -386,7 +390,7 @@ def main():
       <div class="bio-item"><div class="bk">Place of Birth (POB)</div><div class="bv">{html.escape(pob_full)}</div></div>
       <div class="bio-item"><div class="bk">Nationality</div><div class="bv">{flag} {html.escape(nat_name or '—')}</div></div>
       {f'<div class="bio-item"><div class="bk">Date of Death</div><div class="bv">{html.escape(dod)}</div></div>' if dod else ''}
-      <div class="bio-item"><div class="bk">Constructors ({len(teams_ordered)})</div><div class="bv" style="font-size:13px">{html.escape(', '.join(teams_ordered) or '—')}</div></div>
+      <div class="bio-item"><div class="bk">Constructors ({len(teams_ordered)})</div><div class="bv" style="font-size:13px">{', '.join(f'<a href="{BASE_URL}/constructors/{tcid}/">{html.escape(tn)}</a>' for tcid, tn in teams_ordered) or '—'}</div></div>
     </div>
   </section>
 

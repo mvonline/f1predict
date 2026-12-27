@@ -250,6 +250,7 @@ def nav_bar(active: str = "circuits") -> str:
         (f"{BASE_URL}/calendar/", "📅 2027 Calendar", "calendar"),
         (f"{BASE_URL}/races/", "🏁 Races (1950–2026)", "races"),
         (f"{BASE_URL}/drivers/", "🏎️ Drivers Wiki", "drivers"),
+        (f"{BASE_URL}/constructors/", "🏭 Constructors", "constructors"),
         (f"{BASE_URL}/circuits/", "🗺️ Circuits Wiki", "circuits"),
     ]
     items = []

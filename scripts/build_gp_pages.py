@@ -94,6 +94,7 @@ def nav_bar() -> str:
         (f"{BASE_URL}/calendar/", "📅 2027 Calendar"),
         (f"{BASE_URL}/races/", "🏁 Races (1950–2026)"),
         (f"{BASE_URL}/drivers/", "🏎️ Drivers Wiki"),
+        (f"{BASE_URL}/constructors/", "🏭 Constructors"),
         (f"{BASE_URL}/circuits/", "🗺️ Circuits Wiki"),
     ]
     items = "".join(
@@ -299,7 +300,7 @@ def main():
                 f"<tr>"
                 f"<td>{pos_badge(r.get('positionText'))}</td>"
                 f"<td><a href='{BASE_URL}/drivers/{did}/'><b>{html.escape(dname)}</b></a></td>"
-                f"<td>{html.escape(cname_t)}</td>"
+                f"<td><a href='{BASE_URL}/constructors/{r['constructorId']}/'>{html.escape(cname_t)}</a></td>"
                 f"<td class='mono'>{html.escape(str(grid))}</td>"
                 f"<td class='mono'>{pg_txt}</td>"
                 f"<td class='mono'>{laps_s}</td>"
@@ -320,7 +321,7 @@ def main():
                 fl_rows.append(
                     f"<tr><td class='mono'><b>{f.get('positionText') or '—'}</b></td>"
                     f"<td><a href='{BASE_URL}/drivers/{f['driverId']}/'><b>{html.escape(dname)}</b></a></td>"
-                    f"<td>{html.escape(tname)}</td>"
+                    f"<td><a href='{BASE_URL}/constructors/{f['constructorId']}/'>{html.escape(tname)}</a></td>"
                     f"<td class='mono'>Lap {f.get('lap') or '—'}</td>"
                     f"<td class='mono' style='color:#d29aff'><b>{html.escape(f.get('time') or '—')}</b></td>"
                     f"<td class='mono'>{html.escape(f.get('gap') or 'FASTEST')}</td></tr>"

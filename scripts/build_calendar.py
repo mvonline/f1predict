@@ -284,6 +284,7 @@ def main():
       <a class="nav-link active" href="{BASE_URL}/calendar/">📅 2027 Calendar</a>
       <a class="nav-link" href="{BASE_URL}/races/">🏁 Races (1950–2026)</a>
       <a class="nav-link" href="{BASE_URL}/drivers/">🏎️ Drivers Wiki</a>
+      <a class="nav-link" href="{BASE_URL}/constructors/">🏭 Constructors</a>
       <a class="nav-link" href="{BASE_URL}/circuits/">🗺️ Circuits Wiki</a>
     </nav>
   </header>

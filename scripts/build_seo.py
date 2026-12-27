@@ -60,6 +60,7 @@ def top_nav_html(active: str = "races") -> str:
         (f"{BASE_URL}/calendar/", "📅 2027 Calendar", "calendar"),
         (f"{BASE_URL}/races/", "🏁 Races (1950–2026)", "races"),
         (f"{BASE_URL}/drivers/", "🏎️ Drivers Wiki", "drivers"),
+        (f"{BASE_URL}/constructors/", "🏭 Constructors", "constructors"),
         (f"{BASE_URL}/circuits/", "🗺️ Circuits Wiki", "circuits"),
     ]
     items = "".join(
@@ -335,6 +336,11 @@ def render_season_page(year: int, races: list, all_years: list) -> str:
             action_bits.append(f'<a class="act-btn live" href="{r["replay_url"]}">▶ Replay</a>')
         act_html = " ".join(action_bits)
 
+        con_html = (
+            f'<a href="{BASE_URL}/constructors/{r["con_id"]}/">{html.escape(r["constructor"])}</a>'
+            if r.get("con_id")
+            else html.escape(r["constructor"])
+        )
         rows.append(
             f"<tr>"
             f"<td><b>R{r['round']}</b></td>"
@@ -342,7 +348,7 @@ def render_season_page(year: int, races: list, all_years: list) -> str:
             f"<td><a href='{gp_full_url}'><b>{html.escape(r['raceName'])}</b></a></td>"
             f"<td><a href='{c_href}'>{html.escape(r['circuitName'])}</a></td>"
             f"<td>{win_html}</td>"
-            f"<td>{html.escape(r['constructor'])}</td>"
+            f"<td>{con_html}</td>"
             f"<td>{pole_html}</td>"
             f"<td class='mono'>{html.escape(str(r.get('laps') or '—'))}</td>"
             f"<td class='mono'>{html.escape(r.get('time') or '—')}</td>"
@@ -464,6 +470,7 @@ def main():
         (f"{BASE_URL}/calendar/", "0.95", "weekly"),
         (f"{BASE_URL}/races/", "0.9", "weekly"),
         (f"{BASE_URL}/drivers/", "0.9", "weekly"),
+        (f"{BASE_URL}/constructors/", "0.9", "weekly"),
         (f"{BASE_URL}/circuits/", "0.9", "weekly"),
         (f"{BASE_URL}/classic/", "0.8", "monthly"),
     ]
@@ -472,6 +479,11 @@ def main():
             for cu in json.load(cf):
                 if cu != f"{BASE_URL}/circuits/":
                     sitemap_urls.append((cu, "0.8", "monthly"))
+    if os.path.exists("data/constructors_sitemap_urls.json"):
+        with open("data/constructors_sitemap_urls.json") as cnf:
+            for cnu in json.load(cnf):
+                if cnu != f"{BASE_URL}/constructors/":
+                    sitemap_urls.append((cnu, "0.8", "monthly"))
     if os.path.exists("data/drivers_sitemap_urls.json"):
         with open("data/drivers_sitemap_urls.json") as df:
             for du in json.load(df):
@@ -517,12 +529,16 @@ def main():
         if d.get("fullName"):
             drv_name_to_id[d["fullName"].lower()] = d["id"]
     f1db_results = json.load(open("data/f1db/f1db-races-race-results.json", encoding="utf-8"))
+    f1db_cons = json.load(open("data/f1db/f1db-constructors.json", encoding="utf-8"))
+    con_name_to_id = {c["name"].lower(): c["id"] for c in f1db_cons}
     win_ids_by_yr_rd = {}
+    win_con_by_yr_rd = {}
     pole_id_by_yr_rd = {}
     for fr in f1db_results:
         k = (fr["year"], fr["round"])
         if fr.get("positionNumber") == 1:
             win_ids_by_yr_rd.setdefault(k, []).append(fr["driverId"])
+            win_con_by_yr_rd[k] = fr["constructorId"]
         if fr.get("polePosition"):
             pole_id_by_yr_rd[k] = fr["driverId"]
 
@@ -570,6 +586,7 @@ def main():
                 "winner": r.get("winner") or "",
                 "winner_ids": w_ids,
                 "constructor": r.get("constructor") or "",
+                "con_id": win_con_by_yr_rd.get((yr, rd)) or con_name_to_id.get((r.get("constructor") or "").lower(), ""),
                 "pole": pole_name,
                 "pole_id": pole_id,
                 "laps": r.get("laps") or "",
@@ -591,7 +608,7 @@ def main():
             r["year"], r["round"], r["date"], r["raceName"], r["cid"], r["circuitName"],
             r["winner"], r["constructor"], r["pole"], r["laps"], r["time"],
             r["replay_url"] or "", r["report_url"] or "", 1 if r["is_classic"] else 0,
-            r["winner_ids"], r["pole_id"],
+            r["winner_ids"], r["pole_id"], r["con_id"],
         ]
         for r in all_races
     ]
@@ -758,7 +775,7 @@ def main():
     document.getElementById('rnext').disabled = page >= pages - 1;
 
     tbody.innerHTML = slice.map(r => {{
-      const [yr, rd, dt, name, cid, cname, win, con, pole, laps, tm, repUrl, repPage, isCls, wIds, poleId] = r;
+      const [yr, rd, dt, name, cid, cname, win, con, pole, laps, tm, repUrl, repPage, isCls, wIds, poleId, conId] = r;
       const cSlug = cid.replace(/_/g, '-');
       const gpUrl = `${{BASE}}/races/gp/${{yr}}-r${{String(rd).padStart(2,'0')}}/`;
       const wNames = String(win || '').split('/').map(x => x.trim()).filter(Boolean);
@@ -766,6 +783,7 @@ def main():
         const wid = (wIds && wIds[i]) ? wIds[i] : '';
         return wid ? `<a href="${{BASE}}/drivers/${{wid}}/"><b>${{esc(wn)}}</b></a>` : `<b>${{esc(wn)}}</b>`;
       }}).join(' / ');
+      const conHtml = conId ? `<a href="${{BASE}}/constructors/${{conId}}/">${{esc(con)}}</a>` : esc(con);
       const poleHtml = pole ? (poleId ? `<a href="${{BASE}}/drivers/${{poleId}}/">${{esc(pole)}}</a>` : esc(pole)) : '—';
       let acts = `<a class="act-btn rep" href="${{gpUrl}}">Full Results</a>`;
       if (repUrl) acts += `<a class="act-btn live" href="${{repUrl}}">▶ Replay</a>`;
@@ -775,7 +793,7 @@ def main():
         `<td><a href="${{gpUrl}}"><b>${{esc(name)}}</b></a></td>` +
         `<td><a href="${{BASE}}/circuits/${{cSlug}}/">${{esc(cname)}}</a></td>` +
         `<td>${{winHtml}}</td>` +
-        `<td>${{esc(con)}}</td>` +
+        `<td>${{conHtml}}</td>` +
         `<td>${{poleHtml}}</td>` +
         `<td class="mono">${{esc(laps || '—')}}</td>` +
         `<td class="mono">${{esc(tm || '—')}}</td>` +
