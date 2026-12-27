@@ -33,16 +33,138 @@
       document.head.appendChild(s);
     }
     const hdr = document.querySelector("header.site-header, header.top-nav");
-    if (hdr && !document.getElementById("gs-open-btn")) {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.id = "gs-open-btn";
-      btn.className = "gs-trigger";
-      btn.innerHTML = '<span>🔍 Search drivers, teams, circuits, games...</span><span class="gs-kbd">Ctrl+K</span>';
-      btn.onclick = openModal;
-      const navEl = hdr.querySelector(".nav-links");
-      if (navEl) hdr.insertBefore(btn, navEl);
-      else hdr.appendChild(btn);
+    if (hdr && !hdr.dataset.navUpgraded) {
+      hdr.dataset.navUpgraded = "1";
+      const path = location.pathname;
+      const MENU_GROUPS = [
+        {
+          id: "live", label: "⚡ Live & Play",
+          items: [
+            ["⚡ Live Telemetry", "/telemetry/", "137 full race replays"],
+            ["🎮 Paddock Games", "/games/", "35 interactive F1 games"],
+            ["🔮 2027 Predictor", "/predict/", "Predict the 2027 grid"],
+          ],
+        },
+        {
+          id: "stats", label: "📊 Stats & Lab",
+          items: [
+            ["📊 Standings", "/standings/", "1950–2026 WDC & WCC"],
+            ["⚔️ Compare H2H", "/compare/", "Driver & team duels"],
+            ["🏆 Records & Race", "/records/", "All-time + chart race"],
+            ["📈 Speed Evolution", "/evolution/", "All 78 circuits (1950–2026)"],
+            ["🔄 What-If Sim", "/simulator/", "Alternate points rules"],
+            ["🗄️ SQLite Lab", "/query/", "Live browser SQL studio"],
+            ["🔗 Six Degrees", "/chain/", "Teammate chain finder"],
+            ["🏅 Tier List", "/tierlist/", "Rank F1 legends"],
+          ],
+        },
+        {
+          id: "wiki", label: "📚 F1 Wiki",
+          items: [
+            ["🏁 Races Archive", "/races/", "1,172 GPs + Q1/Q2/Q3"],
+            ["🏎️ Drivers Wiki", "/drivers/", "921 F1 drivers"],
+            ["🏭 Constructors", "/constructors/", "187 teams & 947 car photos"],
+            ["🗺️ 3D Circuits", "/circuits/", "78 3D elevation tracks"],
+            ["🌍 3D Earth Atlas", "/atlas/", "NASA 3D globe · 52 nations"],
+          ],
+        },
+        {
+          id: "guide", label: "🧭 Guide & Audio",
+          items: [
+            ["🧠 F1 Knowledge", "/glossary/", "Aero, Flags & Penalties"],
+            ["🎛️ Steering Wheels", "/wheel/", "5 real team layouts"],
+            ["🔊 Real Sounds", "/sounds/", "37 real F1 audio clips"],
+            ["🛞 Pit Strategy", "/strategy/", "1-stop vs 2-stop calc"],
+            ["📅 2027 Calendar", "/calendar/", "24 rounds + .ics export"],
+          ],
+        },
+      ];
+
+      const isAct = (href) => path === href || (href !== "/" && path.startsWith(href));
+
+      // 1. Upgrade Desktop Nav into 4 clean dropdowns
+      let navEl = hdr.querySelector(".nav-links");
+      if (!navEl) {
+        navEl = document.createElement("nav");
+        navEl.className = "nav-links";
+        hdr.appendChild(navEl);
+      }
+      navEl.innerHTML = MENU_GROUPS.map((g) => {
+        const hasAct = g.items.some((x) => isAct(x[1]));
+        const itemsHtml = g.items.map(([lbl, href, sub]) =>
+          `<a class="f1-dd-item${isAct(href) ? " active" : ""}" href="${href}"><span>${lbl}<small>${sub}</small></span></a>`
+        ).join("");
+        return `<div class="f1-dd" data-dd="${g.id}">
+          <button type="button" class="f1-dd-btn${hasAct ? " has-active" : ""}" aria-expanded="false">${g.label} <span class="f1-dd-chev">▾</span></button>
+          <div class="f1-dd-menu">${itemsHtml}</div>
+        </div>`;
+      }).join("");
+
+      const dds = Array.from(navEl.querySelectorAll(".f1-dd"));
+      function closeAllDD() {
+        dds.forEach((d) => {
+          d.classList.remove("open");
+          d.querySelector(".f1-dd-btn").setAttribute("aria-expanded", "false");
+        });
+      }
+      dds.forEach((d) => {
+        const b = d.querySelector(".f1-dd-btn");
+        b.onclick = (e) => {
+          e.stopPropagation();
+          const was = d.classList.contains("open");
+          closeAllDD();
+          if (!was) { d.classList.add("open"); b.setAttribute("aria-expanded", "true"); }
+        };
+        d.addEventListener("mouseenter", () => {
+          if (window.innerWidth > 920) { closeAllDD(); d.classList.add("open"); b.setAttribute("aria-expanded", "true"); }
+        });
+        d.addEventListener("mouseleave", () => {
+          if (window.innerWidth > 920) { d.classList.remove("open"); b.setAttribute("aria-expanded", "false"); }
+        });
+      });
+      document.addEventListener("click", closeAllDD);
+
+      // 2. Right cluster: Search + Mobile Hamburger
+      const right = document.createElement("div");
+      right.className = "f1-hdr-right";
+      const sBtn = document.createElement("button");
+      sBtn.type = "button";
+      sBtn.id = "gs-open-btn";
+      sBtn.className = "gs-trigger";
+      sBtn.innerHTML = '<span>🔍</span><span class="gs-txt">Search F1...</span><span class="gs-kbd">Ctrl+K</span>';
+      sBtn.onclick = openModal;
+
+      const mBtn = document.createElement("button");
+      mBtn.type = "button";
+      mBtn.className = "f1-burger";
+      mBtn.setAttribute("aria-label", "Open Menu");
+      mBtn.innerHTML = "☰ Menu";
+
+      right.appendChild(sBtn);
+      right.appendChild(mBtn);
+      hdr.appendChild(right);
+
+      // 3. Mobile Slide-In App Drawer
+      const drOv = document.createElement("div");
+      drOv.className = "f1-drawer-ov";
+      const dr = document.createElement("aside");
+      dr.className = "f1-drawer";
+      dr.setAttribute("aria-label", "Mobile Navigation");
+      dr.innerHTML = `<div class="f1-drawer-hd"><span>🏁 F1 BATTLE RADAR</span><button type="button" class="f1-drawer-x" aria-label="Close">×</button></div>
+        <div class="f1-drawer-body">
+          <button type="button" id="dr-search" style="width:100%;display:flex;align-items:center;justify-content:space-between;background:#0b0c14;border:1px solid #323452;color:#b8bad6;padding:11px 13px;border-radius:9px;font-size:13.5px;font-weight:700;cursor:pointer"><span>🔍 Search drivers, teams, circuits...</span><span>⌘K</span></button>
+          ${MENU_GROUPS.map((g) => `<div><div class="f1-dr-grp-t">${g.label}</div><div class="f1-dr-grid">${g.items.map(([lbl, href]) => `<a class="f1-dr-link${isAct(href) ? " active" : ""}" href="${href}">${lbl}</a>`).join("")}</div></div>`).join("")}
+        </div>`;
+      document.body.appendChild(drOv);
+      document.body.appendChild(dr);
+
+      function openDrawer() { drOv.classList.add("open"); dr.classList.add("open"); document.body.style.overflow = "hidden"; }
+      function closeDrawer() { drOv.classList.remove("open"); dr.classList.remove("open"); document.body.style.overflow = ""; }
+      mBtn.onclick = openDrawer;
+      drOv.onclick = closeDrawer;
+      dr.querySelector(".f1-drawer-x").onclick = closeDrawer;
+      dr.querySelector("#dr-search").onclick = () => { closeDrawer(); openModal(); };
+      window.addEventListener("keydown", (e) => { if (e.key === "Escape") { closeAllDD(); closeDrawer(); } });
     }
     const foot = document.querySelector("footer");
     if (foot && !foot.querySelector('a[href*="buymeacoffee.com"]')) {
