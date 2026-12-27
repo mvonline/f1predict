@@ -128,6 +128,11 @@ def main():
     html = html.replace("initEnergyStaticIndex();", "// classic mode: no OpenF1 energy")
     html = html.replace("loadTeamRadio(sKey);", "// classic mode: no OpenF1 radio")
     html = html.replace('href="./races/"', 'href="../races/"')
+    html = html.replace('href="./circuits/', 'href="../circuits/')
+    html = html.replace('href="./classic/"', 'href="../"')
+    html = html.replace('>📼 Classic 21–22<', '>⚡ Live 2023–2026<')
+    html = html.replace('>📼 Classic 2021–2022<', '>⚡ Live 2023–2026<')
+    html = html.replace('>📼 Classic 2021–2022 Telemetry Archive →<', '>⚡ Live 2023–2026 Telemetry App →<')
 
     with open("docs/classic/index.html", "w") as out:
         out.write(html)

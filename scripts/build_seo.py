@@ -178,10 +178,18 @@ def render_race_page(s: dict, slug: str, stats: dict, season_links: list) -> str
     th,td{{padding:8px 10px;border-bottom:1px solid #242436;text-align:left}} th{{color:#8e8ea8;font-size:11px;text-transform:uppercase}}
     .chips{{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}}
     .chip{{background:#181824;border:1px solid #2a2a3e;padding:4px 9px;border-radius:4px;font-size:12px;color:#d6d6e6}}
+    .top-nav{{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:0 0 14px;border-bottom:2px solid #e10600;margin-bottom:16px}}
+    .top-nav .brand{{display:flex;align-items:center;gap:8px;color:#fff;font-weight:900;letter-spacing:1px;font-size:14px;text-decoration:none}}
+    .top-nav .brand-dot{{width:8px;height:20px;background:#e10600;transform:skewX(-16deg);display:inline-block}}
+    .top-nav .nav-links{{display:flex;flex-wrap:wrap;gap:6px}}
+    .top-nav .nav-link{{background:#181824;border:1px solid #2b2b3f;color:#d2d2e4;padding:5px 10px;border-radius:5px;font-size:12px;font-weight:600;text-decoration:none}}
+    .top-nav .nav-link:hover,.top-nav .nav-link.active{{border-color:#e10600;color:#fff;text-decoration:none}}
+    .top-nav .nav-link.active{{background:rgba(225,6,0,.16)}}
   </style>
 </head>
 <body>
 <div class="wrap">
+  <header class="top-nav"><a class="brand" href="{BASE_URL}/"><span class="brand-dot"></span><span>F1 BATTLE RADAR</span></a><nav class="nav-links"><a class="nav-link" href="{BASE_URL}/">⚡ Live Telemetry</a><a class="nav-link active" href="{BASE_URL}/races/">🏁 2023–2026 Races</a><a class="nav-link" href="{BASE_URL}/classic/">📼 Classic 2021–2022</a><a class="nav-link" href="{BASE_URL}/circuits/">🗺️ F1 Circuits Wiki</a></nav></header>
   <nav class="crumb"><a href="{BASE_URL}/">F1 Battle Radar</a> / <a href="{BASE_URL}/races/">Races</a> / {year} {html.escape(circuit)} GP</nav>
   <h1>{year} {html.escape(circuit)} Grand Prix{f" ({html.escape(country)})" if country else ""}</h1>
   <p style="color:#b8b8cc;margin:0">{html.escape(desc)}</p>
@@ -230,7 +238,14 @@ def main():
         (f"{BASE_URL}/", "1.0", "daily"),
         (f"{BASE_URL}/races/", "0.9", "weekly"),
         (f"{BASE_URL}/classic/", "0.8", "monthly"),
+        (f"{BASE_URL}/circuits/", "0.9", "weekly"),
     ]
+    # Include all generated F1 Circuits Wiki pages in sitemap.xml
+    if os.path.exists("data/circuits_sitemap_urls.json"):
+        with open("data/circuits_sitemap_urls.json") as cf:
+            for cu in json.load(cf):
+                if cu != f"{BASE_URL}/circuits/":
+                    sitemap_urls.append((cu, "0.8", "monthly"))
 
     index_sections = []
     for yr in sorted(by_year.keys(), reverse=True):
@@ -276,11 +291,18 @@ def main():
     .card{{display:block;background:#181824;border:1px solid #28283a;border-radius:6px;padding:12px;color:#fff}}
     .card:hover{{border-color:#e10600}}
     .sub{{display:block;font-size:12px;color:#9a9ab0;margin-top:4px;font-family:ui-monospace,monospace}}
+    .top-nav{{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:0 0 14px;border-bottom:2px solid #e10600;margin-bottom:18px}}
+    .top-nav .brand{{display:flex;align-items:center;gap:8px;color:#fff;font-weight:900;letter-spacing:1px;font-size:14px;text-decoration:none}}
+    .top-nav .brand-dot{{width:8px;height:20px;background:#e10600;transform:skewX(-16deg);display:inline-block}}
+    .top-nav .nav-links{{display:flex;flex-wrap:wrap;gap:6px}}
+    .top-nav .nav-link{{background:#181824;border:1px solid #2b2b3f;color:#d2d2e4;padding:5px 10px;border-radius:5px;font-size:12px;font-weight:600;text-decoration:none}}
+    .top-nav .nav-link:hover,.top-nav .nav-link.active{{border-color:#e10600;color:#fff;text-decoration:none}}
+    .top-nav .nav-link.active{{background:rgba(225,6,0,.16)}}
   </style>
 </head>
 <body>
 <div class="wrap">
-  <p style="font-size:12px;color:#8e8ea8"><a href="{BASE_URL}/">← Back to F1 Battle Radar Live App</a></p>
+  <header class="top-nav"><a class="brand" href="{BASE_URL}/"><span class="brand-dot"></span><span>F1 BATTLE RADAR</span></a><nav class="nav-links"><a class="nav-link" href="{BASE_URL}/">⚡ Live Telemetry</a><a class="nav-link active" href="{BASE_URL}/races/">🏁 2023–2026 Races</a><a class="nav-link" href="{BASE_URL}/classic/">📼 Classic 2021–2022</a><a class="nav-link" href="{BASE_URL}/circuits/">🗺️ F1 Circuits Wiki</a></nav></header>
   <h1>Formula 1 Grand Prix Telemetry Archive (2023–2026)</h1>
   <p style="color:#b8b8cc">Every race includes pre-rendered classification results, overtake counts, and a 1-click launch into the interactive F1 Battle Radar telemetry dashboard.</p>
   {"".join(index_sections)}
