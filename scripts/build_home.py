@@ -230,10 +230,10 @@ def main():
         </button>
 
         <div class="hero-ctas">
-          <a class="btn-primary" href="/telemetry/">⚡ Launch Live Telemetry Radar</a>
-          <a class="btn-sec" href="/games/">🎮 Play {GAME_COUNT} Paddock Games</a>
-          <a class="btn-sec" href="/compare/">⚔️ Compare Drivers H2H</a>
-          <a class="btn-sec" href="/records/">🏆 Records &amp; Chart Race</a>
+          <a class="btn-primary" href="/telemetry/">⚡ Live Telemetry</a>
+          <a class="btn-sec" href="/games/">🎮 {GAME_COUNT} F1 Games</a>
+          <a class="btn-sec" href="/compare/">⚔️ Compare H2H</a>
+          <a class="btn-sec" href="/records/">🏆 Records</a>
         </div>
       </div>
 
