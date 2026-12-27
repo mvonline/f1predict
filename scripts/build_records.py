@@ -50,8 +50,13 @@ def main():
             sprint_pts_by_yr_rd[(s["year"], s["round"])][s["driverId"]] += float(s["points"])
 
     team_by_yr_drv = {}
+    drvs_by_yr = defaultdict(list)
+    seen_yd = set()
     for r in results:
         yr, rd, did = r["year"], r["round"], r["driverId"]
+        if (yr, did) not in seen_yd:
+            seen_yd.add((yr, did))
+            drvs_by_yr[yr].append(did)
         if r.get("points"):
             pts_by_yr_rd[(yr, rd)][did] += float(r["points"])
         team_by_yr_drv[(yr, did)] = constructors.get(r["constructorId"], {}).get("name", r["constructorId"])
@@ -63,46 +68,26 @@ def main():
     champ_data = {}
     for yr, rlist in sorted(races_by_yr.items()):
         rlist.sort(key=lambda x: x["round"])
+        all_drvs = drvs_by_yr.get(yr, [])
+        if not all_drvs:
+            continue
+        drv_idx = {did: i for i, did in enumerate(all_drvs)}
         cum = defaultdict(float)
-        frames = []
+        frames = [[0, "Pre-Season", {}]]
         for rc in rlist:
             rd = rc["round"]
             for did, p in pts_by_yr_rd[(yr, rd)].items():
                 cum[did] += p
             for did, p in sprint_pts_by_yr_rd[(yr, rd)].items():
                 cum[did] += p
-            top8 = sorted(cum.items(), key=lambda x: -x[1])[:8]
-            if not top8:
-                continue
             gp = rc.get("grandPrixId", "").replace("-", " ").title()
-            frames.append({
-                "r": rd,
-                "gp": gp,
-                "top": [
-                    [did, drivers.get(did, {}).get("name", did), team_by_yr_drv.get((yr, did), ""), round(p, 1)]
-                    for did, p in top8
-                ],
-            })
-        if frames:
-            # Prepend Round 0 (Pre-Season) where every driver starts at 0 pts
-            top_ids = []
-            for fr in frames:
-                for row in fr["top"]:
-                    if row[0] not in top_ids:
-                        top_ids.append(row[0])
-                    if len(top_ids) >= 8:
-                        break
-                if len(top_ids) >= 8:
-                    break
-            pre = {
-                "r": 0,
-                "gp": "Pre-Season",
-                "top": [
-                    [did, drivers.get(did, {}).get("name", did), team_by_yr_drv.get((yr, did), ""), 0.0]
-                    for did in top_ids
-                ],
-            }
-            champ_data[str(yr)] = [pre] + frames
+            snap = {str(drv_idx[did]): round(p, 1) for did, p in cum.items() if did in drv_idx and p > 0}
+            frames.append([rd, gp, snap])
+        # Order initial driver roster by final season points desc (looks super clean on Pre-Season too)
+        champ_data[str(yr)] = {
+            "d": [[did, drivers.get(did, {}).get("name", did), team_by_yr_drv.get((yr, did), "")] for did in all_drvs],
+            "f": frames,
+        }
 
     with open("docs/records/championship_races.json", "w", encoding="utf-8") as out:
         json.dump(champ_data, out, separators=(",", ":"), ensure_ascii=False)
@@ -201,12 +186,13 @@ def main():
     .rc-btn:hover{{border-color:#00d2be}}
     .rc-slider{{flex:1;min-width:160px;accent-color:#e10600}}
     .rc-round{{font-family:ui-monospace,monospace;font-size:13px;font-weight:800;color:#ffd600;margin-bottom:10px}}
-    .bar-list{{position:relative;height:384px;overflow:hidden}}
-    .cr-row{{position:absolute;left:0;right:0;top:0;height:42px;display:grid;grid-template-columns:195px 1fr 78px;gap:10px;align-items:center;transition:transform .42s cubic-bezier(.22,1,.36,1),opacity .28s ease;will-change:transform}}
-    @media(max-width:640px){{.cr-row{{grid-template-columns:135px 1fr 60px;font-size:12px}}}}
-    .cr-name{{font-weight:800;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
-    .cr-sub{{font-size:10.5px;color:#8e8ea8;display:block;font-weight:600}}
-    .cr-track{{height:24px;background:#101018;border-radius:5px;overflow:hidden;border:1px solid #242438}}
+    .bar-list{{position:relative;min-height:360px;overflow:hidden}}
+    .cr-row{{position:absolute;left:0;right:0;top:0;height:36px;display:grid;grid-template-columns:34px 205px 1fr 76px;gap:8px;align-items:center;transition:transform .45s cubic-bezier(.22,1,.36,1);will-change:transform}}
+    @media(max-width:640px){{.cr-row{{grid-template-columns:28px 135px 1fr 58px;font-size:12px}}}}
+    .cr-pos{{font-family:ui-monospace,monospace;font-size:11.5px;font-weight:800;color:#8e8ea8;text-align:right}}
+    .cr-name{{font-weight:800;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.2}}
+    .cr-sub{{font-size:10px;color:#8e8ea8;display:block;font-weight:600}}
+    .cr-track{{height:20px;background:#101018;border-radius:5px;overflow:hidden;border:1px solid #242438}}
     .cr-fill{{height:100%;border-radius:5px;transition:width .55s cubic-bezier(.22,1,.36,1);will-change:width}}
     .cr-pts{{font-family:ui-monospace,monospace;font-weight:900;color:#00d2be;text-align:right;font-variant-numeric:tabular-nums}}
     .rec-grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(460px,1fr));gap:16px}}
@@ -325,8 +311,8 @@ def main():
   const esc = s => String(s||'').replace(/[&<>"]/g, c => ({{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}}[c]));
 
   let ALL = null, yr = "2021", roundIdx = 0, stepTimer = null;
-  let rowNodes = new Map(), seasonDrivers = new Map();
-  const ROW_H = 48;
+  let rowNodes = [];
+  const ROW_H = 40;
   const yrSel = document.getElementById('rc-yr');
   const spdSel = document.getElementById('rc-spd');
   const sl = document.getElementById('rc-sl');
@@ -339,33 +325,29 @@ def main():
     playBtn.textContent = '▶ Play';
   }}
 
-  function buildSeasonRows(frames) {{
+  function buildSeasonRows(sObj) {{
     bars.innerHTML = '';
-    rowNodes.clear();
-    seasonDrivers.clear();
-    for (const fr of frames) {{
-      for (const [did, name, tm] of fr.top) {{
-        if (!seasonDrivers.has(did)) seasonDrivers.set(did, {{ did, name, tm }});
-      }}
-    }}
-    let initIdx = 0;
-    for (const [did, info] of seasonDrivers.entries()) {{
+    rowNodes = [];
+    const drvs = sObj.d || [];
+    bars.style.height = (drvs.length * ROW_H + 8) + 'px';
+    drvs.forEach(([did, name, tm], i) => {{
       const el = document.createElement('div');
       el.className = 'cr-row';
-      el.style.transform = `translateY(${{Math.min(initIdx, 8) * ROW_H}}px)`;
-      el.style.opacity = initIdx < 8 ? '1' : '0';
-      el.innerHTML = `<div class="cr-name"><span class="cr-crown"></span><a href="${{BASE}}/drivers/${{did}}/" style="color:#fff">${{esc(info.name)}}</a><span class="cr-sub">${{esc(info.tm)}}</span></div>
-        <div class="cr-track"><div class="cr-fill" style="width:0%;background:${{colOf(info.tm)}}"></div></div>
+      el.style.transform = `translateY(${{i * ROW_H}}px)`;
+      el.innerHTML = `<div class="cr-pos">P${{i + 1}}</div>
+        <div class="cr-name"><span class="cr-crown"></span><a href="${{BASE}}/drivers/${{did}}/" style="color:#fff">${{esc(name)}}</a><span class="cr-sub">${{esc(tm)}}</span></div>
+        <div class="cr-track"><div class="cr-fill" style="width:0%;background:${{colOf(tm)}}"></div></div>
         <div class="cr-pts">0 pts</div>`;
       bars.appendChild(el);
-      rowNodes.set(did, {{
+      rowNodes.push({{
+        i,
         el,
+        pos: el.querySelector('.cr-pos'),
         crown: el.querySelector('.cr-crown'),
         fill: el.querySelector('.cr-fill'),
         pts: el.querySelector('.cr-pts'),
       }});
-      initIdx++;
-    }}
+    }});
   }}
 
   function fmtPts(v) {{
@@ -373,35 +355,29 @@ def main():
   }}
 
   function renderRound(idx) {{
-    const frames = ALL[yr] || [];
-    if (!frames.length) return;
+    const sObj = ALL[yr];
+    if (!sObj || !sObj.f.length) return;
+    const frames = sObj.f;
     const maxIdx = frames.length - 1;
     roundIdx = Math.max(0, Math.min(maxIdx, idx));
     sl.max = String(maxIdx);
     sl.value = String(roundIdx);
 
-    const fr = frames[roundIdx];
-    const ptsMap = new Map(fr.top.map(r => [r[0], r[3]]));
-    const scored = [];
-    for (const did of seasonDrivers.keys()) {{
-      scored.push([did, ptsMap.has(did) ? ptsMap.get(did) : 0]);
-    }}
-    scored.sort((a, b) => b[1] - a[1]);
+    const [rNum, gpName, snap] = frames[roundIdx];
+    const scored = rowNodes.map(n => [n, snap[String(n.i)] || 0]);
+    scored.sort((a, b) => (b[1] - a[1]) || (a[0].i - b[0].i));
 
     const leaderPts = scored[0]?.[1] || 0;
     const scaleMax = Math.max(leaderPts, 25);
-    lbl.textContent = fr.r === 0
-      ? `${{yr}} Season · Pre-Season Grid (0 pts — Ready for Lights Out)`
-      : `${{yr}} Season · Round ${{fr.r}} / ${{maxIdx}} — ${{fr.gp}} GP`;
+    lbl.textContent = rNum === 0
+      ? `${{yr}} Season · Pre-Season Grid (${{rowNodes.length}} Drivers · 0 pts)`
+      : `${{yr}} Season · Round ${{rNum}} / ${{maxIdx}} — ${{gpName}} GP (${{rowNodes.length}} Drivers)`;
 
-    scored.forEach(([did, val], rank) => {{
-      const node = rowNodes.get(did);
-      if (!node) return;
-      const visible = rank < 8;
-      node.el.style.transform = `translateY(${{(visible ? rank : 8) * ROW_H}}px)`;
-      node.el.style.opacity = visible ? '1' : '0';
-      node.el.style.pointerEvents = visible ? 'auto' : 'none';
-      const pct = leaderPts <= 0 ? 0 : Math.max(2, (val / scaleMax) * 100);
+    scored.forEach(([node, val], rank) => {{
+      node.el.style.transform = `translateY(${{rank * ROW_H}}px)`;
+      node.pos.textContent = `P${{rank + 1}}`;
+      node.pos.style.color = rank === 0 && val > 0 ? '#ffd600' : '#8e8ea8';
+      const pct = val <= 0 ? 0 : Math.max(1.5, (val / scaleMax) * 100);
       node.fill.style.width = pct.toFixed(2) + '%';
       node.pts.textContent = `${{fmtPts(val)}} pts`;
       node.crown.textContent = (rank === 0 && val > 0) ? '👑 ' : '';
@@ -412,14 +388,15 @@ def main():
     stop();
     yr = String(y);
     yrSel.value = yr;
-    const frames = ALL[yr] || [];
-    buildSeasonRows(frames);
+    const sObj = ALL[yr];
+    if (!sObj) return;
+    buildSeasonRows(sObj);
     renderRound(0);
   }}
 
   function scheduleNext() {{
-    const frames = ALL[yr] || [];
-    const maxIdx = Math.max(0, frames.length - 1);
+    const sObj = ALL[yr];
+    const maxIdx = sObj ? Math.max(0, sObj.f.length - 1) : 0;
     const holdMs = Number(spdSel.value) || 1100;
     stepTimer = setTimeout(() => {{
       if (roundIdx >= maxIdx) {{ stop(); return; }}
@@ -434,8 +411,8 @@ def main():
   document.querySelectorAll('[data-yr]').forEach(b => b.onclick = () => {{ setYear(b.dataset.yr); playBtn.click(); }});
   playBtn.onclick = () => {{
     if (stepTimer) {{ stop(); return; }}
-    const frames = ALL[yr] || [];
-    if (roundIdx >= frames.length - 1) renderRound(0);
+    const sObj = ALL[yr];
+    if (sObj && roundIdx >= sObj.f.length - 1) renderRound(0);
     playBtn.textContent = '⏸ Pause';
     scheduleNext();
   }};
