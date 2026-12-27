@@ -16,16 +16,14 @@
     h1{margin:0 0 6px;font-size:22px;line-height:1.22}
     .lead{color:#9a9ab4;margin:0 0 14px;font-size:13.5px;line-height:1.5}
 
-    /* Horizontal swipeable preset rail on mobile */
+    /* Clean wrapping preset chips (zero horizontal overflow on mobile) */
     .presets{
-      display:flex;flex-wrap:nowrap;gap:8px;margin:0 -12px 14px;padding:2px 12px 6px;
-      overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;
+      display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px;padding:0;max-width:100%;
     }
-    .presets::-webkit-scrollbar{display:none}
     .pre-btn{
-      flex:0 0 auto;background:#181824;border:1px solid #2e2e46;color:#d6d6ec;
-      padding:8px 13px;border-radius:99px;font-size:12.5px;font-weight:700;cursor:pointer;
-      white-space:nowrap;min-height:38px;transition:border-color .15s,color .15s,background .15s;
+      background:#181824;border:1px solid #2e2e46;color:#d6d6ec;
+      padding:7px 10px;border-radius:99px;font-size:12px;font-weight:700;cursor:pointer;
+      min-height:36px;max-width:100%;transition:border-color .15s,color .15s,background .15s;
     }
     .pre-btn:hover,.pre-btn:active{border-color:#e10600;color:#fff;background:rgba(225,6,0,.14)}
 
@@ -76,10 +74,10 @@
     .chain-flow{display:flex;flex-direction:column;align-items:stretch;gap:0}
     .drv-node{
       background:#11111a;border:1.5px solid #32324c;border-left:4px solid #e10600;
-      border-radius:10px;padding:11px 14px;display:flex;align-items:center;
-      justify-content:space-between;gap:10px;position:relative;z-index:2;
+      border-radius:10px;padding:11px 13px;display:flex;align-items:center;
+      justify-content:space-between;gap:8px;position:relative;z-index:2;min-width:0;max-width:100%;
     }
-    .drv-node a{color:#fff;font-weight:900;font-size:14.5px;line-height:1.25}
+    .drv-node a{color:#fff;font-weight:900;font-size:14.5px;line-height:1.25;min-width:0;overflow-wrap:anywhere}
     .drv-node span{font-size:11.5px;color:#ffd600;font-family:ui-monospace,monospace;white-space:nowrap}
 
     .edge-link{
@@ -124,7 +122,7 @@
   <meta property="og:site_name" content="F1 Battle Radar">
   <meta name="twitter:card" content="summary_large_image">
   <script>(function(){try{if(localStorage.getItem("f1_theme")==="light")document.documentElement.setAttribute("data-theme","light");}catch(e){}})();</script>
-  <link rel="stylesheet" href="/site-theme.css?v=th3">
+  <link rel="stylesheet" href="/site-theme.css?v=th4">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2312121A'/%3E%3Cpolygon points='10,6 22,6 18,26 6,26' fill='%23E10600'/%3E%3Ccircle cx='22' cy='22' r='4' fill='%2300D2BE'/%3E%3C/svg%3E">
 </head>
 <body>
@@ -267,6 +265,6 @@
   });
 })();
 </script>
-<script defer src='/table-tools.js'></script><script defer src='/global-search.js?v=th3'></script><!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "8062e42f3ebc4730af98e3300bcddc65"}'></script><!-- End Cloudflare Web Analytics -->
+<script defer src='/table-tools.js'></script><script defer src='/global-search.js?v=th4'></script><!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "8062e42f3ebc4730af98e3300bcddc65"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

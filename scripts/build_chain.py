@@ -79,16 +79,14 @@ def main():
     h1{{margin:0 0 6px;font-size:22px;line-height:1.22}}
     .lead{{color:#9a9ab4;margin:0 0 14px;font-size:13.5px;line-height:1.5}}
 
-    /* Horizontal swipeable preset rail on mobile */
+    /* Clean wrapping preset chips (zero horizontal overflow on mobile) */
     .presets{{
-      display:flex;flex-wrap:nowrap;gap:8px;margin:0 -12px 14px;padding:2px 12px 6px;
-      overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;
+      display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px;padding:0;max-width:100%;
     }}
-    .presets::-webkit-scrollbar{{display:none}}
     .pre-btn{{
-      flex:0 0 auto;background:#181824;border:1px solid #2e2e46;color:#d6d6ec;
-      padding:8px 13px;border-radius:99px;font-size:12.5px;font-weight:700;cursor:pointer;
-      white-space:nowrap;min-height:38px;transition:border-color .15s,color .15s,background .15s;
+      background:#181824;border:1px solid #2e2e46;color:#d6d6ec;
+      padding:7px 10px;border-radius:99px;font-size:12px;font-weight:700;cursor:pointer;
+      min-height:36px;max-width:100%;transition:border-color .15s,color .15s,background .15s;
     }}
     .pre-btn:hover,.pre-btn:active{{border-color:#e10600;color:#fff;background:rgba(225,6,0,.14)}}
 
@@ -139,10 +137,10 @@ def main():
     .chain-flow{{display:flex;flex-direction:column;align-items:stretch;gap:0}}
     .drv-node{{
       background:#11111a;border:1.5px solid #32324c;border-left:4px solid #e10600;
-      border-radius:10px;padding:11px 14px;display:flex;align-items:center;
-      justify-content:space-between;gap:10px;position:relative;z-index:2;
+      border-radius:10px;padding:11px 13px;display:flex;align-items:center;
+      justify-content:space-between;gap:8px;position:relative;z-index:2;min-width:0;max-width:100%;
     }}
-    .drv-node a{{color:#fff;font-weight:900;font-size:14.5px;line-height:1.25}}
+    .drv-node a{{color:#fff;font-weight:900;font-size:14.5px;line-height:1.25;min-width:0;overflow-wrap:anywhere}}
     .drv-node span{{font-size:11.5px;color:#ffd600;font-family:ui-monospace,monospace;white-space:nowrap}}
 
     .edge-link{{
