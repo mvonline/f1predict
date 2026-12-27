@@ -122,6 +122,8 @@ header.top-nav .nav-links {
 
 .f1-dd {
   position: relative;
+  padding-bottom: 6px;
+  margin-bottom: -6px;
 }
 .f1-dd-btn {
   display: inline-flex;
@@ -159,7 +161,7 @@ header.top-nav .nav-links {
 
 .f1-dd-menu {
   position: absolute;
-  top: calc(100% + 8px);
+  top: calc(100% + 2px);
   left: 50%;
   transform: translateX(-50%) translateY(-4px);
   min-width: 245px;
@@ -176,6 +178,15 @@ header.top-nav .nav-links {
   display: flex;
   flex-direction: column;
   gap: 2px;
+}
+/* Invisible hover bridge so moving diagonally from button to menu never loses hover */
+.f1-dd-menu::before {
+  content: "";
+  position: absolute;
+  top: -16px;
+  left: -14px;
+  right: -14px;
+  height: 18px;
 }
 .f1-dd.open .f1-dd-menu {
   opacity: 1;

@@ -33,12 +33,12 @@ THEME_HEAD = (
     '<meta name="robots" content="index,follow,max-image-preview:large">\n  '
     '<meta property="og:site_name" content="F1 Battle Radar">\n  '
     '<meta name="twitter:card" content="summary_large_image">\n  '
-    f'<link rel="stylesheet" href="/site-theme.css?v=nav2">\n  {FAVICON_TAG}'
+    f'<link rel="stylesheet" href="/site-theme.css?v=nav3">\n  {FAVICON_TAG}'
 )
 
 CF_BEACON = (
     "<script defer src='/table-tools.js'></script>"
-    "<script defer src='/global-search.js?v=nav2'></script>"
+    "<script defer src='/global-search.js?v=nav3'></script>"
     "<!-- Cloudflare Web Analytics -->"
     "<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' "
     "data-cf-beacon='{\"token\": \"8062e42f3ebc4730af98e3300bcddc65\"}'></script>"

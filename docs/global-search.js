@@ -101,28 +101,56 @@
       }).join("");
 
       const dds = Array.from(navEl.querySelectorAll(".f1-dd"));
+      let ddCloseTimer = null;
+      let ddPinned = null;
       function closeAllDD() {
+        if (ddCloseTimer) { clearTimeout(ddCloseTimer); ddCloseTimer = null; }
+        ddPinned = null;
         dds.forEach((d) => {
           d.classList.remove("open");
           d.querySelector(".f1-dd-btn").setAttribute("aria-expanded", "false");
+        });
+      }
+      function openDD(d) {
+        if (ddCloseTimer) { clearTimeout(ddCloseTimer); ddCloseTimer = null; }
+        dds.forEach((x) => {
+          const isTarget = x === d;
+          x.classList.toggle("open", isTarget);
+          x.querySelector(".f1-dd-btn").setAttribute("aria-expanded", isTarget ? "true" : "false");
         });
       }
       dds.forEach((d) => {
         const b = d.querySelector(".f1-dd-btn");
         b.onclick = (e) => {
           e.stopPropagation();
-          const was = d.classList.contains("open");
-          closeAllDD();
-          if (!was) { d.classList.add("open"); b.setAttribute("aria-expanded", "true"); }
+          if (ddPinned === d && d.classList.contains("open")) {
+            closeAllDD();
+          } else {
+            openDD(d);
+            ddPinned = d;
+          }
         };
         d.addEventListener("mouseenter", () => {
-          if (window.innerWidth > 920) { closeAllDD(); d.classList.add("open"); b.setAttribute("aria-expanded", "true"); }
+          if (window.innerWidth > 920) {
+            if (ddPinned && ddPinned !== d) ddPinned = null;
+            openDD(d);
+          }
         });
         d.addEventListener("mouseleave", () => {
-          if (window.innerWidth > 920) { d.classList.remove("open"); b.setAttribute("aria-expanded", "false"); }
+          if (window.innerWidth > 920 && ddPinned !== d) {
+            if (ddCloseTimer) clearTimeout(ddCloseTimer);
+            ddCloseTimer = setTimeout(() => {
+              if (ddPinned !== d) {
+                d.classList.remove("open");
+                b.setAttribute("aria-expanded", "false");
+              }
+            }, 260);
+          }
         });
       });
-      document.addEventListener("click", closeAllDD);
+      document.addEventListener("click", (e) => {
+        if (!navEl.contains(e.target)) closeAllDD();
+      });
 
       // 2. Right cluster: Search + Mobile Hamburger
       const right = document.createElement("div");
@@ -183,7 +211,7 @@
       ov.innerHTML = `<div class="gs-modal" role="dialog" aria-label="Global F1 Search">
         <div class="gs-head">
           <span>🔍</span>
-          <input type="search" id="gs-in" placeholder="Search 921 drivers, 187 teams, 78 circuits, 20 games, records..." autocomplete="off">
+          <input type="search" id="gs-in" placeholder="Search 921 drivers, 187 teams, 78 circuits, 35 games, records..." autocomplete="off">
           <button type="button" class="gs-close" id="gs-esc">ESC</button>
         </div>
         <div class="gs-list" id="gs-list"><div class="gs-empty">Type to search across F1 Battle Radar...</div></div>
