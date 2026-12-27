@@ -42,15 +42,15 @@
   ];
 
   const ICONIC_CARS = [
-    { yr: 2026, team: "McLaren",  car: "McLaren MCL40",        driver: "2026 New Regs Era",     c: ["#FF8000", "#14141C", "#00D2BE"] },
-    { yr: 2025, team: "McLaren",  car: "McLaren MCL39",        driver: "2025 WCC Champion",     c: ["#FF8000", "#14141C", "#00D2BE"] },
-    { yr: 2024, team: "Red Bull", car: "Red Bull RB20",        driver: "Max Verstappen (WDC)",  c: ["#162654", "#FFD600", "#E10600"] },
-    { yr: 2021, team: "Red Bull", car: "Red Bull RB16B",       driver: "Abu Dhabi Thriller",    c: ["#162654", "#FFD600", "#E10600"] },
-    { yr: 2020, team: "Mercedes", car: "Mercedes-AMG W11",     driver: "Fastest F1 Car Ever",   c: ["#181C24", "#00D2BE", "#C8CFD8"] },
-    { yr: 2009, team: "Brawn GP", car: "Brawn BGP 001",        driver: "Jenson Button (WDC)",   c: ["#F0F2F6", "#B8FF00", "#14141C"] },
-    { yr: 2004, team: "Ferrari",  car: "Ferrari F2004 (V10)",  driver: "Michael Schumacher",    c: ["#D40000", "#FFFFFF", "#14141C"] },
-    { yr: 1992, team: "Williams", car: "Williams FW14B",       driver: "Nigel Mansell",         c: ["#005AFF", "#FFD600", "#FFFFFF"] },
-    { yr: 1988, team: "McLaren",  car: "McLaren MP4/4",        driver: "Senna & Prost (15/16)", c: ["#F4F4F8", "#E10600", "#14141C"] },
+    { yr: 2026, team: "Mercedes", car: "Mercedes-AMG W17",     driver: "Kimi Antonelli (WDC & WCC)", c: ["#181E26", "#00D2BE", "#C8CFD8"] },
+    { yr: 2025, team: "McLaren",  car: "McLaren MCL39",        driver: "Lando Norris (WDC & WCC)",   c: ["#FF8000", "#14141C", "#00D2BE"] },
+    { yr: 2024, team: "Red Bull", car: "Red Bull RB20",        driver: "Max Verstappen (WDC)",       c: ["#162654", "#FFD600", "#E10600"] },
+    { yr: 2021, team: "Red Bull", car: "Red Bull RB16B",       driver: "Max Verstappen (WDC)",       c: ["#162654", "#FFD600", "#E10600"] },
+    { yr: 2020, team: "Mercedes", car: "Mercedes-AMG W11",     driver: "Lewis Hamilton (WDC & WCC)", c: ["#181C24", "#00D2BE", "#C8CFD8"] },
+    { yr: 2009, team: "Brawn GP", car: "Brawn BGP 001",        driver: "Jenson Button (WDC & WCC)",  c: ["#F0F2F6", "#B8FF00", "#14141C"] },
+    { yr: 2004, team: "Ferrari",  car: "Ferrari F2004 (V10)",  driver: "Michael Schumacher (WDC)",   c: ["#D40000", "#FFFFFF", "#14141C"] },
+    { yr: 1992, team: "Williams", car: "Williams FW14B",       driver: "Nigel Mansell (WDC & WCC)",  c: ["#005AFF", "#FFD600", "#FFFFFF"] },
+    { yr: 1988, team: "McLaren",  car: "McLaren MP4/4",        driver: "Senna & Prost (15/16 Wins)", c: ["#F4F4F8", "#E10600", "#14141C"] },
   ];
 
   function pickLivery(text) {
@@ -118,7 +118,7 @@
       <div class="f1car3d-foot">
         <span>🖱️ Drag to rotate 360° · Scroll to zoom · Real-time WebGL PBR Showroom</span>
         <div class="f1car3d-controls">
-          <button type="button" class="f1car3d-btn" id="f1c3-drive">▶ Drive In</button>
+          <button type="button" class="f1car3d-btn" id="f1c3-drive">🎥 Cinematic Sweep</button>
           <button type="button" class="f1car3d-btn cyan" id="f1c3-explode">✦ Explode 3D</button>
           <button type="button" class="f1car3d-btn on" id="f1c3-spin">⟳ Auto-Orbit</button>
         </div>
@@ -355,27 +355,31 @@
       }
     });
 
-    // Smooth animation state
-    let driveProgress = 0; // 0 -> 1
-    let driveActive = true;
-    const DRIVE_START_X = 7.2; // car enters nose-first from +X toward 0
+    // Smooth cinematic camera sweep (grounded car, no cheesy sideways slide)
+    let sweepProgress = 0;
+    let sweepActive = true;
+    const CAM_START = new THREE.Vector3(-5.6, 0.72, 1.35);
+    const CAM_END = new THREE.Vector3(-4.25, 1.52, 3.55);
     let targetPrimary = new THREE.Color(initialColors[0]);
     let targetAccent = new THREE.Color(initialColors[1]);
-    let targetRing = new THREE.Color(initialColors[0]);
+    let targetRing = new THREE.Color(initialColors[1]);
     let exploded = false;
     let explodeT = 0;
 
-    function triggerDriveIn() {
-      driveProgress = 0;
-      driveActive = true;
-      carRoot.position.x = DRIVE_START_X;
+    function triggerSweep() {
+      sweepProgress = 0;
+      sweepActive = true;
+      camera.position.copy(CAM_START);
     }
 
-    triggerDriveIn();
+    // Cancel camera sweep immediately if user drags
+    controls.addEventListener("start", () => { sweepActive = false; });
+
+    triggerSweep();
     loaderEl.classList.add("hide");
 
     // Controls wiring
-    btns.driveBtn.onclick = () => triggerDriveIn();
+    btns.driveBtn.onclick = () => triggerSweep();
     btns.explodeBtn.onclick = () => {
       exploded = !exploded;
       btns.explodeBtn.classList.toggle("on", exploded);
@@ -413,30 +417,23 @@
       }
       const dt = Math.min(clock.getDelta(), 0.05);
 
-      // 1. Silky smooth drive-in glide + synchronized wheel rotation
-      if (driveActive) {
-        const prevX = carRoot.position.x;
-        driveProgress = Math.min(1, driveProgress + dt / 1.45);
-        const eased = easeOutQuint(driveProgress);
-        carRoot.position.x = DRIVE_START_X * (1 - eased);
-        const dx = prevX - carRoot.position.x;
-        const spin = dx / 0.36; // tire radius ~0.36m
-        for (const wh of wheels) wh.rotation.z += spin;
-        if (driveProgress >= 1) {
-          carRoot.position.x = 0;
-          driveActive = false;
-        }
+      // 1. Silky cinematic camera sweep from low front-wing angle to 3/4 studio hero view
+      if (sweepActive) {
+        sweepProgress = Math.min(1, sweepProgress + dt / 2.1);
+        const eased = easeOutQuint(sweepProgress);
+        camera.position.lerpVectors(CAM_START, CAM_END, eased);
+        if (sweepProgress >= 1) sweepActive = false;
       }
 
       // 2. Smooth PBR color cross-fade when switching liveries
-      matPrimary.color.lerp(targetPrimary, Math.min(1, dt * 6.5));
-      matAccent.color.lerp(targetAccent, Math.min(1, dt * 6.5));
-      ringMat.color.lerp(targetRing, Math.min(1, dt * 6.5));
+      matPrimary.color.lerp(targetPrimary, Math.min(1, dt * 5.0));
+      matAccent.color.lerp(targetAccent, Math.min(1, dt * 5.0));
+      ringMat.color.lerp(targetRing, Math.min(1, dt * 5.0));
 
       // 3. Smooth exploded-view transition
       const targetEx = exploded ? 1 : 0;
       if (Math.abs(explodeT - targetEx) > 0.001) {
-        explodeT += (targetEx - explodeT) * Math.min(1, dt * 6.0);
+        explodeT += (targetEx - explodeT) * Math.min(1, dt * 5.0);
         for (const p of explodeParts) {
           p.obj.position.copy(p.base).addScaledVector(p.delta, explodeT);
         }
@@ -448,11 +445,11 @@
     tick();
 
     return {
-      setLivery(colors, replayDrive) {
+      setLivery(colors, replaySweep) {
         targetPrimary.set(colors[0]);
         targetAccent.set(colors[1]);
-        targetRing.set(colors[0]);
-        if (replayDrive) triggerDriveIn();
+        targetRing.set(colors[1]);
+        if (replaySweep) triggerSweep();
       },
     };
   }

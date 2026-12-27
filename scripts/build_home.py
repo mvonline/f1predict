@@ -500,6 +500,7 @@ def main():
   }};
 }})();
 </script>
+<script defer src="/car-animation.js?v=3d2"></script>
 {CF_BEACON}
 </body>
 </html>
