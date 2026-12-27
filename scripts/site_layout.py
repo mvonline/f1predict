@@ -19,7 +19,6 @@ THEME_HEAD = f'<link rel="stylesheet" href="/site-theme.css">\n  {FAVICON_TAG}'
 CF_BEACON = (
     "<script defer src='/table-tools.js'></script>"
     "<script defer src='/global-search.js'></script>"
-    "<script defer src='/ig-card.js'></script>"
     "<!-- Cloudflare Web Analytics -->"
     "<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' "
     "data-cf-beacon='{\"token\": \"8062e42f3ebc4730af98e3300bcddc65\"}'></script>"

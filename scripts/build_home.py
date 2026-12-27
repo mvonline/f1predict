@@ -263,7 +263,7 @@ def main():
   <section class="ig-banner">
     <div>
       <h3>📸 Follow @f1zerotoengineer on Instagram</h3>
-      <p>Daily F1 telemetry breakdowns, engineering explainers, historic stats, and downloadable 4:5 / 9:16 cards on every page.</p>
+      <p>Daily F1 telemetry breakdowns, engineering explainers, and historic Formula 1 stats.</p>
     </div>
     <a class="btn-primary" href="https://www.instagram.com/f1zerotoengineer/" target="_blank" rel="noopener me">📸 Follow @f1zerotoengineer ↗</a>
   </section>
