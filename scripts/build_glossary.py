@@ -77,6 +77,76 @@ TERMS = [
     ("Speed Trap & Mini-Sectors", "telemetry", "Timing",
      "Tracks are split into 3 FIA Sectors and ~20–25 Mini-Sectors (purple = overall fastest, green = personal best, yellow = slower). The Speed Trap measures peak km/h before the heaviest braking zone.",
      "Explore exact FIA sectors & speed traps on all 78 3D Circuit pages.", "/circuits/"),
+
+    # --- FIA FLAGS (11 Official Formula 1 Flags) ---
+    ("🟢 Green Flag", "flags", "FIA Flag",
+     "Track is completely clear. Shown at the start of practice/qualifying, after a yellow-flag hazard zone ends, and when the Safety Car or VSC withdraws so full racing and overtaking resume.",
+     "Overtaking is permitted again immediately after passing the green flag.", "/telemetry/"),
+    ("🟡 Single Yellow Flag", "flags", "FIA Flag",
+     "Hazard beside or partly on the track ahead (e.g. spun car or debris). Drivers MUST visibly reduce speed, refrain from overtaking, and be ready to change direction.",
+     "Failing to lift in a yellow zone triggers a grid or time penalty.", "/games/?game=steward"),
+    ("🟡🟡 Double Waved Yellow Flag", "flags", "FIA Flag",
+     "Major hazard wholly or partly blocking the track, or marshals working on track. Drivers MUST significantly reduce speed, NO overtaking, and be prepared to stop immediately.",
+     "Ignoring Double Yellows carries a severe 10s Stop/Go + 3 penalty points.", "/games/?game=steward"),
+    ("🔴 Red Flag", "flags", "FIA Flag",
+     "Session or Grand Prix immediately suspended due to a major crash, barrier damage, or extreme weather. Cars return slowly to the pit lane — teams are allowed a FREE tyre change and like-for-like front wing repair!",
+     "Can turn a race upside down by giving everyone a free pit stop.", "/games/?game=strategy"),
+    ("🔵 Blue Flag", "flags", "FIA Flag",
+     "Shown to a slower car about to be lapped by a faster leader. The lapped driver must yield cleanly within 3 consecutive marshalling sectors to avoid impeding the leader.",
+     "Ignoring repeated Blue Flags earns a 5-second time penalty.", "/games/?game=steward"),
+    ("⚪ White Flag", "flags", "FIA Flag",
+     "Warns drivers that a much slower-moving vehicle (a crippled F1 car limping back to the pits, or an FIA medical/recovery vehicle) is on the track ahead.",
+     "Unlike IndyCar/NASCAR, in F1 White Flag does NOT mean final lap!", "/races/"),
+    ("🟡🔴 Yellow & Red Striped Flag", "flags", "FIA Flag",
+     "Slippery surface ahead! Warns drivers of sudden grip loss caused by oil, coolant, gravel, debris, or a localized rain shower in that sector.",
+     "Common after engine blowups or cars dragging gravel onto the apex.", "/circuits/spa/"),
+    ("⬛⬜ Black & White Flag", "flags", "FIA Flag",
+     "The 'yellow card' of Formula 1 — official final warning for unsportsmanlike conduct (weaving on straights, forcing a rival off) or reaching 3 Track Limits strikes.",
+     "One more infraction after the Black & White flag = automatic penalty.", "/games/?game=steward"),
+    ("⬛🟠 Black & Orange ('Meatball') Flag", "flags", "FIA Flag",
+     "Shown with a driver's car number when mechanical damage (dangling front wing, loose bodywork, fluid leak) poses a safety hazard. Driver MUST pit within 3 laps for repairs.",
+     "Ignoring the Meatball Flag leads to immediate disqualification.", "/games/?game=strategy"),
+    ("⬛ Black Flag", "flags", "FIA Flag",
+     "Immediate Disqualification! Shown with a driver's race number for extreme rule breaches or ignoring steward orders — driver must return to the pit lane and retire immediately.",
+     "Rare in modern F1 (last notable race examples include 2007 Canada & 2024 Brazil).", "/records/"),
+    ("🏁 Chequered Flag", "flags", "FIA Flag",
+     "Signals the official end of Practice, Qualifying, Sprint, or the Grand Prix. Drivers complete a cool-down lap and return to Parc Fermé for FIA scrutineering.",
+     "Once waved, positions are classified on the lap the leader crossed the line.", "/races/"),
+
+    # --- FIA PENALTIES & VIOLATIONS (11 Official Penalty Terms) ---
+    ("5-Second Time Penalty", "penalties", "FIA Penalty",
+     "The most common in-race penalty (e.g. 4th track-limits strike, unsafe release, leaving track & gaining advantage, pit-exit white line). Must be served stationary at the next pit stop before mechanics touch the car, or added to total race time.",
+     "Touching the car 0.1s early while serving 5s triggers an extra 10s penalty!", "/games/?game=steward"),
+    ("10-Second Time Penalty", "penalties", "FIA Penalty",
+     "Standard FIA penalty for causing a collision, forcing another driver off track, moving under braking, or failing to serve a 5-second penalty correctly. Served at the next stop or added post-race.",
+     "Usually accompanied by 2 FIA Super Licence penalty points.", "/games/?game=steward"),
+    ("Drive-Through Penalty", "penalties", "FIA Penalty",
+     "Driver must enter the pit lane within 3 laps at the 80 km/h speed limit and drive straight through without stopping at their pit box — costing ~20–24 seconds of race time.",
+     "Cannot be served while the Safety Car or VSC is deployed.", "/games/?game=steward"),
+    ("10-Second Stop/Go Penalty", "penalties", "FIA Penalty",
+     "The harshest in-race time penalty (~30–35s lost). Driver must pit within 3 laps, stop in their box for 10 full seconds with ZERO work allowed on the car, then rejoin.",
+     "Awarded for serious safety breaches like entering a closed pit lane or ignoring Double Yellows.", "/games/?game=steward"),
+    ("Grid Place Penalties (3, 5, 10 & Back of Grid)", "penalties", "FIA Penalty",
+     "Drops a driver down Sunday's starting grid for qualifying impeding (3 places), exceeding seasonal Power Unit / gearbox allocations (10 places first extra, 5 places thereafter), or carrying over an unserved penalty.",
+     "Exceeding 15+ total grid penalty places automatically sends you to the back of the grid.", "/races/"),
+    ("Pit-Lane Start Penalty", "penalties", "FIA Penalty",
+     "Forced to start the Grand Prix from the pit lane after the entire grid passes Turn 1. Triggered by breaking Parc Fermé rules (changing suspension, wing specs, or PU components after Qualifying).",
+     "Teams often take a pit-lane start from P18–P20 to bolt on a brand-new engine & setup.", "/races/"),
+    ("FIA Super Licence Penalty Points & Race Ban", "penalties", "FIA Penalty",
+     "Stewards attach 1 to 3 penalty points to driving offences. Points expire after 12 months — accumulating 12 points in any rolling 12-month window triggers an automatic 1-race ban!",
+     "Kevin Magnussen became the first F1 driver banned under the 12-point rule (Baku 2024).", "/drivers/kevin-magnussen/"),
+    ("Reprimands (5-Strike Grid Drop)", "penalties", "FIA Penalty",
+     "Formal steward warning for minor infractions (practice impeding, weighbridge errors, non-driving protocol breaches). Receiving 5 reprimands in one season (at least 4 driving) triggers a 10-place grid drop.",
+     "Tracked across the entire championship season from Round 1 to Finale.", "/games/?game=steward"),
+    ("Disqualification (DSQ)", "penalties", "FIA Penalty",
+     "Complete removal from session or race results (0 points). Strict liability for technical breaches: underweight car, <1.0L fuel sample, excessive plank wear (>1mm), illegal DRS slot gap, or failing to use 2 dry tyre compounds.",
+     "Technical rules allow zero excuses — even a 0.2mm accidental breach equals DSQ.", "/games/?game=steward"),
+    ("Track Limits Deletion & Strike System", "penalties", "FIA Penalty",
+     "All four wheels crossing completely outside the white track-edge line. In Practice/Qualifying: lap time deleted immediately. In the Race: Strikes 1–2 noted, Strike 3 = Black & White flag, Strike 4 = 5s penalty, Strike 5 = 10s penalty.",
+     "Heavily policed via optical loop sensors at Austria, Qatar, and COTA.", "/circuits/red-bull-ring/"),
+    ("Cost Cap & Sporting Fines", "penalties", "FIA Penalty",
+     "Financial or wind-tunnel penalties for teams breaching the annual FIA Formula 1 Cost Cap, plus instant cash fines for pit-lane speeding in Free Practice (€100 per km/h over limit, capped at €1,000).",
+     "Red Bull received a $7M fine & 10% aero testing reduction for the 2021 minor cost-cap breach.", "/constructors/"),
 ]
 
 
@@ -140,6 +210,8 @@ def main():
     .gl-tag.power{{background:rgba(255,214,0,.18);color:#ffd600}}
     .gl-tag.telemetry{{background:rgba(165,110,255,.2);color:#d2a8ff}}
     .gl-tag.rules{{background:rgba(255,135,0,.18);color:#ffaa44}}
+    .gl-tag.flags{{background:rgba(0,230,118,.16);color:#00e676}}
+    .gl-tag.penalties{{background:rgba(255,60,90,.2);color:#ff6b81}}
     .gl-body{{margin:0;font-size:13.5px;color:#d2d2e4;flex:1}}
     .gl-foot{{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-top:8px;border-top:1px solid #242438;font-size:11.5px;color:#9898b2}}
     .gl-foot a{{font-weight:800;white-space:nowrap}}
@@ -160,6 +232,8 @@ def main():
     <button class="gl-pill" data-c="aero">🌀 Aerodynamics</button>
     <button class="gl-pill" data-c="power">⚡ Power Unit &amp; 2026/27</button>
     <button class="gl-pill" data-c="telemetry">📊 Telemetry</button>
+    <button class="gl-pill" data-c="flags">🚩 FIA Flags (11)</button>
+    <button class="gl-pill" data-c="penalties">⚖️ Penalties (11)</button>
     <button class="gl-pill" data-c="rules">🚦 FIA Rules</button>
   </section>
 

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Generate F1 Speed Evolution (1950-2026) under docs/evolution/:
-- docs/evolution/evolution_data.json (Fastest race lap times by year at 10 iconic circuits)
+- docs/evolution/evolution_data.json (Fastest race lap times by year across ALL F1 circuits)
 - docs/evolution/index.html (Interactive SVG Speed Evolution chart across technical eras)
 """
 import html
@@ -15,17 +15,25 @@ from site_layout import BASE_URL, CF_BEACON, THEME_HEAD, nav_bar as shared_nav_b
 F1DB = "data/f1db"
 
 ICONIC = [
-    ("monza", "🇮🇹 Monza (Italy)"),
-    ("monaco", "🇲🇨 Monaco (Monte Carlo)"),
-    ("silverstone", "🇬🇧 Silverstone (UK)"),
-    ("spa-francorchamps", "🇧🇪 Spa-Francorchamps (Belgium)"),
-    ("suzuka", "🇯🇵 Suzuka (Japan)"),
-    ("interlagos", "🇧🇷 Interlagos (Brazil)"),
-    ("hungaroring", "🇭🇺 Hungaroring (Hungary)"),
-    ("montreal", "🇨🇦 Gilles Villeneuve (Montreal)"),
-    ("barcelona", "🇪🇸 Catalunya (Barcelona)"),
-    ("spielberg", "🇦🇹 Red Bull Ring (Austria)"),
+    ("monza", "🇮🇹 Monza"),
+    ("monaco", "🇲🇨 Monaco"),
+    ("silverstone", "🇬🇧 Silverstone"),
+    ("spa-francorchamps", "🇧🇪 Spa"),
+    ("suzuka", "🇯🇵 Suzuka"),
+    ("interlagos", "🇧🇷 Interlagos"),
+    ("hungaroring", "🇭🇺 Hungaroring"),
+    ("montreal", "🇨🇦 Montreal"),
+    ("barcelona", "🇪🇸 Barcelona"),
+    ("spielberg", "🇦🇹 Austria"),
+    ("bahrain", "🇧🇭 Bahrain"),
+    ("yas-marina", "🇦🇪 Yas Marina"),
 ]
+
+
+def alpha2_to_flag(code):
+    if not code or len(code) != 2:
+        return "🏁"
+    return "".join(chr(127397 + ord(ch.upper())) for ch in code)
 
 
 def main():
@@ -33,19 +41,20 @@ def main():
     races = {r["id"]: r for r in json.load(open(f"{F1DB}/f1db-races.json", encoding="utf-8"))}
     drivers = {d["id"]: d["name"] for d in json.load(open(f"{F1DB}/f1db-drivers.json", encoding="utf-8"))}
     constructors = {c["id"]: c["name"] for c in json.load(open(f"{F1DB}/f1db-constructors.json", encoding="utf-8"))}
+    countries = {c["id"]: c for c in json.load(open(f"{F1DB}/f1db-countries.json", encoding="utf-8"))}
+    circuits = {c["id"]: c for c in json.load(open(f"{F1DB}/f1db-circuits.json", encoding="utf-8"))}
     fls = json.load(open(f"{F1DB}/f1db-races-fastest-laps.json", encoding="utf-8"))
 
-    want = {cid for cid, _ in ICONIC}
     by_c = defaultdict(list)
     seen_cy = set()
     for f in fls:
         if f.get("positionNumber") != 1:
             continue
         rc = races.get(f["raceId"])
-        if not rc or rc["circuitId"] not in want:
+        if not rc or not rc.get("circuitId"):
             continue
         ms = f.get("timeMillis")
-        if not ms or ms < 50000 or ms > 260000:
+        if not ms or ms < 40000 or ms > 650000:
             continue
         key = (rc["circuitId"], rc["year"])
         if key in seen_cy:
@@ -60,11 +69,20 @@ def main():
             constructors.get(f["constructorId"], f["constructorId"]),
         ])
 
+    # Include EVERY circuit with fastest lap data, sorted by GP count desc
     data = {}
-    for cid, label in ICONIC:
-        pts = sorted(by_c.get(cid, []), key=lambda x: x[0])
-        if pts:
-            data[cid] = {"label": label, "pts": pts}
+    ordered_cids = sorted(by_c.keys(), key=lambda cid: (-len(by_c[cid]), circuits.get(cid, {}).get("name", cid)))
+    for cid in ordered_cids:
+        pts = sorted(by_c[cid], key=lambda x: x[0])
+        if not pts:
+            continue
+        ci = circuits.get(cid, {})
+        co = countries.get(ci.get("countryId", ""), {})
+        flag = alpha2_to_flag(co.get("alpha2Code", ""))
+        cname = ci.get("name") or cid.replace("-", " ").title()
+        co_name = co.get("name") or ""
+        label = f"{flag} {cname}" + (f" ({co_name})" if co_name else "")
+        data[cid] = {"label": label, "pts": pts}
 
     with open("docs/evolution/evolution_data.json", "w", encoding="utf-8") as out:
         json.dump(data, out, separators=(",", ":"), ensure_ascii=False)
@@ -73,8 +91,12 @@ def main():
         f'<button class="ev-btn{" on" if i == 0 else ""}" data-c="{cid}">{html.escape(lbl)}</button>'
         for i, (cid, lbl) in enumerate(ICONIC) if cid in data
     )
-    title = "F1 Speed Evolution (1950–2026) · Fastest Lap Times Across Technical Eras · F1 Battle Radar"
-    desc = "Explore how Formula 1 cars got faster from 1950 to 2026 across Monza, Monaco, Silverstone, Spa & Suzuka — from 1980s Turbos and V10s to 2026 Active Aero."
+    opts = "".join(
+        f'<option value="{cid}">{html.escape(data[cid]["label"])} · {len(data[cid]["pts"])} GPs ({data[cid]["pts"][0][0]}–{data[cid]["pts"][-1][0]})</option>'
+        for cid in ordered_cids if cid in data
+    )
+    title = f"F1 Speed Evolution (1950–2026) · All {len(data)} Circuits Fastest Lap Trends · F1 Battle Radar"
+    desc = f"Explore how Formula 1 cars got faster from 1950 to 2026 across all {len(data)} F1 circuits — Monza, Monaco, Silverstone, Spa, Suzuka, Bahrain, Yas Marina & every historic track."
 
     page = f"""<!doctype html>
 <html lang="en">
@@ -110,9 +132,14 @@ def main():
 <div class="wrap">
   {shared_nav_bar("evolution")}
 
-  <h1>📈 F1 Speed Evolution (1950–2026)</h1>
-  <p class="lead">Track how Formula 1 race fastest laps evolved across 77 years of technical regulations — 1980s Turbos, V10 screamers, V8s, Hybrid Era, Ground Effect &amp; 2026 Regs.</p>
+  <h1>📈 F1 Speed Evolution — All {len(data)} Circuits (1950–2026)</h1>
+  <p class="lead">Track how Formula 1 race fastest laps evolved across 77 years of technical regulations at every F1 circuit in history — 1950s classics, 1980s Turbos, V10 screamers, V8s, Hybrid Era, Ground Effect &amp; 2026 Regs.</p>
 
+  <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px">
+    <label for="ev-sel" style="font-size:13px;font-weight:800;color:#b8bad6">🗺️ Select Any F1 Circuit ({len(data)} tracks):</label>
+    <select id="ev-sel" style="flex:1;min-width:260px;max-width:460px;background:#121320;color:#fff;border:1.5px solid #323452;border-radius:8px;padding:9px 12px;font-size:13.5px;font-weight:700">{opts}</select>
+    <a id="ev-wiki" href="{BASE_URL}/circuits/monza/" class="ev-btn" style="text-decoration:none">🗺️ Open 3D Circuit Wiki →</a>
+  </div>
   <div class="ev-bar">{btns}</div>
 
   <section class="panel ev-svg">
@@ -156,18 +183,22 @@ def main():
     const obj = ALL[cid];
     if (!obj) return;
     document.querySelectorAll('.ev-btn').forEach(b => b.classList.toggle('on', b.dataset.c === cid));
+    const sel = document.getElementById('ev-sel');
+    if (sel) sel.value = cid;
+    const wiki = document.getElementById('ev-wiki');
+    if (wiki) wiki.href = `${{BASE}}/circuits/${{cid}}/`;
     const pts = obj.pts;
     const fastest = pts.reduce((a, b) => b[1] < a[1] ? b : a, pts[0]);
-    document.getElementById('ev-h').textContent = `${{obj.label}} — Fastest Race Lap: ${{fastest[2]}} (${{fastest[4]}}, ${{fastest[0]}})`;
+    document.getElementById('ev-h').textContent = `${{obj.label}} (${{pts.length}} GPs) — Fastest Race Lap: ${{fastest[2]}} (${{fastest[4]}}, ${{fastest[0]}})`;
 
     const minY = pts[0][0], maxY = pts[pts.length - 1][0];
     const minS = Math.min(...pts.map(p => p[1])) - 2;
     const maxS = Math.max(...pts.map(p => p[1])) + 2;
     const W = 900, H = 280, pL = 52, pR = 20, pT = 22, pB = 30;
-    const xOf = y => pL + ((y - minY) / Math.max(maxY - minY, 1)) * (W - pL - pR);
+    const xOf = y => minY === maxY ? W / 2 : pL + ((y - minY) / (maxY - minY)) * (W - pL - pR);
     const yOf = s => pT + ((s - minS) / Math.max(maxS - minS, 1)) * (H - pT - pB);
     const poly = pts.map(p => `${{xOf(p[0]).toFixed(1)}},${{yOf(p[1]).toFixed(1)}}`).join(' ');
-    const dots = pts.map(p => `<circle cx="${{xOf(p[0]).toFixed(1)}}" cy="${{yOf(p[1]).toFixed(1)}}" r="3.5" fill="${{eraCol(p[0])}}"><title>${{p[0]}}: ${{p[2]}} — ${{esc(p[4])}} (${{esc(p[5])}})</title></circle>`).join('');
+    const dots = pts.map(p => `<circle cx="${{xOf(p[0]).toFixed(1)}}" cy="${{yOf(p[1]).toFixed(1)}}" r="4" fill="${{eraCol(p[0])}}"><title>${{p[0]}}: ${{p[2]}} — ${{esc(p[4])}} (${{esc(p[5])}})</title></circle>`).join('');
 
     document.getElementById('ev-chart').innerHTML = `<svg viewBox="0 0 ${{W}} ${{H}}">
       ${{[0, 0.25, 0.5, 0.75, 1].map(f => {{
@@ -176,7 +207,7 @@ def main():
         return `<line x1="${{pL}}" y1="${{y}}" x2="${{W - pR}}" y2="${{y}}" stroke="#232336" stroke-width="1"/>
                 <text x="${{pL - 6}}" y="${{y + 4}}" text-anchor="end" fill="#8e8ea8" font-size="10" font-family="ui-monospace,monospace">${{s.toFixed(0)}}s</text>`;
       }}).join('')}}
-      <polyline fill="none" stroke="#ffffff" stroke-opacity="0.35" stroke-width="2" points="${{poly}}"/>
+      ${{pts.length > 1 ? `<polyline fill="none" stroke="#ffffff" stroke-opacity="0.35" stroke-width="2" points="${{poly}}"/>` : ''}}
       ${{dots}}
       <text x="${{pL}}" y="${{H - 8}}" fill="#9a9ab4" font-size="11" font-family="ui-monospace,monospace">${{minY}} → ${{maxY}} (Higher on chart = Faster Lap Time · Hover any dot)</text>
     </svg>`;
@@ -187,7 +218,12 @@ def main():
   }}
 
   document.querySelectorAll('.ev-btn').forEach(b => b.onclick = () => render(b.dataset.c));
-  fetch('./evolution_data.json').then(r => r.json()).then(d => {{ ALL = d; render('monza'); }});
+  document.getElementById('ev-sel').addEventListener('change', e => render(e.target.value));
+  fetch('./evolution_data.json').then(r => r.json()).then(d => {{
+    ALL = d;
+    const reqC = new URLSearchParams(location.search).get('circuit');
+    render(reqC && ALL[reqC] ? reqC : 'monza');
+  }});
 }})();
 </script>
 {CF_BEACON}
