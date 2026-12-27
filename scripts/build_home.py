@@ -139,17 +139,29 @@ def main():
     .st-box .v{{font-family:ui-monospace,monospace;font-size:24px;font-weight:900;color:#fff}}
     .st-box .k{{font-size:11px;color:#9898b2;text-transform:uppercase;letter-spacing:.5px;margin-top:2px}}
 
-    .next-gp-bar{{display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;background:radial-gradient(ellipse at 50% 0%,rgba(225,6,0,.26),transparent 65%),radial-gradient(ellipse at 50% 100%,rgba(0,210,190,.16),transparent 65%),#121320;border:1.5px solid rgba(225,6,0,.58);border-radius:14px;padding:24px 20px;margin-bottom:22px;box-shadow:0 14px 36px rgba(225,6,0,.14)}}
-    .ngp-left{{display:flex;flex-direction:column;align-items:center;gap:6px}}
-    .ngp-tag{{background:linear-gradient(135deg,#e10600,#b30000);color:#fff;font-family:ui-monospace,monospace;font-size:11px;font-weight:900;padding:4px 12px;border-radius:99px;letter-spacing:1px;box-shadow:0 0 14px rgba(225,6,0,.45)}}
-    .ngp-name{{font-weight:900;font-size:24px;color:#fff;letter-spacing:-.3px}}
-    .ngp-meta{{font-size:13.5px;color:#b8bad4}}
-    .ngp-cd{{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:4px}}
-    .cd-unit{{min-width:86px;background:rgba(10,11,18,.88);border:1px solid #2f324d;border-top:2px solid #00d2be;border-radius:11px;padding:12px 14px;box-shadow:0 8px 22px rgba(0,0,0,.4)}}
-    .cd-num{{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:36px;font-weight:900;line-height:1;color:#fff;text-shadow:0 0 16px rgba(0,210,190,.45)}}
-    .cd-unit.sec .cd-num{{color:#00f0d8}}
-    .cd-lbl{{font-family:ui-monospace,monospace;font-size:10px;font-weight:800;letter-spacing:1.2px;color:#8e90ae;text-transform:uppercase;margin-top:6px}}
-    @media(max-width:520px){{.cd-unit{{min-width:68px;padding:10px 8px}}.cd-num{{font-size:26px}}.ngp-name{{font-size:19px}}}}
+    /* Tokyo / Suzuka Japanese Neon Blade Side Countdown */
+    .neon-sign{{position:fixed;right:14px;top:50%;transform:translateY(-50%);z-index:90;display:flex;flex-direction:column;align-items:center;gap:8px;width:66px;padding:12px 7px 11px;background:rgba(8,9,16,.92);backdrop-filter:blur(10px);border:1.5px solid #ff2a24;border-radius:14px;box-shadow:0 0 18px rgba(225,6,0,.5),0 0 36px rgba(225,6,0,.2),inset 0 0 14px rgba(0,210,190,.18);text-decoration:none!important;transition:transform .2s ease,box-shadow .2s ease}}
+    .neon-sign:hover{{transform:translateY(-50%) scale(1.04);box-shadow:0 0 24px rgba(225,6,0,.72),0 0 42px rgba(0,210,190,.28),inset 0 0 16px rgba(0,210,190,.28)}}
+    .neon-sign.min{{width:34px;padding:10px 4px}}
+    .neon-sign.min .ns-stack,.neon-sign.min .ns-flag{{display:none}}
+    .ns-close{{position:absolute;top:-8px;left:-8px;width:20px;height:20px;border-radius:50%;background:#141524;border:1px solid #ff4d47;color:#fff;font-size:11px;font-weight:900;line-height:18px;text-align:center;cursor:pointer;padding:0}}
+    .ns-dot{{width:8px;height:8px;border-radius:50%;background:#ff2a24;box-shadow:0 0 10px #ff2a24,0 0 18px #ff2a24;animation:nsBlink 1.8s ease-in-out infinite}}
+    @keyframes nsBlink{{0%,100%{{opacity:1}}50%{{opacity:.35}}}}
+    .ns-vert{{writing-mode:vertical-rl;text-orientation:mixed;font-family:ui-monospace,monospace;font-size:10px;font-weight:900;letter-spacing:2px;color:#ff8480;text-shadow:0 0 8px rgba(255,42,36,.75);text-transform:uppercase;padding:2px 0}}
+    .ns-flag{{font-size:18px;line-height:1}}
+    .ns-stack{{display:flex;flex-direction:column;gap:5px;width:100%}}
+    .ns-cell{{background:rgba(16,18,30,.9);border:1px solid rgba(0,210,190,.42);border-radius:7px;padding:4px 2px;text-align:center;box-shadow:inset 0 0 8px rgba(0,210,190,.12)}}
+    .ns-num{{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:15px;font-weight:900;line-height:1.05;color:#fff;text-shadow:0 0 10px rgba(0,240,216,.75)}}
+    .ns-cell.sec .ns-num{{color:#00f5dc}}
+    .ns-lbl{{font-family:ui-monospace,monospace;font-size:8px;font-weight:800;letter-spacing:.9px;color:#7eece0;text-transform:uppercase;margin-top:1px}}
+    @media(max-width:1180px){{
+      .neon-sign{{position:static;transform:none;width:100%;flex-direction:row;justify-content:center;flex-wrap:wrap;padding:10px 14px;margin-bottom:16px;gap:10px}}
+      .neon-sign:hover{{transform:none}}
+      .ns-vert{{writing-mode:horizontal-tb;letter-spacing:1.2px}}
+      .ns-stack{{flex-direction:row;width:auto;gap:6px}}
+      .ns-cell{{min-width:48px;padding:4px 6px}}
+      .ns-close{{display:none}}
+    }}
     .otd-box{{background:#181824;border:1px solid #2b2b40;border-left:4px solid #ffd600;border-radius:10px;padding:14px 18px;margin-bottom:20px}}
     .otd-head{{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}}
     .otd-title{{font-weight:900;font-size:15px;color:#fff}}
@@ -257,19 +269,18 @@ def main():
     </div>
   </section>
 
-  <section class="next-gp-bar" aria-label="Next 2027 Grand Prix Countdown">
-    <div class="ngp-left">
-      <span class="ngp-tag">🔴 LIGHTS OUT COUNTDOWN · 2027 ROUND 01</span>
-      <span class="ngp-name">🇧🇭 Bahrain Grand Prix · Sakhir</span>
-      <span class="ngp-meta">12–14 Mar 2027 · Sprint Weekend · <a href="/calendar/">Full 2027 Schedule →</a></span>
+  <a class="neon-sign" id="neon-cd" href="/calendar/" aria-label="Next 2027 Grand Prix Countdown: Bahrain GP">
+    <button type="button" class="ns-close" id="ns-toggle" title="Collapse / Expand Neon Sign" onclick="event.preventDefault();event.stopPropagation();const s=document.getElementById('neon-cd');s.classList.toggle('min');this.textContent=s.classList.contains('min')?'‹':'×';">×</button>
+    <span class="ns-dot"></span>
+    <span class="ns-flag">🇧🇭</span>
+    <span class="ns-vert">2027 R01 · BAHRAIN GP</span>
+    <div class="ns-stack" id="home-cd">
+      <div class="ns-cell"><div class="ns-num" id="cd-d">--</div><div class="ns-lbl">Day</div></div>
+      <div class="ns-cell"><div class="ns-num" id="cd-h">--</div><div class="ns-lbl">Hrs</div></div>
+      <div class="ns-cell"><div class="ns-num" id="cd-m">--</div><div class="ns-lbl">Min</div></div>
+      <div class="ns-cell sec"><div class="ns-num" id="cd-s">--</div><div class="ns-lbl">Sec</div></div>
     </div>
-    <div class="ngp-cd" id="home-cd">
-      <div class="cd-unit"><div class="cd-num" id="cd-d">--</div><div class="cd-lbl">Days</div></div>
-      <div class="cd-unit"><div class="cd-num" id="cd-h">--</div><div class="cd-lbl">Hours</div></div>
-      <div class="cd-unit"><div class="cd-num" id="cd-m">--</div><div class="cd-lbl">Minutes</div></div>
-      <div class="cd-unit sec"><div class="cd-num" id="cd-s">--</div><div class="cd-lbl">Seconds</div></div>
-    </div>
-  </section>
+  </a>
 
   <section class="otd-box" id="otd-box">
     <div class="otd-head">
