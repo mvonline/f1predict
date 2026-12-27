@@ -214,3 +214,42 @@ CONNECTIONS_BOARDS = [
         {"cat": "1-Time World Champions", "col": "#c084fc", "items": ["Nico Rosberg", "Jenson Button", "Kimi Räikkönen", "Mario Andretti"]},
     ],
 ]
+
+CORNER_QUIZ = [
+    {"corner": "Eau Rouge & Raidillon", "clue": "Blind, steep uphill left-right-left compression taken flat-out at 300+ km/h.", "ans": "Spa-Francorchamps", "opts": ["Spa-Francorchamps", "Silverstone", "Suzuka", "Monza"]},
+    {"corner": "130R", "clue": "Legendary 310 km/h flat-out left-hander with a 130-metre radius leading into the final chicane.", "ans": "Suzuka", "opts": ["Suzuka", "Interlagos", "Barcelona", "Red Bull Ring"]},
+    {"corner": "Parabolica (Curva Alboreto)", "clue": "Long, sweeping 180-degree right-hander launching cars onto the 350 km/h main straight.", "ans": "Monza", "opts": ["Monza", "Imola", "Mugello", "Bahrain"]},
+    {"corner": "Fairmont Hairpin (Loews)", "clue": "The slowest corner in Formula 1 (~48 km/h), requiring special high-lock steering racks.", "ans": "Monaco", "opts": ["Monaco", "Baku", "Singapore", "Montreal"]},
+    {"corner": "Wall of Champions", "clue": "Infamous outside concrete wall at the exit of the final Turn 13–14 chicane.", "ans": "Montreal (Gilles Villeneuve)", "opts": ["Montreal (Gilles Villeneuve)", "Baku", "Jeddah", "Melbourne"]},
+    {"corner": "Maggotts & Becketts", "clue": "Ultra-fast flowing left-right-left-right sequence pulling over 5G of lateral force.", "ans": "Silverstone", "opts": ["Silverstone", "Suzuka", "COTA", "Zandvoort"]},
+    {"corner": "Senna S (Descida do Lago)", "clue": "Downhill, cambered left-right opening chicane named after Brazil's greatest hero.", "ans": "Interlagos", "opts": ["Interlagos", "Mexico City", "Portimão", "Imola"]},
+    {"corner": "Turn 8 (Diabolica)", "clue": "Famous quadruple-apex, high-speed anti-clockwise left-hander that punishes front-right tyres.", "ans": "Istanbul Park", "opts": ["Istanbul Park", "Sepang", "Shanghai", "Lusail"]},
+    {"corner": "Castle Section (Turn 8)", "clue": "Ultra-narrow 7.6-metre uphill kink winding past medieval fortress walls.", "ans": "Baku City Circuit", "opts": ["Baku City Circuit", "Monaco", "Singapore", "Jeddah"]},
+    {"corner": "Tamburello", "clue": "Historic high-speed left-hander converted into a fast chicane in 1995.", "ans": "Imola", "opts": ["Imola", "Monza", "Zandvoort", "Barcelona"]},
+    {"corner": "Pouhon", "clue": "Downhill, double-apex left-hander taken at ~280 km/h through the Ardennes forest.", "ans": "Spa-Francorchamps", "opts": ["Spa-Francorchamps", "Nürburgring", "Red Bull Ring", "Hockenheim"]},
+    {"corner": "Swimming Pool Chicane", "clue": "Lightning-quick left-right flick skimming millimetres past harbourside Armco barriers.", "ans": "Monaco", "opts": ["Monaco", "Miami", "Las Vegas", "Singapore"]},
+    {"corner": "Spoon Curve", "clue": "Deceptive double-apex left-hander whose exit speed defines your entire back-straight run.", "ans": "Suzuka", "opts": ["Suzuka", "Shanghai", "Sepang", "Fuji"]},
+    {"corner": "Copse Corner", "clue": "High-speed 290 km/h right-hander where Hamilton & Verstappen famously collided in 2021.", "ans": "Silverstone", "opts": ["Silverstone", "Monza", "Zandvoort", "Spa-Francorchamps"]},
+    {"corner": "Hugenholtzbocht (Turn 3)", "clue": "Steeply 19-degree banked hairpin allowing multiple racing lines side-by-side.", "ans": "Zandvoort", "opts": ["Zandvoort", "Indianapolis", "Red Bull Ring", "Jeddah"]},
+    {"corner": "Ascari Chicane (Variante Ascari)", "clue": "High-speed left-right-left kerb-hopping chicane in the woods of Sector 3.", "ans": "Monza", "opts": ["Monza", "Imola", "Montreal", "Melbourne"]},
+    {"corner": "Turn 1 (Big Red)", "clue": "Dramatic blind uphill left-hand hairpin with a huge wide-entry overtaking zone.", "ans": "COTA (Austin)", "opts": ["COTA (Austin)", "Red Bull Ring", "Bahrain", "Mexico City"]},
+    {"corner": "Foro Sol Stadium Section", "clue": "Slow, atmospheric infield complex passing right through a 30,000-seat baseball stadium.", "ans": "Mexico City", "opts": ["Mexico City", "Interlagos", "Miami", "Las Vegas"]},
+    {"corner": "Turn 1–2 Snail (Snail Corner)", "clue": "Endless tightening 270-degree right-hander that shreds front-left tyres.", "ans": "Shanghai", "opts": ["Shanghai", "Bahrain", "Yas Marina", "Sepang"]},
+    {"corner": "Blanchimont", "clue": "Terrifying 320 km/h flat-out left-hand sweep leading straight into the Bus Stop chicane.", "ans": "Spa-Francorchamps", "opts": ["Spa-Francorchamps", "Silverstone", "Suzuka", "Monza"]},
+]
+
+TYRE_QUIZ = [
+    {"track": "Monaco · Q3 Flying Lap (Dry, 28°C)", "clue": "Zero tyre deg, maximum mechanical grip needed for 1 flying lap around tight streets.", "ans": "🔴 Soft (C5)", "opts": ["🔴 Soft (C5)", "⚪ Hard (C3)", "🟢 Intermediate", "🔵 Full Wet"]},
+    {"track": "Silverstone · 30-Lap Final Stint (Dry, 38°C)", "clue": "Extreme high-speed lateral loads through Copse & Maggotts — durability is critical.", "ans": "⚪ Hard (C1)", "opts": ["⚪ Hard (C1)", "🔴 Soft (C3)", "🟢 Intermediate", "🔵 Full Wet"]},
+    {"track": "Spa-Francorchamps · Heavy Standing Water & Aquaplaning", "clue": "Deep rivers across Kemmel Straight; cars are aquaplaning on Intermediates.", "ans": "🔵 Full Wet", "opts": ["🔵 Full Wet", "🟢 Intermediate", "🔴 Soft", "⚪ Hard"]},
+    {"track": "Interlagos · Damp Track, Light Rain, No Standing Water", "clue": "Surface is wet and greasy, spray is moderate, no deep puddles on the racing line.", "ans": "🟢 Intermediate", "opts": ["🟢 Intermediate", "🔵 Full Wet", "🔴 Soft", "⚪ Hard"]},
+    {"track": "Bahrain · Opening Race Stint (Night, High Abrasion)", "clue": "Rough tarmac destroys Softs in 9 laps; balanced pace + 18-lap stint life needed.", "ans": "🟡 Medium (C2)", "opts": ["🟡 Medium (C2)", "🔴 Soft (C3)", "🟢 Intermediate", "🔵 Full Wet"]},
+    {"track": "Las Vegas · 2-Lap Late Safety Car Sprint (9°C Cold Night)", "clue": "Freezing track temperature — Hards take 3 laps to warm up, instant grip is vital!", "ans": "🔴 Soft (C5)", "opts": ["🔴 Soft (C5)", "⚪ Hard (C3)", "🟢 Intermediate", "🔵 Full Wet"]},
+    {"track": "Lusail (Qatar) · High-Speed 25-Lap Race Stint", "clue": "Relentless 260 km/h right-handers chew through front-left rubber rapidly.", "ans": "⚪ Hard (C1)", "opts": ["⚪ Hard (C1)", "🔴 Soft (C3)", "🟢 Intermediate", "🔵 Full Wet"]},
+    {"track": "Suzuka · Rain Easing, Drying Surface Still Damp", "clue": "Standing water has cleared, Full Wets are overheating badly, still too wet for slicks.", "ans": "🟢 Intermediate", "opts": ["🟢 Intermediate", "🔵 Full Wet", "⚪ Hard", "🔴 Soft"]},
+    {"track": "Monza · 1-Stop Race Stint (32 Laps, Low Deg)", "clue": "Smooth tarmac, low corner energy, need consistent traction to run 32 laps to the flag.", "ans": "⚪ Hard (C3)", "opts": ["⚪ Hard (C3)", "🔴 Soft (C5)", "🟢 Intermediate", "🔵 Full Wet"]},
+    {"track": "Austria Sprint Race (24 Laps, Dry, 34°C)", "clue": "No mandatory pit stop — Softs die by Lap 16, Hards are too slow off the line.", "ans": "🟡 Medium (C4)", "opts": ["🟡 Medium (C4)", "🔴 Soft (C5)", "🟢 Intermediate", "🔵 Full Wet"]},
+    {"track": "Singapore · 18-Lap Opening Stint on Smooth Street Tarmac", "clue": "Need good launch traction and stability without graining early in humid heat.", "ans": "🟡 Medium (C4)", "opts": ["🟡 Medium (C4)", "⚪ Hard (C3)", "🟢 Intermediate", "🔵 Full Wet"]},
+    {"track": "Melbourne · Final 5-Lap Restart Shootout (Dry)", "clue": "Only 5 laps left after Red Flag — pure peak grip and standing-start launch matters most.", "ans": "🔴 Soft (C5)", "opts": ["🔴 Soft (C5)", "⚪ Hard (C3)", "🟢 Intermediate", "🔵 Full Wet"]},
+]
+
