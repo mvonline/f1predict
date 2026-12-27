@@ -288,4 +288,62 @@ for _c in _TYRE_CIRCUITS:
     TYRE_QUIZ.append({"track": f"{_c} · Light Rain Shower, Greasy Surface", "clue": f"Steady drizzle at {_c} — slicks are sliding everywhere, no deep standing water yet.", "ans": "🟢 Intermediate", "opts": ["🟢 Intermediate", "🔵 Full Wet", "🔴 Soft", "⚪ Hard"]})
     TYRE_QUIZ.append({"track": f"{_c} · Torrential Cloudburst & Aquaplaning", "clue": f"Rivers of standing water crossing the racing line at {_c}; extreme aquaplaning risk.", "ans": "🔵 Full Wet", "opts": ["🔵 Full Wet", "🟢 Intermediate", "🟡 Medium", "🔴 Soft"]})
 
+LIVERY_QUIZ = [
+    {"era": "2009", "colors": ["#F4F6F8", "#B8FF00", "#14141C"], "ans": "Brawn GP (BGP 001)", "opts": ["Brawn GP (BGP 001)", "Aston Martin", "Sauber Kick", "Williams"]},
+    {"era": "1972–1986", "colors": ["#111116", "#D4AF37", "#111116"], "ans": "Lotus JPS (72 / 79 / 97T)", "opts": ["Lotus JPS (72 / 79 / 97T)", "Mercedes W11", "Renault R30", "Haas"]},
+    {"era": "1988–1991", "colors": ["#F5F5F8", "#E10600", "#181820"], "ans": "McLaren-Honda (MP4/4)", "opts": ["McLaren-Honda (MP4/4)", "Ferrari F2004", "Haas VF-24", "Alfa Romeo"]},
+    {"era": "2005–2006", "colors": ["#38B6FF", "#FFD600", "#003882"], "ans": "Renault (R25 / R26 — Alonso)", "opts": ["Renault (R25 / R26 — Alonso)", "Williams FW14B", "Benetton B194", "Red Bull RB20"]},
+    {"era": "2021 Monaco", "colors": ["#6CC4EE", "#FF8000", "#14141C"], "ans": "McLaren Gulf Special (MCL35M)", "opts": ["McLaren Gulf Special (MCL35M)", "Alpine A524", "Williams FW46", "Renault R26"]},
+    {"era": "1998–2001", "colors": ["#FFD600", "#14141C", "#FFD600"], "ans": "Jordan (Buzzin' Hornets)", "opts": ["Jordan (Buzzin' Hornets)", "Renault R.S.19", "Lotus 99T", "Minardi"]},
+    {"era": "2020", "colors": ["#14161D", "#00D2BE", "#C8CFD8"], "ans": "Mercedes-AMG W11 (Black Arrow)", "opts": ["Mercedes-AMG W11 (Black Arrow)", "Aston Martin AMR24", "Lotus JPS", "Sauber C44"]},
+    {"era": "1992–1993", "colors": ["#003DA5", "#FFD600", "#FFFFFF"], "ans": "Williams Canon (FW14B)", "opts": ["Williams Canon (FW14B)", "Renault R25", "Red Bull RB9", "Benetton B195"]},
+    {"era": "2017–2020", "colors": ["#F596C8", "#FFFFFF", "#005AFF"], "ans": "Force India / Racing Point (BWT Pink)", "opts": ["Force India / Racing Point (BWT Pink)", "Alpine A524", "Sauber", "Haas"]},
+    {"era": "2024–2026", "colors": ["#FF8000", "#14141C", "#FF8000"], "ans": "McLaren Papaya (MCL38 / MCL39)", "opts": ["McLaren Papaya (MCL38 / MCL39)", "Arrows A21", "Spyker F8-VII", "Renault"]},
+    {"era": "2014–2018", "colors": ["#F4F6F8", "#003DA5", "#E10600"], "ans": "Williams Martini Racing", "opts": ["Williams Martini Racing", "Haas", "BAR Honda", "AlphaTauri"]},
+    {"era": "2021–2026", "colors": ["#006F62", "#CEDC00", "#0A201D"], "ans": "Aston Martin Aramco", "opts": ["Aston Martin Aramco", "Jaguar Racing", "Caterham", "Lotus 1960s"]},
+    {"era": "1994", "colors": ["#00A8E8", "#00D26A", "#FFFFFF"], "ans": "Benetton (B194 — Schumacher)", "opts": ["Benetton (B194 — Schumacher)", "Sauber", "Brawn GP", "Williams"]},
+    {"era": "1997–2005", "colors": ["#C4C8D0", "#14141C", "#E10600"], "ans": "McLaren-Mercedes West (MP4/13)", "opts": ["McLaren-Mercedes West (MP4/13)", "Mercedes W05", "Sauber C24", "Toyota TF105"]},
+    {"era": "2004", "colors": ["#DC0000", "#FFFFFF", "#DC0000"], "ans": "Ferrari F2004 (Rosso Corsa)", "opts": ["Ferrari F2004 (Rosso Corsa)", "Alfa Romeo", "McLaren MP4/4", "Maserati"]},
+    {"era": "2024–2025", "colors": ["#14141C", "#52E252", "#14141C"], "ans": "Stake F1 Team Kick Sauber", "opts": ["Stake F1 Team Kick Sauber", "Aston Martin", "Brawn GP", "Jaguar"]},
+    {"era": "2010–2026", "colors": ["#162654", "#FFD600", "#E10600"], "ans": "Red Bull Racing (RB9 / RB19 / RB20)", "opts": ["Red Bull Racing (RB9 / RB19 / RB20)", "Toro Rosso", "Williams FW14B", "Renault"]},
+    {"era": "2022–2026", "colors": ["#0093CC", "#FF69B4", "#141828"], "ans": "Alpine (BWT Blue & Pink)", "opts": ["Alpine (BWT Blue & Pink)", "Racing Point", "Williams", "Benetton"]},
+    {"era": "2000–2004", "colors": ["#004225", "#FFFFFF", "#E10600"], "ans": "Jaguar Racing (R1–R5)", "opts": ["Jaguar Racing (R1–R5)", "Aston Martin", "Lotus 49", "Caterham"]},
+    {"era": "2018–2023", "colors": ["#FFFFFF", "#900020", "#181418"], "ans": "Alfa Romeo Racing (C38–C43)", "opts": ["Alfa Romeo Racing (C38–C43)", "Ferrari", "Haas", "Toyota"]},
+]
+
+FANTASY_2026 = {
+    "budget": 100,
+    "drivers": [
+        {"name": "Kimi Antonelli", "team": "Mercedes", "cost": 32, "pts": 442},
+        {"name": "Max Verstappen", "team": "Red Bull", "cost": 31, "pts": 341},
+        {"name": "George Russell", "team": "Mercedes", "cost": 27, "pts": 294},
+        {"name": "Lewis Hamilton", "team": "Ferrari", "cost": 26, "pts": 275},
+        {"name": "Charles Leclerc", "team": "Ferrari", "cost": 26, "pts": 270},
+        {"name": "Lando Norris", "team": "McLaren", "cost": 25, "pts": 265},
+        {"name": "Oscar Piastri", "team": "McLaren", "cost": 24, "pts": 245},
+        {"name": "Isack Hadjar", "team": "Red Bull", "cost": 18, "pts": 144},
+        {"name": "Fernando Alonso", "team": "Aston Martin", "cost": 17, "pts": 118},
+        {"name": "Carlos Sainz", "team": "Williams", "cost": 16, "pts": 102},
+        {"name": "Pierre Gasly", "team": "Alpine", "cost": 14, "pts": 74},
+        {"name": "Alex Albon", "team": "Williams", "cost": 13, "pts": 68},
+        {"name": "Oliver Bearman", "team": "Haas", "cost": 12, "pts": 58},
+        {"name": "Nico Hülkenberg", "team": "Audi", "cost": 11, "pts": 46},
+        {"name": "Franco Colapinto", "team": "Alpine", "cost": 10, "pts": 38},
+        {"name": "Liam Lawson", "team": "Racing Bulls", "cost": 10, "pts": 34},
+    ],
+    "teams": [
+        {"name": "Mercedes", "cost": 38, "pts": 736},
+        {"name": "Ferrari", "cost": 33, "pts": 545},
+        {"name": "McLaren", "cost": 31, "pts": 510},
+        {"name": "Red Bull", "cost": 30, "pts": 485},
+        {"name": "Aston Martin", "cost": 21, "pts": 185},
+        {"name": "Williams", "cost": 19, "pts": 170},
+        {"name": "Alpine", "cost": 16, "pts": 112},
+        {"name": "Haas", "cost": 14, "pts": 92},
+        {"name": "Racing Bulls", "cost": 13, "pts": 76},
+        {"name": "Audi", "cost": 12, "pts": 64},
+    ],
+}
+
+
 
