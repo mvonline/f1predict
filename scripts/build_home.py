@@ -9,12 +9,45 @@ import html
 import json
 import os
 import sys
+from collections import defaultdict
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from site_layout import BASE_URL, CF_BEACON, THEME_HEAD, nav_bar as shared_nav_bar
 
 
+def build_on_this_day():
+    """Build docs/on_this_day.json mapping MM-DD -> {b: birthdays, r: historic races}."""
+    f1db = "data/f1db"
+    if not os.path.exists(f"{f1db}/f1db-drivers.json"):
+        return
+    drivers = json.load(open(f"{f1db}/f1db-drivers.json", encoding="utf-8"))
+    drv_name = {d["id"]: d["name"] for d in drivers}
+    races = json.load(open(f"{f1db}/f1db-races.json", encoding="utf-8"))
+    results = json.load(open(f"{f1db}/f1db-races-race-results.json", encoding="utf-8"))
+    winners = {r["raceId"]: r["driverId"] for r in results if r.get("positionNumber") == 1}
+
+    by_day = defaultdict(lambda: {"b": [], "r": []})
+    for d in sorted(drivers, key=lambda x: (-(x.get("totalChampionshipWins") or 0), -(x.get("totalRaceWins") or 0), -(x.get("totalRaceStarts") or 0))):
+        dob = d.get("dateOfBirth") or ""
+        if len(dob) >= 10:
+            mmdd = dob[5:10]
+            if len(by_day[mmdd]["b"]) < 5:
+                by_day[mmdd]["b"].append([d["id"], d["name"], int(dob[:4]), d.get("totalRaceWins") or 0, d.get("totalChampionshipWins") or 0])
+    for rc in sorted(races, key=lambda x: -x["year"]):
+        dt = rc.get("date") or ""
+        if len(dt) >= 10:
+            mmdd = dt[5:10]
+            if len(by_day[mmdd]["r"]) < 5:
+                wid = winners.get(rc["id"], "")
+                gp = rc.get("grandPrixId", "").replace("-", " ").title() + " GP"
+                by_day[mmdd]["r"].append([rc["year"], rc["round"], gp, wid, drv_name.get(wid, "")])
+
+    with open("docs/on_this_day.json", "w", encoding="utf-8") as out:
+        json.dump(by_day, out, separators=(",", ":"), ensure_ascii=False)
+
+
 def main():
+    build_on_this_day()
     sessions_cnt = 137
     if os.path.exists("docs/demos/sessions.json"):
         sessions_cnt = len(json.load(open("docs/demos/sessions.json", encoding="utf-8")).get("sessions", []))
@@ -75,6 +108,14 @@ def main():
     .ngp-name{{font-weight:900;font-size:15px;color:#fff}}
     .ngp-meta{{font-size:12.5px;color:#b2b2c8}}
     .ngp-cd{{font-family:ui-monospace,monospace;font-size:16px;font-weight:900;color:#00d2be;white-space:nowrap}}
+    .otd-box{{background:#181824;border:1px solid #2b2b40;border-left:4px solid #ffd600;border-radius:10px;padding:14px 18px;margin-bottom:20px}}
+    .otd-head{{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}}
+    .otd-title{{font-weight:900;font-size:15px;color:#fff}}
+    .otd-btn{{background:#11111a;border:1px solid #30304a;color:#d6d6ec;padding:4px 10px;border-radius:5px;font-size:11.5px;font-weight:700;cursor:pointer}}
+    .otd-btn:hover{{border-color:#00d2be;color:#fff}}
+    .otd-items{{display:flex;flex-wrap:wrap;gap:8px;font-size:12.5px}}
+    .otd-chip{{background:#11111a;border:1px solid #28283e;border-radius:6px;padding:5px 10px;color:#e0e0f2;text-decoration:none}}
+    .otd-chip:hover{{border-color:#ffd600;color:#fff;text-decoration:none}}
     .sec-head{{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:28px 0 14px}}
     .sec-head h2{{margin:0;font-size:19px;border-left:3px solid #e10600;padding-left:10px}}
     .bento{{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}}
@@ -142,6 +183,14 @@ def main():
       <span class="ngp-meta">12–14 Mar 2027 · Sprint Weekend · <a href="/calendar/">Full 2027 Schedule →</a></span>
     </div>
     <div class="ngp-cd" id="home-cd">--d --h --m --s</div>
+  </section>
+
+  <section class="otd-box" id="otd-box">
+    <div class="otd-head">
+      <span class="otd-title" id="otd-title">📅 On This Day in F1 History</span>
+      <button type="button" class="otd-btn" id="otd-rand">🎲 Random Historic Day</button>
+    </div>
+    <div class="otd-items" id="otd-items"><span style="color:#9a9ab4">Loading F1 history for today...</span></div>
   </section>
 
   <div class="sec-head">
@@ -245,12 +294,35 @@ def main():
         <a class="ql" href="/races/gp/2021-r22/">Abu Dhabi 21</a>
       </div>
     </article>
+
+    <article class="hub-card gold">
+      <div class="hc-top">
+        <a class="hc-title" href="/simulator/">🔄 What-If Points Simulator</a>
+        <span class="hc-badge">1950–2026</span>
+      </div>
+      <p class="hc-desc">Apply modern 25–18–15, vintage 1950s, or Bernie's Medals scoring to any season since 1950 and see which World Titles flip!</p>
+      <div class="hc-links">
+        <a class="ql go" href="/simulator/">Simulate →</a>
+        <a class="ql" href="/simulator/">🔥 Historic Title Flips</a>
+      </div>
+    </article>
+
+    <article class="hub-card cyan">
+      <div class="hc-top">
+        <a class="hc-title" href="/strategy/">🛞 Pit Wall Strategy Calculator</a>
+        <span class="hc-badge">1-STOP vs 2-STOP</span>
+      </div>
+      <p class="hc-desc">Model Soft/Medium/Hard tyre degradation, fuel burn, pit-lane time loss &amp; Safety Car deltas to find the fastest strategy.</p>
+      <div class="hc-links">
+        <a class="ql go" href="/strategy/">Calculate →</a>
+      </div>
+    </article>
   </section>
 
   <div class="sec-head">
     <h2>📚 F1 Wiki</h2>
   </div>
-  <section class="bento">
+  <section class="bento four">
     <article class="hub-card">
       <div class="hc-top">
         <a class="hc-title" href="/drivers/">🏎️ Formula 1 Drivers Wiki</a>
@@ -292,7 +364,17 @@ def main():
         <a class="ql" href="/circuits/monaco/">Monaco</a>
         <a class="ql" href="/circuits/spa/">Spa</a>
         <a class="ql" href="/circuits/monza/">Monza</a>
-        <a class="ql" href="/circuits/suzuka/">Suzuka</a>
+      </div>
+    </article>
+
+    <article class="hub-card cyan">
+      <div class="hc-top">
+        <a class="hc-title" href="/atlas/">🌍 F1 Nations Atlas</a>
+        <span class="hc-badge">45+ NATIONS</span>
+      </div>
+      <p class="hc-desc">Explore Formula 1 country-by-country: every nation's World Champions, GP winners, constructors, and Grand Prix circuits.</p>
+      <div class="hc-links">
+        <a class="ql go" href="/atlas/">Open Atlas →</a>
       </div>
     </article>
   </section>
@@ -353,6 +435,35 @@ def main():
     if (el) el.textContent = `${{days}}d ${{String(hrs).padStart(2,'0')}}h ${{String(mins).padStart(2,'0')}}m ${{String(secs).padStart(2,'0')}}s`;
   }}
   tick(); setInterval(tick, 1000);
+
+  // On This Day in F1 History
+  const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  let OTD = null;
+  function showDay(mmdd) {{
+    if (!OTD) return;
+    const [mm, dd] = mmdd.split('-').map(Number);
+    const rec = OTD[mmdd] || {{ b: [], r: [] }};
+    document.getElementById('otd-title').textContent = `📅 On This Day in F1 History — ${{MONTHS[mm-1]}} ${{dd}}`;
+    const chips = [];
+    for (const [yr, rd, gp, wid, wn] of (rec.r || [])) {{
+      chips.push(`<a class="otd-chip" href="/races/gp/${{yr}}-r${{String(rd).padStart(2,'0')}}/">🏁 <b>${{yr}} ${{gp}}</b>${{wn ? ` · Winner: ${{wn}}` : ''}}</a>`);
+    }}
+    for (const [did, dn, by, w, wdc] of (rec.b || [])) {{
+      chips.push(`<a class="otd-chip" href="/drivers/${{did}}/">🎂 <b>${{dn}}</b> (b. ${{by}})${{wdc ? ` · 🏆${{wdc}}× WDC` : (w ? ` · 🥇${{w}}W` : '')}}</a>`);
+    }}
+    document.getElementById('otd-items').innerHTML = chips.length ? chips.join('') : '<span style="color:#9a9ab4">No F1 races or birthdays on this date — click Random Historic Day!</span>';
+  }}
+  fetch('/on_this_day.json').then(r => r.json()).then(d => {{
+    OTD = d;
+    const now = new Date();
+    const key = `${{String(now.getMonth()+1).padStart(2,'0')}}-${{String(now.getDate()).padStart(2,'0')}}`;
+    showDay(OTD[key] ? key : Object.keys(OTD)[0]);
+  }});
+  document.getElementById('otd-rand').onclick = () => {{
+    if (!OTD) return;
+    const ks = Object.keys(OTD).filter(k => (OTD[k].r || []).length > 0);
+    showDay(ks[Math.floor(Math.random() * ks.length)]);
+  }};
 }})();
 </script>
 {CF_BEACON}

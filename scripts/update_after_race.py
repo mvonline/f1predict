@@ -152,6 +152,9 @@ def main() -> None:
         ("Build All-Time Records & Championship Chart Race", "scripts/build_records.py"),
         ("Build F1 Engineering & Strategy Knowledge Hub", "scripts/build_glossary.py"),
         ("Build 2027 F1 Race Weekend Predictor", "scripts/build_predict.py"),
+        ("Build F1 'What-If' Points Simulator", "scripts/build_simulator.py"),
+        ("Build F1 Nations Atlas", "scripts/build_atlas.py"),
+        ("Build Pit Wall Strategy Calculator", "scripts/build_strategy.py"),
         ("Build Global Search Index (Ctrl+K)", "scripts/build_search_index.py"),
         ("Build Races Archive, Seasons, GP Reports & sitemap.xml", "scripts/build_seo.py"),
     ]
