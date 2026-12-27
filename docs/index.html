@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>F1 Battle Radar</title>
+<title>F1 Battle Radar · Real-Time F1 Overtake Predictions, Undercut &amp; Telemetry (2023–2026)</title>
 <meta name="description" content="Real-time Formula 1 Battle & Pass Predictions, Undercut/Overcut Pit Window Radar, 2023-2026 Energy & Clipping Telemetry, Tyre Cliff Detection, and Synced Team Radio.">
+<link rel="canonical" href="https://f1predict.vafa.one/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://f1predict.vafa.one/">
 <meta property="og:title" content="F1 Battle Radar · Real-Time F1 Battle, Undercut & Energy Analytics">
@@ -14,6 +15,8 @@
 <meta name="twitter:title" content="F1 Battle Radar">
 <meta name="twitter:description" content="Real-time F1 Battle & Pass ML Radar, Undercut Pit Window, Energy Clipping & Team Radio (2023–2026).">
 <meta name="twitter:image" content="https://f1predict.vafa.one/og-card.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"F1 Battle Radar","url":"https://f1predict.vafa.one/","applicationCategory":"SportsApplication","operatingSystem":"Web","description":"Real-time Formula 1 overtake predictions, undercut/overcut pit window radar, 2023-2026 MGU-K energy clipping telemetry, live WDC/WCC standings, and synced team radio across 89 full Grand Prix races.","image":"https://f1predict.vafa.one/og-card.png","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How does F1 Battle Radar predict overtakes?","acceptedAnswer":{"@type":"Answer","text":"A two-head Gradient Boosted Decision Tree (GBDT) trained on 897,700 causal telemetry samples from 2023–2026 Formula 1 races predicts both Battle probability (wheel-to-wheel fight) and Pass probability 30 to 90 seconds ahead using gap, closing rate, tyre compound/age, and traffic."}},{"@type":"Question","name":"How does the Undercut / Overcut Pit Window Radar work?","acceptedAnswer":{"@type":"Answer","text":"It combines empirical pit-lane time loss across 24 circuits, fuel-adjusted tyre degradation curves, exit traffic projection, and a calibrated defender-cover ML model to flag UNDERCUT ON, OVERCUT ON, COVERED, and Safety Car free-stop windows."}},{"@type":"Question","name":"Which Formula 1 seasons are included?","acceptedAnswer":{"@type":"Answer","text":"89 full Grand Prix races from the 2023, 2024, 2025, and 2026 Formula 1 seasons with live telemetry replay, live WDC/WCC season standings, 3.7Hz energy/clipping traces, and OpenF1 Team Radio."}}]}</script>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2315151E'/%3E%3Cpolygon points='10,6 22,6 18,26 6,26' fill='%23E10600'/%3E%3Ccircle cx='22' cy='22' r='4' fill='%2300D2BE'/%3E%3C/svg%3E">
 <style>
   :root {
@@ -561,7 +564,7 @@
   </div>
 
   <footer class="site-footer">
-    <span>F1 Battle Radar · Unofficial telemetry analytics powered by <a href="https://openf1.org/" target="_blank" rel="noopener" style="color:var(--cyan);text-decoration:none">OpenF1</a></span>
+    <span>F1 Battle Radar · Unofficial telemetry analytics powered by <a href="https://openf1.org/" target="_blank" rel="noopener" style="color:var(--cyan);text-decoration:none">OpenF1</a> · <a href="./races/" style="color:var(--cyan);text-decoration:none">🏁 2023–2026 Race Archive (89 GPs)</a></span>
     <div class="footer-links">
       <a class="support-link" href="mailto:f1predict@vafa.one">✉ Support: f1predict@vafa.one</a>
       <a class="coffee-btn" href="https://buymeacoffee.com/vafaone" target="_blank" rel="noopener">☕ Buy Me a Coffee</a>
