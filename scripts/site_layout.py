@@ -33,7 +33,7 @@ THEME_HEAD = (
     '<meta name="robots" content="index,follow,max-image-preview:large">\n  '
     '<meta property="og:site_name" content="F1 Battle Radar">\n  '
     '<meta name="twitter:card" content="summary_large_image">\n  '
-    '<script>(function(){try{if(localStorage.getItem("f1_theme")==="light")document.documentElement.setAttribute("data-theme","light");}catch(e){}})();</script>\n  '
+    '<script>(function(){try{if(localStorage.getItem("f1_theme")==="light"){document.documentElement.setAttribute("data-theme","light");document.documentElement.style.background="#ebe5d8";}}catch(e){}})();</script>\n  '
     f'<link rel="stylesheet" href="/site-theme.css?v=th5">\n  {FAVICON_TAG}'
 )
 

@@ -205,6 +205,7 @@
       function applyTheme(mode) {
         const isLight = mode === "light";
         document.documentElement.setAttribute("data-theme", isLight ? "light" : "dark");
+        document.documentElement.style.background = isLight ? "#ebe5d8" : "";
         try { localStorage.setItem("f1_theme", isLight ? "light" : "dark"); } catch (e) {}
         const icon = isLight ? "🌙" : "☀️";
         const tip = isLight ? "Switch to Dark Mode" : "Switch to Light Mode";
