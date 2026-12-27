@@ -307,6 +307,18 @@ def main():
       </div>
     </article>
 
+    <article class="hub-card cyan">
+      <div class="hc-top">
+        <a class="hc-title" href="/query/">🧠 Ask F1 &amp; SQLite Data Lab</a>
+        <span class="hc-badge">1950–2026 SQL</span>
+      </div>
+      <p class="hc-desc">Ask complex F1 questions in English or Persian, or run live SQL queries across 1,172 races &amp; 55,000+ results directly in your browser — zero server!</p>
+      <div class="hc-links">
+        <a class="ql go" href="/query/">Open SQL Lab →</a>
+        <a class="ql" href="/query/">✨ AI Text→SQL</a>
+      </div>
+    </article>
+
     <article class="hub-card gold">
       <div class="hc-top">
         <a class="hc-title" href="/simulator/">🔄 What-If Points Simulator</a>
