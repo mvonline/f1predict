@@ -229,6 +229,7 @@ def main():
     sitemap_urls = [
         (f"{BASE_URL}/", "1.0", "daily"),
         (f"{BASE_URL}/races/", "0.9", "weekly"),
+        (f"{BASE_URL}/classic/", "0.8", "monthly"),
     ]
 
     index_sections = []
