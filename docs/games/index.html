@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>F1 Games &amp; Quiz Arcade · 10 Interactive Formula 1 Games · F1 Battle Radar</title>
-  <meta name="description" content="Play 10 interactive Formula 1 games powered by real 1950–2026 F1 data: Constructor Career Path, GPS Track Silhouette, Who Won This GP, Higher or Lower, Trophy Cabinet, Teammates Challenge, Guess the World Champion, F1 Car Builder, Pole-to-Win, and Lights-Out Reaction Test!">
+  <title>F1 Paddock Games Arcade · 15 Interactive Formula 1 Games · F1 Battle Radar</title>
+  <meta name="description" content="Play 15 iconic Formula 1 Paddock games powered by real 1950–2026 F1 data: 3×3 F1 Paddock Grid, F1 Wordle (Stewordle), Grill the Grid 60s Blitz, Pit Stop Wheel-Gun Challenge, 10-Second Blind Stop, Constructor Path, Track Silhouette, Higher or Lower, Lights-Out Start &amp; more!">
   <link rel="canonical" href="https://f1predict.vafa.one/games/">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://f1predict.vafa.one/games/">
-  <meta property="og:title" content="F1 Games &amp; Quiz Arcade · 10 Interactive Formula 1 Games · F1 Battle Radar">
-  <meta property="og:description" content="Play 10 interactive Formula 1 games powered by real 1950–2026 F1 data: Constructor Career Path, GPS Track Silhouette, Who Won This GP, Higher or Lower, Trophy Cabinet, Teammates Challenge, Guess the World Champion, F1 Car Builder, Pole-to-Win, and Lights-Out Reaction Test!">
+  <meta property="og:title" content="F1 Paddock Games Arcade · 15 Interactive Formula 1 Games · F1 Battle Radar">
+  <meta property="og:description" content="Play 15 iconic Formula 1 Paddock games powered by real 1950–2026 F1 data: 3×3 F1 Paddock Grid, F1 Wordle (Stewordle), Grill the Grid 60s Blitz, Pit Stop Wheel-Gun Challenge, 10-Second Blind Stop, Constructor Path, Track Silhouette, Higher or Lower, Lights-Out Start &amp; more!">
   <meta property="og:image" content="https://f1predict.vafa.one/og-card.png">
   <style>
     *{box-sizing:border-box}
@@ -79,6 +79,42 @@
     .bulb{width:34px;height:34px;border-radius:50%;background:#261418;border:2px solid #3a2024;transition:background .05s,box-shadow .05s}
     .bulb.red{background:#ff1800;border-color:#ff6b57;box-shadow:0 0 22px #ff1800,0 0 42px rgba(255,24,0,.6)}
     .react-readout{font-family:ui-monospace,monospace;font-size:36px;font-weight:900;text-align:center;margin:10px 0;color:#00d2be}
+    /* Paddock Games: 3x3 Grid, Wordle, Grill the Grid, Pit Stop, 10s Blind */
+    .ig-grid{display:grid;grid-template-columns:130px repeat(3,minmax(0,1fr));gap:8px;max-width:760px;margin:14px auto}
+    @media(max-width:640px){.ig-grid{grid-template-columns:86px repeat(3,minmax(0,1fr));gap:5px}}
+    .ig-hdr{background:#12121d;border:1px solid #2b2b42;border-radius:7px;padding:10px 6px;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:800;font-size:12px;color:#e6e6f6}
+    .ig-cell{background:#1a1a2a;border:2px solid #30304a;border-radius:8px;min-height:86px;padding:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;cursor:pointer;transition:border-color .14s,background .14s}
+    .ig-cell:hover:not(.locked){border-color:#00d2be;background:#202034}
+    .ig-cell.sel{border-color:#ffd600;box-shadow:0 0 0 2px rgba(255,214,0,.25)}
+    .ig-cell.ok{background:rgba(0,210,106,.16);border-color:#00e075;cursor:default}
+    .ig-cell.rev{background:rgba(225,6,0,.12);border-color:#e10600;cursor:default}
+    .ig-cell .cn{font-weight:800;font-size:13px;color:#fff}
+    .ig-cell .cs{font-size:10.5px;color:#9a9ab4;margin-top:2px}
+    .ac-box{position:relative;max-width:460px;margin:12px auto}
+    .ac-box input{width:100%;background:#0e0e16;color:#fff;border:2px solid #32324c;border-radius:7px;padding:10px 13px;font-size:14px;outline:none}
+    .ac-box input:focus{border-color:#00d2be}
+    .ac-list{position:absolute;left:0;right:0;top:100%;margin-top:4px;background:#161624;border:1px solid #353552;border-radius:7px;max-height:220px;overflow-y:auto;z-index:20}
+    .ac-item{padding:8px 12px;cursor:pointer;font-size:13px;display:flex;justify-content:space-between;border-bottom:1px solid #232336}
+    .ac-item:hover{background:#222236;color:#00d2be}
+    .wd-table{width:100%;border-collapse:separate;border-spacing:6px;margin-top:14px}
+    .wd-table th{font-size:10.5px;text-transform:uppercase;color:#9a9ab4;padding:4px;background:transparent}
+    .wd-cell{padding:10px 8px;border-radius:6px;text-align:center;font-weight:800;font-size:12.5px;background:#1d1d2e;border:1px solid #2e2e46}
+    .wd-cell.g{background:rgba(0,210,106,.22);border-color:#00e075;color:#00ff88}
+    .wd-cell.y{background:rgba(255,214,0,.2);border-color:#ffd600;color:#ffe45c}
+    .wd-cell.r{background:rgba(225,6,0,.18);border-color:#e10600;color:#ff8a86}
+    .blitz-top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:12px}
+    .blitz-timer{font-family:ui-monospace,monospace;font-size:32px;font-weight:900;color:#ffd600}
+    .blitz-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+    .b-chip{background:#12121d;border:1px solid #2a2a40;border-radius:5px;padding:5px 9px;font-size:12px;color:#6e6e88}
+    .b-chip.hit{background:rgba(0,210,106,.18);border-color:#00e075;color:#fff;font-weight:700}
+    .b-chip.miss{background:rgba(225,6,0,.14);border-color:#e10600;color:#ff9e9b}
+    .pit-box{max-width:480px;margin:14px auto;background:#101018;border:2px solid #28283e;border-radius:12px;padding:18px;text-align:center}
+    .pit-car-grid{display:grid;grid-template-columns:1fr 120px 1fr;gap:12px;align-items:center;margin:14px 0}
+    .wheel-btn{padding:18px 10px;border-radius:10px;border:2px solid #343450;background:#1c1c2c;color:#fff;font-weight:900;font-size:14px;cursor:pointer;transition:transform .08s,background .1s}
+    .wheel-btn.target{border-color:#ffd600;background:rgba(255,214,0,.22);color:#ffd600;transform:scale(1.04);box-shadow:0 0 18px rgba(255,214,0,.35)}
+    .wheel-btn.done{border-color:#00e075;background:rgba(0,210,106,.2);color:#00ff88;cursor:default}
+    .pit-chassis{background:linear-gradient(180deg,#e10600,#8a0400);border:2px solid #ff5b57;border-radius:26px 26px 12px 12px;height:150px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:12px;letter-spacing:1px;color:#fff}
+    .blind-clock{font-family:ui-monospace,monospace;font-size:56px;font-weight:900;text-align:center;padding:28px 14px;background:#0b0b12;border:2px solid #2a2a40;border-radius:12px;margin:14px auto;max-width:440px;color:#00d2be}
     .feedback{margin-top:18px;padding:14px 16px;border-radius:8px;display:none;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
     .feedback.show{display:flex}
     .feedback.ok{background:rgba(0,210,106,.12);border:1px solid rgba(0,210,106,.45)}
@@ -94,20 +130,25 @@
 <div class="wrap">
   <header class="site-header"><a class="brand" href="https://f1predict.vafa.one/"><span class="brand-dot"></span><span>F1 BATTLE RADAR</span></a><nav class="nav-links" aria-label="Primary Navigation"><a class="nav-link" href="https://f1predict.vafa.one/">⚡ Live Telemetry</a><a class="nav-link active" href="https://f1predict.vafa.one/games/">🎮 F1 Games</a><a class="nav-link" href="https://f1predict.vafa.one/calendar/">📅 2027 Calendar</a><a class="nav-link" href="https://f1predict.vafa.one/races/">🏁 Races</a><a class="nav-link" href="https://f1predict.vafa.one/drivers/">🏎️ Drivers</a><a class="nav-link" href="https://f1predict.vafa.one/constructors/">🏭 Constructors</a><a class="nav-link" href="https://f1predict.vafa.one/circuits/">🗺️ Circuits</a></nav></header>
 
-  <h1>🎮 F1 Battle Radar · 10 Interactive F1 Games</h1>
-  <p class="lead">Test your Formula 1 knowledge and start-line reflexes across <strong>10 real-data games</strong> built on 1950–2026 official F1 history, GPS circuits, and constructor records.</p>
+  <h1>🎮 F1 Paddock Games Arcade · 15 Interactive F1 Games</h1>
+  <p class="lead">Play <strong>15 real-data Formula 1 &amp; Paddock games</strong> — including the viral <strong>3×3 F1 Paddock Grid</strong>, <strong>F1 Wordle</strong>, <strong>Grill the Grid 60s Blitz</strong>, <strong>Pit Stop Wheel-Gun Challenge</strong>, <strong>10-Second Blind Stop</strong>, and 10 classic telemetry &amp; history quizzes!</p>
 
   <section class="game-tabs" id="game-tabs">
-    <button class="g-tab on" data-game="path"><span class="gt-title">1. 🏎️ Constructor Path</span><span class="gt-sub">Guess the driver from their teams (3 options)</span></button>
-    <button class="g-tab" data-game="track"><span class="gt-title">2. 🗺️ Track Silhouette</span><span class="gt-sub">Guess the circuit from GPS radar shape</span></button>
-    <button class="g-tab" data-game="winner"><span class="gt-title">3. 🏆 Who Won This GP?</span><span class="gt-sub">Pick the winner from 1980–2026 GPs</span></button>
-    <button class="g-tab" data-game="duel"><span class="gt-title">4. 📊 Higher or Lower</span><span class="gt-sub">Head-to-head F1 career stats showdown</span></button>
-    <button class="g-tab" data-game="trophy"><span class="gt-title">5. 🥇 Trophy Cabinet</span><span class="gt-sub">Guess driver from DOB, POB &amp; honours</span></button>
-    <button class="g-tab" data-game="mates"><span class="gt-title">6. 🤝 Teammates?</span><span class="gt-sub">Were these 2 drivers ever F1 teammates?</span></button>
-    <button class="g-tab" data-game="wdc"><span class="gt-title">7. 👑 World Champion</span><span class="gt-sub">Guess the WDC winner by year (1950–2026)</span></button>
-    <button class="g-tab" data-game="car"><span class="gt-title">8. 🏭 Who Built This Car?</span><span class="gt-sub">Match iconic F1 chassis &amp; engine to team</span></button>
-    <button class="g-tab" data-game="pole"><span class="gt-title">9. ⚡ Pole-to-Win?</span><span class="gt-sub">Did the pole sitter win the Grand Prix?</span></button>
-    <button class="g-tab" data-game="lights"><span class="gt-title">10. 🚦 Lights-Out Start</span><span class="gt-sub">5 Red Lights F1 reaction time test (ms)</span></button>
+    <button class="g-tab on" data-game="grid"><span class="gt-title">1. 🟦 F1 Paddock Grid (3×3)</span><span class="gt-sub">Immaculate Grid: fill all 9 team/stat cells</span></button>
+    <button class="g-tab" data-game="wordle"><span class="gt-title">2. 🟩 F1 Wordle (Mystery Driver)</span><span class="gt-sub">Guess the secret driver in 6 paddock clues</span></button>
+    <button class="g-tab" data-game="grill"><span class="gt-title">3. 🎙️ Grill the Grid (60s)</span><span class="gt-sub">Name as many F1 legends as you can in 60s</span></button>
+    <button class="g-tab" data-game="pitstop"><span class="gt-title">4. 🔧 Pit Stop Challenge</span><span class="gt-sub">Change all 4 tyres &amp; beat Red Bull's 1.80s!</span></button>
+    <button class="g-tab" data-game="blind10"><span class="gt-title">5. ⏱️ 10-Second Blind Stop</span><span class="gt-sub">Famous F1 driver test: stop at 10.000s blind</span></button>
+    <button class="g-tab" data-game="path"><span class="gt-title">6. 🏎️ Constructor Path</span><span class="gt-sub">Guess the driver from their teams (3 options)</span></button>
+    <button class="g-tab" data-game="track"><span class="gt-title">7. 🗺️ Track Silhouette</span><span class="gt-sub">Guess the circuit from GPS radar shape</span></button>
+    <button class="g-tab" data-game="winner"><span class="gt-title">8. 🏆 Who Won This GP?</span><span class="gt-sub">Pick the winner from 1980–2026 GPs</span></button>
+    <button class="g-tab" data-game="duel"><span class="gt-title">9. 📊 Higher or Lower</span><span class="gt-sub">Head-to-head F1 career stats showdown</span></button>
+    <button class="g-tab" data-game="trophy"><span class="gt-title">10. 🥇 Trophy Cabinet</span><span class="gt-sub">Guess driver from DOB, POB &amp; honours</span></button>
+    <button class="g-tab" data-game="mates"><span class="gt-title">11. 🤝 Teammates?</span><span class="gt-sub">Were these 2 drivers ever F1 teammates?</span></button>
+    <button class="g-tab" data-game="wdc"><span class="gt-title">12. 👑 World Champion</span><span class="gt-sub">Guess the WDC winner by year (1950–2026)</span></button>
+    <button class="g-tab" data-game="car"><span class="gt-title">13. 🏭 Who Built This Car?</span><span class="gt-sub">Match iconic F1 chassis &amp; engine to team</span></button>
+    <button class="g-tab" data-game="pole"><span class="gt-title">14. ⚡ Pole-to-Win?</span><span class="gt-sub">Did the pole sitter win the Grand Prix?</span></button>
+    <button class="g-tab" data-game="lights"><span class="gt-title">15. 🚦 Lights-Out Start</span><span class="gt-sub">5 Red Lights F1 reaction time test (ms)</span></button>
   </section>
 
   <section class="score-bar">
@@ -126,7 +167,7 @@
   <main class="arena" id="arena"><p style="color:#9a9ab4">Loading F1 database...</p></main>
 
   <footer>
-    <span>F1 Battle Radar · 10-Game F1 Arcade · <a href="https://www.instagram.com/f1zerotoengineer/" target="_blank" rel="noopener me">📸 @f1zerotoengineer</a></span>
+    <span>F1 Battle Radar · 15-Game F1 Paddock Arcade · <a href="https://www.instagram.com/f1zerotoengineer/" target="_blank" rel="noopener me">📸 @f1zerotoengineer</a></span>
     <span><a href="https://f1predict.vafa.one/drivers/">Drivers Wiki (921)</a> · <a href="https://f1predict.vafa.one/constructors/">Constructors (187)</a> · <a href="https://f1predict.vafa.one/circuits/">3D Circuits (78)</a></span>
   </footer>
 </div>
@@ -156,10 +197,18 @@
     return a;
   }
 
-  let DATA = null, DRV_BY_ID = {}, game = 'path', correctCnt = 0, totalCnt = 0, streak = 0;
+  let DATA = null, DRV_BY_ID = {}, game = 'grid', correctCnt = 0, totalCnt = 0, streak = 0;
   let best = Number(localStorage.getItem('f1games_best') || 0);
   let bestReact = Number(localStorage.getItem('f1games_react_ms') || 0);
+  let bestPit = Number(localStorage.getItem('f1games_pit_ms') || 0);
   let lightsTimers = [];
+  let activeIntervals = [];
+  function clearAllTimers() {
+    clearLights();
+    activeIntervals.forEach(id => clearInterval(id));
+    activeIntervals = [];
+    window.__f1BlindTrigger = null;
+  }
   const arena = document.getElementById('arena');
 
   function clearLights() { lightsTimers.forEach(clearTimeout); lightsTimers = []; }
@@ -521,17 +570,454 @@
     window.__f1LightsTrigger = trigger;
   }
 
+  /* 11. F1 PADDOCK GRID (3x3 Immaculate Grid) */
+  function renderGridGame() {
+    const hasTeam = (d, k) => d.path.some(p => p[0].toLowerCase().includes(k));
+    const CRITERIA = [
+      { label: '🔴 Ferrari', fn: d => hasTeam(d, 'ferrari') },
+      { label: '🟠 McLaren', fn: d => hasTeam(d, 'mclaren') },
+      { label: '🔵 Williams', fn: d => hasTeam(d, 'williams') },
+      { label: '🔷 Red Bull', fn: d => hasTeam(d, 'red bull') },
+      { label: '🟢 Mercedes', fn: d => hasTeam(d, 'mercedes') },
+      { label: '🟡 Renault / Alpine', fn: d => hasTeam(d, 'renault') || hasTeam(d, 'alpine') },
+      { label: '⚪ Sauber / Alfa', fn: d => hasTeam(d, 'sauber') || hasTeam(d, 'alfa romeo') },
+      { label: '🏆 World Champion', fn: d => d.wdc > 0 },
+      { label: '🥇 5+ GP Wins', fn: d => d.wins >= 5 },
+      { label: '🇬🇧 British', fn: d => d.nat === 'United Kingdom' },
+      { label: '🇩🇪 German', fn: d => d.nat === 'Germany' },
+      { label: '🇫🇷 French', fn: d => d.nat === 'France' },
+      { label: '🇧🇷 Brazilian', fn: d => d.nat === 'Brazil' },
+      { label: '🏁 150+ Starts', fn: d => d.starts >= 150 },
+    ];
+    let rows = [], cols = [], validMap = [];
+    for (let attempt = 0; attempt < 80; attempt++) {
+      const sh = shuffle(CRITERIA);
+      const rC = sh.slice(0, 3), cC = sh.slice(3, 6);
+      const vm = [];
+      let okAll = true;
+      for (let r = 0; r < 3; r++) {
+        for (let c = 0; c < 3; c++) {
+          const matches = DATA.drivers.filter(d => rC[r].fn(d) && cC[c].fn(d));
+          if (matches.length < 2) { okAll = false; break; }
+          vm.push(matches);
+        }
+        if (!okAll) break;
+      }
+      if (okAll) { rows = rC; cols = cC; validMap = vm; break; }
+    }
+    const state = Array(9).fill(null);
+    const usedIds = new Set();
+    let selCell = 0, solved = 0, lives = 12;
+
+    function drawGrid() {
+      let htmlG = `<div class="q-kicker">PADDOCK GAME 1 · 3×3 F1 IMMACULATE GRID</div>
+        <h2 class="q-prompt">Fill all 9 cells with an F1 driver matching BOTH row &amp; column!</h2>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:8px;font-family:ui-monospace,monospace;font-size:12.5px">
+          <span class="sb-pill">SOLVED: <b>${solved} / 9</b></span>
+          <span class="sb-pill">GUESSES LEFT: <b>${lives}</b></span>
+          <button class="sb-btn" id="ig-reveal">👁 Reveal All</button>
+          <button class="sb-btn" id="ig-new">🔀 New 3×3 Grid</button>
+        </div>
+        <div class="ig-grid">
+          <div class="ig-hdr" style="color:#e10600">F1 GRID</div>
+          ${cols.map(c => `<div class="ig-hdr">${c.label}</div>`).join('')}`;
+      for (let r = 0; r < 3; r++) {
+        htmlG += `<div class="ig-hdr">${rows[r].label}</div>`;
+        for (let c = 0; c < 3; c++) {
+          const idx = r * 3 + c;
+          const st = state[idx];
+          const cls = st ? (st.rev ? 'ig-cell rev locked' : 'ig-cell ok locked') : (selCell === idx ? 'ig-cell sel' : 'ig-cell');
+          htmlG += `<div class="${cls}" data-cell="${idx}">${
+            st ? `<span class="cn">${st.d.flag} ${esc(st.d.name)}</span><span class="cs">${st.rev ? 'Revealed' : '✅ Correct'}</span>`
+               : `<span class="cs">${selCell === idx ? '👇 Type below' : 'Click to pick'}</span>`
+          }</div>`;
+        }
+      }
+      htmlG += `</div>
+        <div class="ac-box">
+          <input type="search" id="ig-in" placeholder="${selCell >= 0 ? `Driver for ${rows[Math.floor(selCell/3)].label} × ${cols[selCell%3].label}...` : 'Grid complete!'}" ${selCell < 0 ? 'disabled' : ''} autocomplete="off">
+          <div class="ac-list" id="ig-ac" style="display:none"></div>
+        </div>
+        <div id="ig-msg" style="text-align:center;font-size:13px;color:#ffd600;min-height:20px"></div>`;
+      arena.innerHTML = htmlG;
+
+      arena.querySelectorAll('.ig-cell:not(.locked)').forEach(el => {
+        el.onclick = () => { selCell = Number(el.dataset.cell); drawGrid(); document.getElementById('ig-in')?.focus(); };
+      });
+      document.getElementById('ig-new').onclick = renderGridGame;
+      document.getElementById('ig-reveal').onclick = () => {
+        for (let i = 0; i < 9; i++) {
+          if (!state[i]) {
+            const cand = validMap[i].find(d => !usedIds.has(d.id)) || validMap[i][0];
+            state[i] = { d: cand, rev: true };
+          }
+        }
+        selCell = -1;
+        drawGrid();
+      };
+
+      const inp = document.getElementById('ig-in');
+      const ac = document.getElementById('ig-ac');
+      const msg = document.getElementById('ig-msg');
+      if (inp && selCell >= 0) {
+        inp.oninput = () => {
+          const q = inp.value.trim().toLowerCase();
+          if (q.length < 2) { ac.style.display = 'none'; return; }
+          const hits = DATA.drivers.filter(d => !usedIds.has(d.id) && d.name.toLowerCase().includes(q)).slice(0, 8);
+          if (!hits.length) { ac.style.display = 'none'; return; }
+          ac.innerHTML = hits.map(d => `<div class="ac-item" data-did="${d.id}"><span>${d.flag} <b>${esc(d.name)}</b></span><span style="color:#9a9ab4">${d.era[0]}–${d.era[1]}</span></div>`).join('');
+          ac.style.display = 'block';
+          ac.querySelectorAll('.ac-item').forEach(it => it.onclick = () => {
+            const drv = DRV_BY_ID[it.dataset.did];
+            const isValid = validMap[selCell].some(x => x.id === drv.id);
+            lives--;
+            if (isValid) {
+              state[selCell] = { d: drv, rev: false };
+              usedIds.add(drv.id);
+              solved++;
+              recordResult(true);
+              selCell = state.findIndex(x => !x);
+              drawGrid();
+              if (selCell >= 0) document.getElementById('ig-in')?.focus();
+            } else {
+              recordResult(false);
+              msg.textContent = `❌ ${drv.name} does not match ${rows[Math.floor(selCell/3)].label} × ${cols[selCell%3].label}! (${lives} guesses left)`;
+              inp.value = '';
+              ac.style.display = 'none';
+              if (lives <= 0) document.getElementById('ig-reveal').click();
+            }
+          });
+        };
+      }
+    }
+    drawGrid();
+  }
+
+  /* 12. F1 WORDLE (Stewordle Mystery Driver) */
+  function renderWordleGame() {
+    const pool = DATA.drivers.filter(d => d.wins >= 1 || d.starts >= 80);
+    const target = pick(pool);
+    const targetTeams = new Set(target.path.map(p => p[0]));
+    const guesses = [];
+    let won = false, over = false;
+
+    function drawWordle() {
+      const rowsHtml = guesses.map(g => {
+        const natC = g.nat === target.nat ? 'g' : 'r';
+        const dDiff = g.era[0] - target.era[0];
+        const eraC = dDiff === 0 ? 'g' : Math.abs(dDiff) <= 3 ? 'y' : 'r';
+        const eraArr = dDiff === 0 ? '' : (dDiff < 0 ? ' ⬆️' : ' ⬇️');
+        const wDiff = g.wins - target.wins;
+        const wC = wDiff === 0 ? 'g' : Math.abs(wDiff) <= 5 ? 'y' : 'r';
+        const wArr = wDiff === 0 ? '' : (wDiff < 0 ? ' ⬆️' : ' ⬇️');
+        const cDiff = g.wdc - target.wdc;
+        const cC = cDiff === 0 ? 'g' : 'r';
+        const cArr = cDiff === 0 ? '' : (cDiff < 0 ? ' ⬆️' : ' ⬇️');
+        const shared = g.path.filter(p => targetTeams.has(p[0])).map(p => p[0]);
+        const tC = g.id === target.id ? 'g' : (shared.length ? 'y' : 'r');
+        const tTxt = shared.length ? shared.slice(0, 2).join(', ') : (g.path[g.path.length - 1][0]);
+        return `<tr>
+          <td class="wd-cell ${g.id === target.id ? 'g' : ''}">${g.flag} ${esc(g.name)}</td>
+          <td class="wd-cell ${natC}">${g.flag} ${esc(g.nat)}</td>
+          <td class="wd-cell ${eraC}">${g.era[0]}${eraArr}</td>
+          <td class="wd-cell ${wC}">${g.wins}${wArr}</td>
+          <td class="wd-cell ${cC}">${g.wdc}${cArr}</td>
+          <td class="wd-cell ${tC}">${esc(tTxt)}</td>
+        </tr>`;
+      }).join('');
+
+      arena.innerHTML = `<div class="q-kicker">PADDOCK GAME 2 · F1 WORDLE (STEWORDLE)</div>
+        <h2 class="q-prompt">Guess the Mystery F1 Driver in 6 tries! (🟩 Exact · 🟨 Close / Shared Team · ⬆️⬇️ Higher/Lower)</h2>
+        <div class="ac-box">
+          <input type="search" id="wd-in" placeholder="${over ? 'Game over!' : `Guess ${guesses.length + 1} of 6 — type any F1 driver...`}" ${over ? 'disabled' : ''} autocomplete="off">
+          <div class="ac-list" id="wd-ac" style="display:none"></div>
+        </div>
+        ${guesses.length ? `<div class="table-wrap" style="margin-top:12px"><table class="wd-table" data-no-enhance="1">
+          <thead><tr><th>Driver</th><th>Nationality</th><th>Debut Yr</th><th>GP Wins</th><th>WDC</th><th>Team Match</th></tr></thead>
+          <tbody>${rowsHtml}</tbody></table></div>` : ''}
+        <div class="feedback ${over ? 'show ' + (won ? 'ok' : 'no') : ''}" id="fb">
+          <div>${over ? (won ? `✅ Brilliant! You solved <b>${target.flag} ${esc(target.name)}</b> in ${guesses.length}/6 tries!` : `❌ Out of tries! The mystery driver was <a href="${BASE}/drivers/${target.id}/"><b>${target.flag} ${esc(target.name)}</b></a> (${target.wins}W, ${target.wdc} WDC, debut ${target.era[0]}).`) : ''}</div>
+          <button class="next-btn" id="wd-next">New Mystery Driver →</button>
+        </div>`;
+
+      const nxt = document.getElementById('wd-next');
+      if (nxt) nxt.onclick = renderWordleGame;
+      const inp = document.getElementById('wd-in');
+      const ac = document.getElementById('wd-ac');
+      if (inp && !over) {
+        inp.focus();
+        inp.oninput = () => {
+          const q = inp.value.trim().toLowerCase();
+          if (q.length < 2) { ac.style.display = 'none'; return; }
+          const used = new Set(guesses.map(x => x.id));
+          const hits = DATA.drivers.filter(d => !used.has(d.id) && d.name.toLowerCase().includes(q)).slice(0, 8);
+          if (!hits.length) { ac.style.display = 'none'; return; }
+          ac.innerHTML = hits.map(d => `<div class="ac-item" data-did="${d.id}"><span>${d.flag} <b>${esc(d.name)}</b></span><span style="color:#9a9ab4">${d.era[0]}–${d.era[1]}</span></div>`).join('');
+          ac.style.display = 'block';
+          ac.querySelectorAll('.ac-item').forEach(it => it.onclick = () => {
+            const g = DRV_BY_ID[it.dataset.did];
+            guesses.push(g);
+            if (g.id === target.id) { won = true; over = true; recordResult(true); }
+            else if (guesses.length >= 6) { over = true; recordResult(false); }
+            drawWordle();
+          });
+        };
+      }
+    }
+    drawWordle();
+  }
+
+  /* 13. GRILL THE GRID (60-Second Paddock Blitz) */
+  function renderGrillGame() {
+    const CATS = [
+      { id: 'wdc', label: '🏆 F1 World Champions (1950–2026)', list: () => DATA.drivers.filter(d => d.wdc > 0) },
+      { id: 'ferrari', label: '🔴 Ferrari Race Winners', list: () => DATA.drivers.filter(d => d.wins > 0 && d.path.some(p => p[0] === 'Ferrari')) },
+      { id: 'mclaren', label: '🟠 McLaren Race Winners', list: () => DATA.drivers.filter(d => d.wins > 0 && d.path.some(p => p[0] === 'McLaren')) },
+      { id: 'grid26', label: '🟢 2025/2026 Active F1 Drivers', list: () => DATA.drivers.filter(d => d.era[1] >= 2025) },
+      { id: 'uk', label: '🇬🇧 British F1 Race Winners', list: () => DATA.drivers.filter(d => d.nat === 'United Kingdom' && d.wins > 0) },
+    ];
+    let catIdx = 0;
+
+    function startCat(idx) {
+      clearAllTimers();
+      catIdx = idx;
+      const cat = CATS[catIdx];
+      const targets = cat.list();
+      const found = new Set();
+      let left = 60, started = false, ended = false;
+
+      function norm(s) { return s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]/g, ''); }
+      const lookup = targets.map(d => ({
+        d,
+        full: norm(d.name),
+        last: norm(d.name.split(' ').slice(-1)[0]),
+      }));
+
+      arena.innerHTML = `<div class="q-kicker">PADDOCK GAME 3 · GRILL THE GRID (60s BLITZ)</div>
+        <h2 class="q-prompt">${cat.label} — Type surnames as fast as you can!</h2>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px">
+          ${CATS.map((c, i) => `<button class="sb-btn" style="${i === catIdx ? 'border-color:#e10600;color:#fff' : ''}" data-gcat="${i}">${c.label}</button>`).join('')}
+        </div>
+        <div class="blitz-top">
+          <div class="ac-box" style="margin:0;flex:1;min-width:220px"><input type="text" id="gr-in" placeholder="Start typing any driver surname (e.g. Verstappen, Senna, Prost)..." autocomplete="off"></div>
+          <div class="blitz-timer" id="gr-t">60s</div>
+          <span class="sb-pill">FOUND: <b id="gr-cnt">0 / ${targets.length}</b></span>
+          <button class="sb-btn" id="gr-giveup">🏳️ Give Up</button>
+        </div>
+        <div class="blitz-chips" id="gr-chips">
+          ${targets.map(d => `<span class="b-chip" data-bid="${d.id}">??? (${d.era[0]}–${d.era[1]})</span>`).join('')}
+        </div>`;
+
+      arena.querySelectorAll('[data-gcat]').forEach(b => b.onclick = () => startCat(Number(b.dataset.gcat)));
+      const inp = document.getElementById('gr-in');
+      const tEl = document.getElementById('gr-t');
+      const cntEl = document.getElementById('gr-cnt');
+      inp.focus();
+
+      function finishBlitz() {
+        if (ended) return;
+        ended = true;
+        clearAllTimers();
+        inp.disabled = true;
+        targets.forEach(d => {
+          if (!found.has(d.id)) {
+            const ch = arena.querySelector(`[data-bid="${d.id}"]`);
+            if (ch) { ch.classList.add('miss'); ch.textContent = `${d.flag} ${d.name}`; }
+          }
+        });
+        recordResult(found.size >= Math.ceil(targets.length * 0.5));
+      }
+
+      document.getElementById('gr-giveup').onclick = finishBlitz;
+      inp.oninput = () => {
+        if (ended) return;
+        if (!started) {
+          started = true;
+          const iv = setInterval(() => {
+            left--;
+            tEl.textContent = `${left}s`;
+            if (left <= 10) tEl.style.color = '#e10600';
+            if (left <= 0) finishBlitz();
+          }, 1000);
+          activeIntervals.push(iv);
+        }
+        const q = norm(inp.value);
+        if (q.length < 3) return;
+        let hitAny = false;
+        for (const item of lookup) {
+          if (!found.has(item.d.id) && (q === item.last || q === item.full)) {
+            found.add(item.d.id);
+            const ch = arena.querySelector(`[data-bid="${item.d.id}"]`);
+            if (ch) { ch.classList.add('hit'); ch.textContent = `✅ ${item.d.flag} ${item.d.name}`; }
+            hitAny = true;
+          }
+        }
+        if (hitAny) {
+          inp.value = '';
+          cntEl.textContent = `${found.size} / ${targets.length}`;
+          if (found.size === targets.length) finishBlitz();
+        }
+      };
+    }
+    startCat(0);
+  }
+
+  /* 14. PIT STOP WHEEL-GUN CHALLENGE */
+  function renderPitstopGame() {
+    let phase = 'idle', startT = 0, step = 0, order = [], rafId = null;
+
+    arena.innerHTML = `<div class="q-kicker">PADDOCK GAME 4 · PIT STOP WHEEL-GUN CHALLENGE</div>
+      <h2 class="q-prompt">Tap the highlighted tyre corners in order, then smash GREEN RELEASE! Beat Red Bull's 1.80s!</h2>
+      <div class="pit-box">
+        <div class="react-readout" id="pit-t" style="font-size:40px;margin:4px 0">0.00 s</div>
+        <div style="font-size:12px;color:#9a9ab4;margin-bottom:10px" id="pit-sub">Best Pit Stop: <b>${bestPit ? (bestPit/1000).toFixed(2) + 's' : '--'}</b> · World Record: <b style="color:#ffd600">1.80s (Red Bull)</b></div>
+        <div class="pit-car-grid">
+          <button class="wheel-btn" id="w-fl">🛞 FL<br><span style="font-size:11px;font-weight:600">Front Left</span></button>
+          <div class="pit-chassis">F1 PIT<br>BOX</div>
+          <button class="wheel-btn" id="w-fr">🛞 FR<br><span style="font-size:11px;font-weight:600">Front Right</span></button>
+          <button class="wheel-btn" id="w-rl">🛞 RL<br><span style="font-size:11px;font-weight:600">Rear Left</span></button>
+          <div style="font-size:11px;color:#9a9ab4;font-family:ui-monospace,monospace">DIFFUSER</div>
+          <button class="wheel-btn" id="w-rr">🛞 RR<br><span style="font-size:11px;font-weight:600">Rear Right</span></button>
+        </div>
+        <button class="next-btn" id="pit-go" style="width:100%;font-size:15px;padding:13px">🏁 BOX, BOX! START PIT STOP</button>
+      </div>`;
+
+    const tEl = document.getElementById('pit-t');
+    const subEl = document.getElementById('pit-sub');
+    const goBtn = document.getElementById('pit-go');
+    const wIds = ['w-fl', 'w-fr', 'w-rl', 'w-rr'];
+
+    function highlightNext() {
+      wIds.forEach(id => document.getElementById(id).classList.remove('target'));
+      if (step < 4) {
+        document.getElementById(order[step]).classList.add('target');
+      } else {
+        phase = 'release';
+        goBtn.style.background = '#00d26a';
+        goBtn.style.color = '#0a0a10';
+        goBtn.textContent = '🟢 GREEN LIGHT! RELEASE CAR NOW!';
+      }
+    }
+
+    function startPit() {
+      clearAllTimers();
+      phase = 'wheels';
+      step = 0;
+      order = shuffle(wIds);
+      wIds.forEach(id => document.getElementById(id).classList.remove('done', 'target'));
+      goBtn.style.background = '#2a2a40';
+      goBtn.style.color = '#9a9ab4';
+      goBtn.textContent = '🔧 CHANGE ALL 4 TYRES...';
+      startT = performance.now();
+      const iv = setInterval(() => {
+        if (phase === 'wheels' || phase === 'release') {
+          tEl.textContent = ((performance.now() - startT) / 1000).toFixed(2) + ' s';
+        }
+      }, 30);
+      activeIntervals.push(iv);
+      highlightNext();
+    }
+
+    wIds.forEach(id => {
+      document.getElementById(id).onclick = () => {
+        if (phase !== 'wheels' || order[step] !== id) return;
+        document.getElementById(id).classList.remove('target');
+        document.getElementById(id).classList.add('done');
+        step++;
+        highlightNext();
+      };
+    });
+
+    goBtn.onclick = () => {
+      if (phase === 'idle' || phase === 'done') { startPit(); return; }
+      if (phase === 'release') {
+        const ms = Math.round(performance.now() - startT);
+        phase = 'done';
+        clearAllTimers();
+        const sec = (ms / 1000).toFixed(2);
+        tEl.textContent = `${sec} s`;
+        if (!bestPit || ms < bestPit) {
+          bestPit = ms;
+          localStorage.setItem('f1games_pit_ms', String(bestPit));
+        }
+        const rank = ms <= 1800 ? '🏆 NEW WORLD RECORD!! FASTER THAN RED BULL!' : ms <= 2300 ? '⚡ CHAMPIONSHIP PIT CREW!' : ms <= 3000 ? '👍 SOLID MIDFIELD STOP' : '🔧 STICKY WHEEL NUT! TRY AGAIN';
+        subEl.innerHTML = `<b style="color:#00e075">${rank}</b> · Best: <b>${(bestPit/1000).toFixed(2)}s</b>`;
+        goBtn.style.background = '#e10600';
+        goBtn.style.color = '#fff';
+        goBtn.textContent = '↺ BOX AGAIN (RETRY)';
+      }
+    };
+  }
+
+  /* 15. 10-SECOND BLIND STOP (Famous F1 Driver Paddock Test) */
+  function renderBlind10Game() {
+    let phase = 'idle', startT = 0;
+
+    arena.innerHTML = `<div class="q-kicker">PADDOCK GAME 5 · THE 10-SECOND BLIND STOP CHALLENGE</div>
+      <h2 class="q-prompt">Played by Verstappen, Leclerc &amp; Norris! Timer hides after 2.0s — stop it at EXACTLY 10.000s!</h2>
+      <div class="blind-clock" id="bl-clk">0.000 s</div>
+      <div style="text-align:center">
+        <button class="next-btn" id="bl-btn" style="font-size:16px;padding:13px 32px">▶ START TIMER (or press SPACE)</button>
+      </div>
+      <p id="bl-res" style="text-align:center;margin-top:14px;font-size:14px;color:#9a9ab4">Click START or press SPACE. After 2 seconds the clock goes blind — count to 10 in your head!</p>`;
+
+    const clk = document.getElementById('bl-clk');
+    const btn = document.getElementById('bl-btn');
+    const res = document.getElementById('bl-res');
+
+    function toggle() {
+      if (phase === 'idle' || phase === 'done') {
+        clearAllTimers();
+        phase = 'run';
+        startT = performance.now();
+        clk.style.color = '#00d2be';
+        btn.style.background = '#e10600';
+        btn.textContent = '⏹ STOP AT 10.000s (SPACE)';
+        res.textContent = 'Counting... watch until 2.0s, then trust your internal F1 clock!';
+        const iv = setInterval(() => {
+          const el = (performance.now() - startT) / 1000;
+          if (el < 2.0) {
+            clk.textContent = el.toFixed(3) + ' s';
+          } else {
+            clk.style.color = '#ffd600';
+            clk.textContent = '??.??? s';
+          }
+        }, 25);
+        activeIntervals.push(iv);
+      } else if (phase === 'run') {
+        clearAllTimers();
+        phase = 'done';
+        const el = (performance.now() - startT) / 1000;
+        const err = Math.abs(el - 10.0);
+        clk.textContent = el.toFixed(3) + ' s';
+        clk.style.color = err <= 0.15 ? '#00ff88' : err <= 0.45 ? '#00d2be' : '#ff6b66';
+        const rank = err <= 0.08 ? '🏆 GODLIKE F1 TELEMETRY BRAIN!!' : err <= 0.2 ? '🏎️ VERSTAPPEN / ALONSO PRECISION!' : err <= 0.5 ? '⚡ SOLID PADDOCK REFLEXES!' : '😅 NEED MORE SIMULATOR LAPS!';
+        res.innerHTML = `Error: <b style="color:#fff">±${err.toFixed(3)}s</b> (${el > 10 ? 'late' : 'early'}) · <b style="color:#ffd600">${rank}</b>`;
+        btn.style.background = '#00d2be';
+        btn.style.color = '#0a0a10';
+        btn.textContent = '↺ TRY AGAIN (SPACE)';
+      }
+    }
+    btn.onclick = toggle;
+    window.__f1BlindTrigger = toggle;
+  }
+
   window.addEventListener('keydown', (e) => {
     if (game === 'lights' && e.code === 'Space' && window.__f1LightsTrigger) {
       e.preventDefault();
       window.__f1LightsTrigger();
+    } else if (game === 'blind10' && e.code === 'Space' && window.__f1BlindTrigger) {
+      e.preventDefault();
+      window.__f1BlindTrigger();
     }
   });
 
   function nextQuestion() {
-    clearLights();
+    clearAllTimers();
     if (!DATA) return;
     ({
+      grid: renderGridGame, wordle: renderWordleGame, grill: renderGrillGame,
+      pitstop: renderPitstopGame, blind10: renderBlind10Game,
       path: renderPathGame, track: renderTrackGame, winner: renderWinnerGame,
       duel: renderDuelGame, trophy: renderTrophyGame, mates: renderMatesGame,
       wdc: renderWdcGame, car: renderCarGame, pole: renderPoleGame, lights: renderLightsGame,
