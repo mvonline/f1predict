@@ -155,6 +155,9 @@ def main() -> None:
         ("Build F1 'What-If' Points Simulator", "scripts/build_simulator.py"),
         ("Build F1 Nations Atlas", "scripts/build_atlas.py"),
         ("Build Pit Wall Strategy Calculator", "scripts/build_strategy.py"),
+        ("Build Six Degrees of F1 (Teammate Chain)", "scripts/build_chain.py"),
+        ("Build F1 Speed Evolution (1950-2026)", "scripts/build_evolution.py"),
+        ("Build F1 Tier List Maker", "scripts/build_tierlist.py"),
         ("Build Global Search Index (Ctrl+K)", "scripts/build_search_index.py"),
         ("Build Races Archive, Seasons, GP Reports & sitemap.xml", "scripts/build_seo.py"),
     ]

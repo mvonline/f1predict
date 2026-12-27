@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Six Degrees of F1 · Shortest Teammate Chain Finder (1950–2026) · F1 Battle Radar</title>
+  <meta name="description" content="Find the shortest Formula 1 teammate chain connecting any two drivers in history (1950–2026) — e.g. Ayrton Senna to Max Verstappen or Fangio to Lando Norris!">
+  <link rel="canonical" href="https://f1predict.vafa.one/chain/">
+  <meta property="og:title" content="Six Degrees of F1 · Shortest Teammate Chain Finder (1950–2026) · F1 Battle Radar">
+  <meta property="og:description" content="Find the shortest Formula 1 teammate chain connecting any two drivers in history (1950–2026) — e.g. Ayrton Senna to Max Verstappen or Fangio to Lando Norris!">
+  <meta property="og:url" content="https://f1predict.vafa.one/chain/">
+  <meta property="og:image" content="https://f1predict.vafa.one/og-card.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Six Degrees of F1 \u00b7 Shortest Teammate Chain Finder (1950\u20132026) \u00b7 F1 Battle Radar","url":"https://f1predict.vafa.one/chain/","applicationCategory":"GameApplication","operatingSystem":"Web","description":"Find the shortest Formula 1 teammate chain connecting any two drivers in history (1950\u20132026) \u2014 e.g. Ayrton Senna to Max Verstappen or Fangio to Lando Norris!"}</script>
+  <style>
+    h1{margin:0 0 6px;font-size:28px}
+    .lead{color:#9a9ab4;margin:0 0 16px;font-size:14px}
+    .presets{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:16px}
+    .pre-btn{background:#181824;border:1px solid #2e2e46;color:#d6d6ec;padding:6px 11px;border-radius:99px;font-size:12px;font-weight:700;cursor:pointer}
+    .pre-btn:hover{border-color:#e10600;color:#fff}
+    .pick-grid{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:center;background:#181824;border:1px solid #2b2b40;border-radius:10px;padding:16px;margin-bottom:18px}
+    @media(max-width:720px){.pick-grid{grid-template-columns:1fr}}
+    .pick-box{position:relative}
+    .pick-lbl{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.7px;margin-bottom:5px;font-family:ui-monospace,monospace;color:#00d2be}
+    .pick-in{width:100%;background:#0e0e16;color:#fff;border:2px solid #30304a;border-radius:7px;padding:10px 12px;font-size:14px;font-weight:700;outline:none}
+    .pick-in:focus{border-color:#e10600}
+    .pick-ac{position:absolute;left:0;right:0;top:100%;margin-top:4px;background:#141422;border:1px solid #353552;border-radius:7px;max-height:240px;overflow-y:auto;z-index:30;display:none}
+    .pick-it{padding:8px 12px;cursor:pointer;display:flex;justify-content:space-between;font-size:13px;border-bottom:1px solid #232336}
+    .pick-it:hover{background:#222236;color:#00d2be}
+    .chain-panel{background:#181824;border:1px solid #2b2b40;border-radius:10px;padding:22px}
+    .deg-badge{display:inline-block;background:rgba(0,210,190,.16);border:1px solid rgba(0,210,190,.45);color:#00d2be;font-family:ui-monospace,monospace;font-size:13px;font-weight:900;padding:5px 12px;border-radius:99px;margin-bottom:18px}
+    .chain-flow{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+    .drv-node{background:#11111a;border:2px solid #32324c;border-top:3px solid #e10600;border-radius:9px;padding:12px 15px;min-width:155px;text-align:center}
+    .drv-node a{color:#fff;font-weight:900;font-size:15px;display:block}
+    .drv-node span{font-size:11px;color:#ffd600;font-family:ui-monospace,monospace}
+    .edge-link{display:flex;flex-direction:column;align-items:center;font-size:11.5px;color:#00d2be;font-family:ui-monospace,monospace;padding:0 4px}
+    .edge-link a{color:#00d2be;font-weight:800}
+    .edge-arr{font-size:20px;color:#e10600;font-weight:900;line-height:1}
+  </style>
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta property="og:site_name" content="F1 Battle Radar">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/site-theme.css">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2312121A'/%3E%3Cpolygon points='10,6 22,6 18,26 6,26' fill='%23E10600'/%3E%3Ccircle cx='22' cy='22' r='4' fill='%2300D2BE'/%3E%3C/svg%3E">
+</head>
+<body>
+<div class="wrap">
+  <header class="site-header"><a class="brand" href="https://f1predict.vafa.one/"><span class="brand-dot"></span><span>F1 BATTLE RADAR</span></a><nav class="nav-links" aria-label="Primary Navigation"><div class="nav-group"><span class="nav-glbl">LIVE</span><a class="nav-link" href="https://f1predict.vafa.one/telemetry/">⚡ Telemetry</a><a class="nav-link" href="https://f1predict.vafa.one/games/">🎮 Games</a><a class="nav-link" href="https://f1predict.vafa.one/predict/">🔮 Predict</a></div><div class="nav-group"><span class="nav-glbl">STATS</span><a class="nav-link" href="https://f1predict.vafa.one/standings/">📊 Standings</a><a class="nav-link" href="https://f1predict.vafa.one/compare/">⚔️ Compare</a><a class="nav-link" href="https://f1predict.vafa.one/records/">🏆 Records</a><a class="nav-link" href="https://f1predict.vafa.one/simulator/">🔄 What-If</a></div><div class="nav-group"><span class="nav-glbl">WIKI</span><a class="nav-link" href="https://f1predict.vafa.one/races/">🏁 Races</a><a class="nav-link" href="https://f1predict.vafa.one/drivers/">🏎️ Drivers</a><a class="nav-link" href="https://f1predict.vafa.one/constructors/">🏭 Teams</a><a class="nav-link" href="https://f1predict.vafa.one/circuits/">🗺️ Circuits</a><a class="nav-link" href="https://f1predict.vafa.one/atlas/">🌍 Atlas</a></div><div class="nav-group"><span class="nav-glbl">GUIDE</span><a class="nav-link" href="https://f1predict.vafa.one/glossary/">🧠 Knowledge</a><a class="nav-link" href="https://f1predict.vafa.one/strategy/">🛞 Strategy</a><a class="nav-link" href="https://f1predict.vafa.one/calendar/">📅 2027</a></div></nav></header>
+
+  <h1>🔗 Six Degrees of F1 · Teammate Chain Finder (1950–2026)</h1>
+  <p class="lead">Pick any two Formula 1 drivers in history to find the shortest teammate connection between them across 77 seasons.</p>
+
+  <div class="presets">
+    <button class="pre-btn" data-p="ayrton-senna,max-verstappen">🔥 Senna → Verstappen</button>
+    <button class="pre-btn" data-p="juan-manuel-fangio,lando-norris">🏛️ Fangio → Norris</button>
+    <button class="pre-btn" data-p="niki-lauda,charles-leclerc">🔴 Lauda → Leclerc</button>
+    <button class="pre-btn" data-p="jim-clark,lewis-hamilton">🇬🇧 Jim Clark → Hamilton</button>
+    <button class="pre-btn" data-p="michael-schumacher,oscar-piastri">👑 Schumacher → Piastri</button>
+    <button class="pre-btn" data-p="gilles-villeneuve,fernando-alonso">⚡ Villeneuve → Alonso</button>
+  </div>
+
+  <section class="pick-grid">
+    <div class="pick-box">
+      <div class="pick-lbl">START DRIVER</div>
+      <input type="search" class="pick-in" id="ch-a" placeholder="Search Start Driver..." autocomplete="off">
+      <div class="pick-ac" id="ac-a"></div>
+    </div>
+    <div style="font-size:22px;font-weight:900;color:#e10600;text-align:center">➔</div>
+    <div class="pick-box">
+      <div class="pick-lbl">TARGET DRIVER</div>
+      <input type="search" class="pick-in" id="ch-b" placeholder="Search Target Driver..." autocomplete="off">
+      <div class="pick-ac" id="ac-b"></div>
+    </div>
+  </section>
+
+  <section class="chain-panel" id="ch-out"><p style="color:#9a9ab4">Loading F1 teammate graph...</p></section>
+
+  <footer>
+    <span>F1 Battle Radar · Six Degrees of F1 (1950–2026) · <a href="https://www.instagram.com/f1zerotoengineer/" target="_blank" rel="noopener me">📸 @f1zerotoengineer</a></span>
+    <span><a href="https://f1predict.vafa.one/compare/">⚔️ Driver Comparator</a> · <a href="https://f1predict.vafa.one/games/">🎮 20 F1 Games</a> · <a href="https://f1predict.vafa.one/drivers/">Drivers Wiki</a></span>
+  </footer>
+</div>
+<script>
+(function(){
+  const BASE = "https://f1predict.vafa.one";
+  const esc = s => String(s||'').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  let DATA = null, IDX_BY_ID = {}, idxA = 0, idxB = 1;
+
+  function wire(inId, acId, side) {
+    const inp = document.getElementById(inId), ac = document.getElementById(acId);
+    inp.oninput = () => {
+      const q = inp.value.trim().toLowerCase();
+      if (q.length < 2) { ac.style.display = 'none'; return; }
+      const hits = [];
+      for (let i = 0; i < DATA.d.length && hits.length < 10; i++) {
+        if (DATA.d[i][1].toLowerCase().includes(q)) hits.push([i, DATA.d[i]]);
+      }
+      if (!hits.length) { ac.style.display = 'none'; return; }
+      ac.innerHTML = hits.map(([i, d]) => `<div class="pick-it" data-i="${i}"><span><b>${esc(d[1])}</b></span><span style="color:#9a9ab4">${d[2] ? `🏆${d[2]} · ` : ''}${d[3]}W</span></div>`).join('');
+      ac.style.display = 'block';
+      ac.querySelectorAll('.pick-it').forEach(it => it.onclick = () => {
+        if (side === 'a') idxA = Number(it.dataset.i); else idxB = Number(it.dataset.i);
+        ac.style.display = 'none';
+        solve();
+      });
+    };
+    document.addEventListener('click', e => { if (!inp.contains(e.target) && !ac.contains(e.target)) ac.style.display = 'none'; });
+  }
+
+  function solve() {
+    const dA = DATA.d[idxA], dB = DATA.d[idxB];
+    document.getElementById('ch-a').value = dA[1];
+    document.getElementById('ch-b').value = dB[1];
+    const out = document.getElementById('ch-out');
+    if (idxA === idxB) {
+      out.innerHTML = `<span class="deg-badge">0 Degrees — Same Driver!</span>`;
+      return;
+    }
+    // BFS shortest path
+    const q = [idxA];
+    const prev = new Map([[idxA, null]]);
+    let found = false;
+    while (q.length) {
+      const u = q.shift();
+      if (u === idxB) { found = true; break; }
+      for (const edge of (DATA.g[String(u)] || [])) {
+        const v = edge[0];
+        if (!prev.has(v)) {
+          prev.set(v, [u, edge[1], edge[2], edge[3]]);
+          q.push(v);
+        }
+      }
+    }
+    if (!found) {
+      out.innerHTML = `<p style="color:#ff807c">No teammate chain connects <b>${esc(dA[1])}</b> and <b>${esc(dB[1])}</b> in official championship Grands Prix.</p>`;
+      return;
+    }
+    const steps = [];
+    let cur = idxB;
+    while (prev.get(cur) !== null) {
+      const [u, cid, tname, yrs] = prev.get(cur);
+      steps.push([u, cur, cid, tname, yrs]);
+      cur = u;
+    }
+    steps.reverse();
+    let htmlF = `<span class="deg-badge">✅ ${steps.length} Degree${steps.length > 1 ? 's' : ''} of Separation</span><div class="chain-flow">`;
+    const mkDrv = idx => {
+      const [did, name, wdc, w] = DATA.d[idx];
+      return `<div class="drv-node"><a href="${BASE}/drivers/${did}/">${esc(name)}</a><span>${wdc ? `🏆 ${wdc}× WDC` : (w ? `🥇 ${w}W` : 'F1 Driver')}</span></div>`;
+    };
+    htmlF += mkDrv(steps[0][0]);
+    for (const [, v, cid, tname, yrs] of steps) {
+      htmlF += `<div class="edge-link"><a href="${BASE}/constructors/${cid}/">${esc(tname)}</a><span class="edge-arr">──▶</span><span>${esc(yrs)}</span></div>`;
+      htmlF += mkDrv(v);
+    }
+    htmlF += '</div>';
+    out.innerHTML = htmlF;
+  }
+
+  document.querySelectorAll('.pre-btn').forEach(b => b.onclick = () => {
+    const [a, c] = b.dataset.p.split(',');
+    if (IDX_BY_ID[a] != null) idxA = IDX_BY_ID[a];
+    if (IDX_BY_ID[c] != null) idxB = IDX_BY_ID[c];
+    solve();
+  });
+
+  fetch('./chain_graph.json').then(r => r.json()).then(d => {
+    DATA = d;
+    d.d.forEach((row, i) => IDX_BY_ID[row[0]] = i);
+    idxA = IDX_BY_ID['ayrton-senna'] ?? 0;
+    idxB = IDX_BY_ID['max-verstappen'] ?? 1;
+    wire('ch-a', 'ac-a', 'a');
+    wire('ch-b', 'ac-b', 'b');
+    solve();
+  });
+})();
+</script>
+<script defer src='/table-tools.js'></script><script defer src='/global-search.js'></script><!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "8062e42f3ebc4730af98e3300bcddc65"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
