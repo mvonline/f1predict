@@ -12,6 +12,7 @@ from collections import defaultdict
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from site_layout import THEME_HEAD, CF_BEACON, nav_bar as shared_nav_bar
+from pit_scenarios_data import PIT_SCENARIOS
 
 BASE_URL = "https://f1predict.vafa.one"
 F1DB = "data/f1db"
@@ -288,6 +289,7 @@ def build_games_dataset() -> dict:
 def main():
     os.makedirs("docs/games", exist_ok=True)
     data = build_games_dataset()
+    data["pit_scenarios"] = PIT_SCENARIOS
     with open("docs/games/games_data.json", "w", encoding="utf-8") as out:
         json.dump(data, out, separators=(",", ":"), ensure_ascii=False)
 
@@ -479,7 +481,7 @@ def main():
         <button class="g-tab on" data-game="grid" data-cat="paddock"><span class="gt-ico">🟦</span><span class="gt-body"><span class="gt-top"><span class="gt-title">F1 Paddock Grid (3×3)</span><span class="gt-tag paddock">Paddock</span></span><span class="gt-sub">Immaculate Grid: 9 team/stat cells</span></span></button>
         <button class="g-tab" data-game="wordle" data-cat="paddock"><span class="gt-ico">🟩</span><span class="gt-body"><span class="gt-top"><span class="gt-title">F1 Wordle (Stewordle)</span><span class="gt-tag paddock">Paddock</span></span><span class="gt-sub">Guess mystery driver in 6 clues</span></span></button>
         <button class="g-tab" data-game="grill" data-cat="paddock"><span class="gt-ico">🎙️</span><span class="gt-body"><span class="gt-top"><span class="gt-title">Grill the Grid (60s)</span><span class="gt-tag paddock">Paddock</span></span><span class="gt-sub">Name F1 legends against the clock</span></span></button>
-        <button class="g-tab" data-game="strategy" data-cat="paddock"><span class="gt-ico">🧠</span><span class="gt-body"><span class="gt-top"><span class="gt-title">Pit Strategy Boss</span><span class="gt-tag paddock">Paddock</span></span><span class="gt-sub">Make the winning pit-wall call!</span></span></button>
+        <button class="g-tab" data-game="strategy" data-cat="paddock"><span class="gt-ico">🧠</span><span class="gt-body"><span class="gt-top"><span class="gt-title">Pit Strategy Boss</span><span class="gt-tag paddock">Paddock</span></span><span class="gt-sub">105 random pit-wall scenarios!</span></span></button>
         <button class="g-tab" data-game="qgap" data-cat="paddock"><span class="gt-ico">⏱️</span><span class="gt-body"><span class="gt-top"><span class="gt-title">Qualifying Gap Guesser</span><span class="gt-tag paddock">Paddock</span></span><span class="gt-sub">Guess the real Pole-to-P2 gap</span></span></button>
         <button class="g-tab" data-game="pitstop" data-cat="reflex"><span class="gt-ico">🔧</span><span class="gt-body"><span class="gt-top"><span class="gt-title">Pit Stop Challenge</span><span class="gt-tag reflex">Reflex</span></span><span class="gt-sub">4 tyres &amp; release — beat 1.80s!</span></span></button>
         <button class="g-tab" data-game="blind10" data-cat="reflex"><span class="gt-ico">🎯</span><span class="gt-body"><span class="gt-top"><span class="gt-title">10-Second Blind Stop</span><span class="gt-tag reflex">Reflex</span></span><span class="gt-sub">Stop hidden timer at 10.000s</span></span></button>
@@ -1388,54 +1390,34 @@ def main():
   }}
 
   /* 17. PIT STRATEGY BOSS SIMULATOR */
+  let stratDeck = [];
+  let stratSeen = 0;
   function renderStrategyGame() {{
-    const SCENARIOS = [
-      {{
-        title: "Lap 53/58 · Abu Dhabi · Safety Car Deployed!",
-        ctx: "You are P2, 1.2s behind the leader. Your Hards are 40 laps old. P3 is 18s behind (free pit window!).",
-        opts: ["🔴 BOX NOW for Fresh Softs", "⚪ Stay Out on 40-Lap Hards", "🟡 Box for Mediums"],
-        best: 0,
-        why: "With an 18s gap to P3, pitting under SC loses ZERO track position and gives you fresh Softs to attack on the final-lap restart!"
-      }},
-      {{
-        title: "Lap 24/52 · Silverstone · Heavy Rain Approaching in 2 Laps",
-        ctx: "You are P1 on 12-lap Mediums. Radar shows standing water hitting Sector 2 in 90 seconds. P2 just boxed for Slicks.",
-        opts: ["🟢 Stay Out 1 Lap, then Box for Inters", "🔴 Box NOW for Soft Slicks", "🔵 Box NOW for Full Wets on Dry Track"],
-        best: 0,
-        why: "Pitting for slicks right before rain forces a double stop; waiting 1 lap to switch straight to Intermediates saves ~22 seconds!"
-      }},
-      {{
-        title: "Lap 18/66 · Barcelona · Stuck 0.9s Behind P3",
-        ctx: "High tyre degradation circuit (pit loss 21s). Clean air exists 22s behind you. You can't pass on the main straight.",
-        opts: ["⚡ BOX NOW to Undercut on Fresh Hards", "⏳ Stay Out 8 More Laps in Dirty Air", "🔴 Switch to Wet Tyres"],
-        best: 0,
-        why: "Barcelona is the classic Undercut circuit — fresh tyres are ~2.2s/lap faster, easily jumping P3 when they react a lap later!"
-      }},
-      {{
-        title: "Lap 31/78 · Monaco · Virtual Safety Car (VSC)",
-        ctx: "You lead by 1.8s on 31-lap Mediums. Track position is king in Monaco and P2 is right on your gearbox.",
-        opts: ["⚪ Stay Out & Protect Track Position", "🔴 Box & Rejoin in P6 Traffic", "🟡 Double-Stack with Teammate"],
-        best: 0,
-        why: "In Monaco, overtaking is nearly impossible — giving up P1 into traffic under VSC throws away the win!"
-      }},
-      {{
-        title: "Lap 41/70 · Austria · Red Flag Stopped Race",
-        ctx: "You are P4 on 28-lap worn Hards with 29 laps left. All cars are in the pit lane under Red Flag rules.",
-        opts: ["🔄 Change to Fresh Mediums for FREE", "⚪ Keep 28-Lap Worn Hards", "🔵 Fit Full Wets in Dry Conditions"],
-        best: 0,
-        why: "Under FIA Red Flag rules, you get a FREE tyre change in the pit lane without losing a single position!"
-      }},
-    ];
-    const sc = pick(SCENARIOS);
-    arena.innerHTML = `<div class="q-kicker">PADDOCK GAME 4 · PIT STRATEGY BOSS</div>
+    const pool = (DATA && DATA.pit_scenarios && DATA.pit_scenarios.length) ? DATA.pit_scenarios : [];
+    if (!pool.length) {{ arena.innerHTML = '<p>Loading scenarios...</p>'; return; }}
+    if (!stratDeck.length) {{
+      stratDeck = shuffle(pool.map((_, i) => i));
+    }}
+    const idx = stratDeck.pop();
+    stratSeen++;
+    const sc = pool[idx];
+    // Shuffle the 3 options every time so the winning call is never in a predictable slot
+    const shuffledOpts = shuffle(sc.opts.map((text, origIdx) => ({{ text, isBest: origIdx === 0 }})));
+    const bestPos = shuffledOpts.findIndex(o => o.isBest);
+
+    arena.innerHTML = `<div class="q-kicker">PADDOCK GAME 4 · PIT STRATEGY BOSS · ${{esc((sc.cat || 'STRATEGY').toUpperCase())}} · #${{((stratSeen - 1) % pool.length) + 1}} / ${{pool.length}}</div>
       <h2 class="q-prompt">${{esc(sc.title)}}</h2>
       <div class="path-chain" style="display:block;font-size:15px;color:#e6e6f6;line-height:1.6">📻 <b>Race Engineer:</b> ${{esc(sc.ctx)}}</div>
-      <div class="opts">${{sc.opts.map((o, i) => `<button class="opt-btn" data-idx="${{i}}">${{esc(o)}}</button>`).join('')}}</div>
+      <div class="opts">${{shuffledOpts.map((o, i) => `<button class="opt-btn" data-idx="${{i}}">${{esc(o.text)}}</button>`).join('')}}</div>
       <div class="feedback" id="fb"></div>`;
     arena.querySelectorAll('.opt-btn').forEach(b => b.onclick = () => {{
       const i = Number(b.dataset.idx);
-      const ok = i === sc.best;
-      arena.querySelectorAll('.opt-btn').forEach((x, xi) => {{ x.disabled = true; if (xi === sc.best) x.classList.add('correct'); else if (x === b && !ok) x.classList.add('wrong'); }});
+      const ok = i === bestPos;
+      arena.querySelectorAll('.opt-btn').forEach((x, xi) => {{
+        x.disabled = true;
+        if (xi === bestPos) x.classList.add('correct');
+        else if (x === b && !ok) x.classList.add('wrong');
+      }});
       showFeedback(ok, sc.why);
     }});
   }}
