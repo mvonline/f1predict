@@ -104,7 +104,7 @@
         return `<tr><td class="mono ${i === 0 ? 'p1' : ''}">${i === 0 ? 'P1 🥇' : 'P' + esc(ptxt)}</td>
           <td><a href="${BASE}/constructors/${cid}/"><b>${esc(cname)}</b></a></td>
           <td class="num">${pts}</td><td class="gap">${g}</td><td class="mono">${w}</td><td class="mono">${pod}</td></tr>`;
-      }).join('') + `</tbody></table>` : '<p style="padding:14px;color:#9a9ab4">The Constructors' Championship began in 1958.</p>';
+      }).join('') + `</tbody></table>` : `<p style="padding:14px;color:#9a9ab4">The Constructors' Championship began in 1958.</p>`;
   }
 
   yrSel.onchange = () => render(yrSel.value);
