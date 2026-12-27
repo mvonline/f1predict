@@ -388,7 +388,42 @@ header.top-nav .gs-trigger:hover {
   }
   header.site-header .brand,
   header.top-nav .brand {
-    font-size: 14.5px !important;
+    font-size: 14px !important;
+    gap: 7px !important;
+  }
+}
+
+@media (max-width: 430px) {
+  header.site-header,
+  header.top-nav {
+    gap: 6px !important;
+    padding: 9px 10px !important;
+  }
+  header.site-header .brand,
+  header.top-nav .brand {
+    font-size: 13px !important;
+    letter-spacing: 0.4px !important;
+  }
+  header.site-header .brand-dot,
+  header.top-nav .brand-dot {
+    width: 7px !important;
+    height: 18px !important;
+  }
+  .f1-hdr-right {
+    gap: 5px !important;
+  }
+  .f1-theme-btn,
+  header.site-header .gs-trigger,
+  header.top-nav .gs-trigger {
+    width: 34px !important;
+    height: 34px !important;
+    padding: 0 !important;
+    justify-content: center !important;
+  }
+  .f1-burger {
+    padding: 6px 9px !important;
+    font-size: 12.5px !important;
+    height: 34px !important;
   }
 }
 

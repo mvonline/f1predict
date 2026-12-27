@@ -92,74 +92,74 @@ def main():
     }}
     .pre-btn:hover,.pre-btn:active{{border-color:#e10600;color:#fff;background:rgba(225,6,0,.14)}}
 
-    /* Mobile-first stacked picker with Swap button */
+    /* Mobile-first stacked picker with compact Swap button */
     .pick-grid{{
-      display:grid;grid-template-columns:1fr;gap:10px;align-items:center;
-      background:#181824;border:1px solid #2b2b40;border-radius:12px;padding:14px;margin-bottom:14px;
+      display:grid;grid-template-columns:1fr;gap:8px;align-items:center;
+      background:#181824;border:1px solid #2b2b40;border-radius:12px;padding:12px;margin-bottom:12px;
     }}
     .pick-box{{position:relative}}
-    .pick-lbl{{font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.7px;margin-bottom:5px;font-family:ui-monospace,monospace;color:#00d2be}}
+    .pick-lbl{{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.7px;margin-bottom:4px;font-family:ui-monospace,monospace;color:#00d2be}}
     .pick-in{{
-      width:100%;background:#0e0e16;color:#fff;border:2px solid #30304a;border-radius:9px;
-      padding:11px 13px;font-size:16px;font-weight:700;outline:none;min-height:46px;
+      width:100%;background:#0e0e16;color:#fff;border:1.5px solid #30304a;border-radius:9px;
+      padding:9px 12px;font-size:16px;font-weight:700;outline:none;min-height:42px;
     }}
     .pick-in:focus{{border-color:#e10600}}
     .pick-ac{{
       position:absolute;left:0;right:0;top:100%;margin-top:4px;background:#141422;
-      border:1px solid #353552;border-radius:9px;max-height:260px;overflow-y:auto;
+      border:1px solid #353552;border-radius:9px;max-height:240px;overflow-y:auto;
       z-index:40;display:none;box-shadow:0 16px 36px rgba(0,0,0,.6);
     }}
     .pick-it{{
-      padding:12px 13px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;
-      font-size:14px;border-bottom:1px solid #232336;min-height:46px;
+      padding:11px 13px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;
+      font-size:14px;border-bottom:1px solid #232336;min-height:44px;
     }}
     .pick-it:hover,.pick-it:active{{background:#222236;color:#00d2be}}
-    .swap-wrap{{display:flex;justify-content:center}}
+    .swap-wrap{{display:flex;justify-content:center;margin:-4px 0}}
     .swap-btn{{
-      width:42px;height:42px;border-radius:50%;background:#121320;border:1.5px solid #343656;
-      color:#e10600;font-size:18px;font-weight:900;cursor:pointer;display:inline-flex;
-      align-items:center;justify-content:center;transition:transform .18s,border-color .15s,background .15s;
+      height:32px;padding:0 14px;border-radius:99px;background:#121320;border:1px solid #343656;
+      color:#e10600;font-size:13px;font-weight:900;cursor:pointer;display:inline-flex;
+      align-items:center;gap:5px;justify-content:center;transition:border-color .15s,background .15s;
     }}
-    .swap-btn:hover,.swap-btn:active{{border-color:#e10600;background:rgba(225,6,0,.15);transform:rotate(180deg)}}
+    .swap-btn:hover,.swap-btn:active{{border-color:#e10600;background:rgba(225,6,0,.15)}}
 
-    /* Result panel: vertical timeline stepper on mobile */
-    .chain-panel{{background:#181824;border:1px solid #2b2b40;border-radius:12px;padding:16px}}
-    .chain-top{{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px}}
+    /* Result panel: centered vertical timeline stepper on mobile */
+    .chain-panel{{background:#181824;border:1px solid #2b2b40;border-radius:12px;padding:14px}}
+    .chain-top{{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:14px}}
     .deg-badge{{
-      display:inline-flex;align-items:center;gap:6px;background:rgba(0,210,190,.16);
+      display:inline-flex;align-items:center;gap:5px;background:rgba(0,210,190,.16);
       border:1px solid rgba(0,210,190,.45);color:#00d2be;font-family:ui-monospace,monospace;
-      font-size:12.5px;font-weight:900;padding:6px 12px;border-radius:99px;
+      font-size:12px;font-weight:900;padding:5px 10px;border-radius:99px;white-space:nowrap;
     }}
     .copy-btn{{
-      background:#121320;border:1px solid #323452;color:#d6d8f0;padding:7px 12px;
-      border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;min-height:36px;
+      background:#121320;border:1px solid #323452;color:#d6d8f0;padding:6px 11px;
+      border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;min-height:32px;white-space:nowrap;
     }}
     .copy-btn:hover{{border-color:#00d2be;color:#fff}}
 
     .chain-flow{{display:flex;flex-direction:column;align-items:stretch;gap:0}}
     .drv-node{{
       background:#11111a;border:1.5px solid #32324c;border-left:4px solid #e10600;
-      border-radius:10px;padding:13px 15px;display:flex;align-items:center;
-      justify-content:space-between;gap:10px;
+      border-radius:10px;padding:11px 14px;display:flex;align-items:center;
+      justify-content:space-between;gap:10px;position:relative;z-index:2;
     }}
-    .drv-node a{{color:#fff;font-weight:900;font-size:15px;line-height:1.25}}
+    .drv-node a{{color:#fff;font-weight:900;font-size:14.5px;line-height:1.25}}
     .drv-node span{{font-size:11.5px;color:#ffd600;font-family:ui-monospace,monospace;white-space:nowrap}}
 
     .edge-link{{
-      display:flex;align-items:center;justify-content:center;gap:8px;
-      padding:9px 10px;position:relative;font-size:12px;color:#00d2be;font-family:ui-monospace,monospace;
+      display:flex;align-items:center;justify-content:center;
+      padding:8px 0;position:relative;font-size:12px;color:#00d2be;font-family:ui-monospace,monospace;
     }}
     .edge-link::before{{
-      content:"";position:absolute;left:22px;top:0;bottom:0;width:2px;
-      background:linear-gradient(180deg,#e10600,#00d2be);opacity:.55;
+      content:"";position:absolute;left:50%;transform:translateX(-50%);top:0;bottom:0;width:2px;
+      background:linear-gradient(180deg,#e10600,#00d2be);opacity:.65;
     }}
     .edge-pill{{
       display:inline-flex;align-items:center;gap:6px;background:#10121e;
-      border:1px solid #2b2d48;border-radius:99px;padding:5px 12px;z-index:1;
+      border:1px solid #2b2d48;border-radius:99px;padding:4px 12px;position:relative;z-index:2;
     }}
     .edge-link a{{color:#00d2be;font-weight:800}}
     .edge-yr{{color:#9ea0bc;font-size:11px}}
-    .edge-arr{{font-size:15px;color:#e10600;font-weight:900;line-height:1}}
+    .edge-arr{{font-size:14px;color:#e10600;font-weight:900;line-height:1}}
 
     /* Desktop enhancement (min-width: 760px) */
     @media(min-width:760px){{
@@ -168,6 +168,9 @@ def main():
       .presets{{flex-wrap:wrap;margin:0 0 16px;padding:0;overflow:visible}}
       .pick-grid{{grid-template-columns:1fr auto 1fr;gap:14px;padding:16px;margin-bottom:18px}}
       .pick-in{{font-size:14px}}
+      .swap-wrap{{margin:0}}
+      .swap-btn{{width:42px;height:42px;padding:0;border-radius:50%}}
+      .swap-txt{{display:none}}
       .chain-panel{{padding:22px}}
       .chain-flow{{flex-direction:row;flex-wrap:wrap;align-items:center;gap:10px}}
       .drv-node{{
@@ -204,7 +207,7 @@ def main():
       <input type="search" class="pick-in" id="ch-a" placeholder="Search Start Driver..." autocomplete="off">
       <div class="pick-ac" id="ac-a"></div>
     </div>
-    <div class="swap-wrap"><button type="button" class="swap-btn" id="ch-swap" title="Swap drivers" aria-label="Swap start and target drivers">⇅</button></div>
+    <div class="swap-wrap"><button type="button" class="swap-btn" id="ch-swap" title="Swap drivers" aria-label="Swap start and target drivers">⇅ <span class="swap-txt">Swap</span></button></div>
     <div class="pick-box">
       <div class="pick-lbl">TARGET DRIVER</div>
       <input type="search" class="pick-in" id="ch-b" placeholder="Search Target Driver..." autocomplete="off">
@@ -284,7 +287,7 @@ def main():
     }}
     steps.reverse();
     const shareTxt = [DATA.d[steps[0][0]][1], ...steps.map(([, v, , tname, yrs]) => `(${{tname}} ${{yrs}}) → ${{DATA.d[v][1]}}`)].join(' ') + ` [${{steps.length}}° · f1predict.vafa.one/chain/]`;
-    let htmlF = `<div class="chain-top"><span class="deg-badge">✅ ${{steps.length}} Degree${{steps.length > 1 ? 's' : ''}} of Separation</span><button type="button" class="copy-btn" id="ch-copy">📋 Copy Chain</button></div><div class="chain-flow">`;
+    let htmlF = `<div class="chain-top"><span class="deg-badge">✅ ${{steps.length}} Degree${{steps.length > 1 ? 's' : ''}}</span><button type="button" class="copy-btn" id="ch-copy">📋 Copy</button></div><div class="chain-flow">`;
     const mkDrv = idx => {{
       const [did, name, wdc, w] = DATA.d[idx];
       return `<div class="drv-node"><a href="${{BASE}}/drivers/${{did}}/">${{esc(name)}}</a><span>${{wdc ? `🏆 ${{wdc}}× WDC` : (w ? `🥇 ${{w}}W` : 'F1 Driver')}}</span></div>`;
