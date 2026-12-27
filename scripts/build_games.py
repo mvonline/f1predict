@@ -13,7 +13,7 @@ from collections import defaultdict
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from site_layout import THEME_HEAD, CF_BEACON, GAME_COUNT, nav_bar as shared_nav_bar
 from pit_scenarios_data import PIT_SCENARIOS
-from extra_games_data import RADIO_QUOTES, STEWARD_CASES, SOUND_QUIZ_CLIPS, CONNECTIONS_BOARDS, CORNER_QUIZ, TYRE_QUIZ, LIVERY_QUIZ, FANTASY_2026
+from extra_games_data import RADIO_QUOTES, STEWARD_CASES, SOUND_QUIZ_CLIPS, CONNECTIONS_BOARDS, CORNER_QUIZ, TYRE_QUIZ, LIVERY_QUIZ
 
 BASE_URL = "https://f1predict.vafa.one"
 F1DB = "data/f1db"
@@ -307,7 +307,6 @@ def main():
     data["corner_quiz"] = CORNER_QUIZ
     data["tyre_quiz"] = TYRE_QUIZ
     data["livery_quiz"] = LIVERY_QUIZ
-    data["fantasy_2026"] = FANTASY_2026
     with open("docs/games/games_data.json", "w", encoding="utf-8") as out:
         json.dump(data, out, separators=(",", ":"), ensure_ascii=False)
 
@@ -512,7 +511,6 @@ def main():
         <button class="g-tab" data-game="gearshift" data-cat="reflex"><span class="gt-ico">🏎️</span><span class="gt-body"><span class="gt-top"><span class="gt-title">Gear Shift Timing (0–300)</span><span class="gt-tag reflex">NEW</span></span><span class="gt-sub">Hit perfect blue-LED shifts 1st → 8th!</span></span></button>
         <button class="g-tab" data-game="radar" data-cat="paddock"><span class="gt-ico">🌧️</span><span class="gt-body"><span class="gt-top"><span class="gt-title">Weather Radar Box-Call</span><span class="gt-tag paddock">NEW</span></span><span class="gt-sub">Time your Intermediates stop on live radar!</span></span></button>
         <button class="g-tab" data-game="fuel" data-cat="paddock"><span class="gt-ico">⛽</span><span class="gt-body"><span class="gt-top"><span class="gt-title">Last-5-Laps Fuel Survival</span><span class="gt-tag paddock">NEW</span></span><span class="gt-sub">Manage fuel &amp; battery to win P1!</span></span></button>
-        <button class="g-tab" data-game="fantasy" data-cat="paddock"><span class="gt-ico">💰</span><span class="gt-body"><span class="gt-top"><span class="gt-title">$100M Fantasy F1 Builder</span><span class="gt-tag paddock">NEW</span></span><span class="gt-sub">Build a 2026 dream team under $100M!</span></span></button>
         <button class="g-tab" data-game="livery" data-cat="trivia"><span class="gt-ico">🎨</span><span class="gt-body"><span class="gt-top"><span class="gt-title">Guess the Iconic Livery</span><span class="gt-tag trivia">NEW</span></span><span class="gt-sub">Identify legendary F1 cars by color palette</span></span></button>
         <button class="g-tab" data-game="hangman" data-cat="trivia"><span class="gt-ico">🔤</span><span class="gt-body"><span class="gt-top"><span class="gt-title">F1 Hangman (4 Tyres)</span><span class="gt-tag trivia">NEW</span></span><span class="gt-sub">Guess F1 legends before 4 tyres blow!</span></span></button>
         <button class="g-tab" data-game="tyre" data-cat="paddock"><span class="gt-ico">🛞</span><span class="gt-body"><span class="gt-top"><span class="gt-title">Tyre Compound Detective</span><span class="gt-tag paddock">NEW</span></span><span class="gt-sub">Pick the optimal Pirelli compound!</span></span></button>
@@ -2395,55 +2393,6 @@ def main():
     draw();
   }}
 
-  /* 34. $100M FANTASY F1 TEAM BUILDER (2026 REAL POINTS) */
-  function renderFantasyGame() {{
-    const F = DATA.fantasy_2026;
-    if (!F) return;
-    let selDrvs = [], selTeam = null;
-    function draw() {{
-      const spent = selDrvs.reduce((s, i) => s + F.drivers[i].cost, 0) + (selTeam !== null ? F.teams[selTeam].cost : 0);
-      const left = F.budget - spent;
-      const ready = selDrvs.length === 2 && selTeam !== null && left >= 0;
-      arena.innerHTML = `<div class="q-kicker">NEW STRATEGY GAME · $100M FANTASY F1 BUILDER (2026 DATA)</div>
-        <h2 class="q-prompt">💰 Pick 2 Drivers + 1 Constructor under $100M &amp; maximize real 2026 points!</h2>
-        <div style="display:flex;justify-content:center;gap:10px;margin-bottom:12px;font-family:ui-monospace,monospace;font-size:13px">
-          <span class="sb-pill">BUDGET LEFT: <b style="color:${{left >= 0 ? '#00e676' : '#ff5b57'}}">$${{left}}M</b></span>
-          <span class="sb-pill">DRIVERS: <b>${{selDrvs.length}}/2</b></span>
-          <span class="sb-pill">TEAM: <b>${{selTeam !== null ? F.teams[selTeam].name : '0/1'}}</b></span>
-        </div>
-        <div style="font-size:12px;font-weight:800;color:#9a9cb8;margin:6px 0">🏎️ SELECT 2 DRIVERS</div>
-        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:6px;margin-bottom:12px">
-          ${{F.drivers.map((d, i) => `<button type="button" class="opt-btn" data-fd="${{i}}" style="padding:8px 10px;font-size:12.5px;${{selDrvs.includes(i) ? 'border-color:#00d2be;background:rgba(0,210,190,.2);color:#fff' : ''}}"><b>${{esc(d.name)}}</b><br><span style="color:#ffd600;font-size:11px">$${{d.cost}}M · ${{esc(d.team)}}</span></button>`).join('')}}
-        </div>
-        <div style="font-size:12px;font-weight:800;color:#9a9cb8;margin:6px 0">🏭 SELECT 1 CONSTRUCTOR</div>
-        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;margin-bottom:12px">
-          ${{F.teams.map((t, i) => `<button type="button" class="opt-btn" data-ft="${{i}}" style="padding:8px 10px;font-size:12.5px;${{selTeam === i ? 'border-color:#e10600;background:rgba(225,6,0,.22);color:#fff' : ''}}"><b>${{esc(t.name)}}</b> <span style="color:#ffd600">$${{t.cost}}M</span></button>`).join('')}}
-        </div>
-        <button type="button" class="btn-next" id="fn-sim" style="margin:0;width:100%;font-size:16px;padding:13px;${{ready ? '' : 'opacity:.45'}}" ${{ready ? '' : 'disabled'}}>🏁 Simulate Full 2026 Season!</button>
-        <div class="feedback" id="fb"></div>`;
-
-      arena.querySelectorAll('[data-fd]').forEach(b => b.onclick = () => {{
-        const i = Number(b.dataset.fd);
-        if (selDrvs.includes(i)) selDrvs = selDrvs.filter(x => x !== i);
-        else if (selDrvs.length < 2) selDrvs.push(i);
-        draw();
-      }});
-      arena.querySelectorAll('[data-ft]').forEach(b => b.onclick = () => {{
-        const i = Number(b.dataset.ft);
-        selTeam = selTeam === i ? null : i;
-        draw();
-      }});
-      const sim = document.getElementById('fn-sim');
-      if (sim) sim.onclick = () => {{
-        const d1 = F.drivers[selDrvs[0]], d2 = F.drivers[selDrvs[1]], tm = F.teams[selTeam];
-        const totalPts = d1.pts + d2.pts + tm.pts;
-        const ok = totalPts >= 1150;
-        showFeedback(ok, `🏆 Your 2026 Fantasy Squad (<b>${{esc(d1.name)}}</b> ${{d1.pts}} + <b>${{esc(d2.name)}}</b> ${{d2.pts}} + <b>${{esc(tm.name)}}</b> ${{tm.pts}}) scored <b>${{totalPts.toLocaleString()}} real points</b> for $${{spent}}M (${{(totalPts/spent).toFixed(1)}} pts/$M)!`);
-      }};
-    }}
-    draw();
-  }}
-
   /* 35. GUESS THE ICONIC LIVERY */
   function renderLiveryGame() {{
     const draw = drawFromDeck('livery', DATA.livery_quiz || []);
@@ -2532,7 +2481,7 @@ def main():
       qgap: renderQGapGame, brake: renderBrakeGame, drs: renderDrsGame,
       batons: renderBatonsGame, batak: renderBatakGame, tyre: renderTyreGame, corner: renderCornerGame,
       gearshift: renderGearShiftGame, radar: renderRadarGame, fuel: renderFuelGame,
-      fantasy: renderFantasyGame, livery: renderLiveryGame, hangman: renderHangmanGame,
+      livery: renderLiveryGame, hangman: renderHangmanGame,
       pitstop: renderPitstopGame, blind10: renderBlind10Game, lights: renderLightsGame,
       number: renderNumberGame, timeline: renderTimelineGame, cduel: renderCircuitDuelGame,
       path: renderPathGame, track: renderTrackGame, winner: renderWinnerGame,
