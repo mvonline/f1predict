@@ -65,22 +65,31 @@ def main():
         frames = b.get("frames", [])
         total_laps = b.get("total_laps") or max((f["d"].get("lap") or 0 for f in frames if f["k"] == "status"), default=0)
 
-        # Collect driver metadata (driver number, colour, latest stints) from existing frames
+        # Strip any malformed frames missing 't' (from earlier script run)
+        frames = [f for f in frames if isinstance(f.get("t"), (int, float))]
+
+        # Collect driver metadata (driver number, colour, latest stints) & last cars from existing frames
         code_to_meta = {}
-        last_ts = 0
+        last_t = 0
         last_st = None
+        last_cars = []
         for f in frames:
-            if f.get("ts_ms"):
-                last_ts = max(last_ts, f["ts_ms"])
-            if f["k"] == "status" and f["d"].get("standings"):
-                last_st = f["d"]["standings"]
-                for row in last_st:
-                    code_to_meta[row["code"]] = {
-                        "driver": row["driver"],
-                        "code": row["code"],
-                        "colour": row.get("colour") or "888888",
-                        "stints": row.get("stints") or [],
-                    }
+            if f.get("t"):
+                last_t = max(last_t, int(f["t"]))
+            if f["k"] == "status":
+                if f["d"].get("cars"):
+                    last_cars = f["d"]["cars"]
+                if f["d"].get("standings"):
+                    last_st = f["d"]["standings"]
+                    for row in last_st:
+                        code_to_meta[row["code"]] = {
+                            "driver": row["driver"],
+                            "code": row["code"],
+                            "colour": row.get("colour") or "888888",
+                            "compound": row.get("compound") or "UNKNOWN",
+                            "tyre_age": row.get("tyre_age"),
+                            "stints": row.get("stints") or [],
+                        }
 
         # Build official FIA final classification standings
         official_standings = []
@@ -99,25 +108,50 @@ def main():
                 "driver": meta["driver"],
                 "code": code,
                 "colour": meta["colour"],
+                "compound": meta["compound"],
+                "tyre_age": meta["tyre_age"],
                 "gap_to_leader_s": gap_s,
                 "interval_s": None,
                 "stints": meta["stints"],
             })
 
-        # Append DNF finishers (with laps completed) at the bottom only if needed? No — keep classified order clean & exact!
+        # Compute interval_s cleanly between consecutive cars
+        for idx_s in range(1, len(official_standings)):
+            g0 = official_standings[idx_s - 1].get("gap_to_leader_s")
+            g1 = official_standings[idx_s].get("gap_to_leader_s")
+            if g0 is not None and g1 is not None:
+                official_standings[idx_s]["interval_s"] = round(max(0.0, g1 - g0), 3)
+
         prev_codes = [r["code"] for r in (last_st or [])[:10]]
         new_codes = [r["code"] for r in official_standings[:10]]
-        if prev_codes != new_codes:
+        if prev_codes != new_codes or len(frames) != len(b.get("frames", [])):
             changed += 1
             while frames and frames[-1]["k"] == "status" and not frames[-1]["d"].get("standings"):
                 frames.pop()
+            # Emit final-lap lead change overtake if P1 changed on final lap (e.g. Abu Dhabi 2021 VER passes HAM!)
+            if last_st and official_standings and last_st[0]["code"] != official_standings[0]["code"]:
+                frames.append({
+                    "k": "overtake",
+                    "t": last_t + 1500,
+                    "d": {
+                        "lap": total_laps,
+                        "overtaker": official_standings[0]["driver"],
+                        "overtaker_code": official_standings[0]["code"],
+                        "overtaker_colour": official_standings[0]["colour"],
+                        "overtaken": last_st[0]["driver"],
+                        "overtaken_code": last_st[0]["code"],
+                        "overtaken_colour": last_st[0]["colour"],
+                        "new_pos": 1,
+                    },
+                })
             frames.append({
                 "k": "status",
-                "ts_ms": last_ts + 1000,
+                "t": last_t + 3000,
                 "d": {
                     "lap": total_laps,
                     "flag": "GREEN",
                     "standings": official_standings,
+                    "cars": last_cars,
                 },
             })
             b["frames"] = frames
