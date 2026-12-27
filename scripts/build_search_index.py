@@ -30,6 +30,7 @@ def main():
         [f"🎮 {GAME_COUNT} F1 Paddock Games Arcade", "Games", "/games/", "3×3 Grid, Wordle, Connections, Radio, Pit Strategy & more"],
         ["🗄️ F1 SQLite Data Lab (1950–2026)", "Tool", "/query/", "Run live read-only SQL queries in your browser"],
         ["🔊 F1 Real Engine Sound Archive (37 Clips)", "Guide", "/sounds/", "Real V8, V10, V12, Turbo, Alonso Renault & 30-Engine Wiki"],
+        ["🎛️ Interactive F1 Steering Wheel Lab (5 Teams)", "Guide", "/wheel/", "Ferrari, Red Bull, Mercedes, McLaren & Aston Martin buttons & paddles"],
         ["📅 2027 Official F1 Calendar", "Page", "/calendar/", "24 Rounds, 10 Sprints, local session times"],
         ["🏁 Complete F1 Races Archive (1950–2026)", "Page", "/races/", "1,172 Grands Prix with Q1/Q2/Q3 & results"],
         ["🏎️ All 921 F1 Drivers Wiki", "Page", "/drivers/", "Career stats, DOB, POB & trophies"],

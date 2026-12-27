@@ -429,6 +429,19 @@ def main():
     <h2>🧠 F1 Knowledge &amp; Calendar</h2>
   </div>
   <section class="bento two">
+    <article class="hub-card cyan">
+      <div class="hc-top">
+        <a class="hc-title" href="/wheel/">🎛️ Interactive F1 Steering Wheel Lab</a>
+        <span class="hc-badge">5 REAL TEAMS</span>
+      </div>
+      <p class="hc-desc">Inspect real Ferrari, Red Bull, Mercedes, McLaren &amp; Aston Martin steering wheel layouts — click every button, rotary dial, thumb wheel &amp; rear shift paddle with live OLED telemetry feedback!</p>
+      <div class="hc-links">
+        <a class="ql go" href="/wheel/">Open Wheel Lab →</a>
+        <a class="ql" href="/wheel/">🔴 Ferrari</a>
+        <a class="ql" href="/wheel/">🔷 Red Bull</a>
+      </div>
+    </article>
+
     <article class="hub-card gold">
       <div class="hc-top">
         <a class="hc-title" href="/sounds/">🔊 F1 Sound &amp; Engine Encyclopedia</a>
