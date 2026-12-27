@@ -135,12 +135,17 @@ def main():
     .st-box .v{{font-family:ui-monospace,monospace;font-size:24px;font-weight:900;color:#fff}}
     .st-box .k{{font-size:11px;color:#9898b2;text-transform:uppercase;letter-spacing:.5px;margin-top:2px}}
 
-    .next-gp-bar{{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;background:linear-gradient(90deg,rgba(225,6,0,.15),#181824 55%,#141422);border:1px solid rgba(225,6,0,.42);border-radius:10px;padding:13px 18px;margin-bottom:20px}}
-    .ngp-left{{display:flex;flex-wrap:wrap;align-items:center;gap:10px}}
-    .ngp-tag{{background:#e10600;color:#fff;font-family:ui-monospace,monospace;font-size:10.5px;font-weight:900;padding:3px 8px;border-radius:4px;letter-spacing:.6px}}
-    .ngp-name{{font-weight:900;font-size:15px;color:#fff}}
-    .ngp-meta{{font-size:12.5px;color:#b2b2c8}}
-    .ngp-cd{{font-family:ui-monospace,monospace;font-size:16px;font-weight:900;color:#00d2be;white-space:nowrap}}
+    .next-gp-bar{{display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;background:radial-gradient(ellipse at 50% 0%,rgba(225,6,0,.26),transparent 65%),radial-gradient(ellipse at 50% 100%,rgba(0,210,190,.16),transparent 65%),#121320;border:1.5px solid rgba(225,6,0,.58);border-radius:14px;padding:24px 20px;margin-bottom:22px;box-shadow:0 14px 36px rgba(225,6,0,.14)}}
+    .ngp-left{{display:flex;flex-direction:column;align-items:center;gap:6px}}
+    .ngp-tag{{background:linear-gradient(135deg,#e10600,#b30000);color:#fff;font-family:ui-monospace,monospace;font-size:11px;font-weight:900;padding:4px 12px;border-radius:99px;letter-spacing:1px;box-shadow:0 0 14px rgba(225,6,0,.45)}}
+    .ngp-name{{font-weight:900;font-size:24px;color:#fff;letter-spacing:-.3px}}
+    .ngp-meta{{font-size:13.5px;color:#b8bad4}}
+    .ngp-cd{{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:4px}}
+    .cd-unit{{min-width:86px;background:rgba(10,11,18,.88);border:1px solid #2f324d;border-top:2px solid #00d2be;border-radius:11px;padding:12px 14px;box-shadow:0 8px 22px rgba(0,0,0,.4)}}
+    .cd-num{{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:36px;font-weight:900;line-height:1;color:#fff;text-shadow:0 0 16px rgba(0,210,190,.45)}}
+    .cd-unit.sec .cd-num{{color:#00f0d8}}
+    .cd-lbl{{font-family:ui-monospace,monospace;font-size:10px;font-weight:800;letter-spacing:1.2px;color:#8e90ae;text-transform:uppercase;margin-top:6px}}
+    @media(max-width:520px){{.cd-unit{{min-width:68px;padding:10px 8px}}.cd-num{{font-size:26px}}.ngp-name{{font-size:19px}}}}
     .otd-box{{background:#181824;border:1px solid #2b2b40;border-left:4px solid #ffd600;border-radius:10px;padding:14px 18px;margin-bottom:20px}}
     .otd-head{{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}}
     .otd-title{{font-weight:900;font-size:15px;color:#fff}}
@@ -252,11 +257,16 @@ def main():
 
   <section class="next-gp-bar" aria-label="Next 2027 Grand Prix Countdown">
     <div class="ngp-left">
-      <span class="ngp-tag">NEXT GRAND PRIX · 2027 R01</span>
+      <span class="ngp-tag">🔴 LIGHTS OUT COUNTDOWN · 2027 ROUND 01</span>
       <span class="ngp-name">🇧🇭 Bahrain Grand Prix · Sakhir</span>
       <span class="ngp-meta">12–14 Mar 2027 · Sprint Weekend · <a href="/calendar/">Full 2027 Schedule →</a></span>
     </div>
-    <div class="ngp-cd" id="home-cd">--d --h --m --s</div>
+    <div class="ngp-cd" id="home-cd">
+      <div class="cd-unit"><div class="cd-num" id="cd-d">--</div><div class="cd-lbl">Days</div></div>
+      <div class="cd-unit"><div class="cd-num" id="cd-h">--</div><div class="cd-lbl">Hours</div></div>
+      <div class="cd-unit"><div class="cd-num" id="cd-m">--</div><div class="cd-lbl">Minutes</div></div>
+      <div class="cd-unit sec"><div class="cd-num" id="cd-s">--</div><div class="cd-lbl">Seconds</div></div>
+    </div>
   </section>
 
   <section class="otd-box" id="otd-box">
@@ -563,11 +573,14 @@ def main():
 <script>
 (function(){{
   const target = Date.parse('2027-03-14T15:00:00Z');
-  const el = document.getElementById('home-cd');
+  const cdD = document.getElementById('cd-d'), cdH = document.getElementById('cd-h'), cdM = document.getElementById('cd-m'), cdS = document.getElementById('cd-s');
   function tick(){{
     const d = Math.max(0, Math.floor((target - Date.now()) / 1000));
     const days = Math.floor(d / 86400), hrs = Math.floor((d % 86400) / 3600), mins = Math.floor((d % 3600) / 60), secs = d % 60;
-    if (el) el.textContent = `${{days}}d ${{String(hrs).padStart(2,'0')}}h ${{String(mins).padStart(2,'0')}}m ${{String(secs).padStart(2,'0')}}s`;
+    if (cdD) cdD.textContent = String(days).padStart(2,'0');
+    if (cdH) cdH.textContent = String(hrs).padStart(2,'0');
+    if (cdM) cdM.textContent = String(mins).padStart(2,'0');
+    if (cdS) cdS.textContent = String(secs).padStart(2,'0');
   }}
   tick(); setInterval(tick, 1000);
 
