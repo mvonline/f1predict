@@ -37,9 +37,9 @@ th.f1tbl-th.desc::after{content:"▼";opacity:1;color:#e10600}
     return td ? (td.textContent || "").replace(/\s+/g, " ").trim() : "";
   }
 
-  // Parse F1 cell values into sortable keys: numbers, positions (P1, WDC P2), lap times (1:23.456), gains (+5/-2), or text
+  // Parse F1 cell values into sortable keys: numbers, positions (P1 🥇, P2 🥈, WDC P2), lap times (1:23.456), gains (+5/-2), or text
   function parseSortKey(raw) {
-    const s = raw.trim();
+    const s = raw.replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\uFE0F]/gu, "").replace(/\s+/g, " ").trim();
     if (!s || s === "—" || s === "-" || s === "N/A") return { t: 2, v: "" }; // empty last
 
     // Lap / race time: H:MM:SS.mmm or M:SS.mmm
@@ -55,13 +55,13 @@ th.f1tbl-th.desc::after{content:"▼";opacity:1;color:#e10600}
     const gapS = s.match(/^\+(\d+(?:\.\d+)?)s$/i);
     if (gapS) return { t: 0, v: parseFloat(gapS[1]) };
 
-    // Strip leading emojis / badges like "🏆 P1", "WDC P2", "🥇 1", "P12", "R5"
-    const pos = s.match(/^(?:[^\w+-]*)(?:WDC\s+|WCC\s+)?(?:P|R|#)?([+-]?\d[\d,]*(?:\.\d+)?)(?:\s*(?:km\/h|km|m|%|pts|laps?|s|×|–\d{4}|-\d{4}))?$/i);
+    // Positions & numeric badges: "P1", "P2", "WDC P1", "WCC P2", "R5", "+5", "-3", "2021–2026"
+    const pos = s.match(/^(?:WDC\s+|WCC\s+)?(?:P|R|#)?([+-]?\d[\d,]*(?:\.\d+)?)(?:\s*(?:km\/h|km|m|%|pts|laps?|s|×|–\d{4}|-\d{4}))?$/i);
     if (pos) {
       return { t: 0, v: parseFloat(pos[1].replace(/,/g, "")) };
     }
 
-    // Pure signed number anywhere at start with clean suffix
+    // Pure signed number
     const num = s.match(/^([+-]?\d[\d,]*(?:\.\d+)?)$/);
     if (num) return { t: 0, v: parseFloat(num[1].replace(/,/g, "")) };
 
