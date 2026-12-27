@@ -147,8 +147,11 @@ def main() -> None:
         ("Build GP Race Pages (Classification + Q1/Q2/Q3 + SQ1/SQ2/SQ3 + FL)", "scripts/build_gp_pages.py"),
         ("Build 2027 Calendar & .ics", "scripts/build_calendar.py"),
         ("Build 20 Interactive F1 Paddock Games", "scripts/build_games.py"),
-        ("Build Head-to-Head Driver Comparator", "scripts/build_compare.py"),
+        ("Build Head-to-Head Driver & Team Comparator", "scripts/build_compare.py"),
+        ("Build Championship Standings Hub (1950-2026)", "scripts/build_standings.py"),
         ("Build All-Time Records & Championship Chart Race", "scripts/build_records.py"),
+        ("Build F1 Engineering & Strategy Knowledge Hub", "scripts/build_glossary.py"),
+        ("Build 2027 F1 Race Weekend Predictor", "scripts/build_predict.py"),
         ("Build Global Search Index (Ctrl+K)", "scripts/build_search_index.py"),
         ("Build Races Archive, Seasons, GP Reports & sitemap.xml", "scripts/build_seo.py"),
     ]

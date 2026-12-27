@@ -450,9 +450,12 @@ def main():
     sitemap_urls = [
         (f"{BASE_URL}/", "1.0", "daily"),
         (f"{BASE_URL}/telemetry/", "1.0", "daily"),
+        (f"{BASE_URL}/standings/", "0.95", "weekly"),
         (f"{BASE_URL}/games/", "0.95", "weekly"),
         (f"{BASE_URL}/compare/", "0.95", "weekly"),
         (f"{BASE_URL}/records/", "0.95", "weekly"),
+        (f"{BASE_URL}/glossary/", "0.95", "weekly"),
+        (f"{BASE_URL}/predict/", "0.9", "weekly"),
         (f"{BASE_URL}/calendar/", "0.95", "weekly"),
         (f"{BASE_URL}/races/", "0.9", "weekly"),
         (f"{BASE_URL}/drivers/", "0.9", "weekly"),

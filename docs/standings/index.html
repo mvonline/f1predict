@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Formula 1 Championship Standings (1950–2026) · WDC &amp; WCC Tables · F1 Battle Radar</title>
+  <meta name="description" content="Complete Formula 1 World Drivers&#x27; Championship (WDC) and Constructors&#x27; Championship (WCC) standings for every season from 1950 to 2026: points, gap to leader, wins, and podiums.">
+  <link rel="canonical" href="https://f1predict.vafa.one/standings/">
+  <meta property="og:title" content="Formula 1 Championship Standings (1950–2026) · WDC &amp; WCC Tables · F1 Battle Radar">
+  <meta property="og:description" content="Complete Formula 1 World Drivers&#x27; Championship (WDC) and Constructors&#x27; Championship (WCC) standings for every season from 1950 to 2026: points, gap to leader, wins, and podiums.">
+  <meta property="og:url" content="https://f1predict.vafa.one/standings/">
+  <meta property="og:image" content="https://f1predict.vafa.one/og-card.png">
+  <style>
+    h1{margin:0 0 6px;font-size:28px}
+    .lead{color:#9a9ab4;margin:0 0 16px;font-size:14px}
+    .st-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#181824;border:1px solid #2b2b40;border-radius:10px;padding:12px 14px;margin-bottom:18px}
+    .st-bar select,.st-pill{background:#0e0e16;color:#fff;border:1px solid #32324c;border-radius:6px;padding:7px 11px;font-size:12.5px;font-weight:700;cursor:pointer}
+    .st-pill.on,.st-pill:hover{border-color:#e10600;background:rgba(225,6,0,.18)}
+    .st-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:18px;align-items:start}
+    @media(max-width:960px){.st-grid{grid-template-columns:1fr}}
+    .st-panel{background:#181824;border:1px solid #2b2b40;border-radius:10px;padding:16px}
+    .st-panel h2{margin:0 0 12px;font-size:16px;border-left:3px solid #e10600;padding-left:10px}
+    table{width:100%;border-collapse:collapse;font-size:12.5px}
+    th,td{padding:8px 9px;border-bottom:1px solid #232336;text-align:left}
+    th{font-size:10.5px;text-transform:uppercase;color:#9a9ab4}
+    .mono,.num{font-family:ui-monospace,monospace;font-size:12px;white-space:nowrap}
+    .num{font-weight:800;color:#00d2be}
+    .gap{color:#ff8a86;font-family:ui-monospace,monospace;font-size:11.5px}
+    .p1{color:#ffd600;font-weight:900}
+  </style>
+  <link rel="stylesheet" href="/site-theme.css">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2312121A'/%3E%3Cpolygon points='10,6 22,6 18,26 6,26' fill='%23E10600'/%3E%3Ccircle cx='22' cy='22' r='4' fill='%2300D2BE'/%3E%3C/svg%3E">
+</head>
+<body>
+<div class="wrap">
+  <header class="site-header"><a class="brand" href="https://f1predict.vafa.one/"><span class="brand-dot"></span><span>F1 BATTLE RADAR</span></a><nav class="nav-links" aria-label="Primary Navigation"><a class="nav-link" href="https://f1predict.vafa.one/telemetry/">⚡ Telemetry</a><a class="nav-link active" href="https://f1predict.vafa.one/standings/">📊 Standings</a><a class="nav-link" href="https://f1predict.vafa.one/compare/">⚔️ Compare</a><a class="nav-link" href="https://f1predict.vafa.one/records/">🏆 Records</a><a class="nav-link" href="https://f1predict.vafa.one/games/">🎮 Games (20)</a><a class="nav-link" href="https://f1predict.vafa.one/predict/">🔮 Predict</a><a class="nav-link" href="https://f1predict.vafa.one/glossary/">🧠 Knowledge</a><a class="nav-link" href="https://f1predict.vafa.one/calendar/">📅 2027</a><a class="nav-link" href="https://f1predict.vafa.one/races/">🏁 Races</a><a class="nav-link" href="https://f1predict.vafa.one/drivers/">🏎️ Drivers</a><a class="nav-link" href="https://f1predict.vafa.one/constructors/">🏭 Teams</a><a class="nav-link" href="https://f1predict.vafa.one/circuits/">🗺️ Circuits</a></nav></header>
+
+  <h1>📊 Formula 1 Championship Standings (1950–2026)</h1>
+  <p class="lead">Complete World Drivers' Championship (WDC) and Constructors' Championship (WCC) tables across all 77 Formula 1 seasons.</p>
+
+  <section class="st-bar">
+    <select id="st-yr" aria-label="Select F1 Season"><option value="2026" selected>2026 Season</option><option value="2025">2025 Season</option><option value="2024">2024 Season</option><option value="2023">2023 Season</option><option value="2022">2022 Season</option><option value="2021">2021 Season</option><option value="2020">2020 Season</option><option value="2019">2019 Season</option><option value="2018">2018 Season</option><option value="2017">2017 Season</option><option value="2016">2016 Season</option><option value="2015">2015 Season</option><option value="2014">2014 Season</option><option value="2013">2013 Season</option><option value="2012">2012 Season</option><option value="2011">2011 Season</option><option value="2010">2010 Season</option><option value="2009">2009 Season</option><option value="2008">2008 Season</option><option value="2007">2007 Season</option><option value="2006">2006 Season</option><option value="2005">2005 Season</option><option value="2004">2004 Season</option><option value="2003">2003 Season</option><option value="2002">2002 Season</option><option value="2001">2001 Season</option><option value="2000">2000 Season</option><option value="1999">1999 Season</option><option value="1998">1998 Season</option><option value="1997">1997 Season</option><option value="1996">1996 Season</option><option value="1995">1995 Season</option><option value="1994">1994 Season</option><option value="1993">1993 Season</option><option value="1992">1992 Season</option><option value="1991">1991 Season</option><option value="1990">1990 Season</option><option value="1989">1989 Season</option><option value="1988">1988 Season</option><option value="1987">1987 Season</option><option value="1986">1986 Season</option><option value="1985">1985 Season</option><option value="1984">1984 Season</option><option value="1983">1983 Season</option><option value="1982">1982 Season</option><option value="1981">1981 Season</option><option value="1980">1980 Season</option><option value="1979">1979 Season</option><option value="1978">1978 Season</option><option value="1977">1977 Season</option><option value="1976">1976 Season</option><option value="1975">1975 Season</option><option value="1974">1974 Season</option><option value="1973">1973 Season</option><option value="1972">1972 Season</option><option value="1971">1971 Season</option><option value="1970">1970 Season</option><option value="1969">1969 Season</option><option value="1968">1968 Season</option><option value="1967">1967 Season</option><option value="1966">1966 Season</option><option value="1965">1965 Season</option><option value="1964">1964 Season</option><option value="1963">1963 Season</option><option value="1962">1962 Season</option><option value="1961">1961 Season</option><option value="1960">1960 Season</option><option value="1959">1959 Season</option><option value="1958">1958 Season</option><option value="1957">1957 Season</option><option value="1956">1956 Season</option><option value="1955">1955 Season</option><option value="1954">1954 Season</option><option value="1953">1953 Season</option><option value="1952">1952 Season</option><option value="1951">1951 Season</option><option value="1950">1950 Season</option></select>
+    <button class="st-pill on" data-y="2026">2026</button>
+    <button class="st-pill" data-y="2025">2025</button>
+    <button class="st-pill" data-y="2024">2024</button>
+    <button class="st-pill" data-y="2021">2021</button>
+    <button class="st-pill" data-y="2008">2008</button>
+    <button class="st-pill" data-y="2007">2007</button>
+    <button class="st-pill" data-y="1994">1994</button>
+    <button class="st-pill" data-y="1988">1988</button>
+    <a class="st-pill" id="st-season-link" href="https://f1predict.vafa.one/races/season/2026/" style="margin-left:auto;color:#00d2be;text-decoration:none">🏁 View 2026 Races →</a>
+  </section>
+
+  <div class="st-grid">
+    <section class="st-panel">
+      <h2 id="wdc-h">🏆 World Drivers' Championship (WDC)</h2>
+      <div class="table-wrap" id="wdc-wrap"><p style="padding:14px;color:#9a9ab4">Loading standings...</p></div>
+    </section>
+    <section class="st-panel">
+      <h2 id="wcc-h">🏭 World Constructors' Championship (WCC)</h2>
+      <div class="table-wrap" id="wcc-wrap"><p style="padding:14px;color:#9a9ab4">Loading standings...</p></div>
+    </section>
+  </div>
+
+  <footer>
+    <span>F1 Battle Radar · Championship Standings (1950–2026) · <a href="https://www.instagram.com/f1zerotoengineer/" target="_blank" rel="noopener me">📸 @f1zerotoengineer</a></span>
+    <span><a href="https://f1predict.vafa.one/records/">📈 Animated Chart Race</a> · <a href="https://f1predict.vafa.one/compare/">⚔️ Compare</a> · <a href="https://f1predict.vafa.one/races/">Races</a></span>
+  </footer>
+</div>
+<script>
+(function(){
+  const BASE = "https://f1predict.vafa.one";
+  const esc = s => String(s||'').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  let ALL = null;
+  const yrSel = document.getElementById('st-yr');
+
+  function render(yr) {
+    const d = ALL[String(yr)];
+    if (!d) return;
+    yrSel.value = String(yr);
+    document.querySelectorAll('.st-pill[data-y]').forEach(b => b.classList.toggle('on', b.dataset.y === String(yr)));
+    const sl = document.getElementById('st-season-link');
+    sl.href = `${BASE}/races/season/${yr}/`;
+    sl.textContent = `🏁 View ${yr} Races →`;
+    document.getElementById('wdc-h').textContent = `🏆 ${yr} World Drivers' Championship (${d.wdc.length} Drivers)`;
+    document.getElementById('wcc-h').textContent = `🏭 ${yr} World Constructors' Championship (${d.wcc.length} Teams)`;
+
+    const topD = d.wdc[0]?.[5] || 0;
+    document.getElementById('wdc-wrap').innerHTML = `<table><thead><tr><th>Pos</th><th>Driver</th><th>Constructor</th><th>Pts</th><th>Gap</th><th>W</th><th>Pod</th></tr></thead><tbody>` +
+      d.wdc.map((r, i) => {
+        const [ptxt, did, dname, cid, cname, pts, w, pod] = r;
+        const g = i === 0 ? '👑' : (topD > pts ? `-${(topD - pts).toFixed(topD % 1 || pts % 1 ? 1 : 0)}` : '0');
+        return `<tr><td class="mono ${i === 0 ? 'p1' : ''}">${i === 0 ? 'P1 🥇' : 'P' + esc(ptxt)}</td>
+          <td><a href="${BASE}/drivers/${did}/"><b>${esc(dname)}</b></a></td>
+          <td>${cid ? `<a href="${BASE}/constructors/${cid}/">${esc(cname)}</a>` : esc(cname)}</td>
+          <td class="num">${pts}</td><td class="gap">${g}</td><td class="mono">${w}</td><td class="mono">${pod}</td></tr>`;
+      }).join('') + `</tbody></table>`;
+
+    const topC = d.wcc[0]?.[3] || 0;
+    document.getElementById('wcc-wrap').innerHTML = d.wcc.length ? `<table><thead><tr><th>Pos</th><th>Constructor</th><th>Pts</th><th>Gap</th><th>W</th><th>Pod</th></tr></thead><tbody>` +
+      d.wcc.map((r, i) => {
+        const [ptxt, cid, cname, pts, w, pod] = r;
+        const g = i === 0 ? '👑' : (topC > pts ? `-${(topC - pts).toFixed(topC % 1 || pts % 1 ? 1 : 0)}` : '0');
+        return `<tr><td class="mono ${i === 0 ? 'p1' : ''}">${i === 0 ? 'P1 🥇' : 'P' + esc(ptxt)}</td>
+          <td><a href="${BASE}/constructors/${cid}/"><b>${esc(cname)}</b></a></td>
+          <td class="num">${pts}</td><td class="gap">${g}</td><td class="mono">${w}</td><td class="mono">${pod}</td></tr>`;
+      }).join('') + `</tbody></table>` : '<p style="padding:14px;color:#9a9ab4">The Constructors' Championship began in 1958.</p>';
+  }
+
+  yrSel.onchange = () => render(yrSel.value);
+  document.querySelectorAll('.st-pill[data-y]').forEach(b => b.onclick = () => render(b.dataset.y));
+
+  fetch('./standings_data.json').then(r => r.json()).then(d => {
+    ALL = d;
+    const qy = new URLSearchParams(location.search).get('year');
+    render((qy && ALL[qy]) ? qy : yrSel.value);
+  });
+})();
+</script>
+<script defer src='/table-tools.js'></script><script defer src='/global-search.js'></script><!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "8062e42f3ebc4730af98e3300bcddc65"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

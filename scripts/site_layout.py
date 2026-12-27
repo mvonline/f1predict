@@ -26,14 +26,17 @@ CF_BEACON = (
 )
 
 NAV_ITEMS = [
-    (f"{BASE_URL}/telemetry/", "⚡ Live Telemetry", "live"),
-    (f"{BASE_URL}/games/", "🎮 Games (20)", "games"),
+    (f"{BASE_URL}/telemetry/", "⚡ Telemetry", "live"),
+    (f"{BASE_URL}/standings/", "📊 Standings", "standings"),
     (f"{BASE_URL}/compare/", "⚔️ Compare", "compare"),
     (f"{BASE_URL}/records/", "🏆 Records", "records"),
-    (f"{BASE_URL}/calendar/", "📅 2027 Calendar", "calendar"),
+    (f"{BASE_URL}/games/", "🎮 Games (20)", "games"),
+    (f"{BASE_URL}/predict/", "🔮 Predict", "predict"),
+    (f"{BASE_URL}/glossary/", "🧠 Knowledge", "glossary"),
+    (f"{BASE_URL}/calendar/", "📅 2027", "calendar"),
     (f"{BASE_URL}/races/", "🏁 Races", "races"),
     (f"{BASE_URL}/drivers/", "🏎️ Drivers", "drivers"),
-    (f"{BASE_URL}/constructors/", "🏭 Constructors", "constructors"),
+    (f"{BASE_URL}/constructors/", "🏭 Teams", "constructors"),
     (f"{BASE_URL}/circuits/", "🗺️ Circuits", "circuits"),
 ]
 

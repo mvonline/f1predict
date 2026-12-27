@@ -143,7 +143,31 @@ def build_compare_data() -> dict:
             "ys": yr_series,
         })
     drv_list.sort(key=lambda x: (-x["wdc"], -x["w"], -x["pod"], -x["st"], x["n"]))
-    return {"drivers": drv_list, "h2h": h2h}
+
+    # Constructors list for Constructor vs Constructor comparator
+    cons_raw = json.load(open(f"{F1DB}/f1db-constructors.json", encoding="utf-8"))
+    cons_list = []
+    for c in cons_raw:
+        st = c.get("totalRaceStarts") or 0
+        if st == 0:
+            continue
+        nat = countries.get(c.get("countryId") or "", {})
+        cons_list.append({
+            "id": c["id"],
+            "n": c["name"],
+            "f": alpha2_to_flag(nat.get("alpha2Code") or ""),
+            "nat": nat.get("name") or "",
+            "wcc": c.get("totalChampionshipWins") or 0,
+            "w": c.get("totalRaceWins") or 0,
+            "ot": c.get("total1And2Finishes") or 0,
+            "pod": c.get("totalPodiums") or 0,
+            "pol": c.get("totalPolePositions") or 0,
+            "fl": c.get("totalFastestLaps") or 0,
+            "st": st,
+            "pts": round(float(c.get("totalPoints") or 0), 1),
+        })
+    cons_list.sort(key=lambda x: (-x["wcc"], -x["w"], -x["pod"], -x["st"], x["n"]))
+    return {"drivers": drv_list, "h2h": h2h, "constructors": cons_list}
 
 
 def main():
@@ -173,6 +197,9 @@ def main():
   <style>
     h1{{margin:0 0 6px;font-size:28px}}
     .lead{{color:#9a9ab4;margin:0 0 16px;font-size:14px}}
+    .mode-tabs{{display:flex;gap:8px;margin-bottom:14px}}
+    .m-tab{{background:#181824;border:1px solid #30304a;color:#d2d2e8;padding:9px 16px;border-radius:7px;font-size:13.5px;font-weight:800;cursor:pointer}}
+    .m-tab.on{{background:#e10600;border-color:#e10600;color:#fff}}
     .presets{{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:16px}}
     .pre-btn{{background:#181824;border:1px solid #2e2e46;color:#d6d6ec;padding:6px 11px;border-radius:99px;font-size:12px;font-weight:700;cursor:pointer}}
     .pre-btn:hover{{border-color:#e10600;color:#fff}}
@@ -220,10 +247,15 @@ def main():
 <div class="wrap">
   {shared_nav_bar("compare")}
 
-  <h1>⚔️ F1 Head-to-Head Driver Comparator (1950–2026)</h1>
-  <p class="lead">Compare any two Formula 1 drivers across career trophies, win rate, reliability, Qualifying &amp; Race H2H, Teammate H2H, and cumulative career charts.</p>
+  <h1>⚔️ F1 Head-to-Head Comparator · Drivers &amp; Constructors (1950–2026)</h1>
+  <p class="lead">Compare any two Formula 1 drivers or constructors across career trophies, win rate, Qualifying &amp; Race H2H, Teammate H2H, and cumulative career charts.</p>
 
-  <div class="presets">
+  <div class="mode-tabs">
+    <button class="m-tab on" data-mode="drivers">🏎️ Driver vs Driver</button>
+    <button class="m-tab" data-mode="teams">🏭 Constructor vs Constructor</button>
+  </div>
+
+  <div class="presets" id="presets-drv">
     <button class="pre-btn" data-pair="max-verstappen,lewis-hamilton">🔥 Verstappen vs Hamilton</button>
     <button class="pre-btn" data-pair="ayrton-senna,alain-prost">🏆 Senna vs Prost</button>
     <button class="pre-btn" data-pair="michael-schumacher,lewis-hamilton">👑 Schumacher vs Hamilton</button>
@@ -231,6 +263,13 @@ def main():
     <button class="pre-btn" data-pair="lando-norris,oscar-piastri">🟠 Norris vs Piastri</button>
     <button class="pre-btn" data-pair="fernando-alonso,sebastian-vettel">⚡ Alonso vs Vettel</button>
     <button class="pre-btn" data-pair="niki-lauda,james-hunt">🎬 Lauda vs Hunt</button>
+  </div>
+  <div class="presets" id="presets-tm" style="display:none">
+    <button class="pre-btn" data-tpair="ferrari,mclaren">🔴 Ferrari vs McLaren</button>
+    <button class="pre-btn" data-tpair="red-bull,mercedes">🔷 Red Bull vs Mercedes</button>
+    <button class="pre-btn" data-tpair="williams,lotus">🔵 Williams vs Lotus</button>
+    <button class="pre-btn" data-tpair="ferrari,red-bull">🔥 Ferrari vs Red Bull</button>
+    <button class="pre-btn" data-tpair="mclaren,mercedes">🟠 McLaren vs Mercedes</button>
   </div>
 
   <section class="pick-grid">
@@ -257,7 +296,7 @@ def main():
 <script>
 (function(){{
   const BASE = "{BASE_URL}";
-  let DATA = null, BY_ID = {{}}, idA = 'max-verstappen', idB = 'lewis-hamilton';
+  let DATA = null, BY_ID = {{}}, T_BY_ID = {{}}, mode = 'drivers', idA = 'max-verstappen', idB = 'lewis-hamilton', tidA = 'ferrari', tidB = 'mclaren';
   const esc = s => String(s||'').replace(/[&<>"]/g, c => ({{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}}[c]));
 
   function wirePicker(inId, acId, side) {{
@@ -266,12 +305,14 @@ def main():
     inp.oninput = () => {{
       const q = inp.value.trim().toLowerCase();
       if (q.length < 2) {{ ac.style.display = 'none'; return; }}
-      const hits = DATA.drivers.filter(d => d.n.toLowerCase().includes(q)).slice(0, 10);
+      const list = mode === 'teams' ? DATA.constructors : DATA.drivers;
+      const hits = list.filter(d => d.n.toLowerCase().includes(q)).slice(0, 10);
       if (!hits.length) {{ ac.style.display = 'none'; return; }}
-      ac.innerHTML = hits.map(d => `<div class="pick-it" data-id="${{d.id}}"><span>${{d.f}} <b>${{esc(d.n)}}</b></span><span style="color:#9a9ab4">${{d.era[0]}}–${{d.era[1]}} · ${{d.w}}W</span></div>`).join('');
+      ac.innerHTML = hits.map(d => `<div class="pick-it" data-id="${{d.id}}"><span>${{d.f}} <b>${{esc(d.n)}}</b></span><span style="color:#9a9ab4">${{d.w}}W · ${{d.st}} starts</span></div>`).join('');
       ac.style.display = 'block';
       ac.querySelectorAll('.pick-it').forEach(it => it.onclick = () => {{
-        if (side === 'a') idA = it.dataset.id; else idB = it.dataset.id;
+        if (mode === 'teams') {{ if (side === 'a') tidA = it.dataset.id; else tidB = it.dataset.id; }}
+        else {{ if (side === 'a') idA = it.dataset.id; else idB = it.dataset.id; }}
         ac.style.display = 'none';
         render();
       }});
@@ -305,7 +346,45 @@ def main():
     </svg>`;
   }}
 
+  function renderTeams() {{
+    const a = T_BY_ID[tidA] || DATA.constructors[0];
+    const b = T_BY_ID[tidB] || DATA.constructors[1];
+    document.getElementById('in-a').value = `${{a.f}} ${{a.n}}`;
+    document.getElementById('in-b').value = `${{b.f}} ${{b.n}}`;
+    const winPctA = a.st ? ((a.w / a.st) * 100).toFixed(1) : '0.0';
+    const winPctB = b.st ? ((b.w / b.st) * 100).toFixed(1) : '0.0';
+    const metrics = [
+      ['🏆 WCC Titles', a.wcc, b.wcc, false],
+      ['🥇 GP Wins', a.w, b.w, false],
+      ['🎯 1–2 Finishes', a.ot, b.ot, false],
+      ['🏅 Podiums', a.pod, b.pod, false],
+      ['⚡ Poles', a.pol, b.pol, false],
+      ['🟣 Fastest Laps', a.fl, b.fl, false],
+      ['🏁 Race Starts', a.st, b.st, false],
+      ['📈 Win Rate %', parseFloat(winPctA), parseFloat(winPctB), true],
+      ['⭐ Total Points', a.pts, b.pts, false],
+    ];
+    const barsHtml = metrics.map(([lbl, va, vb, isPct]) => {{
+      const mx = Math.max(va, vb, 1);
+      const pa = (va / mx) * 100, pb = (vb / mx) * 100;
+      return `<div class="bar-row">
+        <div class="bv-a ${{va > vb ? 'bv-win' : ''}}">${{isPct ? va + '%' : va}}</div>
+        <div class="track-l"><div class="fill-a" style="width:${{pa}}%"></div></div>
+        <div class="b-lbl">${{lbl}}</div>
+        <div class="track-r"><div class="fill-b" style="width:${{pb}}%"></div></div>
+        <div class="bv-b ${{vb > va ? 'bv-win' : ''}}">${{isPct ? vb + '%' : vb}}</div>
+      </div>`;
+    }}).join('');
+    document.getElementById('cmp-out').innerHTML = `
+      <div class="cards-2">
+        <div class="d-card"><div class="d-name"><a href="${{BASE}}/constructors/${{a.id}}/" style="color:#fff">${{a.f}} ${{esc(a.n)}}</a></div><div class="d-meta">${{esc(a.nat)}} · ${{a.wcc}}× WCC · ${{a.w}} GP Wins</div></div>
+        <div class="d-card b"><div class="d-name"><a href="${{BASE}}/constructors/${{b.id}}/" style="color:#fff">${{b.f}} ${{esc(b.n)}}</a></div><div class="d-meta">${{esc(b.nat)}} · ${{b.wcc}}× WCC · ${{b.w}} GP Wins</div></div>
+      </div>
+      <section class="panel"><h2>🏭 Constructor Statistics Head-to-Head</h2>${{barsHtml}}</section>`;
+  }}
+
   function render() {{
+    if (mode === 'teams') {{ renderTeams(); return; }}
     const a = BY_ID[idA] || DATA.drivers[0];
     const b = BY_ID[idB] || DATA.drivers[1];
     document.getElementById('in-a').value = `${{a.f}} ${{a.n}}`;
@@ -385,15 +464,33 @@ def main():
       <section class="panel chart-box"><h2>📈 Cumulative GP Wins by Career Season</h2>${{buildCareerChart(a, b)}}</section>`;
   }}
 
-  document.querySelectorAll('.pre-btn').forEach(btn => btn.onclick = () => {{
+  document.querySelectorAll('.m-tab').forEach(tb => tb.onclick = () => {{
+    document.querySelectorAll('.m-tab').forEach(x => x.classList.remove('on'));
+    tb.classList.add('on');
+    mode = tb.dataset.mode;
+    document.getElementById('presets-drv').style.display = mode === 'drivers' ? 'flex' : 'none';
+    document.getElementById('presets-tm').style.display = mode === 'teams' ? 'flex' : 'none';
+    document.querySelector('.pick-lbl.a').textContent = mode === 'teams' ? 'CONSTRUCTOR A (RED)' : 'DRIVER A (RED)';
+    document.querySelector('.pick-lbl.b').textContent = mode === 'teams' ? 'CONSTRUCTOR B (CYAN)' : 'DRIVER B (CYAN)';
+    render();
+  }});
+  document.querySelectorAll('[data-pair]').forEach(btn => btn.onclick = () => {{
     const [a, b] = btn.dataset.pair.split(',');
     idA = a; idB = b; render();
+  }});
+  document.querySelectorAll('[data-tpair]').forEach(btn => btn.onclick = () => {{
+    const [a, b] = btn.dataset.tpair.split(',');
+    tidA = a; tidB = b; render();
   }});
 
   fetch('./compare_data.json').then(r => r.json()).then(d => {{
     DATA = d;
     for (const dr of d.drivers) BY_ID[dr.id] = dr;
+    for (const cm of (d.constructors || [])) T_BY_ID[cm.id] = cm;
     const p = new URLSearchParams(location.search);
+    if (p.get('mode') === 'teams') {{
+      document.querySelector('.m-tab[data-mode="teams"]').click();
+    }}
     if (p.get('a') && BY_ID[p.get('a')]) idA = p.get('a');
     if (p.get('b') && BY_ID[p.get('b')]) idB = p.get('b');
     wirePicker('in-a', 'ac-a', 'a');

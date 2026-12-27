@@ -12,8 +12,11 @@ def main():
     items = [
         ["🏠 F1 Battle Radar Home Hub", "Page", "/", "All 9 Formula 1 modules & tools"],
         ["⚡ Live Telemetry Radar (2021–2026 · 137 Races)", "Page", "/telemetry/", "Real-time overtake & pit window radar"],
-        ["⚔️ Head-to-Head Driver Comparator", "Tool", "/compare/", "Compare any 2 F1 drivers (Qual & Race H2H)"],
-        ["🏆 F1 All-Time Records & Championship Chart Race", "Tool", "/records/", "1950–2026 records & animated points race"],
+        ["📊 Formula 1 Championship Standings (1950–2026)", "Stats", "/standings/", "WDC & WCC tables for all 77 seasons"],
+        ["⚔️ Head-to-Head Driver & Team Comparator", "Stats", "/compare/", "Compare any 2 F1 drivers or constructors"],
+        ["🏆 F1 All-Time Records & Championship Chart Race", "Stats", "/records/", "1950–2026 records & animated points race"],
+        ["🧠 F1 Engineering & Strategy Knowledge Hub", "Knowledge", "/glossary/", "Undercut, MGU-K Clipping, Active Aero, Tyre Cliff"],
+        ["🔮 2027 F1 Race Weekend Predictor", "Interactive", "/predict/", "Pick P1–P3, Pole & Fastest Lap for 2027"],
         ["🎮 20 F1 Paddock Games Arcade", "Games", "/games/", "3×3 Grid, Wordle, Grill the Grid, Pit Stop & more"],
         ["📅 2027 Official F1 Calendar", "Page", "/calendar/", "24 Rounds, 10 Sprints, local session times"],
         ["🏁 Complete F1 Races Archive (1950–2026)", "Page", "/races/", "1,172 Grands Prix with Q1/Q2/Q3 & results"],

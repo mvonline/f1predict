@@ -41,8 +41,11 @@
     .sec-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:28px 0 14px}
     .sec-head h2{margin:0;font-size:19px;border-left:3px solid #e10600;padding-left:10px}
     .bento{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+    .bento.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .bento.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+    @media(max-width:1180px){.bento.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
     @media(max-width:1080px){.bento{grid-template-columns:repeat(2,minmax(0,1fr))}}
-    @media(max-width:680px){.bento{grid-template-columns:1fr}}
+    @media(max-width:680px){.bento,.bento.two,.bento.four{grid-template-columns:1fr}}
     .hub-card{background:#181824;border:1px solid #2b2b40;border-radius:11px;padding:18px;display:flex;flex-direction:column;gap:10px;transition:border-color .16s,transform .14s}
     .hub-card:hover{border-color:#e10600;transform:translateY(-2px)}
     .hub-card.feat{border-top:3px solid #e10600}
@@ -67,7 +70,7 @@
 </head>
 <body>
 <div class="wrap">
-  <header class="site-header"><a class="brand" href="https://f1predict.vafa.one/"><span class="brand-dot"></span><span>F1 BATTLE RADAR</span></a><nav class="nav-links" aria-label="Primary Navigation"><a class="nav-link" href="https://f1predict.vafa.one/telemetry/">⚡ Live Telemetry</a><a class="nav-link" href="https://f1predict.vafa.one/games/">🎮 Games (20)</a><a class="nav-link" href="https://f1predict.vafa.one/compare/">⚔️ Compare</a><a class="nav-link" href="https://f1predict.vafa.one/records/">🏆 Records</a><a class="nav-link" href="https://f1predict.vafa.one/calendar/">📅 2027 Calendar</a><a class="nav-link" href="https://f1predict.vafa.one/races/">🏁 Races</a><a class="nav-link" href="https://f1predict.vafa.one/drivers/">🏎️ Drivers</a><a class="nav-link" href="https://f1predict.vafa.one/constructors/">🏭 Constructors</a><a class="nav-link" href="https://f1predict.vafa.one/circuits/">🗺️ Circuits</a></nav></header>
+  <header class="site-header"><a class="brand" href="https://f1predict.vafa.one/"><span class="brand-dot"></span><span>F1 BATTLE RADAR</span></a><nav class="nav-links" aria-label="Primary Navigation"><a class="nav-link" href="https://f1predict.vafa.one/telemetry/">⚡ Telemetry</a><a class="nav-link" href="https://f1predict.vafa.one/standings/">📊 Standings</a><a class="nav-link" href="https://f1predict.vafa.one/compare/">⚔️ Compare</a><a class="nav-link" href="https://f1predict.vafa.one/records/">🏆 Records</a><a class="nav-link" href="https://f1predict.vafa.one/games/">🎮 Games (20)</a><a class="nav-link" href="https://f1predict.vafa.one/predict/">🔮 Predict</a><a class="nav-link" href="https://f1predict.vafa.one/glossary/">🧠 Knowledge</a><a class="nav-link" href="https://f1predict.vafa.one/calendar/">📅 2027</a><a class="nav-link" href="https://f1predict.vafa.one/races/">🏁 Races</a><a class="nav-link" href="https://f1predict.vafa.one/drivers/">🏎️ Drivers</a><a class="nav-link" href="https://f1predict.vafa.one/constructors/">🏭 Teams</a><a class="nav-link" href="https://f1predict.vafa.one/circuits/">🗺️ Circuits</a></nav></header>
 
   <section class="hero-hub">
     <div class="hero-kicker">🏁 FORMULA 1 TELEMETRY, GAMES &amp; ENCYCLOPEDIA (1950–2027)</div>
@@ -106,16 +109,15 @@
   </section>
 
   <div class="sec-head">
-    <h2>🏁 Pit Wall, Games &amp; F1 Encyclopedia</h2>
+    <h2>⚡ Live &amp; Interactive</h2>
   </div>
-
   <section class="bento">
     <article class="hub-card feat">
       <div class="hc-top">
         <a class="hc-title" href="/telemetry/">⚡ Live Battle &amp; Telemetry Radar</a>
         <span class="hc-badge">137 RACES · 2021–2026</span>
       </div>
-      <p class="hc-desc">Full lap-by-lap GPS track radar, ML overtake predictions, undercut/overcut pit windows, live FLIP driver swaps, energy clipping &amp; synced team radio across 100% of 2021–2026 Grands Prix.</p>
+      <p class="hc-desc">Full lap-by-lap GPS track radar, ML overtake predictions, undercut/overcut pit windows, live driver swaps, energy clipping &amp; synced team radio across 100% of 2021–2026 Grands Prix.</p>
       <div class="hc-links">
         <a class="ql go" href="/telemetry/">Open Radar →</a>
         <a class="ql" href="/telemetry/?session=202122&lap=58">🔥 Abu Dhabi 2021 L58</a>
@@ -126,10 +128,10 @@
 
     <article class="hub-card gold">
       <div class="hc-top">
-        <a class="hc-title" href="/games/">🎮 20 F1 Paddock Games Arcade</a>
+        <a class="hc-title" href="/games/">🎮 20 F1 Paddock Games</a>
         <span class="hc-badge">20 GAMES</span>
       </div>
-      <p class="hc-desc">Play the viral paddock classics powered by real 1950–2026 F1 data — 3×3 Immaculate Grid, F1 Wordle, Grill the Grid 60s Blitz, Pit Stop Wheel-Gun, 10s Blind Stop, Lights-Out &amp; Strategy Boss.</p>
+      <p class="hc-desc">Play viral paddock classics powered by real 1950–2026 F1 data — 3×3 Immaculate Grid, F1 Wordle, Grill the Grid 60s Blitz, Pit Stop Wheel-Gun, 10s Blind Stop, Lights-Out &amp; Strategy Boss.</p>
       <div class="hc-links">
         <a class="ql go" href="/games/">Play Arcade →</a>
         <a class="ql" href="/games/?game=grid">🟦 3×3 Grid</a>
@@ -141,64 +143,84 @@
 
     <article class="hub-card cyan">
       <div class="hc-top">
-        <a class="hc-title" href="/compare/">⚔️ Driver Head-to-Head Comparator</a>
-        <span class="hc-badge">3,045 H2H PAIRS</span>
+        <a class="hc-title" href="/predict/">🔮 2027 Race Weekend Predictor</a>
+        <span class="hc-badge">24 ROUNDS</span>
       </div>
-      <p class="hc-desc">Compare any two F1 drivers in history across trophies, win/podium rates, DNF reliability, Qualifying &amp; Race H2H (overall + as teammates), and cumulative career charts.</p>
+      <p class="hc-desc">Lock in your P1–P3 podium, Pole Position, Fastest Lap, and Safety Car calls for every 2027 Grand Prix weekend and share your prediction card with friends.</p>
       <div class="hc-links">
-        <a class="ql go" href="/compare/">Compare →</a>
-        <a class="ql" href="/compare/?a=max-verstappen&b=lewis-hamilton">VER vs HAM</a>
-        <a class="ql" href="/compare/?a=ayrton-senna&b=alain-prost">SEN vs PRO</a>
-        <a class="ql" href="/compare/?a=lando-norris&b=oscar-piastri">NOR vs PIA</a>
+        <a class="ql go" href="/predict/">Make Picks →</a>
+        <a class="ql" href="/calendar/">📅 2027 Schedule</a>
       </div>
     </article>
+  </section>
 
-    <article class="hub-card gold">
-      <div class="hc-top">
-        <a class="hc-title" href="/records/">🏆 All-Time Records &amp; Chart Race</a>
-        <span class="hc-badge">77 SEASONS</span>
-      </div>
-      <p class="hc-desc">Watch animated round-by-round World Championship points races for every season (1950–2026) and browse Hall of Fame records: youngest winners, win streaks, circuit kings &amp; more.</p>
-      <div class="hc-links">
-        <a class="ql go" href="/records/">Open Records →</a>
-        <a class="ql" href="/records/">📈 2021 Chart Race</a>
-        <a class="ql" href="/records/">🔥 Win Streaks</a>
-      </div>
-    </article>
-
+  <div class="sec-head">
+    <h2>📊 Stats &amp; Analytics</h2>
+  </div>
+  <section class="bento four">
     <article class="hub-card feat">
       <div class="hc-top">
-        <a class="hc-title" href="/calendar/">📅 Official 2027 F1 Calendar</a>
-        <span class="hc-badge">24 ROUNDS · 10 SPRINTS</span>
+        <a class="hc-title" href="/standings/">📊 WDC &amp; WCC Standings</a>
+        <span class="hc-badge">1950–2026</span>
       </div>
-      <p class="hc-desc">Complete 2027 FIA schedule with live countdown, all 120 Practice, Sprint, Qualifying &amp; Race sessions auto-converted to your local timezone, plus 1-click `.ics` calendar export.</p>
+      <p class="hc-desc">Full World Drivers' &amp; Constructors' Championship tables for all 77 seasons with points, gap to leader, wins &amp; podiums.</p>
       <div class="hc-links">
-        <a class="ql go" href="/calendar/">View Calendar →</a>
-        <a class="ql" href="/calendar/f1-2027.ics">⬇ Download .ics</a>
+        <a class="ql go" href="/standings/">Standings →</a>
+        <a class="ql" href="/standings/?year=2026">2026</a>
+        <a class="ql" href="/standings/?year=2025">2025</a>
+        <a class="ql" href="/standings/?year=2021">2021</a>
       </div>
     </article>
 
     <article class="hub-card cyan">
       <div class="hc-top">
-        <a class="hc-title" href="/races/">🏁 Complete F1 Races Archive</a>
-        <span class="hc-badge">1,172 GPs · 1950–2026</span>
+        <a class="hc-title" href="/compare/">⚔️ Head-to-Head Compare</a>
+        <span class="hc-badge">DRIVERS &amp; TEAMS</span>
       </div>
-      <p class="hc-desc">Every single World Championship Grand Prix since 1950 with full race classification, Q1/Q2/Q3 &amp; Sprint Qualifying timing, Fastest Laps, DNFs/DNS/DSQ reasons, and telemetry links.</p>
+      <p class="hc-desc">Compare any two F1 drivers or constructors across trophies, Qualifying &amp; Race H2H, Teammate H2H, and cumulative win charts.</p>
       <div class="hc-links">
-        <a class="ql go" href="/races/">Browse Races →</a>
-        <a class="ql" href="/races/season/2026/">2026</a>
-        <a class="ql" href="/races/season/2025/">2025</a>
-        <a class="ql" href="/races/season/2021/">2021</a>
-        <a class="ql" href="/races/gp/2021-r22/">Abu Dhabi 21</a>
+        <a class="ql go" href="/compare/">Compare →</a>
+        <a class="ql" href="/compare/?a=max-verstappen&b=lewis-hamilton">VER vs HAM</a>
+        <a class="ql" href="/compare/?mode=teams">Ferrari vs McLaren</a>
+      </div>
+    </article>
+
+    <article class="hub-card gold">
+      <div class="hc-top">
+        <a class="hc-title" href="/records/">🏆 Records &amp; Chart Race</a>
+        <span class="hc-badge">77 SEASONS</span>
+      </div>
+      <p class="hc-desc">Race-by-race animated championship points bar race from 0 pts Pre-Season plus Hall of Fame all-time F1 records.</p>
+      <div class="hc-links">
+        <a class="ql go" href="/records/">Open Records →</a>
+        <a class="ql" href="/records/">📈 2021 Battle</a>
       </div>
     </article>
 
     <article class="hub-card">
       <div class="hc-top">
+        <a class="hc-title" href="/races/">🏁 Races &amp; Q1/Q2/Q3 Archive</a>
+        <span class="hc-badge">1,172 GPs</span>
+      </div>
+      <p class="hc-desc">Every Grand Prix since 1950 with full classification, Q1/Q2/Q3 &amp; Sprint Qualifying timing, Fastest Laps, and DNFs.</p>
+      <div class="hc-links">
+        <a class="ql go" href="/races/">All Races →</a>
+        <a class="ql" href="/races/season/2026/">2026</a>
+        <a class="ql" href="/races/gp/2021-r22/">Abu Dhabi 21</a>
+      </div>
+    </article>
+  </section>
+
+  <div class="sec-head">
+    <h2>📚 F1 Wiki</h2>
+  </div>
+  <section class="bento">
+    <article class="hub-card">
+      <div class="hc-top">
         <a class="hc-title" href="/drivers/">🏎️ Formula 1 Drivers Wiki</a>
         <span class="hc-badge">921 DRIVERS</span>
       </div>
-      <p class="hc-desc">Complete encyclopedia for all 921 Formula 1 drivers: DOB, birthplace, championship trophies, filterable &amp; sortable season-by-season and race-by-race career breakdowns.</p>
+      <p class="hc-desc">Complete encyclopedia for all 921 Formula 1 drivers: DOB, birthplace, championship trophies, sortable career breakdowns &amp; race-by-race results.</p>
       <div class="hc-links">
         <a class="ql go" href="/drivers/">All Drivers →</a>
         <a class="ql" href="/drivers/max-verstappen/">Verstappen</a>
@@ -213,7 +235,7 @@
         <a class="hc-title" href="/constructors/">🏭 F1 Constructors &amp; Cars Wiki</a>
         <span class="hc-badge">187 TEAMS · 947 CARS</span>
       </div>
-      <p class="hc-desc">Official team logos, historical Logo Evolution timelines, real season-by-season F1 car photos, power unit specs, Team Principals, leadership, and all-time driver rosters.</p>
+      <p class="hc-desc">Official team logos, historical Logo Evolution timelines, real season-by-season F1 car photos, power unit specs, leadership &amp; all-time driver rosters.</p>
       <div class="hc-links">
         <a class="ql go" href="/constructors/">All Teams →</a>
         <a class="ql" href="/constructors/ferrari/">Ferrari</a>
@@ -228,13 +250,43 @@
         <a class="hc-title" href="/circuits/">🗺️ 3D F1 Circuits Wiki</a>
         <span class="hc-badge">78 CIRCUITS</span>
       </div>
-      <p class="hc-desc">Interactive rotatable 3D elevation track models, elevation profiles, FIA sectors &amp; mini-sectors, speed traps, layout change timelines, and full historical winners for all 78 active &amp; historic circuits.</p>
+      <p class="hc-desc">Interactive rotatable 3D elevation track models, elevation profiles, FIA sectors &amp; mini-sectors, speed traps, layout timelines &amp; historical winners.</p>
       <div class="hc-links">
         <a class="ql go" href="/circuits/">All 78 Circuits →</a>
         <a class="ql" href="/circuits/monaco/">Monaco</a>
         <a class="ql" href="/circuits/spa/">Spa</a>
         <a class="ql" href="/circuits/monza/">Monza</a>
         <a class="ql" href="/circuits/suzuka/">Suzuka</a>
+      </div>
+    </article>
+  </section>
+
+  <div class="sec-head">
+    <h2>🧠 F1 Knowledge &amp; Calendar</h2>
+  </div>
+  <section class="bento two">
+    <article class="hub-card cyan">
+      <div class="hc-top">
+        <a class="hc-title" href="/glossary/">🧠 F1 Engineering &amp; Strategy Knowledge Hub</a>
+        <span class="hc-badge">ZERO TO ENGINEER</span>
+      </div>
+      <p class="hc-desc">Master Formula 1 aerodynamics, power units, pit strategy, telemetry &amp; 2026/27 regulations: Undercut vs Overcut, MGU-K Superclipping, Active Aero, Tyre Cliff, Ground Effect &amp; FIA rules.</p>
+      <div class="hc-links">
+        <a class="ql go" href="/glossary/">Explore Knowledge →</a>
+        <a class="ql" href="/glossary/">⚡ 2026/27 Active Aero</a>
+        <a class="ql" href="/glossary/">🛞 Tyre Cliff</a>
+      </div>
+    </article>
+
+    <article class="hub-card feat">
+      <div class="hc-top">
+        <a class="hc-title" href="/calendar/">📅 Official 2027 F1 Calendar</a>
+        <span class="hc-badge">24 ROUNDS · 10 SPRINTS</span>
+      </div>
+      <p class="hc-desc">Complete 2027 FIA schedule with live countdown, all 120 Practice, Sprint, Qualifying &amp; Race sessions auto-converted to your local timezone, plus 1-click `.ics` calendar export.</p>
+      <div class="hc-links">
+        <a class="ql go" href="/calendar/">View Calendar →</a>
+        <a class="ql" href="/calendar/f1-2027.ics">⬇ Download .ics</a>
       </div>
     </article>
   </section>
