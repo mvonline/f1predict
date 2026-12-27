@@ -280,6 +280,7 @@ def main():
     <a class="brand" href="{BASE_URL}/"><span class="brand-dot"></span><span>F1 BATTLE RADAR</span></a>
     <nav class="nav-links">
       <a class="nav-link" href="{BASE_URL}/">⚡ Live Telemetry (2021–2026)</a>
+      <a class="nav-link" href="{BASE_URL}/games/">🎮 F1 Games</a>
       <a class="nav-link active" href="{BASE_URL}/calendar/">📅 2027 Calendar</a>
       <a class="nav-link" href="{BASE_URL}/races/">🏁 Races (1950–2026)</a>
       <a class="nav-link" href="{BASE_URL}/drivers/">🏎️ Drivers Wiki</a>

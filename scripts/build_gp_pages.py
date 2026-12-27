@@ -90,6 +90,7 @@ def slugify(t: str) -> str:
 def nav_bar() -> str:
     links = [
         (f"{BASE_URL}/", "⚡ Live Telemetry (2021–2026)"),
+        (f"{BASE_URL}/games/", "🎮 F1 Games"),
         (f"{BASE_URL}/calendar/", "📅 2027 Calendar"),
         (f"{BASE_URL}/races/", "🏁 Races (1950–2026)"),
         (f"{BASE_URL}/drivers/", "🏎️ Drivers Wiki"),

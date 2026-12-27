@@ -37,6 +37,7 @@ TOP_NAV_CSS = """
 def nav_bar(active: str = "drivers") -> str:
     links = [
         (f"{BASE_URL}/", "⚡ Live Telemetry (2021–2026)", "live"),
+        (f"{BASE_URL}/games/", "🎮 F1 Games", "games"),
         (f"{BASE_URL}/calendar/", "📅 2027 Calendar", "calendar"),
         (f"{BASE_URL}/races/", "🏁 Races (1950–2026)", "races"),
         (f"{BASE_URL}/drivers/", "🏎️ Drivers Wiki", "drivers"),

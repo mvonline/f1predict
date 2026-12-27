@@ -246,6 +246,7 @@ def rating_bars(val: int, max_val: int = 5, color: str = "#e10600") -> str:
 def nav_bar(active: str = "circuits") -> str:
     links = [
         (f"{BASE_URL}/", "⚡ Live Telemetry (2021–2026)", "live"),
+        (f"{BASE_URL}/games/", "🎮 F1 Games", "games"),
         (f"{BASE_URL}/calendar/", "📅 2027 Calendar", "calendar"),
         (f"{BASE_URL}/races/", "🏁 Races (1950–2026)", "races"),
         (f"{BASE_URL}/drivers/", "🏎️ Drivers Wiki", "drivers"),
