@@ -69,6 +69,15 @@ def main():
             constructors.get(f["constructorId"], f["constructorId"]),
         ])
 
+    WIKI_SLUG_MAP = {
+        "spa-francorchamps": "spa", "montreal": "villeneuve", "spielberg": "red-bull-ring",
+        "melbourne": "albert-park", "mexico-city": "rodriguez", "buenos-aires": "galvez",
+        "paul-ricard": "ricard", "austin": "americas", "sirius": "sochi", "lusail": "losail",
+        "rouen": "essarts", "clermont-ferrand": "charade", "east-london": "george",
+        "aida": "okayama", "porto": "boavista", "caesars-palace": "vegas",
+        "mont-tremblant": "tremblant", "bugatti": "lemans", "barcelona": "catalunya",
+    }
+
     # Include EVERY circuit with fastest lap data, sorted by GP count desc
     data = {}
     ordered_cids = sorted(by_c.keys(), key=lambda cid: (-len(by_c[cid]), circuits.get(cid, {}).get("name", cid)))
@@ -82,7 +91,8 @@ def main():
         cname = ci.get("name") or cid.replace("-", " ").title()
         co_name = co.get("name") or ""
         label = f"{flag} {cname}" + (f" ({co_name})" if co_name else "")
-        data[cid] = {"label": label, "pts": pts}
+        wslug = WIKI_SLUG_MAP.get(cid, cid)
+        data[cid] = {"label": label, "wiki": wslug, "pts": pts}
 
     with open("docs/evolution/evolution_data.json", "w", encoding="utf-8") as out:
         json.dump(data, out, separators=(",", ":"), ensure_ascii=False)
@@ -186,7 +196,7 @@ def main():
     const sel = document.getElementById('ev-sel');
     if (sel) sel.value = cid;
     const wiki = document.getElementById('ev-wiki');
-    if (wiki) wiki.href = `${{BASE}}/circuits/${{cid}}/`;
+    if (wiki) wiki.href = `${{BASE}}/circuits/${{obj.wiki || cid}}/`;
     const pts = obj.pts;
     const fastest = pts.reduce((a, b) => b[1] < a[1] ? b : a, pts[0]);
     document.getElementById('ev-h').textContent = `${{obj.label}} (${{pts.length}} GPs) — Fastest Race Lap: ${{fastest[2]}} (${{fastest[4]}}, ${{fastest[0]}})`;
@@ -219,7 +229,7 @@ def main():
 
   document.querySelectorAll('.ev-btn').forEach(b => b.onclick = () => render(b.dataset.c));
   document.getElementById('ev-sel').addEventListener('change', e => render(e.target.value));
-  fetch('./evolution_data.json').then(r => r.json()).then(d => {{
+  fetch('./evolution_data.json?v=78').then(r => r.json()).then(d => {{
     ALL = d;
     const reqC = new URLSearchParams(location.search).get('circuit');
     render(reqC && ALL[reqC] ? reqC : 'monza');

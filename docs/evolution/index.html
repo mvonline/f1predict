@@ -90,7 +90,7 @@
     const sel = document.getElementById('ev-sel');
     if (sel) sel.value = cid;
     const wiki = document.getElementById('ev-wiki');
-    if (wiki) wiki.href = `${BASE}/circuits/${cid}/`;
+    if (wiki) wiki.href = `${BASE}/circuits/${obj.wiki || cid}/`;
     const pts = obj.pts;
     const fastest = pts.reduce((a, b) => b[1] < a[1] ? b : a, pts[0]);
     document.getElementById('ev-h').textContent = `${obj.label} (${pts.length} GPs) — Fastest Race Lap: ${fastest[2]} (${fastest[4]}, ${fastest[0]})`;
@@ -123,7 +123,7 @@
 
   document.querySelectorAll('.ev-btn').forEach(b => b.onclick = () => render(b.dataset.c));
   document.getElementById('ev-sel').addEventListener('change', e => render(e.target.value));
-  fetch('./evolution_data.json').then(r => r.json()).then(d => {
+  fetch('./evolution_data.json?v=78').then(r => r.json()).then(d => {
     ALL = d;
     const reqC = new URLSearchParams(location.search).get('circuit');
     render(reqC && ALL[reqC] ? reqC : 'monza');
