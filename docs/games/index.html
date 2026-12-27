@@ -174,10 +174,10 @@
       </div>
       <input type="search" class="sb-search" id="g-search" placeholder="🔍 Search 35 games..." autocomplete="off">
       <div class="cat-pills" id="cat-pills">
-        <button class="cat-pill on" data-cat="all">All (20)</button>
-        <button class="cat-pill" data-cat="paddock">🏟️ Paddock (5)</button>
-        <button class="cat-pill" data-cat="reflex">⚡ Reflex (3)</button>
-        <button class="cat-pill" data-cat="trivia">🧠 Trivia (12)</button>
+        <button class="cat-pill on" data-cat="all">All (<span data-cc="all">35</span>)</button>
+        <button class="cat-pill" data-cat="paddock">🏟️ Paddock (<span data-cc="paddock">0</span>)</button>
+        <button class="cat-pill" data-cat="reflex">⚡ Reflex (<span data-cc="reflex">0</span>)</button>
+        <button class="cat-pill" data-cat="trivia">🧠 Trivia (<span data-cc="trivia">0</span>)</button>
       </div>
       <div class="game-list" id="game-tabs">
         <button class="g-tab on" data-game="grid" data-cat="paddock"><span class="gt-ico">🟦</span><span class="gt-body"><span class="gt-top"><span class="gt-title">F1 Paddock Grid (3×3)</span><span class="gt-tag paddock">Paddock</span></span><span class="gt-sub">Immaculate Grid: 9 team/stat cells</span></span></button>
@@ -2176,6 +2176,12 @@
   }
 
   const allTabs = Array.from(document.querySelectorAll('.g-tab'));
+  const catCounts = { all: allTabs.length, paddock: 0, reflex: 0, trivia: 0 };
+  allTabs.forEach(t => { const c = t.dataset.cat; if (c in catCounts) catCounts[c]++; });
+  document.querySelectorAll('[data-cc]').forEach(el => {
+    const k = el.dataset.cc;
+    if (k in catCounts) el.textContent = String(catCounts[k]);
+  });
   const sidebarEl = document.getElementById('arcade-sidebar');
   const gSearchEl = document.getElementById('g-search');
   const gVisCnt = document.getElementById('g-vis-cnt');
