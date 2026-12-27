@@ -88,7 +88,7 @@ def fetch_latest_f1db(force: bool = False) -> str:
 
 
 def sync_web_to_docs() -> None:
-    for fname in ("site-theme.css", "table-tools.js", "global-search.js"):
+    for fname in ("site-theme.css", "table-tools.js", "global-search.js", "car-animation.js"):
         src = os.path.join(REPO_ROOT, "web", fname)
         dst = os.path.join(REPO_ROOT, "docs", fname)
         if os.path.exists(src):
