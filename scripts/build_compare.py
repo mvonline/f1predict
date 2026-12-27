@@ -194,6 +194,7 @@ def main():
   <meta property="og:description" content="{html.escape(desc)}">
   <meta property="og:url" content="{BASE_URL}/compare/">
   <meta property="og:image" content="{BASE_URL}/og-card.png">
+  <script type="application/ld+json">{json.dumps({"@context":"https://schema.org","@type":"WebApplication","name":title,"url":f"{BASE_URL}/compare/","applicationCategory":"SportsApplication","operatingSystem":"Web","description":desc}, separators=(",", ":"))}</script>
   <style>
     h1{{margin:0 0 6px;font-size:28px}}
     .lead{{color:#9a9ab4;margin:0 0 16px;font-size:14px}}

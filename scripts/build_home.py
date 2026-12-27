@@ -59,14 +59,25 @@ def main():
         "Official 2027 Calendar, 1,172 Grands Prix with Q1/Q2/Q3, 921 Drivers, 187 Constructors & 78 3D Circuits."
     )
 
-    ld_site = {
-        "@context": "https://schema.org",
-        "@type": "WebSite",
-        "name": "F1 Battle Radar",
-        "url": f"{BASE_URL}/",
-        "sameAs": ["https://www.instagram.com/f1zerotoengineer/"],
-        "description": desc,
-    }
+    ld_site = [
+        {
+            "@context": "https://schema.org",
+            "@type": "WebSite",
+            "name": "F1 Battle Radar",
+            "url": f"{BASE_URL}/",
+            "sameAs": ["https://www.instagram.com/f1zerotoengineer/"],
+            "description": desc,
+        },
+        {
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            "mainEntity": [
+                {"@type": "Question", "name": "Which Formula 1 seasons have live telemetry replays on F1 Battle Radar?", "acceptedAnswer": {"@type": "Answer", "text": f"All {sessions_cnt} Formula 1 Grands Prix from 2021 to 2026 (100% coverage) with GPS track radar, overtake ML predictions, undercut pit windows, and synced team radio."}},
+                {"@type": "Question", "name": "Does F1 Battle Radar include complete historical F1 data since 1950?", "acceptedAnswer": {"@type": "Answer", "text": "Yes — all 1,172 World Championship Grands Prix (1950–2026) with Q1/Q2/Q3 qualifying, 921 drivers, 187 constructors with 947 real car photos, 78 3D circuits, and WDC/WCC standings."}},
+                {"@type": "Question", "name": "What Formula 1 games can I play on F1 Battle Radar?", "acceptedAnswer": {"@type": "Answer", "text": "20 free interactive F1 Paddock games including 3x3 F1 Immaculate Grid, F1 Wordle (Stewordle), Grill the Grid 60s Blitz, Pit Stop 1.80s Challenge, 10-Second Blind Stop, and Lights-Out Start."}},
+            ],
+        },
+    ]
 
     page = f"""<!doctype html>
 <html lang="en">

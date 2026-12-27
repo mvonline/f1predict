@@ -14,7 +14,12 @@ FAVICON_TAG = (
     "%3Ccircle cx='22' cy='22' r='4' fill='%2300D2BE'/%3E%3C/svg%3E\">"
 )
 
-THEME_HEAD = f'<link rel="stylesheet" href="/site-theme.css">\n  {FAVICON_TAG}'
+THEME_HEAD = (
+    '<meta name="robots" content="index,follow,max-image-preview:large">\n  '
+    '<meta property="og:site_name" content="F1 Battle Radar">\n  '
+    '<meta name="twitter:card" content="summary_large_image">\n  '
+    f'<link rel="stylesheet" href="/site-theme.css">\n  {FAVICON_TAG}'
+)
 
 CF_BEACON = (
     "<script defer src='/table-tools.js'></script>"

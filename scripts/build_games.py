@@ -311,6 +311,7 @@ def main():
   <meta property="og:title" content="{html.escape(title)}">
   <meta property="og:description" content="{html.escape(desc)}">
   <meta property="og:image" content="{BASE_URL}/og-card.png">
+  <script type="application/ld+json">{json.dumps({"@context":"https://schema.org","@type":"WebApplication","name":"F1 Paddock Games Arcade (20 Games)","url":f"{BASE_URL}/games/","applicationCategory":"GameApplication","operatingSystem":"Web","description":desc}, separators=(",", ":"))}</script>
   <style>
     *{{box-sizing:border-box}}
     body{{margin:0;background:#0e0e14;color:#f1f1f5;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.55}}

@@ -3,6 +3,7 @@
 Designed for @f1zerotoengineer fans & learners: searchable, filterable engineering concepts.
 """
 import html
+import json
 import os
 import sys
 
@@ -97,6 +98,15 @@ def main():
             f"</article>"
         )
 
+    ld_gl = {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {"@type": "Question", "name": f"What is {name} in Formula 1?", "acceptedAnswer": {"@type": "Answer", "text": f"{body} {note}"}}
+            for name, _, _, body, note, _ in TERMS
+        ],
+    }
+
     page = f"""<!doctype html>
 <html lang="en">
 <head>
@@ -109,6 +119,7 @@ def main():
   <meta property="og:description" content="{html.escape(desc)}">
   <meta property="og:url" content="{BASE_URL}/glossary/">
   <meta property="og:image" content="{BASE_URL}/og-card.png">
+  <script type="application/ld+json">{json.dumps(ld_gl, separators=(",", ":"))}</script>
   <style>
     h1{{margin:0 0 6px;font-size:28px}}
     .lead{{color:#9a9ab4;margin:0 0 16px;font-size:14px}}

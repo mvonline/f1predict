@@ -398,11 +398,33 @@ def main():
         nav_prev = f'<a class="s-nav" href="{BASE_URL}/races/gp/{prev_r["year"]}-r{prev_r["round"]:02d}/">← {prev_r["year"]} R{prev_r["round"]:02d}</a>' if prev_r else '<span></span>'
         nav_next = f'<a class="s-nav" href="{BASE_URL}/races/gp/{next_r["year"]}-r{next_r["round"]:02d}/">{next_r["year"]} R{next_r["round"]:02d} →</a>' if next_r else '<span></span>'
 
-        title = f"{yr} {gp_title} Full Classification, Fastest Lap, DNFs & Stats · F1 Battle Radar"
+        title = f"{yr} {gp_title} Full Classification, Qualifying Q1/Q2/Q3, Fastest Lap & DNFs · F1 Battle Radar"
         desc = (
-            f"Full race classification for the {yr} {gp_title} at {c_name} ({race['date']}). "
+            f"Full race classification and Q1/Q2/Q3 qualifying for the {yr} {gp_title} at {c_name} ({race['date']}). "
             f"{len(finished)} finishers, {len(dnfs)} DNFs, {len(dnss)} DNS. Fastest lap: {fl_val} ({fl_sub})."
         )
+        ld_gp = [
+            {
+                "@context": "https://schema.org",
+                "@type": "SportsEvent",
+                "name": official,
+                "startDate": race.get("date") or f"{yr}-01-01",
+                "sport": "Formula 1",
+                "url": url,
+                "location": {"@type": "Place", "name": c_name},
+                "description": desc,
+            },
+            {
+                "@context": "https://schema.org",
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    {"@type": "ListItem", "position": 1, "name": "F1 Battle Radar", "item": f"{BASE_URL}/"},
+                    {"@type": "ListItem", "position": 2, "name": "Races (1950–2026)", "item": f"{BASE_URL}/races/"},
+                    {"@type": "ListItem", "position": 3, "name": f"{yr} Season", "item": f"{BASE_URL}/races/season/{yr}/"},
+                    {"@type": "ListItem", "position": 4, "name": f"{yr} {gp_title}", "item": url},
+                ],
+            },
+        ]
 
         page = f"""<!doctype html>
 <html lang="en">
@@ -416,6 +438,7 @@ def main():
   <meta property="og:description" content="{html.escape(desc)}">
   <meta property="og:url" content="{url}">
   <meta property="og:image" content="{BASE_URL}/og-card.png">
+  <script type="application/ld+json">{json.dumps(ld_gp, separators=(",", ":"))}</script>
   <style>
     *{{box-sizing:border-box}}
     body{{margin:0;background:#0e0e14;color:#f1f1f5;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.55}}
