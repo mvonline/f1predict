@@ -117,7 +117,7 @@ def main():
     th{{font-size:10.5px;text-transform:uppercase;color:var(--muted)}}
     .mono,.num{{font-family:ui-monospace,monospace;font-size:12px;white-space:nowrap}}
     .num{{font-weight:800;color:var(--cyan)}}
-    .gap{{color:#ff8a86;font-family:ui-monospace,monospace;font-size:11.5px}}
+    .gap{{color:var(--red-soft);font-family:ui-monospace,monospace;font-size:11.5px}}
     .p1{{color:var(--yellow);font-weight:900}}
   </style>
   {THEME_HEAD}

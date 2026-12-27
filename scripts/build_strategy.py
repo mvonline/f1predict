@@ -60,7 +60,7 @@ def main():
     .fld{{display:grid;grid-template-columns:130px 1fr;gap:8px;align-items:center;margin-bottom:9px;font-size:12.5px}}
     .fld select,.fld input{{background:var(--input-bg);color:#fff;border:1px solid var(--border-hi);border-radius:6px;padding:7px 9px;font-size:13px}}
     .verdict{{background:var(--surface);border:2px solid var(--cyan);border-radius:10px;padding:16px 18px;margin-bottom:16px;font-size:16px;font-weight:800}}
-    .chart-wrap svg{{width:100%;height:260px;display:block;background:var(--input-bg);border:1px solid #26263a;border-radius:8px}}
+    .chart-wrap svg{{width:100%;height:260px;display:block;background:var(--input-bg);border:1px solid var(--border);border-radius:8px}}
   </style>
   {THEME_HEAD}
 </head>

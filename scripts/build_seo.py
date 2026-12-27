@@ -218,15 +218,15 @@ def render_race_page(s: dict, slug: str, stats: dict, season_links: list) -> str
     .cta-row{{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 18px}}
     .cta{{display:inline-block;background:var(--f1-red);color:#fff;font-weight:800;padding:11px 18px;border-radius:6px}}
     .cta:hover{{text-decoration:none;filter:brightness(1.08)}}
-    .cta-sec{{display:inline-block;background:var(--surface);border:1px solid #2e2e44;color:var(--cyan);font-weight:700;padding:11px 16px;border-radius:6px}}
+    .cta-sec{{display:inline-block;background:var(--surface);border:1px solid var(--border);color:var(--cyan);font-weight:700;padding:11px 16px;border-radius:6px}}
     .cta-sec:hover{{border-color:var(--cyan);text-decoration:none}}
     .kpis{{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:14px 0}}
-    .kpi{{background:var(--surface);border:1px solid #28283a;border-radius:6px;padding:12px}}
+    .kpi{{background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:12px}}
     .kpi .k{{font-size:11px;color:var(--muted);text-transform:uppercase}} .kpi .v{{font-size:20px;font-weight:800;margin-top:4px}}
     table{{width:100%;border-collapse:collapse;background:var(--surface);border-radius:6px;overflow:hidden;font-family:ui-monospace,monospace;font-size:12.5px}}
     th,td{{padding:8px 10px;border-bottom:1px solid var(--border);text-align:left}} th{{color:var(--muted);font-size:11px;text-transform:uppercase}}
     .chips{{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}}
-    .chip{{background:var(--surface);border:1px solid #2a2a3e;padding:4px 9px;border-radius:4px;font-size:12px;color:#d6d6e6}}
+    .chip{{background:var(--surface);border:1px solid var(--border);padding:4px 9px;border-radius:4px;font-size:12px;color:var(--text)}}
     {TOP_NAV_CSS}
   </style>
   {THEME_HEAD}
@@ -365,7 +365,7 @@ def render_season_page(year: int, races: list, all_years: list) -> str:
     .head-row{{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}}
     h1{{margin:0;font-size:28px}}
     .s-nav-pair{{display:flex;gap:8px}}
-    .s-nav{{background:var(--surface);border:1px solid #2e2e44;padding:6px 12px;border-radius:5px;font-size:12.5px;font-weight:700;color:#e0e0f0}}
+    .s-nav{{background:var(--surface);border:1px solid var(--border);padding:6px 12px;border-radius:5px;font-size:12.5px;font-weight:700;color:var(--text)}}
     .s-nav:hover{{border-color:var(--f1-red);color:#fff;text-decoration:none}}
     .kpis{{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:14px 0 20px}}
     .kpi{{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:13px 15px}}
@@ -374,14 +374,14 @@ def render_season_page(year: int, races: list, all_years: list) -> str:
     table{{width:100%;border-collapse:collapse;background:var(--surface);font-size:12.5px}}
     th,td{{padding:9px 10px;border-bottom:1px solid var(--border);text-align:left;vertical-align:middle}}
     th{{background:var(--surface-hi);color:var(--muted);font-size:11px;text-transform:uppercase;white-space:nowrap}}
-    tr:last-child td{{border-bottom:none}} tr:hover td{{background:#1c1c2b}}
+    tr:last-child td{{border-bottom:none}} tr:hover td{{background:var(--surface-hi)}}
     .mono{{font-family:ui-monospace,monospace;font-size:11.5px;white-space:nowrap}}
     .acts{{white-space:nowrap}}
     .act-btn{{display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:700;text-decoration:none}}
     .act-btn.live{{background:var(--f1-red);color:#fff}}
-    .act-btn.classic{{background:#282840;color:var(--cyan);border:1px solid #3c3c5c}}
+    .act-btn.classic{{background:var(--border);color:var(--cyan);border:1px solid var(--border-hi)}}
     .act-btn.rep{{background:var(--surface-hi);color:var(--text-soft);border:1px solid var(--border-hi)}}
-    .act-btn.wiki{{background:#181826;color:var(--muted);border:1px solid var(--border)}}
+    .act-btn.wiki{{background:var(--surface);color:var(--muted);border:1px solid var(--border)}}
     .act-btn:hover{{filter:brightness(1.12);text-decoration:none}}
   </style>
   {THEME_HEAD}
@@ -678,11 +678,11 @@ def main():
     table{{width:100%;border-collapse:collapse;background:var(--surface);font-size:12.5px}}
     th,td{{padding:8px 10px;border-bottom:1px solid var(--border);text-align:left;vertical-align:middle}}
     th{{background:var(--surface-hi);color:var(--muted);font-size:11px;text-transform:uppercase;white-space:nowrap}}
-    tr:last-child td{{border-bottom:none}} tr:hover td{{background:#1c1c2b}}
+    tr:last-child td{{border-bottom:none}} tr:hover td{{background:var(--surface-hi)}}
     .mono{{font-family:ui-monospace,monospace;font-size:11.5px;white-space:nowrap}}
     .act-btn{{display:inline-block;padding:3px 7px;border-radius:4px;font-size:11px;font-weight:700;text-decoration:none;margin-right:4px}}
     .act-btn.live{{background:var(--f1-red);color:#fff}}
-    .act-btn.cls{{background:#282840;color:var(--cyan);border:1px solid #3c3c5c}}
+    .act-btn.cls{{background:var(--border);color:var(--cyan);border:1px solid var(--border-hi)}}
     .act-btn.rep{{background:var(--surface-hi);color:var(--text-soft);border:1px solid var(--border-hi)}}
     .act-btn:hover{{filter:brightness(1.12);text-decoration:none}}
     .pager{{display:flex;gap:8px;align-items:center;margin-top:12px}}
@@ -694,9 +694,9 @@ def main():
     .s-tag.live{{background:rgba(225,6,0,.18);color:var(--red-soft);border:1px solid rgba(225,6,0,.4)}}
     .s-tag.cls{{background:rgba(0,210,190,.14);color:var(--cyan);border:1px solid rgba(0,210,190,.35)}}
     .grid{{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}}
-    .card{{display:block;background:var(--surface);border:1px solid #28283a;border-radius:6px;padding:12px;color:#fff}}
+    .card{{display:block;background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:12px;color:#fff}}
     .card:hover{{border-color:var(--f1-red);text-decoration:none}}
-    .sub{{display:block;font-size:12px;color:#9a9ab0;margin-top:4px;font-family:ui-monospace,monospace}}
+    .sub{{display:block;font-size:12px;color:var(--muted);margin-top:4px;font-family:ui-monospace,monospace}}
   </style>
   {THEME_HEAD}
 </head>

@@ -226,12 +226,12 @@ def main():
     .nav-link.active{{background:rgba(225,6,0,.16)}}
     h1{{margin:0 0 8px;font-size:30px}}
     .lead{{color:var(--text-soft);max-width:920px;margin:0 0 16px}}
-    .next-box{{background:linear-gradient(135deg,#1d1422 0%,#161626 60%,#122026 100%);border:1px solid var(--f1-red);border-radius:10px;padding:18px 20px;margin:16px 0 20px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px}}
+    .next-box{{background:linear-gradient(135deg,var(--surface) 0%,var(--surface) 60%,var(--surface) 100%);border:1px solid var(--f1-red);border-radius:10px;padding:18px 20px;margin:16px 0 20px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px}}
     .next-k{{font-size:11px;font-weight:800;letter-spacing:1px;color:var(--red-soft);text-transform:uppercase;font-family:ui-monospace,monospace}}
     .next-title{{font-size:21px;font-weight:900;margin:4px 0 2px}}
     .next-sub{{font-size:13px;color:var(--text-soft)}}
     .cd-clock{{display:flex;gap:8px;font-family:ui-monospace,monospace}}
-    .cd-unit{{background:var(--bg);border:1px solid #2e2e44;border-radius:6px;padding:8px 12px;text-align:center;min-width:60px}}
+    .cd-unit{{background:var(--bg);border:1px solid var(--border);border-radius:6px;padding:8px 12px;text-align:center;min-width:60px}}
     .cd-unit b{{display:block;font-size:22px;color:var(--cyan);line-height:1.1}}
     .cd-unit span{{font-size:10px;color:var(--muted);text-transform:uppercase}}
     .kpis{{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px;margin:14px 0 20px}}
@@ -247,7 +247,7 @@ def main():
     .grid{{display:grid;grid-template-columns:repeat(auto-fill,minmax(350px,1fr));gap:14px}}
     @media(max-width:480px){{.grid{{grid-template-columns:1fr}}}}
     .gp-card{{background:var(--surface);border:1px solid var(--border);border-radius:9px;padding:15px 16px;display:flex;flex-direction:column}}
-    .gp-card:hover{{border-color:#3d3d5a}}
+    .gp-card:hover{{border-color:var(--border-hi)}}
     .gp-top{{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}}
     .rnd{{font-family:ui-monospace,monospace;font-size:11px;font-weight:800;color:var(--muted);letter-spacing:.7px}}
     .badges{{display:flex;flex-wrap:wrap;gap:4px}}
@@ -257,16 +257,16 @@ def main():
     .b.night{{background:rgba(120,100,255,.16);color:#b2a4ff;border:1px solid rgba(120,100,255,.35)}}
     .b.new{{background:rgba(0,210,106,.16);color:var(--green);border:1px solid rgba(0,210,106,.38)}}
     .gp-card h3{{margin:0 0 3px;font-size:18px}}
-    .gp-sub{{font-size:12.5px;color:#a8a8be}}
+    .gp-sub{{font-size:12.5px;color:var(--muted)}}
     .gp-dates{{font-size:12px;color:var(--cyan);font-weight:700;margin:6px 0 10px;font-family:ui-monospace,monospace}}
     .sess-list{{display:flex;flex-direction:column;gap:5px;margin-bottom:12px}}
-    .s-row{{display:grid;grid-template-columns:48px 1fr auto;gap:8px;align-items:center;background:var(--surface-hi);border:1px solid var(--border);border-left:3px solid #3a3a52;border-radius:5px;padding:6px 9px;font-size:12px}}
-    .s-row.kind-practice{{border-left-color:#787898}}
-    .s-row.kind-sprint{{border-left-color:#ff8700}}
+    .s-row{{display:grid;grid-template-columns:48px 1fr auto;gap:8px;align-items:center;background:var(--surface-hi);border:1px solid var(--border);border-left:3px solid var(--border-hi);border-radius:5px;padding:6px 9px;font-size:12px}}
+    .s-row.kind-practice{{border-left-color:var(--muted)}}
+    .s-row.kind-sprint{{border-left-color:var(--orange)}}
     .s-row.kind-quali{{border-left-color:var(--cyan)}}
-    .s-row.kind-race{{border-left-color:var(--f1-red);background:#1a1219;font-weight:700}}
-    .s-code{{font-family:ui-monospace,monospace;font-size:10.5px;font-weight:800;color:#c2c2dc}}
-    .s-name{{color:#e8e8f4}}
+    .s-row.kind-race{{border-left-color:var(--f1-red);background:var(--surface);font-weight:700}}
+    .s-code{{font-family:ui-monospace,monospace;font-size:10.5px;font-weight:800;color:var(--text-soft)}}
+    .s-name{{color:var(--text)}}
     .s-time{{font-family:ui-monospace,monospace;font-size:11.5px;color:var(--text-soft);white-space:nowrap}}
     .gp-foot{{margin-top:auto;padding-top:6px;border-top:1px solid var(--border)}}
     .wiki-btn{{font-size:12px;font-weight:700;color:var(--cyan)}}
@@ -297,7 +297,7 @@ def main():
 
   <section class="kpis">
     <div class="kpi"><div class="k">2027 Grands Prix</div><div class="v" style="color:var(--f1-red)">{len(enriched)}</div></div>
-    <div class="kpi"><div class="k">Sprint Weekends</div><div class="v" style="color:#ff8700">{sprint_count} <span style="font-size:12px;color:var(--muted)">(expanded!)</span></div></div>
+    <div class="kpi"><div class="k">Sprint Weekends</div><div class="v" style="color:var(--orange)">{sprint_count} <span style="font-size:12px;color:var(--muted)">(expanded!)</span></div></div>
     <div class="kpi"><div class="k">Standard Weekends</div><div class="v">{std_count}</div></div>
     <div class="kpi"><div class="k">Total Sessions</div><div class="v" style="color:var(--cyan)">{total_sessions} <span style="font-size:12px;color:var(--muted)">(FP/SQ/SPR/Q/GP)</span></div></div>
   </section>

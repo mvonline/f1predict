@@ -21,7 +21,7 @@
     .fl-btn{background:var(--surface);border:1px solid var(--border-hi);color:var(--text);padding:5px 10px;border-radius:99px;font-size:11.5px;font-weight:700;cursor:pointer}
     .fl-btn:hover{border-color:var(--f1-red);color:#fff}
     .verdict{border-radius:10px;padding:15px 18px;margin-bottom:16px;font-size:15px;font-weight:800}
-    .verdict.same{background:rgba(0,210,190,.12);border:1px solid rgba(0,210,190,.4);color:#e6fffc}
+    .verdict.same{background:rgba(0,210,190,.12);border:1px solid rgba(0,210,190,.4);color:var(--text)}
     .verdict.flip{background:rgba(225,6,0,.18);border:1px solid rgba(225,6,0,.55);color:var(--yellow)}
     table{width:100%;border-collapse:collapse;font-size:13px}
     th,td{padding:8px 10px;border-bottom:1px solid var(--border);text-align:left}
@@ -115,7 +115,7 @@
         <td class="mono">${i === 0 ? 'P1 👑' : 'P' + (i + 1)}</td>
         <td><a href="${BASE}/drivers/${r.did}/"><b>${esc(r.name)}</b></a>${r.did === s.off ? ' <span style="color:var(--yellow);font-size:11px">(Official WDC)</span>' : ''}</td>
         <td class="num">${r.pts}</td>
-        <td class="mono" style="color:#ff8a86">${i === 0 ? '—' : '-' + (lead - r.pts)}</td>
+        <td class="mono" style="color:var(--red-soft)">${i === 0 ? '—' : '-' + (lead - r.pts)}</td>
         <td class="mono">${r.w}</td><td class="mono">${r.p2}</td><td class="mono">${r.p3}</td><td class="mono">${r.fl}</td>
       </tr>`).join('') + `</tbody></table>`;
   }

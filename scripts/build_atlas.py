@@ -132,11 +132,11 @@ def main():
   <style>
     h1{{margin:0 0 6px;font-size:28px}}
     .lead{{color:var(--muted);margin:0 0 16px;font-size:14px}}
-    .globe-card{{background:radial-gradient(circle at 50% 45%,#0b1020 0%,#05070e 75%);border:1px solid var(--border);border-radius:14px;padding:14px 18px;margin-bottom:18px;position:relative;overflow:hidden}}
+    .globe-card{{background:radial-gradient(circle at 50% 45%,var(--input-bg) 0%,var(--input-bg) 75%);border:1px solid var(--border);border-radius:14px;padding:14px 18px;margin-bottom:18px;position:relative;overflow:hidden}}
     .globe-head{{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;position:relative;z-index:3}}
     .globe-legend{{display:flex;flex-wrap:wrap;gap:12px;font-size:11.5px;color:var(--text-soft);font-family:ui-monospace,monospace}}
     .globe-btns{{display:flex;gap:6px;flex-wrap:wrap}}
-    .globe-btn{{background:var(--surface);border:1px solid var(--border-hi);color:#e6e6f6;padding:5px 11px;border-radius:6px;font-size:12px;font-weight:700;cursor:pointer;transition:all .15s}}
+    .globe-btn{{background:var(--surface);border:1px solid var(--border-hi);color:var(--text);padding:5px 11px;border-radius:6px;font-size:12px;font-weight:700;cursor:pointer;transition:all .15s}}
     .globe-btn:hover,.globe-btn.on{{border-color:var(--cyan);background:rgba(0,210,190,.16);color:#fff}}
     #f1-globe{{width:100%;height:460px;display:block;cursor:grab;touch-action:none;border-radius:10px;overflow:hidden;position:relative}}
     @media(max-width:680px){{#f1-globe{{height:340px}}}}
@@ -148,8 +148,8 @@ def main():
     .at-side{{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:12px}}
     .at-side input{{width:100%;background:var(--input-bg);color:#fff;border:1px solid var(--border-hi);border-radius:6px;padding:8px 10px;font-size:13px;margin-bottom:10px;outline:none}}
     .at-list{{max-height:560px;overflow-y:auto;display:flex;flex-direction:column;gap:5px}}
-    .at-btn{{display:flex;align-items:center;justify-content:space-between;background:var(--surface-hi);border:1px solid #26263a;border-left:3px solid transparent;border-radius:6px;padding:8px 10px;color:var(--text);cursor:pointer;text-align:left;width:100%}}
-    .at-btn:hover{{border-color:#3a3a58;background:#1a1a2a}}
+    .at-btn{{display:flex;align-items:center;justify-content:space-between;background:var(--surface-hi);border:1px solid var(--border);border-left:3px solid transparent;border-radius:6px;padding:8px 10px;color:var(--text);cursor:pointer;text-align:left;width:100%}}
+    .at-btn:hover{{border-color:var(--border-hi);background:var(--surface-hi)}}
     .at-btn.on{{border-left-color:var(--f1-red);background:rgba(225,6,0,.15);color:#fff}}
     .at-detail{{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:20px}}
     .kpis{{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:10px;margin:14px 0 18px}}
@@ -158,7 +158,7 @@ def main():
     .at-detail h2{{margin:0 0 4px;font-size:24px}}
     .at-detail h3{{margin:20px 0 10px;font-size:15px;border-left:3px solid var(--f1-red);padding-left:9px}}
     .chip-wrap{{display:flex;flex-wrap:wrap;gap:7px}}
-    .chip{{background:var(--surface-hi);border:1px solid #2a2a42;padding:5px 10px;border-radius:6px;font-size:12.5px;color:#e6e6f6;text-decoration:none}}
+    .chip{{background:var(--surface-hi);border:1px solid var(--border);padding:5px 10px;border-radius:6px;font-size:12.5px;color:var(--text);text-decoration:none}}
     .chip:hover{{border-color:var(--cyan);color:#fff;text-decoration:none}}
   </style>
   {THEME_HEAD}

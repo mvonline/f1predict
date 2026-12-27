@@ -199,7 +199,7 @@ def main():
     h1{{margin:0 0 6px;font-size:28px}}
     .lead{{color:var(--muted);margin:0 0 16px;font-size:14px}}
     .mode-tabs{{display:flex;gap:8px;margin-bottom:14px}}
-    .m-tab{{background:var(--surface);border:1px solid var(--border-hi);color:#d2d2e8;padding:9px 16px;border-radius:7px;font-size:13.5px;font-weight:800;cursor:pointer}}
+    .m-tab{{background:var(--surface);border:1px solid var(--border-hi);color:var(--text-soft);padding:9px 16px;border-radius:7px;font-size:13.5px;font-weight:800;cursor:pointer}}
     .m-tab.on{{background:var(--f1-red);border-color:var(--f1-red);color:#fff}}
     .presets{{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:16px}}
     .pre-btn{{background:var(--surface);border:1px solid var(--border-hi);color:var(--text-soft);padding:6px 11px;border-radius:99px;font-size:12px;font-weight:700;cursor:pointer}}
@@ -222,7 +222,7 @@ def main():
     .d-name{{font-size:22px;font-weight:900;margin:0 0 4px}}
     .d-meta{{font-size:12.5px;color:var(--muted);margin-bottom:8px}}
     .d-teams{{display:flex;flex-wrap:wrap;gap:5px}}
-    .tm-chip{{background:var(--input-bg);border:1px solid var(--border);padding:3px 8px;border-radius:4px;font-size:11px;color:#d2d2e8}}
+    .tm-chip{{background:var(--input-bg);border:1px solid var(--border);padding:3px 8px;border-radius:4px;font-size:11px;color:var(--text-soft)}}
     .panel{{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:18px;margin-bottom:18px}}
     .panel h2{{margin:0 0 14px;font-size:16px;border-left:3px solid var(--f1-red);padding-left:10px}}
     .bar-row{{display:grid;grid-template-columns:90px 1fr 130px 1fr 90px;gap:10px;align-items:center;margin-bottom:10px;font-family:ui-monospace,monospace;font-size:13px}}
@@ -232,10 +232,10 @@ def main():
     .b-lbl{{text-align:center;font-size:11px;color:var(--text-soft);text-transform:uppercase;font-weight:700}}
     .track-l{{height:12px;background:var(--input-bg);border-radius:6px;overflow:hidden;display:flex;justify-content:flex-end}}
     .track-r{{height:12px;background:var(--input-bg);border-radius:6px;overflow:hidden;display:flex;justify-content:flex-start}}
-    .fill-a{{height:100%;background:linear-gradient(90deg,#ff4d47,var(--f1-red));border-radius:6px}}
+    .fill-a{{height:100%;background:linear-gradient(90deg,var(--red-soft),var(--f1-red));border-radius:6px}}
     .fill-b{{height:100%;background:linear-gradient(90deg,var(--cyan),#0099a8);border-radius:6px}}
     .h2h-grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}}
-    .h2h-box{{background:#12121d;border:1px solid var(--border);border-radius:8px;padding:14px;text-align:center}}
+    .h2h-box{{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:14px;text-align:center}}
     .h2h-k{{font-size:11px;text-transform:uppercase;color:var(--muted);letter-spacing:.6px;margin-bottom:6px}}
     .h2h-score{{font-family:ui-monospace,monospace;font-size:28px;font-weight:900}}
     .h2h-score .ca{{color:var(--red-soft)}} .h2h-score .cb{{color:var(--cyan)}}

@@ -379,7 +379,7 @@ def main():
     .hero{{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:22px}}
     .hero-top{{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-bottom:12px}}
     .t-logo{{flex-shrink:0}}
-    .logo-wrap{{display:inline-flex;align-items:center;justify-content:center;background:#f4f4f8;border-radius:8px;padding:6px 10px;flex-shrink:0;border:1px solid #32324a}}
+    .logo-wrap{{display:inline-flex;align-items:center;justify-content:center;background:var(--text);border-radius:8px;padding:6px 10px;flex-shrink:0;border:1px solid var(--border-hi)}}
     .logo-wrap.real-logo-lg{{min-width:96px;height:72px}}
     .logo-wrap.real-logo-sm{{min-width:48px;height:34px;padding:3px 6px;border-radius:5px}}
     .logo-wrap img{{max-width:120px;max-height:58px;object-fit:contain;display:block}}
@@ -390,7 +390,7 @@ def main():
     .logo-wrap.fb .logo-fb{{display:inline-flex}}
     .era-strip{{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}}
     .era-card{{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:10px 12px;text-align:center;min-width:145px}}
-    .era-card .era-img{{background:#f4f4f8;border-radius:6px;padding:8px 10px;height:62px;display:flex;align-items:center;justify-content:center;margin-bottom:6px}}
+    .era-card .era-img{{background:var(--text);border-radius:6px;padding:8px 10px;height:62px;display:flex;align-items:center;justify-content:center;margin-bottom:6px}}
     .era-card img{{max-width:120px;max-height:46px;object-fit:contain}}
     .era-card .era-lbl{{font-size:11px;color:var(--text-soft);font-weight:700}}
     .era-card .era-yrs{{font-size:10.5px;color:var(--cyan);font-family:ui-monospace,monospace}}
@@ -401,14 +401,14 @@ def main():
     .badge.historic{{background:rgba(154,154,176,.14);color:var(--text-soft);border:1px solid rgba(154,154,176,.32)}}
     h1{{margin:0 0 4px;font-size:30px}}
     .sub-n{{color:var(--muted);font-size:14px;margin:0}}
-    .summary{{color:#d8d8e8;margin:10px 0 14px;font-size:14.5px}}
+    .summary{{color:var(--text);margin:10px 0 14px;font-size:14.5px}}
     .bio-grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;padding-top:12px;border-top:1px solid var(--border)}}
     .bio-item .bk{{font-size:10.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}}
     .bio-item .bv{{font-size:13.5px;font-weight:700;color:var(--text);margin-top:2px}}
     .kp-row{{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}}
     .kp-chip{{background:var(--surface-hi);border:1px solid var(--border);padding:4px 10px;border-radius:5px;font-size:12px;color:var(--text-soft)}}
     .kpis{{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin:18px 0}}
-    .kpi{{background:var(--surface);border:1px solid #28283a;border-radius:8px;padding:12px 14px}}
+    .kpi{{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:12px 14px}}
     .kpi .k{{font-size:10.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}}
     .kpi .v{{font-size:22px;font-weight:900;margin-top:3px}}
     .kpi .s{{font-size:11px;color:var(--muted);margin-top:2px}}
@@ -418,7 +418,7 @@ def main():
     @media(max-width:720px){{.sc-card{{grid-template-columns:1fr}}}}
     .sc-left{{background:var(--input-bg);border:1px solid var(--border);border-radius:7px;padding:8px;text-align:center;overflow:hidden}}
     .car-wrap{{display:block;width:100%}}
-    .car-photo{{width:100%;height:132px;object-fit:cover;border-radius:5px;display:block;background:#0a0a10}}
+    .car-photo{{width:100%;height:132px;object-fit:cover;border-radius:5px;display:block;background:var(--input-bg)}}
     .car-wrap .car-fb{{display:none}}
     .car-wrap.fb .car-photo{{display:none}}
     .car-wrap.fb .car-fb{{display:block}}
@@ -439,7 +439,7 @@ def main():
     table{{width:100%;border-collapse:collapse;background:var(--surface);font-size:12.5px}}
     th,td{{padding:8px 10px;border-bottom:1px solid var(--border);text-align:left}}
     th{{background:var(--surface-hi);color:var(--muted);font-size:11px;text-transform:uppercase;white-space:nowrap}}
-    tr:last-child td{{border-bottom:none}} tr:hover td{{background:#1c1c2b}}
+    tr:last-child td{{border-bottom:none}} tr:hover td{{background:var(--surface-hi)}}
     .num,.mono{{font-family:ui-monospace,monospace;font-size:12px;white-space:nowrap}}
     .num{{font-weight:700;color:var(--cyan)}}
     footer{{margin-top:36px;padding-top:16px;border-top:1px solid var(--border);font-size:12px;color:var(--muted);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}}
@@ -574,7 +574,7 @@ def main():
     .c-card{{display:block;background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:13px 14px;color:#fff}}
     .c-card:hover{{border-color:var(--f1-red);text-decoration:none}}
     .c-head{{display:flex;align-items:center;gap:11px}}
-    .logo-wrap{{display:inline-flex;align-items:center;justify-content:center;background:#f4f4f8;border-radius:6px;padding:4px 7px;min-width:56px;height:40px;flex-shrink:0}}
+    .logo-wrap{{display:inline-flex;align-items:center;justify-content:center;background:var(--text);border-radius:6px;padding:4px 7px;min-width:56px;height:40px;flex-shrink:0}}
     .logo-wrap img{{max-width:64px;max-height:30px;object-fit:contain;display:block}}
     .logo-wrap .logo-fb{{display:none}}
     .logo-wrap.fb{{background:transparent;padding:0}}
@@ -582,7 +582,7 @@ def main():
     .logo-wrap.fb .logo-fb{{display:inline-flex}}
     .c-top{{display:flex;justify-content:space-between;align-items:center;gap:6px}}
     .c-sub{{font-size:12px;color:var(--muted);margin-top:2px}}
-    .c-stats{{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px;padding-top:8px;border-top:1px solid var(--border);font-family:ui-monospace,monospace;font-size:11.5px;color:#d0d0e4}}
+    .c-stats{{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px;padding-top:8px;border-top:1px solid var(--border);font-family:ui-monospace,monospace;font-size:11.5px;color:var(--text-soft)}}
     .pill{{font-size:10px;font-weight:800;padding:2px 6px;border-radius:4px;font-family:ui-monospace,monospace;white-space:nowrap}}
     .pill.wcc{{background:rgba(255,214,0,.18);color:var(--yellow);border:1px solid rgba(255,214,0,.45)}}
     .pill.active{{background:rgba(0,210,106,.14);color:var(--green);border:1px solid rgba(0,210,106,.38)}}

@@ -410,52 +410,52 @@ def build_page(stats):
   <script type="application/ld+json">{jsonld}</script>
   {THEME_HEAD}
   <style>
-    .ql-hero{{background:radial-gradient(circle at 88% 15%,rgba(0,210,190,.16),transparent 46%),radial-gradient(circle at 12% 85%,rgba(225,6,0,.18),transparent 46%),#141522;border:1px solid #2b2d44;border-radius:14px;padding:24px 24px 20px;margin-bottom:18px}}
+    .ql-hero{{background:radial-gradient(circle at 88% 15%,rgba(0,210,190,.16),transparent 46%),radial-gradient(circle at 12% 85%,rgba(225,6,0,.18),transparent 46%),var(--surface);border:1px solid var(--border);border-radius:14px;padding:24px 24px 20px;margin-bottom:18px}}
     .ql-hero h1{{margin:0 0 8px;font-size:30px;letter-spacing:-.4px}}
-    .ql-hero p{{margin:0 0 14px;color:#b2b4ce;font-size:14.5px;max-width:860px}}
+    .ql-hero p{{margin:0 0 14px;color:var(--text-soft);font-size:14.5px;max-width:860px}}
     .ql-badges{{display:flex;flex-wrap:wrap;gap:8px;align-items:center}}
-    .ql-badge{{font-family:ui-monospace,monospace;font-size:11.5px;font-weight:800;padding:4px 10px;border-radius:99px;background:#0e0f18;border:1px solid #2c2e48;color:var(--text-soft)}}
+    .ql-badge{{font-family:ui-monospace,monospace;font-size:11.5px;font-weight:800;padding:4px 10px;border-radius:99px;background:var(--input-bg);border:1px solid var(--border);color:var(--text-soft)}}
     .ql-badge.live{{border-color:rgba(0,210,190,.55);color:#00e5cf;background:rgba(0,210,190,.1)}}
     .ql-ask-wrap{{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}}
-    .ql-ask-input{{flex:1;min-width:260px;background:#0c0d15;border:1.5px solid var(--border-hi);border-radius:10px;padding:12px 15px;color:#fff;font-size:15px;outline:none;transition:border-color .18s}}
+    .ql-ask-input{{flex:1;min-width:260px;background:var(--input-bg);border:1.5px solid var(--border-hi);border-radius:10px;padding:12px 15px;color:#fff;font-size:15px;outline:none;transition:border-color .18s}}
     .ql-ask-input:focus{{border-color:var(--cyan)}}
-    .ql-btn{{background:linear-gradient(135deg,var(--f1-red),#b80000);border:1px solid #ff3b30;color:#fff;font-weight:800;font-size:13.5px;padding:11px 18px;border-radius:10px;cursor:pointer;white-space:nowrap}}
+    .ql-btn{{background:linear-gradient(135deg,var(--f1-red),#b80000);border:1px solid var(--f1-red);color:#fff;font-weight:800;font-size:13.5px;padding:11px 18px;border-radius:10px;cursor:pointer;white-space:nowrap}}
     .ql-btn:hover{{filter:brightness(1.12)}}
-    .ql-btn.sec{{background:#181928;border:1px solid var(--border-hi);color:#d6d8f0}}
+    .ql-btn.sec{{background:var(--surface-hi);border:1px solid var(--border-hi);color:var(--text-soft)}}
     .ql-btn.sec:hover{{border-color:var(--cyan);color:#fff}}
     .ql-btn.cyan{{background:rgba(0,210,190,.16);border:1px solid rgba(0,210,190,.55);color:#00f0d8}}
     .ql-grid{{display:grid;grid-template-columns:280px 1fr;gap:16px;align-items:start}}
     @media(max-width:960px){{.ql-grid{{grid-template-columns:1fr}}}}
-    .ql-panel{{background:#141522;border:1px solid #292b40;border-radius:12px;padding:15px}}
-    .ql-panel h2{{margin:0 0 10px;font-size:14px;text-transform:uppercase;letter-spacing:.7px;color:#9fa1be;display:flex;align-items:center;justify-content:space-between}}
+    .ql-panel{{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:15px}}
+    .ql-panel h2{{margin:0 0 10px;font-size:14px;text-transform:uppercase;letter-spacing:.7px;color:var(--muted);display:flex;align-items:center;justify-content:space-between}}
     .ql-presets{{display:flex;flex-direction:column;gap:6px;max-height:420px;overflow:auto;padding-right:2px}}
-    .ql-preset{{text-align:left;background:#0f101a;border:1px solid #26283e;color:#d8daf0;padding:8px 10px;border-radius:8px;font-size:12.5px;cursor:pointer;line-height:1.35;transition:all .15s}}
+    .ql-preset{{text-align:left;background:var(--surface);border:1px solid var(--border);color:#d8daf0;padding:8px 10px;border-radius:8px;font-size:12.5px;cursor:pointer;line-height:1.35;transition:all .15s}}
     .ql-preset:hover{{border-color:var(--f1-red);background:rgba(225,6,0,.1);color:#fff}}
-    .ql-preset small{{display:block;color:#8688a8;font-size:11px;margin-top:2px}}
-    .ql-schema{{margin-top:14px;border-top:1px solid #26283e;padding-top:12px}}
+    .ql-preset small{{display:block;color:var(--muted);font-size:11px;margin-top:2px}}
+    .ql-schema{{margin-top:14px;border-top:1px solid var(--border);padding-top:12px}}
     .ql-tbl{{margin-bottom:8px}}
     .ql-tbl-name{{font-family:ui-monospace,monospace;font-size:12px;font-weight:900;color:var(--cyan);cursor:pointer;display:flex;justify-content:space-between}}
-    .ql-tbl-cols{{font-family:ui-monospace,monospace;font-size:10.5px;color:#8a8ca8;line-height:1.5;margin-top:2px}}
-    .ql-sql{{width:100%;min-height:118px;background:var(--input-bg);border:1px solid #2d2f48;border-radius:9px;padding:11px 13px;color:#8be9fd;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:13px;line-height:1.5;resize:vertical;outline:none;box-sizing:border-box}}
+    .ql-tbl-cols{{font-family:ui-monospace,monospace;font-size:10.5px;color:var(--muted);line-height:1.5;margin-top:2px}}
+    .ql-sql{{width:100%;min-height:118px;background:var(--input-bg);border:1px solid var(--border);border-radius:9px;padding:11px 13px;color:#8be9fd;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:13px;line-height:1.5;resize:vertical;outline:none;box-sizing:border-box}}
     .ql-sql:focus{{border-color:var(--cyan)}}
     .ql-bar{{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin:10px 0 12px}}
-    .ql-meta{{font-family:ui-monospace,monospace;font-size:12px;color:#9a9cb8}}
+    .ql-meta{{font-family:ui-monospace,monospace;font-size:12px;color:var(--muted)}}
     .ql-err{{background:rgba(225,6,0,.14);border:1px solid rgba(225,6,0,.5);color:#ff9490;padding:10px 13px;border-radius:8px;font-family:ui-monospace,monospace;font-size:12.5px;margin-bottom:12px;display:none}}
     .ql-ans{{background:rgba(0,210,190,.09);border:1px solid rgba(0,210,190,.35);color:#e2fffb;padding:10px 14px;border-radius:9px;font-size:13.5px;margin-bottom:12px;display:none}}
-    .ql-table-wrap{{overflow:auto;max-height:540px;border:1px solid #282a40;border-radius:10px;background:#0f1019}}
+    .ql-table-wrap{{overflow:auto;max-height:540px;border:1px solid var(--border);border-radius:10px;background:var(--input-bg)}}
     .ql-table{{width:100%;border-collapse:collapse;font-size:13px}}
-    .ql-table th{{position:sticky;top:0;background:#1a1c2e;color:#cfd2ee;text-align:left;padding:9px 11px;font-family:ui-monospace,monospace;font-size:11.5px;border-bottom:1px solid #2f314a;white-space:nowrap}}
-    .ql-table td{{padding:8px 11px;border-bottom:1px solid #1e2032;color:#e6e8f8;white-space:nowrap}}
+    .ql-table th{{position:sticky;top:0;background:var(--surface-hi);color:#cfd2ee;text-align:left;padding:9px 11px;font-family:ui-monospace,monospace;font-size:11.5px;border-bottom:1px solid var(--border-hi);white-space:nowrap}}
+    .ql-table td{{padding:8px 11px;border-bottom:1px solid var(--surface-hi);color:var(--text);white-space:nowrap}}
     .ql-table tr:nth-child(even) td{{background:rgba(255,255,255,.018)}}
     .ql-table a{{color:var(--cyan);text-decoration:none;font-weight:700}}
     .ql-table a:hover{{text-decoration:underline}}
-    .ql-byok{{margin-top:12px;padding:11px 13px;background:#0f101a;border:1px solid #26283e;border-radius:9px;font-size:12.5px;color:#a5a7c2}}
+    .ql-byok{{margin-top:12px;padding:11px 13px;background:var(--surface);border:1px solid var(--border);border-radius:9px;font-size:12.5px;color:var(--muted)}}
     .ql-byok summary{{cursor:pointer;font-weight:800;color:#d8daf2}}
     .ql-byok-row{{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}}
-    .ql-byok select,.ql-byok input{{background:#0a0b12;border:1px solid #30324e;color:#fff;padding:7px 10px;border-radius:7px;font-size:12.5px}}
+    .ql-byok select,.ql-byok input{{background:var(--input-bg);border:1px solid var(--border-hi);color:#fff;padding:7px 10px;border-radius:7px;font-size:12.5px}}
     .ql-byok input{{flex:1;min-width:220px}}
     .ql-chips{{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}}
-    .ql-chip{{background:#0e0f18;border:1px solid #2a2c44;color:#b8bad6;padding:4px 10px;border-radius:99px;font-size:12px;cursor:pointer}}
+    .ql-chip{{background:var(--input-bg);border:1px solid var(--border);color:var(--text-soft);padding:4px 10px;border-radius:99px;font-size:12px;cursor:pointer}}
     .ql-chip:hover{{border-color:var(--cyan);color:#fff}}
   </style>
 </head>
@@ -506,7 +506,7 @@ def build_page(stats):
     </aside>
 
     <section class="ql-panel">
-      <h2>💻 Live SQLite Query Editor <span style="font-size:11px;color:#8a8ca8">Ctrl + Enter to Run</span></h2>
+      <h2>💻 Live SQLite Query Editor <span style="font-size:11px;color:var(--muted)">Ctrl + Enter to Run</span></h2>
       <textarea id="sql-editor" class="ql-sql" spellcheck="false">SELECT ds.pos AS Pos, d.name AS Driver, d.id AS driver_id, ds.points AS Points,
        CASE WHEN ds.champion = 1 THEN '🏆 Champion' ELSE '' END AS Title
 FROM driver_standings ds

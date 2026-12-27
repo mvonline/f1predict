@@ -146,7 +146,7 @@ def main():
   <p class="lead">Track how Formula 1 race fastest laps evolved across 77 years of technical regulations at every F1 circuit in history — 1950s classics, 1980s Turbos, V10 screamers, V8s, Hybrid Era, Ground Effect &amp; 2026 Regs.</p>
 
   <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px">
-    <label for="ev-sel" style="font-size:13px;font-weight:800;color:#b8bad6">🗺️ Select Any F1 Circuit ({len(data)} tracks):</label>
+    <label for="ev-sel" style="font-size:13px;font-weight:800;color:var(--text-soft)">🗺️ Select Any F1 Circuit ({len(data)} tracks):</label>
     <select id="ev-sel" style="flex:1;min-width:260px;max-width:460px;background:var(--surface);color:#fff;border:1.5px solid var(--border-hi);border-radius:8px;padding:9px 12px;font-size:13.5px;font-weight:700">{opts}</select>
     <a id="ev-wiki" href="{BASE_URL}/circuits/monza/" class="ev-btn" style="text-decoration:none">🗺️ Open 3D Circuit Wiki →</a>
   </div>
@@ -157,10 +157,10 @@ def main():
     <div id="ev-chart"></div>
     <div class="era-legend">
       <span>● <b style="color:var(--yellow)">1989–2005</b> V10 Era</span>
-      <span>● <b style="color:#ff8700">2006–2013</b> V8 Era</span>
+      <span>● <b style="color:var(--orange)">2006–2013</b> V8 Era</span>
       <span>● <b style="color:var(--cyan)">2014–2021</b> Turbo Hybrid</span>
       <span>● <b style="color:var(--f1-red)">2022–2025</b> Ground Effect</span>
-      <span>● <b style="color:#00ff88">2026</b> Active Aero Regs</span>
+      <span>● <b style="color:var(--green)">2026</b> Active Aero Regs</span>
     </div>
   </section>
 

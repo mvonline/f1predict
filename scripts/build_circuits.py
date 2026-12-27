@@ -831,10 +831,10 @@ def render_circuit_page(c: dict, wiki: dict, tech: dict, races: list, sessions: 
     .badge.active{{background:rgba(0,210,106,.14);color:var(--green);border:1px solid rgba(0,210,106,.38)}}
     .badge.historic{{background:rgba(255,214,0,.12);color:var(--yellow);border:1px solid rgba(255,214,0,.35)}}
     h1{{margin:0 0 6px;font-size:30px;line-height:1.2}}
-    .loc-line{{font-size:13.5px;color:#a8a8be;margin:0 0 12px}}
-    .summary{{color:#d8d8e8;margin:0;font-size:15px}}
+    .loc-line{{font-size:13.5px;color:var(--muted);margin:0 0 12px}}
+    .summary{{color:var(--text);margin:0;font-size:15px}}
     .kpis{{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:10px;margin:18px 0}}
-    .kpi{{background:var(--surface);border:1px solid #28283a;border-radius:8px;padding:13px 14px}}
+    .kpi{{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:13px 14px}}
     .kpi .k{{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.6px}}
     .kpi .v{{font-size:19px;font-weight:800;margin-top:4px;color:#fff}}
     .kpi .s{{font-size:11.5px;color:var(--muted);margin-top:2px}}
@@ -845,14 +845,14 @@ def render_circuit_page(c: dict, wiki: dict, tech: dict, races: list, sessions: 
     /* 3D Track Viewer */
     .v3d-bar{{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:space-between;margin-bottom:10px}}
     .v3d-ctrls{{display:flex;flex-wrap:wrap;gap:6px;align-items:center}}
-    .vbtn{{background:var(--surface-hi);color:#d0d0e6;border:1px solid var(--border-hi);border-radius:5px;padding:5px 10px;font-size:11.5px;font-weight:700;cursor:pointer;font-family:ui-monospace,monospace}}
+    .vbtn{{background:var(--surface-hi);color:var(--text-soft);border:1px solid var(--border-hi);border-radius:5px;padding:5px 10px;font-size:11.5px;font-weight:700;cursor:pointer;font-family:ui-monospace,monospace}}
     .vbtn:hover{{border-color:var(--f1-red);color:#fff}}
     .vbtn.on{{background:var(--f1-red);border-color:var(--f1-red);color:#fff}}
     .v3d-range{{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;color:var(--muted);font-family:ui-monospace,monospace;background:var(--input-bg);border:1px solid var(--border);padding:4px 9px;border-radius:5px}}
     .v3d-range input{{width:72px;accent-color:var(--cyan)}}
-    #track3d{{width:100%;height:390px;display:block;background:radial-gradient(circle at 50% 42%,#1a1a2c 0%,var(--bg) 78%);border:1px solid #26263a;border-radius:8px;cursor:grab;touch-action:none}}
+    #track3d{{width:100%;height:390px;display:block;background:radial-gradient(circle at 50% 42%,var(--surface-hi) 0%,var(--bg) 78%);border:1px solid var(--border);border-radius:8px;cursor:grab;touch-action:none}}
     #track3d:active{{cursor:grabbing}}
-    #elevChart{{width:100%;height:135px;display:block;background:var(--input-bg);border:1px solid #26263a;border-radius:8px;margin-top:10px}}
+    #elevChart{{width:100%;height:135px;display:block;background:var(--input-bg);border:1px solid var(--border);border-radius:8px;margin-top:10px}}
     .v3d-legend{{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px;font-size:11.5px;color:var(--muted);font-family:ui-monospace,monospace}}
     .dot{{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px;vertical-align:middle}}
     /* Technical Engineering Grid */
@@ -866,14 +866,14 @@ def render_circuit_page(c: dict, wiki: dict, tech: dict, races: list, sessions: 
     .sec-grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin:12px 0 14px}}
     .sec-card{{background:var(--surface-hi);border:1px solid var(--border);border-radius:7px;padding:12px 14px}}
     .sec-hdr{{font-size:12px;font-weight:800;font-family:ui-monospace,monospace;margin-bottom:5px}}
-    .sec-card p{{margin:0;font-size:13px;color:#d0d0e4}}
+    .sec-card p{{margin:0;font-size:13px;color:var(--text-soft)}}
     .replay-chips{{display:flex;flex-wrap:wrap;gap:8px}}
     .replay-pair{{display:inline-flex;border-radius:6px;overflow:hidden;border:1px solid var(--border-hi)}}
     .replay-chip{{display:inline-block;background:var(--f1-red);color:#fff;font-weight:700;font-size:12.5px;padding:7px 12px;text-decoration:none}}
     .replay-chip:hover{{filter:brightness(1.1);text-decoration:none}}
-    .replay-chip.classic{{background:#282840;border:1px solid #3c3c5c;border-radius:6px;color:var(--cyan)}}
-    .replay-sub{{display:inline-block;background:var(--surface-hi);color:#d0d0e6;font-size:12px;padding:7px 10px;text-decoration:none;border-left:1px solid var(--border-hi)}}
-    .replay-sub:hover{{background:#2a2a42;color:#fff;text-decoration:none}}
+    .replay-chip.classic{{background:var(--border);border:1px solid var(--border-hi);border-radius:6px;color:var(--cyan)}}
+    .replay-sub{{display:inline-block;background:var(--surface-hi);color:var(--text-soft);font-size:12px;padding:7px 10px;text-decoration:none;border-left:1px solid var(--border-hi)}}
+    .replay-sub:hover{{background:var(--border);color:#fff;text-decoration:none}}
     .two-col{{display:grid;grid-template-columns:1.25fr 1fr;gap:16px;margin:18px 0}}
     @media(max-width:780px){{.two-col{{grid-template-columns:1fr}}}}
     .table-wrap{{overflow-x:auto;border:1px solid var(--border);border-radius:8px}}
@@ -881,7 +881,7 @@ def render_circuit_page(c: dict, wiki: dict, tech: dict, races: list, sessions: 
     th,td{{padding:9px 11px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}}
     th{{background:var(--surface-hi);color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.5px;white-space:nowrap}}
     tr:last-child td{{border-bottom:none}}
-    tr:hover td{{background:#1c1c2b}}
+    tr:hover td{{background:var(--surface-hi)}}
     .num{{font-family:ui-monospace,monospace;font-weight:800;color:var(--cyan);white-space:nowrap}}
     .yrs{{font-size:11.5px;color:var(--muted);font-family:ui-monospace,monospace}}
     .mono{{font-family:ui-monospace,monospace;font-size:12px;white-space:nowrap}}
@@ -892,11 +892,11 @@ def render_circuit_page(c: dict, wiki: dict, tech: dict, races: list, sessions: 
     .tl-item{{position:relative}}
     .tl-item::before{{content:"";position:absolute;left:-24px;top:5px;width:10px;height:10px;border-radius:50%;background:var(--f1-red);border:2px solid var(--bg)}}
     .tl-year{{font-family:ui-monospace,monospace;font-weight:800;color:var(--cyan);font-size:13px}}
-    .tl-body{{color:#d8d8e8;font-size:14px;margin-top:2px}}
-    .facts-list{{margin:0;padding-left:20px;color:#d8d8e8}}
+    .tl-body{{color:var(--text);font-size:14px;margin-top:2px}}
+    .facts-list{{margin:0;padding-left:20px;color:var(--text)}}
     .facts-list li{{margin-bottom:8px}}
     .chips{{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}}
-    .chip{{background:var(--surface);border:1px solid var(--border);padding:6px 11px;border-radius:5px;font-size:12.5px;color:#d8d8ea}}
+    .chip{{background:var(--surface);border:1px solid var(--border);padding:6px 11px;border-radius:5px;font-size:12.5px;color:var(--text)}}
     .chip:hover{{border-color:var(--f1-red);color:#fff;text-decoration:none}}
     footer{{margin-top:36px;padding-top:16px;border-top:1px solid var(--border);font-size:12px;color:var(--muted);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}}
   </style>
@@ -918,7 +918,7 @@ def render_circuit_page(c: dict, wiki: dict, tech: dict, races: list, sessions: 
     <div class="kpi"><div class="k">F1 GPs Hosted</div><div class="v" style="color:var(--f1-red)">{total_gps}</div><div class="s">{html.escape(span_str)}</div></div>
     <div class="kpi"><div class="k">Circuit Length</div><div class="v">{wiki["length_km"]:.3f} km</div><div class="s">{wiki["turns"]} turns · {html.escape(wiki["direction"])}</div></div>
     <div class="kpi"><div class="k">Elevation Change</div><div class="v" style="color:var(--cyan)">Δ {tech["elev_change_m"]:.1f} m</div><div class="s">Alt {tech["altitude_m"]} m · Max grade {tech["max_grade_pct"]}%</div></div>
-    <div class="kpi"><div class="k">Speed Trap</div><div class="v" style="color:#ff8700">{tech["speed_trap_kph"]} km/h</div><div class="s">Avg {tech["avg_speed_kph"]} km/h · {tech["full_throttle_pct"]}% full throttle</div></div>
+    <div class="kpi"><div class="k">Speed Trap</div><div class="v" style="color:var(--orange)">{tech["speed_trap_kph"]} km/h</div><div class="s">Avg {tech["avg_speed_kph"]} km/h · {tech["full_throttle_pct"]}% full throttle</div></div>
     <div class="kpi"><div class="k">Official Lap Record</div><div class="v" style="font-size:17px">{html.escape(lr["time"])}</div><div class="s">{html.escape(lr["driver"])} ({lr["year"]}, {html.escape(lr["car"])})</div></div>
     <div class="kpi"><div class="k">Most Wins</div><div class="v" style="font-size:16px">{html.escape(top_drv_name)} ({top_drv_cnt})</div><div class="s">Team: {html.escape(top_con_name)} ({top_con_cnt}) · Poles: {html.escape(top_pole_name)} ({top_pole_cnt})</div></div>
   </section>
@@ -947,7 +947,7 @@ def render_circuit_page(c: dict, wiki: dict, tech: dict, races: list, sessions: 
       <span><i class="dot" style="background:var(--cyan)"></i>Sector 2</span>
       <span><i class="dot" style="background:var(--yellow)"></i>Sector 3</span>
       <span><i class="dot" style="background:#fff"></i>{tech["mini_sectors"]} Mini-Sectors</span>
-      <span><i class="dot" style="background:#FF8700"></i>Speed Trap: {tech["speed_trap_kph"]} km/h ({html.escape(tech["speed_trap_loc"])})</span>
+      <span><i class="dot" style="background:var(--orange)"></i>Speed Trap: {tech["speed_trap_kph"]} km/h ({html.escape(tech["speed_trap_loc"])})</span>
     </div>
   </section>
 
@@ -955,7 +955,7 @@ def render_circuit_page(c: dict, wiki: dict, tech: dict, races: list, sessions: 
     <h2>⚙️ Technical Engineering, Sectors &amp; Setup Profile</h2>
     <div class="tech-grid">
       <div class="t-box"><div class="tk">Aero / Downforce Spec</div><div class="tv">{html.escape(tech["downforce"])}</div><div class="ts">DRS Zones: {tech["drs_zones"]} · {tech["gear_shifts"]} gear shifts/lap</div></div>
-      <div class="t-box"><div class="tk">Speed Trap &amp; Duty Cycle</div><div class="tv" style="color:#ff8700">{tech["speed_trap_kph"]} km/h</div><div class="ts">{html.escape(tech["speed_trap_loc"])}</div></div>
+      <div class="t-box"><div class="tk">Speed Trap &amp; Duty Cycle</div><div class="tv" style="color:var(--orange)">{tech["speed_trap_kph"]} km/h</div><div class="ts">{html.escape(tech["speed_trap_loc"])}</div></div>
       <div class="t-box"><div class="tk">Braking Severity ({html.escape(tech["braking"])})</div><div class="tv" style="font-size:13.5px">{html.escape(tech["hardest_brake"])}</div><div class="ts">Pit-lane time loss: ~{tech["pit_loss_s"]} s</div></div>
       <div class="t-box"><div class="tk">Elevation &amp; Altitude</div><div class="tv" style="color:var(--cyan)">{tech["altitude_m"]} m ASL (Δ{tech["elev_change_m"]:.1f} m)</div><div class="ts">Steepest gradient: {tech["max_grade_pct"]}%</div></div>
       <div class="t-box"><div class="tk">Tyre Stress</div><div class="tv">{rating_bars(tech["tyre_stress"], 5, "#E10600")}</div><div class="ts">Thermal &amp; structural tyre load</div></div>
@@ -1160,13 +1160,13 @@ def render_directory_page(entries: list) -> str:
     .pill.active{{background:rgba(0,210,106,.15);color:var(--green);border:1px solid rgba(0,210,106,.35)}}
     .pill.historic{{background:rgba(255,214,0,.12);color:var(--yellow);border:1px solid rgba(255,214,0,.3)}}
     .pill.replay{{background:rgba(0,210,190,.12);color:var(--cyan);border:1px solid rgba(0,210,190,.3)}}
-    .pill.map3d{{background:rgba(154,154,176,.14);color:#c6c6dc;border:1px solid rgba(154,154,176,.3)}}
+    .pill.map3d{{background:rgba(154,154,176,.14);color:var(--text-soft);border:1px solid rgba(154,154,176,.3)}}
     .mini-track{{width:64px;height:40px;flex-shrink:0;opacity:.9}}
     .c-name{{font-size:15.5px;font-weight:800;line-height:1.25}}
     .c-loc{{font-size:12.5px;color:var(--muted);margin-top:3px}}
-    .c-meta{{display:flex;justify-content:space-between;gap:8px;margin-top:10px;padding-top:9px;border-top:1px solid var(--border);font-size:11.5px;color:#c2c2d6;font-family:ui-monospace,monospace}}
+    .c-meta{{display:flex;justify-content:space-between;gap:8px;margin-top:10px;padding-top:9px;border-top:1px solid var(--border);font-size:11.5px;color:var(--text-soft);font-family:ui-monospace,monospace}}
     .c-win{{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--cyan);margin-top:6px;font-weight:600}}
-    .trap-tag{{color:#ff8700;font-family:ui-monospace,monospace;font-size:11px}}
+    .trap-tag{{color:var(--orange);font-family:ui-monospace,monospace;font-size:11px}}
     .super-grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}}
     .super-card{{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:13px 15px}}
     .super-card .k{{font-size:11px;color:var(--muted);text-transform:uppercase}}

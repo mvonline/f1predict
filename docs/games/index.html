@@ -34,13 +34,13 @@
     .sb-search{width:100%;background:var(--input-bg);color:#fff;border:1px solid var(--border-hi);border-radius:6px;padding:7px 10px;font-size:12.5px;outline:none}
     .sb-search:focus{border-color:var(--cyan)}
     .cat-pills{display:flex;flex-wrap:wrap;gap:5px}
-    .cat-pill{background:var(--surface-hi);border:1px solid #2b2b42;color:var(--text-soft);padding:4px 8px;border-radius:99px;font-size:11px;font-weight:700;cursor:pointer;transition:border-color .14s,background .14s,color .14s}
+    .cat-pill{background:var(--surface-hi);border:1px solid var(--border);color:var(--text-soft);padding:4px 8px;border-radius:99px;font-size:11px;font-weight:700;cursor:pointer;transition:border-color .14s,background .14s,color .14s}
     .cat-pill:hover{border-color:var(--cyan);color:#fff}
     .cat-pill.on{background:var(--f1-red);border-color:var(--f1-red);color:#fff}
     .game-list{display:flex;flex-direction:column;gap:5px;max-height:calc(100vh - 235px);overflow-y:auto;padding-right:3px}
-    .g-tab{display:flex;align-items:center;gap:10px;background:#12121d;border:1px solid var(--border);border-left:3px solid transparent;border-radius:7px;padding:8px 10px;color:var(--text-soft);cursor:pointer;text-align:left;transition:border-color .14s,background .14s,color .14s;width:100%}
-    .g-tab:hover{border-color:#3a3a58;background:#1a1a2a;color:#fff}
-    .g-tab.on{border-color:#2f2f48;border-left-color:var(--f1-red);background:rgba(225,6,0,.15);color:#fff}
+    .g-tab{display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--border);border-left:3px solid transparent;border-radius:7px;padding:8px 10px;color:var(--text-soft);cursor:pointer;text-align:left;transition:border-color .14s,background .14s,color .14s;width:100%}
+    .g-tab:hover{border-color:var(--border-hi);background:var(--surface-hi);color:#fff}
+    .g-tab.on{border-color:var(--border-hi);border-left-color:var(--f1-red);background:rgba(225,6,0,.15);color:#fff}
     .g-tab.hidden{display:none}
     .gt-ico{font-size:18px;width:28px;height:28px;border-radius:6px;background:var(--surface-hi);display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
     .g-tab.on .gt-ico{background:rgba(225,6,0,.25)}
@@ -65,29 +65,29 @@
     .sb-pills{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
     .sb-pill{background:var(--bg);border:1px solid var(--border);padding:4px 9px;border-radius:5px}
     .sb-pill b{color:var(--cyan)}
-    .sb-pill.fire b{color:#ff8700}
-    .sb-btn{background:var(--surface-hi);color:#e0e0f0;border:1px solid var(--border-hi);padding:6px 10px;border-radius:5px;cursor:pointer;font-size:11.5px;font-weight:700}
+    .sb-pill.fire b{color:var(--orange)}
+    .sb-btn{background:var(--surface-hi);color:var(--text);border:1px solid var(--border-hi);padding:6px 10px;border-radius:5px;cursor:pointer;font-size:11.5px;font-weight:700}
     .sb-btn:hover{border-color:var(--f1-red);color:#fff}
     .arena{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:24px;min-height:460px}
     .q-kicker{font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--red-soft);font-family:ui-monospace,monospace;margin-bottom:6px}
     .q-prompt{font-size:22px;font-weight:900;margin:0 0 16px}
     .path-chain{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:14px 0 22px;padding:16px;background:var(--input-bg);border:1px solid var(--border);border-radius:8px}
-    .team-node{background:var(--surface-hi);border:1px solid #343450;border-left:4px solid var(--f1-red);border-radius:6px;padding:8px 12px}
+    .team-node{background:var(--surface-hi);border:1px solid var(--border-hi);border-left:4px solid var(--f1-red);border-radius:6px;padding:8px 12px}
     .team-node .tn{font-weight:800;font-size:14px;color:#fff}
     .team-node .ty{font-size:11px;color:var(--muted);font-family:ui-monospace,monospace;margin-top:2px}
     .path-arrow{color:var(--f1-red);font-weight:900;font-size:16px}
     .opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
     .opts.two{grid-template-columns:repeat(2,minmax(0,1fr))}
     @media(max-width:680px){.opts,.opts.two{grid-template-columns:1fr}}
-    .opt-btn{background:var(--surface-hi);border:2px solid #2f2f46;border-radius:8px;padding:15px 14px;color:#fff;font-size:15px;font-weight:800;cursor:pointer;text-align:center;transition:border-color .14s,transform .1s,background .14s}
+    .opt-btn{background:var(--surface-hi);border:2px solid var(--border);border-radius:8px;padding:15px 14px;color:#fff;font-size:15px;font-weight:800;cursor:pointer;text-align:center;transition:border-color .14s,transform .1s,background .14s}
     .opt-btn:hover:not(:disabled){border-color:var(--cyan);transform:translateY(-1px)}
     .opt-btn:disabled{cursor:default;opacity:.88}
-    .opt-btn.correct{background:rgba(0,210,106,.18);border-color:var(--green);color:#00ff88}
+    .opt-btn.correct{background:rgba(0,210,106,.18);border-color:var(--green);color:var(--green)}
     .opt-btn.wrong{background:rgba(225,6,0,.22);border-color:var(--f1-red);color:var(--red-soft)}
     .track-stage{background:var(--input-bg);border:1px solid var(--border);border-radius:8px;padding:18px;text-align:center;margin:12px 0 18px}
     .track-stage svg{width:340px;max-width:100%;height:195px}
     .clue-row{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:10px;font-family:ui-monospace,monospace;font-size:12px;color:var(--text-soft)}
-    .clue-chip{background:#181826;border:1px solid #2b2b42;padding:5px 11px;border-radius:5px}
+    .clue-chip{background:var(--surface);border:1px solid var(--border);padding:5px 11px;border-radius:5px}
     .duel-grid{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:center;margin:16px 0}
     @media(max-width:680px){.duel-grid{grid-template-columns:1fr}}
     .duel-card{background:var(--input-bg);border:1px solid var(--border);border-radius:9px;padding:18px;text-align:center}
@@ -98,23 +98,23 @@
     .hl-btns{display:flex;gap:10px;justify-content:center;margin-top:10px}
     .hl-btn{flex:1;padding:12px;border-radius:7px;font-size:14px;font-weight:900;cursor:pointer;border:2px solid var(--border-hi);background:var(--surface-hi);color:#fff}
     .hl-btn.hi:hover:not(:disabled){border-color:var(--green);color:var(--green)}
-    .hl-btn.lo:hover:not(:disabled){border-color:#ff8700;color:#ff8700}
+    .hl-btn.lo:hover:not(:disabled){border-color:var(--orange);color:var(--orange)}
     .trophy-box{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:9px;background:var(--input-bg);border:1px solid var(--border);border-radius:8px;padding:14px;margin:12px 0 18px}
-    .tb-item{background:var(--surface);border:1px solid #26263a;border-radius:6px;padding:10px;text-align:center}
+    .tb-item{background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:10px;text-align:center}
     .tb-item .tk{font-size:10.5px;color:var(--muted);text-transform:uppercase}
     .tb-item .tv{font-size:20px;font-weight:900;margin-top:2px}
     /* F1 Start Lights Game */
-    .lights-gantry{display:flex;justify-content:center;gap:16px;padding:24px 12px;background:#0a0a10;border:2px solid #262638;border-radius:10px;margin:14px 0 18px;cursor:pointer;user-select:none}
-    .light-pod{background:#181822;border:2px solid #2c2c3e;border-radius:8px;padding:10px;display:flex;flex-direction:column;gap:8px}
-    .bulb{width:34px;height:34px;border-radius:50%;background:#261418;border:2px solid #3a2024;transition:background .05s,box-shadow .05s}
-    .bulb.red{background:#ff1800;border-color:#ff6b57;box-shadow:0 0 22px #ff1800,0 0 42px rgba(255,24,0,.6)}
+    .lights-gantry{display:flex;justify-content:center;gap:16px;padding:24px 12px;background:var(--input-bg);border:2px solid var(--border);border-radius:10px;margin:14px 0 18px;cursor:pointer;user-select:none}
+    .light-pod{background:var(--surface);border:2px solid var(--border);border-radius:8px;padding:10px;display:flex;flex-direction:column;gap:8px}
+    .bulb{width:34px;height:34px;border-radius:50%;background:var(--surface);border:2px solid var(--surface-hi);transition:background .05s,box-shadow .05s}
+    .bulb.red{background:var(--f1-red);border-color:#ff6b57;box-shadow:0 0 22px var(--f1-red),0 0 42px rgba(255,24,0,.6)}
     .react-readout{font-family:ui-monospace,monospace;font-size:36px;font-weight:900;text-align:center;margin:10px 0;color:var(--cyan)}
     /* Paddock Games: 3x3 Grid, Wordle, Grill the Grid, Pit Stop, 10s Blind */
     .ig-grid{display:grid;grid-template-columns:130px repeat(3,minmax(0,1fr));gap:8px;max-width:760px;margin:14px auto}
     @media(max-width:640px){.ig-grid{grid-template-columns:86px repeat(3,minmax(0,1fr));gap:5px}}
-    .ig-hdr{background:#12121d;border:1px solid #2b2b42;border-radius:7px;padding:10px 6px;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:800;font-size:12px;color:#e6e6f6}
-    .ig-cell{background:#1a1a2a;border:2px solid var(--border-hi);border-radius:8px;min-height:86px;padding:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;cursor:pointer;transition:border-color .14s,background .14s}
-    .ig-cell:hover:not(.locked){border-color:var(--cyan);background:#202034}
+    .ig-hdr{background:var(--surface);border:1px solid var(--border);border-radius:7px;padding:10px 6px;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:800;font-size:12px;color:var(--text)}
+    .ig-cell{background:var(--surface-hi);border:2px solid var(--border-hi);border-radius:8px;min-height:86px;padding:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;cursor:pointer;transition:border-color .14s,background .14s}
+    .ig-cell:hover:not(.locked){border-color:var(--cyan);background:var(--surface-hi)}
     .ig-cell.sel{border-color:var(--yellow);box-shadow:0 0 0 2px rgba(255,214,0,.25)}
     .ig-cell.ok{background:rgba(0,210,106,.16);border-color:var(--green);cursor:default}
     .ig-cell.rev{background:rgba(225,6,0,.12);border-color:var(--f1-red);cursor:default}
@@ -123,26 +123,26 @@
     .ac-box{position:relative;max-width:460px;margin:12px auto}
     .ac-box input{width:100%;background:var(--input-bg);color:#fff;border:2px solid var(--border-hi);border-radius:7px;padding:10px 13px;font-size:14px;outline:none}
     .ac-box input:focus{border-color:var(--cyan)}
-    .ac-list{position:absolute;left:0;right:0;top:100%;margin-top:4px;background:#161624;border:1px solid var(--border-hi);border-radius:7px;max-height:220px;overflow-y:auto;z-index:20}
+    .ac-list{position:absolute;left:0;right:0;top:100%;margin-top:4px;background:var(--surface);border:1px solid var(--border-hi);border-radius:7px;max-height:220px;overflow-y:auto;z-index:20}
     .ac-item{padding:8px 12px;cursor:pointer;font-size:13px;display:flex;justify-content:space-between;border-bottom:1px solid var(--border)}
     .ac-item:hover{background:var(--surface-hi);color:var(--cyan)}
     .wd-table{width:100%;border-collapse:separate;border-spacing:6px;margin-top:14px}
     .wd-table th{font-size:10.5px;text-transform:uppercase;color:var(--muted);padding:4px;background:transparent}
-    .wd-cell{padding:10px 8px;border-radius:6px;text-align:center;font-weight:800;font-size:12.5px;background:#1d1d2e;border:1px solid var(--border-hi)}
-    .wd-cell.g{background:rgba(0,210,106,.22);border-color:var(--green);color:#00ff88}
+    .wd-cell{padding:10px 8px;border-radius:6px;text-align:center;font-weight:800;font-size:12.5px;background:var(--surface-hi);border:1px solid var(--border-hi)}
+    .wd-cell.g{background:rgba(0,210,106,.22);border-color:var(--green);color:var(--green)}
     .wd-cell.y{background:rgba(255,214,0,.2);border-color:var(--yellow);color:#ffe45c}
-    .wd-cell.r{background:rgba(225,6,0,.18);border-color:var(--f1-red);color:#ff8a86}
+    .wd-cell.r{background:rgba(225,6,0,.18);border-color:var(--f1-red);color:var(--red-soft)}
     .blitz-top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:12px}
     .blitz-timer{font-family:ui-monospace,monospace;font-size:32px;font-weight:900;color:var(--yellow)}
     .blitz-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
-    .b-chip{background:#12121d;border:1px solid var(--border);border-radius:5px;padding:5px 9px;font-size:12px;color:#6e6e88}
+    .b-chip{background:var(--surface);border:1px solid var(--border);border-radius:5px;padding:5px 9px;font-size:12px;color:#6e6e88}
     .b-chip.hit{background:rgba(0,210,106,.18);border-color:var(--green);color:#fff;font-weight:700}
     .b-chip.miss{background:rgba(225,6,0,.14);border-color:var(--f1-red);color:#ff9e9b}
     .pit-box{max-width:480px;margin:14px auto;background:var(--input-bg);border:2px solid var(--border);border-radius:12px;padding:18px;text-align:center}
     .pit-car-grid{display:grid;grid-template-columns:1fr 120px 1fr;gap:12px;align-items:center;margin:14px 0}
-    .wheel-btn{padding:18px 10px;border-radius:10px;border:2px solid #343450;background:var(--surface-hi);color:#fff;font-weight:900;font-size:14px;cursor:pointer;transition:transform .08s,background .1s}
+    .wheel-btn{padding:18px 10px;border-radius:10px;border:2px solid var(--border-hi);background:var(--surface-hi);color:#fff;font-weight:900;font-size:14px;cursor:pointer;transition:transform .08s,background .1s}
     .wheel-btn.target{border-color:var(--yellow);background:rgba(255,214,0,.22);color:var(--yellow);transform:scale(1.04);box-shadow:0 0 18px rgba(255,214,0,.35)}
-    .wheel-btn.done{border-color:var(--green);background:rgba(0,210,106,.2);color:#00ff88;cursor:default}
+    .wheel-btn.done{border-color:var(--green);background:rgba(0,210,106,.2);color:var(--green);cursor:default}
     .pit-chassis{background:linear-gradient(180deg,var(--f1-red),#8a0400);border:2px solid var(--red-soft);border-radius:26px 26px 12px 12px;height:150px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:12px;letter-spacing:1px;color:#fff}
     .blind-clock{font-family:ui-monospace,monospace;font-size:56px;font-weight:900;text-align:center;padding:28px 14px;background:var(--input-bg);border:2px solid var(--border);border-radius:12px;margin:14px auto;max-width:440px;color:var(--cyan)}
     .feedback{margin-top:18px;padding:14px 16px;border-radius:8px;display:none;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
@@ -706,7 +706,7 @@
           const st = state[idx];
           const cls = st ? (st.rev ? 'ig-cell rev locked' : 'ig-cell ok locked') : (selCell === idx ? 'ig-cell sel' : 'ig-cell');
           htmlG += `<div class="${cls}" data-cell="${idx}" style="position:relative">${
-            st ? `${!st.rev ? `<button type="button" class="ig-rm" data-rm="${idx}" title="Remove driver &amp; reuse elsewhere" style="position:absolute;top:4px;right:4px;background:rgba(14,14,22,.82);border:1px solid #3c3e5a;color:var(--red-soft);border-radius:4px;font-size:11px;font-weight:900;padding:1px 5px;cursor:pointer;line-height:1.2">✕</button>` : ''}<span class="cn">${st.d.flag} ${esc(st.d.name)}</span><span class="cs">${st.rev ? 'Revealed' : '✅ Correct'}</span>`
+            st ? `${!st.rev ? `<button type="button" class="ig-rm" data-rm="${idx}" title="Remove driver &amp; reuse elsewhere" style="position:absolute;top:4px;right:4px;background:rgba(14,14,22,.82);border:1px solid var(--border-hi);color:var(--red-soft);border-radius:4px;font-size:11px;font-weight:900;padding:1px 5px;cursor:pointer;line-height:1.2">✕</button>` : ''}<span class="cn">${st.d.flag} ${esc(st.d.name)}</span><span class="cs">${st.rev ? 'Revealed' : '✅ Correct'}</span>`
                : `<span class="cs">${selCell === idx ? '👇 Type below' : 'Click to pick'}</span>`
           }</div>`;
         }
@@ -1132,7 +1132,7 @@
     const opts = shuffle([target, ...dist]);
     arena.innerHTML = `<div class="q-kicker">GAME 16 · F1 CAR NUMBER QUIZ</div>
       <h2 class="q-prompt">Which Formula 1 driver raced with permanent car number:</h2>
-      <div style="text-align:center;font-family:ui-monospace,monospace;font-size:84px;font-weight:900;color:var(--f1-red);background:var(--input-bg);border:2px solid #2b2b42;border-radius:12px;padding:18px;max-width:280px;margin:12px auto 20px">#${target.num}</div>
+      <div style="text-align:center;font-family:ui-monospace,monospace;font-size:84px;font-weight:900;color:var(--f1-red);background:var(--input-bg);border:2px solid var(--border);border-radius:12px;padding:18px;max-width:280px;margin:12px auto 20px">#${target.num}</div>
       <div class="opts">${opts.map(o => `<button class="opt-btn" data-id="${o.id}">${esc(o.name)}</button>`).join('')}</div>
       <div class="feedback" id="fb"></div>`;
     arena.querySelectorAll('.opt-btn').forEach(b => b.onclick = () => {
@@ -1460,7 +1460,7 @@
     const tr = pick(tracks);
     arena.innerHTML = `<div class="q-kicker">NEW REFLEX GAME · PERFECT BRAKING POINT</div>
       <h2 class="q-prompt">🛑 ${tr.name} (${tr.topKph} km/h) — Hit BRAKE in the green zone (${tr.sweetMin}–${tr.sweetMax}m)!</h2>
-      <canvas id="brk-cv" width="800" height="210" style="width:100%;height:210px;background:var(--input-bg);border:1px solid #2b2d46;border-radius:10px;display:block;margin-bottom:12px"></canvas>
+      <canvas id="brk-cv" width="800" height="210" style="width:100%;height:210px;background:var(--input-bg);border:1px solid var(--border);border-radius:10px;display:block;margin-bottom:12px"></canvas>
       <div style="display:flex;gap:10px;flex-wrap:wrap">
         <button type="button" class="btn-next" id="brk-go" style="margin:0;flex:1;font-size:16px;padding:14px">🚦 Start Approach (340+ km/h)</button>
         <button type="button" class="opt-btn" id="brk-hit" style="flex:1;text-align:center;font-size:17px;font-weight:900;border-color:var(--f1-red);background:rgba(225,6,0,.2);color:#fff" disabled>🛑 SLAM BRAKES! (Space)</button>
@@ -1557,8 +1557,8 @@
     arena.innerHTML = `<div class="q-kicker">NEW REFLEX GAME · DRS OVERTAKE TIMING</div>
       <h2 class="q-prompt">⚡ Watch the gap drop — hit OPEN DRS inside the golden 0.150s–1.000s window!</h2>
       <div class="path-chain" style="display:flex;justify-content:space-around;align-items:center;padding:20px">
-        <div style="text-align:center"><div style="font-size:11px;color:#8e90ae;text-transform:uppercase">Gap to Rival</div><div id="drs-gap" style="font-family:ui-monospace,monospace;font-size:42px;font-weight:900;color:#fff">1.850s</div></div>
-        <div style="text-align:center"><div style="font-size:11px;color:#8e90ae;text-transform:uppercase">DRS Status</div><div id="drs-st" style="font-family:ui-monospace,monospace;font-size:20px;font-weight:900;color:#8e90ae">STANDBY</div></div>
+        <div style="text-align:center"><div style="font-size:11px;color:var(--muted);text-transform:uppercase">Gap to Rival</div><div id="drs-gap" style="font-family:ui-monospace,monospace;font-size:42px;font-weight:900;color:#fff">1.850s</div></div>
+        <div style="text-align:center"><div style="font-size:11px;color:var(--muted);text-transform:uppercase">DRS Status</div><div id="drs-st" style="font-family:ui-monospace,monospace;font-size:20px;font-weight:900;color:var(--muted)">STANDBY</div></div>
       </div>
       <div style="display:flex;gap:10px;flex-wrap:wrap">
         <button type="button" class="btn-next" id="drs-go" style="margin:0;flex:1;font-size:16px;padding:14px">🏎️ Catch the Slipstream</button>
@@ -1635,11 +1635,11 @@
         <span class="sb-pill">CAUGHT: <b id="bt-cnt" style="color:var(--green)">0 / 6</b></span>
         <span class="sb-pill">AVG REFLEX: <b id="bt-avg" style="color:var(--yellow)">—</b></span>
       </div>
-      <div id="bt-rig" style="position:relative;height:270px;background:linear-gradient(180deg,var(--surface),#0a0b12);border:1px solid #2b2d46;border-radius:12px;overflow:hidden;margin-bottom:12px;display:grid;grid-template-columns:repeat(6,1fr);padding:10px 8px;gap:8px">
-        <div style="position:absolute;left:0;right:0;top:14px;height:6px;background:#2f324d;z-index:1"></div>
+      <div id="bt-rig" style="position:relative;height:270px;background:linear-gradient(180deg,var(--surface),var(--input-bg));border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-bottom:12px;display:grid;grid-template-columns:repeat(6,1fr);padding:10px 8px;gap:8px">
+        <div style="position:absolute;left:0;right:0;top:14px;height:6px;background:var(--border-hi);z-index:1"></div>
         <div style="position:absolute;left:0;right:0;bottom:0;height:10px;background:repeating-linear-gradient(90deg,var(--f1-red) 0 18px,#fff 18px 36px);opacity:.65"></div>
         ${[0,1,2,3,4,5].map(i => `<div class="bt-lane" data-li="${i}" style="position:relative;height:100%;cursor:pointer;z-index:2;display:flex;justify-content:center">
-          <div id="bt-stick-${i}" style="position:absolute;top:14px;width:24px;height:78px;border-radius:12px;background:linear-gradient(180deg,var(--cyan),#008c80);border:2px solid #80fff2;box-shadow:0 6px 18px rgba(0,210,190,.35);display:flex;align-items:center;justify-content:center;font-family:ui-monospace,monospace;font-weight:900;font-size:14px;color:#091016;user-select:none">${i+1}</div>
+          <div id="bt-stick-${i}" style="position:absolute;top:14px;width:24px;height:78px;border-radius:12px;background:linear-gradient(180deg,var(--cyan),#008c80);border:2px solid #80fff2;box-shadow:0 6px 18px rgba(0,210,190,.35);display:flex;align-items:center;justify-content:center;font-family:ui-monospace,monospace;font-weight:900;font-size:14px;color:var(--input-bg);user-select:none">${i+1}</div>
         </div>`).join('')}
       </div>
       <button type="button" class="btn-next" id="bt-start" style="margin:0;width:100%;font-size:16px;padding:13px">🚦 Start Baton Drop Drill!</button>
@@ -1742,7 +1742,7 @@
         <span class="sb-pill">AVG: <b id="bk-ms" style="color:var(--cyan)">—</b></span>
       </div>
       <div id="bk-wall" style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:520px;margin:0 auto 14px">
-        ${Array.from({length: 12}, (_, i) => `<button type="button" class="bk-pod" data-pi="${i}" style="height:68px;border-radius:12px;background:var(--surface);border:2px solid #2b2d46;color:#4a4d6a;font-family:ui-monospace,monospace;font-weight:900;font-size:16px;cursor:pointer;transition:transform .06s">${i+1}</button>`).join('')}
+        ${Array.from({length: 12}, (_, i) => `<button type="button" class="bk-pod" data-pi="${i}" style="height:68px;border-radius:12px;background:var(--surface);border:2px solid var(--border);color:#4a4d6a;font-family:ui-monospace,monospace;font-weight:900;font-size:16px;cursor:pointer;transition:transform .06s">${i+1}</button>`).join('')}
       </div>
       <button type="button" class="btn-next" id="bk-start" style="margin:0;width:100%;font-size:16px;padding:13px">🚦 Start 30-Second Batak Test</button>
       <div class="feedback" id="fb"></div>`;
@@ -1864,13 +1864,13 @@
         <span class="sb-pill">SPEED: <b id="gs-sp" style="color:var(--cyan)">0 km/h</b></span>
         <span class="sb-pill">TIME: <b id="gs-tm" style="color:#fff">0.000s</b></span>
       </div>
-      <div style="background:var(--input-bg);border:1px solid #2b2d46;border-radius:12px;padding:16px;margin-bottom:12px">
-        <div id="gs-leds" style="display:flex;justify-content:center;gap:7px;margin-bottom:14px">${Array.from({length: 12}, () => `<span style="width:18px;height:18px;border-radius:50%;background:#1e2030;border:1px solid var(--border-hi);display:inline-block"></span>`).join('')}</div>
-        <div style="position:relative;height:26px;background:#161826;border-radius:99px;overflow:hidden;border:1px solid #2e304c">
+      <div style="background:var(--input-bg);border:1px solid var(--border);border-radius:12px;padding:16px;margin-bottom:12px">
+        <div id="gs-leds" style="display:flex;justify-content:center;gap:7px;margin-bottom:14px">${Array.from({length: 12}, () => `<span style="width:18px;height:18px;border-radius:50%;background:var(--surface-hi);border:1px solid var(--border-hi);display:inline-block"></span>`).join('')}</div>
+        <div style="position:relative;height:26px;background:var(--surface);border-radius:99px;overflow:hidden;border:1px solid var(--border-hi)">
           <div style="position:absolute;left:90%;width:8%;top:0;bottom:0;background:rgba(41,121,255,.35);border-left:2px solid #2979ff;border-right:2px solid #2979ff"></div>
           <div id="gs-bar" style="height:100%;width:0%;background:linear-gradient(90deg,var(--green) 0%,var(--yellow) 68%,#ff1744 88%,#2979ff 94%);transition:width .02s linear"></div>
         </div>
-        <div id="gs-note" style="text-align:center;font-family:ui-monospace,monospace;font-size:12.5px;color:#9a9cb8;margin-top:8px">Press START, then hit Space / SHIFT UP when the bar hits the BLUE zone!</div>
+        <div id="gs-note" style="text-align:center;font-family:ui-monospace,monospace;font-size:12.5px;color:var(--muted);margin-top:8px">Press START, then hit Space / SHIFT UP when the bar hits the BLUE zone!</div>
       </div>
       <div style="display:flex;gap:10px;flex-wrap:wrap">
         <button type="button" class="btn-next" id="gs-go" style="margin:0;flex:1;font-size:16px;padding:14px">🚦 Launch From 0 km/h</button>
@@ -1959,7 +1959,7 @@
         <span class="sb-pill">LAP: <b id="rd-lap">1 / 12</b></span>
         <span class="sb-pill">TRACK WETNESS: <b id="rd-wet" style="color:var(--cyan)">0%</b></span>
       </div>
-      <canvas id="rd-cv" width="760" height="220" style="width:100%;height:220px;background:#090b14;border:1px solid #2b2d46;border-radius:10px;display:block;margin-bottom:12px"></canvas>
+      <canvas id="rd-cv" width="760" height="220" style="width:100%;height:220px;background:var(--input-bg);border:1px solid var(--border);border-radius:10px;display:block;margin-bottom:12px"></canvas>
       <div style="display:flex;gap:10px;flex-wrap:wrap">
         <button type="button" class="btn-next" id="rd-go" style="margin:0;flex:1;font-size:16px;padding:14px">📡 Start Live Weather Radar</button>
         <button type="button" class="opt-btn" id="rd-box" style="flex:1;text-align:center;font-size:17px;font-weight:900;border-color:var(--green);background:rgba(0,230,118,.18);color:#fff" disabled>🟢 BOX FOR INTERS! (Space)</button>
@@ -2120,7 +2120,7 @@
       const letters = target.word.split('');
       const won = letters.every(ch => ch === ' ' || guessed.has(ch));
       const lost = tyres <= 0;
-      const display = letters.map(ch => ch === ' ' ? '&nbsp;&nbsp;&nbsp;' : (guessed.has(ch) || lost ? `<span style="display:inline-block;min-width:24px;border-bottom:2px solid var(--cyan);margin:0 3px;color:${guessed.has(ch)?'#fff':'var(--red-soft)'}">${ch}</span>` : `<span style="display:inline-block;min-width:24px;border-bottom:2px solid #444768;margin:0 3px">&nbsp;</span>`)).join('');
+      const display = letters.map(ch => ch === ' ' ? '&nbsp;&nbsp;&nbsp;' : (guessed.has(ch) || lost ? `<span style="display:inline-block;min-width:24px;border-bottom:2px solid var(--cyan);margin:0 3px;color:${guessed.has(ch)?'#fff':'var(--red-soft)'}">${ch}</span>` : `<span style="display:inline-block;min-width:24px;border-bottom:2px solid var(--border-hi);margin:0 3px">&nbsp;</span>`)).join('');
       const alpha = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
 
       arena.innerHTML = `<div class="q-kicker">NEW WORD GAME · F1 HANGMAN · TYRES LEFT: ${'🛞'.repeat(Math.max(0,tyres)) + '💥'.repeat(4 - Math.max(0,tyres))}</div>

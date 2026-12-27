@@ -207,27 +207,27 @@ def main():
   <script type="application/ld+json">{jsonld}</script>
   {THEME_HEAD}
   <style>
-    .wh-hero{{background:radial-gradient(circle at 85% 15%,rgba(225,6,0,.2),transparent 46%),radial-gradient(circle at 12% 85%,rgba(0,210,190,.16),transparent 46%),#141522;border:1px solid #2b2d44;border-radius:14px;padding:24px;margin-bottom:18px}}
+    .wh-hero{{background:radial-gradient(circle at 85% 15%,rgba(225,6,0,.2),transparent 46%),radial-gradient(circle at 12% 85%,rgba(0,210,190,.16),transparent 46%),var(--surface);border:1px solid var(--border);border-radius:14px;padding:24px;margin-bottom:18px}}
     .wh-hero h1{{margin:0 0 8px;font-size:30px;letter-spacing:-.4px}}
-    .wh-hero p{{margin:0;color:#b4b6d0;font-size:14.5px;max-width:860px}}
+    .wh-hero p{{margin:0;color:var(--text-soft);font-size:14.5px;max-width:860px}}
     .wh-tabs{{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;align-items:center}}
-    .wh-tab{{background:#131420;border:1.5px solid #2d2f48;color:#d6d8f0;padding:9px 15px;border-radius:9px;font-weight:800;font-size:13.5px;cursor:pointer;transition:all .15s}}
-    .wh-tab:hover,.wh-tab.on{{border-color:var(--ac,var(--f1-red));background:color-mix(in srgb,var(--ac,var(--f1-red)) 22%,#131420);color:#fff}}
+    .wh-tab{{background:var(--surface);border:1.5px solid var(--border);color:var(--text-soft);padding:9px 15px;border-radius:9px;font-weight:800;font-size:13.5px;cursor:pointer;transition:all .15s}}
+    .wh-tab:hover,.wh-tab.on{{border-color:var(--ac,var(--f1-red));background:color-mix(in srgb,var(--ac,var(--f1-red)) 22%,var(--surface));color:#fff}}
     .wh-grid{{display:grid;grid-template-columns:1.35fr 1fr;gap:18px;align-items:start}}
     @media(max-width:960px){{.wh-grid{{grid-template-columns:1fr}}}}
-    .wh-stage{{background:radial-gradient(ellipse at 50% 45%,#1a1d2e 0%,var(--input-bg) 78%);border:1px solid #2b2d44;border-radius:14px;padding:16px;text-align:center}}
+    .wh-stage{{background:radial-gradient(ellipse at 50% 45%,var(--surface-hi) 0%,var(--input-bg) 78%);border:1px solid var(--border);border-radius:14px;padding:16px;text-align:center}}
     .wh-stage svg{{width:100%;max-width:600px;height:auto;display:block;margin:0 auto;user-select:none}}
     .wh-btn-g{{cursor:pointer;transition:filter .12s}}
     .wh-btn-g:hover{{filter:brightness(1.25) drop-shadow(0 0 6px rgba(255,255,255,.55))}}
-    .wh-panel{{background:#141522;border:1px solid #2b2d44;border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:12px}}
+    .wh-panel{{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:12px}}
     .wh-badge{{display:inline-block;font-family:ui-monospace,monospace;font-size:11px;font-weight:900;padding:3px 9px;border-radius:99px;background:rgba(0,210,190,.16);border:1px solid rgba(0,210,190,.45);color:var(--cyan);text-transform:uppercase}}
     .wh-panel h2{{margin:0;font-size:20px;color:#fff}}
     .wh-desc{{margin:0;font-size:14px;color:#cfd2ec;line-height:1.6}}
-    .wh-phil{{background:#0e0f18;border:1px solid #26283e;border-radius:9px;padding:12px 14px;font-size:13px;color:#a8aac4;line-height:1.55}}
+    .wh-phil{{background:var(--input-bg);border:1px solid var(--border);border-radius:9px;padding:12px 14px;font-size:13px;color:var(--muted);line-height:1.55}}
     .wh-list{{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-top:4px}}
-    .wh-chip{{text-align:left;background:#0e0f18;border:1px solid #272940;color:#d6d8f0;padding:7px 9px;border-radius:7px;font-size:12px;cursor:pointer}}
+    .wh-chip{{text-align:left;background:var(--input-bg);border:1px solid var(--border);color:var(--text-soft);padding:7px 9px;border-radius:7px;font-size:12px;cursor:pointer}}
     .wh-chip:hover,.wh-chip.on{{border-color:var(--cyan);color:#fff;background:rgba(0,210,190,.12)}}
-    .wh-flip{{background:#181a2c;border:1px solid var(--border-hi);color:#e0e2f6;padding:7px 13px;border-radius:8px;font-size:12.5px;font-weight:800;cursor:pointer;margin-left:auto}}
+    .wh-flip{{background:var(--surface-hi);border:1px solid var(--border-hi);color:var(--text);padding:7px 13px;border-radius:8px;font-size:12.5px;font-weight:800;cursor:pointer;margin-left:auto}}
     .wh-flip:hover,.wh-flip.on{{border-color:var(--cyan);color:#fff}}
   </style>
 </head>
@@ -247,7 +247,7 @@ def main():
   <div class="wh-grid">
     <section class="wh-stage">
       <div id="wh-svg-wrap"></div>
-      <div style="font-size:12px;color:#8e90ae;margin-top:8px">👆 Click any button, thumb wheel, or rotary switch on the wheel to inspect its real F1 function!</div>
+      <div style="font-size:12px;color:var(--muted);margin-top:8px">👆 Click any button, thumb wheel, or rotary switch on the wheel to inspect its real F1 function!</div>
     </section>
 
     <aside class="wh-panel">
@@ -255,7 +255,7 @@ def main():
       <h2 id="ins-title">Click any control on the wheel</h2>
       <p class="wh-desc" id="ins-desc">Every Formula 1 steering wheel costs ~$60,000–$100,000, weighs ~1.3 kg in carbon fiber, and packs over 20 custom buttons, thumb encoders, rotary switches, and rear shift/clutch paddles.</p>
       <div class="wh-phil" id="ins-phil"></div>
-      <div style="font-size:11.5px;font-weight:800;color:#8e90ae;text-transform:uppercase;letter-spacing:.6px">Quick-Inspect Controls</div>
+      <div style="font-size:11.5px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.6px">Quick-Inspect Controls</div>
       <div class="wh-list" id="ins-list"></div>
     </aside>
   </div>

@@ -321,14 +321,14 @@ def main():
     .badge.wdc{{background:rgba(255,214,0,.18);color:var(--yellow);border:1px solid rgba(255,214,0,.5)}}
     .badge.active{{background:rgba(0,210,106,.14);color:var(--green);border:1px solid rgba(0,210,106,.38)}}
     .badge.historic{{background:rgba(154,154,176,.14);color:var(--text-soft);border:1px solid rgba(154,154,176,.32)}}
-    .badge.num-b{{background:var(--input-bg);color:var(--cyan);border:1px solid #2e2e44}}
+    .badge.num-b{{background:var(--input-bg);color:var(--cyan);border:1px solid var(--border)}}
     h1{{margin:0 0 6px;font-size:30px}}
     .full-n{{color:var(--muted);font-size:14px;margin:0 0 14px}}
     .bio-grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;padding-top:12px;border-top:1px solid var(--border)}}
     .bio-item .bk{{font-size:10.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}}
     .bio-item .bv{{font-size:14px;font-weight:700;color:var(--text);margin-top:2px}}
     .kpis{{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin:18px 0}}
-    .kpi{{background:var(--surface);border:1px solid #28283a;border-radius:8px;padding:12px 14px}}
+    .kpi{{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:12px 14px}}
     .kpi .k{{font-size:10.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}}
     .kpi .v{{font-size:22px;font-weight:900;margin-top:3px}}
     .kpi .s{{font-size:11px;color:var(--muted);margin-top:2px}}
@@ -337,7 +337,7 @@ def main():
     table{{width:100%;border-collapse:collapse;background:var(--surface);font-size:12.5px}}
     th,td{{padding:8px 10px;border-bottom:1px solid var(--border);text-align:left;vertical-align:middle}}
     th{{background:var(--surface-hi);color:var(--muted);font-size:11px;text-transform:uppercase;white-space:nowrap}}
-    tr:last-child td{{border-bottom:none}} tr:hover td{{background:#1c1c2b}}
+    tr:last-child td{{border-bottom:none}} tr:hover td{{background:var(--surface-hi)}}
     .num,.mono{{font-family:ui-monospace,monospace;font-size:12px;white-space:nowrap}}
     .num{{font-weight:700;color:var(--cyan)}}
     .sub-c{{display:block;font-size:11px;color:var(--muted)}}
@@ -346,11 +346,11 @@ def main():
     .pb.p2{{background:rgba(210,210,225,.16);color:var(--text);border:1px solid rgba(210,210,225,.35)}}
     .pb.p3{{background:rgba(205,127,50,.2);color:#f0a860;border:1px solid rgba(205,127,50,.45)}}
     .pb.pts{{background:rgba(0,210,190,.12);color:var(--cyan)}}
-    .pb.fin{{background:var(--surface-hi);color:#c2c2d6}}
+    .pb.fin{{background:var(--surface-hi);color:var(--text-soft)}}
     .pb.dnf{{background:rgba(225,6,0,.2);color:var(--red-soft);border:1px solid rgba(225,6,0,.4)}}
     .pb.dns{{background:rgba(255,135,0,.18);color:#ffaa44;border:1px solid rgba(255,135,0,.4)}}
     .pb.dsq{{background:rgba(190,40,220,.2);color:#e288ff;border:1px solid rgba(190,40,220,.45)}}
-    .pb.nc{{background:#202032;color:var(--muted)}}
+    .pb.nc{{background:var(--surface-hi);color:var(--muted)}}
     .t-tag{{display:inline-block;padding:1px 5px;border-radius:3px;font-size:10px;font-weight:800;font-family:ui-monospace,monospace;margin-right:3px}}
     .t-tag.pole{{background:rgba(255,214,0,.15);color:var(--yellow)}}
     .t-tag.fl{{background:rgba(175,80,255,.2);color:#d29aff}}
@@ -483,7 +483,7 @@ def main():
     .d-card:hover{{border-color:var(--f1-red);text-decoration:none}}
     .d-top{{display:flex;justify-content:space-between;align-items:center;gap:6px}}
     .d-sub{{font-size:12px;color:var(--muted);margin-top:4px}}
-    .d-stats{{display:flex;flex-wrap:wrap;gap:10px;margin-top:9px;padding-top:8px;border-top:1px solid var(--border);font-family:ui-monospace,monospace;font-size:11.5px;color:#d0d0e4}}
+    .d-stats{{display:flex;flex-wrap:wrap;gap:10px;margin-top:9px;padding-top:8px;border-top:1px solid var(--border);font-family:ui-monospace,monospace;font-size:11.5px;color:var(--text-soft)}}
     .pill{{font-size:10px;font-weight:800;padding:2px 6px;border-radius:4px;font-family:ui-monospace,monospace;white-space:nowrap}}
     .pill.wdc{{background:rgba(255,214,0,.18);color:var(--yellow);border:1px solid rgba(255,214,0,.45)}}
     .pill.active{{background:rgba(0,210,106,.14);color:var(--green);border:1px solid rgba(0,210,106,.38)}}

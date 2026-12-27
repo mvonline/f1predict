@@ -132,7 +132,7 @@ def main():
     .btn-primary:hover{{filter:brightness(1.1);transform:translateY(-1px);text-decoration:none}}
     .btn-sec{{display:inline-flex;align-items:center;gap:8px;background:var(--surface-hi);border:1px solid var(--border-hi);color:var(--text);font-weight:800;font-size:14px;padding:12px 18px;border-radius:8px;text-decoration:none;transition:border-color .15s}}
     .btn-sec:hover{{border-color:var(--cyan);color:var(--cyan);text-decoration:none}}
-    .hero-search-btn{{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;max-width:560px;background:var(--input-bg);border:1px solid var(--border-hi);border-radius:9px;padding:11px 15px;color:#9898b4;font-size:14px;cursor:pointer;margin-bottom:22px;text-align:left}}
+    .hero-search-btn{{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;max-width:560px;background:var(--input-bg);border:1px solid var(--border-hi);border-radius:9px;padding:11px 15px;color:var(--muted);font-size:14px;cursor:pointer;margin-bottom:22px;text-align:left}}
     .hero-search-btn:hover{{border-color:var(--cyan);color:#fff}}
     .stat-strip{{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px}}
     .st-box{{background:rgba(14,14,22,.72);border:1px solid var(--border);border-radius:9px;padding:12px 14px}}
@@ -143,12 +143,12 @@ def main():
     .st-box .k{{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-top:2px}}
 
     /* Tokyo / Suzuka Japanese Neon Blade Side Countdown */
-    .neon-sign{{position:fixed;right:14px;top:50%;transform:translateY(-50%);z-index:90;display:flex;flex-direction:column;align-items:center;gap:8px;width:66px;padding:12px 7px 11px;background:rgba(8,9,16,.92);backdrop-filter:blur(10px);border:1.5px solid #ff2a24;border-radius:14px;box-shadow:0 0 18px rgba(225,6,0,.5),0 0 36px rgba(225,6,0,.2),inset 0 0 14px rgba(0,210,190,.18);text-decoration:none!important;transition:transform .2s ease,box-shadow .2s ease}}
+    .neon-sign{{position:fixed;right:14px;top:50%;transform:translateY(-50%);z-index:90;display:flex;flex-direction:column;align-items:center;gap:8px;width:66px;padding:12px 7px 11px;background:rgba(8,9,16,.92);backdrop-filter:blur(10px);border:1.5px solid var(--f1-red);border-radius:14px;box-shadow:0 0 18px rgba(225,6,0,.5),0 0 36px rgba(225,6,0,.2),inset 0 0 14px rgba(0,210,190,.18);text-decoration:none!important;transition:transform .2s ease,box-shadow .2s ease}}
     .neon-sign:hover{{transform:translateY(-50%) scale(1.04);box-shadow:0 0 24px rgba(225,6,0,.72),0 0 42px rgba(0,210,190,.28),inset 0 0 16px rgba(0,210,190,.28)}}
     .neon-sign.min{{width:34px;padding:10px 4px}}
     .neon-sign.min .ns-stack,.neon-sign.min .ns-flag{{display:none}}
-    .ns-close{{position:absolute;top:-8px;left:-8px;width:20px;height:20px;border-radius:50%;background:#141524;border:1px solid #ff4d47;color:#fff;font-size:11px;font-weight:900;line-height:18px;text-align:center;cursor:pointer;padding:0}}
-    .ns-dot{{width:8px;height:8px;border-radius:50%;background:#ff2a24;box-shadow:0 0 10px #ff2a24,0 0 18px #ff2a24;animation:nsBlink 1.8s ease-in-out infinite}}
+    .ns-close{{position:absolute;top:-8px;left:-8px;width:20px;height:20px;border-radius:50%;background:var(--surface);border:1px solid var(--red-soft);color:#fff;font-size:11px;font-weight:900;line-height:18px;text-align:center;cursor:pointer;padding:0}}
+    .ns-dot{{width:8px;height:8px;border-radius:50%;background:var(--f1-red);box-shadow:0 0 10px var(--f1-red),0 0 18px var(--f1-red);animation:nsBlink 1.8s ease-in-out infinite}}
     @keyframes nsBlink{{0%,100%{{opacity:1}}50%{{opacity:.35}}}}
     .ns-vert{{writing-mode:vertical-rl;text-orientation:mixed;font-family:ui-monospace,monospace;font-size:10px;font-weight:900;letter-spacing:2px;color:#ff8480;text-shadow:0 0 8px rgba(255,42,36,.75);text-transform:uppercase;padding:2px 0}}
     .ns-flag{{font-size:18px;line-height:1}}
@@ -184,16 +184,16 @@ def main():
     .hc-badge{{font-family:ui-monospace,monospace;font-size:10.5px;font-weight:800;padding:3px 8px;border-radius:99px;background:var(--surface-hi);border:1px solid var(--border-hi);color:var(--cyan);white-space:nowrap}}
     .hc-desc{{font-size:13px;color:var(--text-soft);margin:0;flex:1}}
     .hc-links{{display:flex;flex-wrap:wrap;gap:6px;padding-top:6px;border-top:1px solid var(--border)}}
-    .ql{{background:var(--surface-hi);border:1px solid #2b2b42;color:var(--text-soft);padding:4px 9px;border-radius:5px;font-size:11.5px;font-weight:700;text-decoration:none}}
+    .ql{{background:var(--surface-hi);border:1px solid var(--border);color:var(--text-soft);padding:4px 9px;border-radius:5px;font-size:11.5px;font-weight:700;text-decoration:none}}
     .ql:hover{{border-color:var(--cyan);color:#fff;text-decoration:none}}
     .ql.go{{background:rgba(225,6,0,.16);border-color:rgba(225,6,0,.5);color:#fff}}
 
-    .ig-banner{{margin-top:26px;background:linear-gradient(120deg,#1a1426,#181826 55%,#21131a);border:1px solid var(--border-hi);border-radius:12px;padding:20px 22px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px}}
+    .ig-banner{{margin-top:26px;background:linear-gradient(120deg,var(--surface),var(--surface) 55%,var(--surface));border:1px solid var(--border-hi);border-radius:12px;padding:20px 22px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px}}
     .ig-banner h3{{margin:0 0 4px;font-size:18px}}
     .ig-banner p{{margin:0;color:var(--text-soft);font-size:13.5px}}
     .hero-split{{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(290px,0.85fr);gap:22px;align-items:center}}
     @media(max-width:940px){{.hero-split{{grid-template-columns:1fr}}.cine-box{{display:none}}}}
-    .cine-box{{background:radial-gradient(circle at 50% 45%,rgba(0,210,190,.1),rgba(10,11,18,.92) 72%);border:1px solid #2c2e48;border-radius:12px;padding:12px 14px;position:relative;overflow:hidden}}
+    .cine-box{{background:radial-gradient(circle at 50% 45%,rgba(0,210,190,.1),rgba(10,11,18,.92) 72%);border:1px solid var(--border);border-radius:12px;padding:12px 14px;position:relative;overflow:hidden}}
     .cine-top{{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;font-family:ui-monospace,monospace;font-size:10.5px;color:var(--muted)}}
     .cine-lights{{display:flex;gap:4px;align-items:center}}
     .cine-lights span{{width:7px;height:7px;border-radius:50%;background:var(--f1-red);box-shadow:0 0 8px var(--f1-red);animation:cinePulse 2.8s infinite}}
@@ -203,7 +203,7 @@ def main():
     .cine-lights span:nth-child(5){{animation-delay:.72s}}
     @keyframes cinePulse{{0%,100%{{opacity:.22;box-shadow:none}}40%,65%{{opacity:1;box-shadow:0 0 9px var(--f1-red)}}}}
     .cine-svg{{width:100%;height:auto;display:block}}
-    .cine-sel{{width:100%;margin-top:8px;background:#0e0f18;border:1px solid #2f324d;color:#e6e8f8;padding:7px 10px;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;outline:none}}
+    .cine-sel{{width:100%;margin-top:8px;background:var(--input-bg);border:1px solid var(--border-hi);color:var(--text);padding:7px 10px;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;outline:none}}
     .cine-sel:focus,.cine-sel:hover{{border-color:var(--cyan)}}
   </style>
   {THEME_HEAD}

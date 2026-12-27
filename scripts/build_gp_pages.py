@@ -284,7 +284,7 @@ def main():
             report_parts.append(f"Telemetry recorded <b>{tm['overtakes']} on-track overtakes</b> and <b>{tm['sc_laps']} Safety Car / Red Flag laps</b>.")
         report_box = (
             f'<section class="card-panel"><h2>📖 Race Summary &amp; Report</h2>'
-            f'<p style="margin:0;color:#d8d8ea;font-size:14px;line-height:1.65">{" ".join(report_parts)}</p></section>'
+            f'<p style="margin:0;color:var(--text);font-size:14px;line-height:1.65">{" ".join(report_parts)}</p></section>'
         ) if report_parts else ""
 
         # Race Day Historical Weather Card (Open-Meteo 1940-2026 Archive)
@@ -538,14 +538,14 @@ def main():
     .crumb{{font-size:12px;color:var(--muted);margin-bottom:10px}}
     .head-row{{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:12px}}
     h1{{margin:0 0 4px;font-size:28px}}
-    .sub-line{{color:#a8a8be;font-size:13.5px;margin:0 0 12px}}
+    .sub-line{{color:var(--muted);font-size:13.5px;margin:0 0 12px}}
     .s-nav-pair{{display:flex;gap:8px}}
-    .s-nav{{background:var(--surface);border:1px solid #2e2e44;padding:6px 11px;border-radius:5px;font-size:12px;font-weight:700;color:#e0e0f0}}
+    .s-nav{{background:var(--surface);border:1px solid var(--border);padding:6px 11px;border-radius:5px;font-size:12px;font-weight:700;color:var(--text)}}
     .s-nav:hover{{border-color:var(--f1-red);color:#fff;text-decoration:none}}
     .cta-row{{display:flex;flex-wrap:wrap;gap:9px;margin:10px 0 16px}}
     .cta{{display:inline-block;background:var(--f1-red);color:#fff;font-weight:800;padding:10px 16px;border-radius:6px;font-size:13px}}
     .cta:hover{{filter:brightness(1.1);text-decoration:none}}
-    .cta-sec{{display:inline-block;background:var(--surface);border:1px solid #2e2e44;color:var(--cyan);font-weight:700;padding:10px 15px;border-radius:6px;font-size:13px}}
+    .cta-sec{{display:inline-block;background:var(--surface);border:1px solid var(--border);color:var(--cyan);font-weight:700;padding:10px 15px;border-radius:6px;font-size:13px}}
     .cta-sec:hover{{border-color:var(--cyan);text-decoration:none}}
     .kpis{{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px;margin:14px 0 18px}}
     .kpi{{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:12px 14px}}
@@ -568,14 +568,14 @@ def main():
     .inc-sub>b{{display:block;font-size:12.5px;color:var(--text-soft);margin-bottom:7px}}
     .rc-log{{margin:0;padding-left:18px;font-size:12px;color:var(--text-soft);display:flex;flex-direction:column;gap:4px}}
     .wx-grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}}
-    .wx-item{{background:var(--surface-hi);border:1px solid #26263c;border-radius:7px;padding:10px 12px}}
+    .wx-item{{background:var(--surface-hi);border:1px solid var(--border);border-radius:7px;padding:10px 12px}}
     .wx-item .wk{{font-size:10.5px;color:var(--muted);text-transform:uppercase}}
     .wx-item .wv{{font-size:17px;font-weight:800;color:#fff;margin-top:2px}}
     .table-wrap{{overflow-x:auto;border:1px solid var(--border);border-radius:8px}}
     table{{width:100%;border-collapse:collapse;background:var(--surface);font-size:12.5px}}
     th,td{{padding:8px 10px;border-bottom:1px solid var(--border);text-align:left;vertical-align:middle}}
     th{{background:var(--surface-hi);color:var(--muted);font-size:11px;text-transform:uppercase;white-space:nowrap}}
-    tr:last-child td{{border-bottom:none}} tr:hover td{{background:#1c1c2b}}
+    tr:last-child td{{border-bottom:none}} tr:hover td{{background:var(--surface-hi)}}
     .mono,.num{{font-family:ui-monospace,monospace;font-size:12px;white-space:nowrap}}
     .num{{font-weight:700;color:var(--cyan)}}
     .pb{{display:inline-block;padding:2px 7px;border-radius:4px;font-family:ui-monospace,monospace;font-size:11px;font-weight:800;white-space:nowrap}}
@@ -583,11 +583,11 @@ def main():
     .pb.p2{{background:rgba(210,210,225,.16);color:var(--text);border:1px solid rgba(210,210,225,.35)}}
     .pb.p3{{background:rgba(205,127,50,.2);color:#f0a860;border:1px solid rgba(205,127,50,.45)}}
     .pb.pts{{background:rgba(0,210,190,.12);color:var(--cyan)}}
-    .pb.fin{{background:var(--surface-hi);color:#c2c2d6}}
+    .pb.fin{{background:var(--surface-hi);color:var(--text-soft)}}
     .pb.dnf{{background:rgba(225,6,0,.2);color:var(--red-soft);border:1px solid rgba(225,6,0,.4)}}
     .pb.dns{{background:rgba(255,135,0,.18);color:#ffaa44;border:1px solid rgba(255,135,0,.4)}}
     .pb.dsq{{background:rgba(190,40,220,.2);color:#e288ff;border:1px solid rgba(190,40,220,.45)}}
-    .pb.nc{{background:#202032;color:var(--muted)}}
+    .pb.nc{{background:var(--surface-hi);color:var(--muted)}}
     .t-tag{{display:inline-block;padding:1px 5px;border-radius:3px;font-size:10px;font-weight:800;font-family:ui-monospace,monospace;margin-right:3px}}
     .t-tag.pole{{background:rgba(255,214,0,.15);color:var(--yellow)}}
     .t-tag.fl{{background:rgba(175,80,255,.2);color:#d29aff}}
