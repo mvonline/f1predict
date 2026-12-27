@@ -123,7 +123,8 @@
           <button type="button" class="f1car3d-btn on" id="f1c3-spin">⟳ Auto-Orbit</button>
         </div>
       </div>`;
-    anchorEl.insertAdjacentElement("afterend", box);
+    anchorEl.insertAdjacentElement(opts.before ? "beforebegin" : "afterend", box);
+    if (opts.before) box.style.margin = "26px 0 18px";
 
     const vp = box.querySelector("#f1c3-vp");
     const loaderEl = box.querySelector("#f1c3-load");
@@ -457,15 +458,17 @@
   function init() {
     const p = location.pathname;
     if (p === "/" || p === "/index.html") {
-      const hero = document.querySelector(".hero-hub");
-      if (hero) {
+      const footer = document.querySelector("footer");
+      const anchor = footer || document.querySelector(".hero-hub");
+      if (anchor) {
         const first = ICONIC_CARS[0];
-        mountStage(hero, {
+        mountStage(anchor, {
           badge: `${first.yr} CHAMPION CAR`,
           title: first.car,
           sub: `· ${first.driver}`,
           colors: first.c,
           interactive: true,
+          before: !!footer,
         });
       }
       return;
