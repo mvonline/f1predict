@@ -150,7 +150,7 @@
     const p = location.pathname;
     if (p === "/" || p === "/index.html" || /\/races\/(gp|season)\/|\/constructors\/[^/]+\//.test(p)) {
       const sc = document.createElement("script");
-      sc.src = "/car-animation.js?v=3d2";
+      sc.src = "/car-animation.js?v=3d3";
       sc.defer = true;
       document.head.appendChild(sc);
     }

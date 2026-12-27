@@ -62,7 +62,7 @@
   }
 
   const CSS = `
-.f1car3d-stage{position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 0%,rgba(225,6,0,.14),transparent 62%),radial-gradient(ellipse at 85% 90%,rgba(0,210,190,.11),transparent 58%),linear-gradient(180deg,#11121c 0%,#0b0c13 100%);border:1px solid #2a2b42;border-radius:14px;padding:16px 18px 14px;margin:0 0 22px;box-shadow:0 16px 40px rgba(0,0,0,.45)}
+.f1car3d-stage{position:relative;width:100%;box-sizing:border-box;overflow:hidden;background:radial-gradient(ellipse at 50% 0%,rgba(225,6,0,.14),transparent 62%),radial-gradient(ellipse at 85% 90%,rgba(0,210,190,.11),transparent 58%),linear-gradient(180deg,#11121c 0%,#0b0c13 100%);border:1px solid #2a2b42;border-radius:14px;padding:16px 18px 14px;margin:0 0 22px;box-shadow:0 16px 40px rgba(0,0,0,.45)}
 .f1car3d-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;position:relative;z-index:3}
 .f1car3d-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 .f1car3d-badge{background:rgba(225,6,0,.18);border:1px solid rgba(225,6,0,.5);color:#ff7e79;font-family:ui-monospace,monospace;font-size:10.5px;font-weight:900;padding:3px 9px;border-radius:99px;letter-spacing:.7px;text-transform:uppercase}
@@ -217,8 +217,8 @@
     controls.enableDamping = true;
     controls.dampingFactor = 0.055;
     controls.enablePan = false;
-    controls.minDistance = 2.6;
-    controls.maxDistance = 9.5;
+    controls.minDistance = 1.45;
+    controls.maxDistance = 12.0;
     controls.minPolarAngle = 0.25;
     controls.maxPolarAngle = Math.PI / 2 - 0.04;
     controls.target.set(0, 0.45, 0);
@@ -494,11 +494,11 @@
     const sM = p.match(/\/races\/season\/(\d{4})/);
     if (sM) {
       const yr = sM[1];
-      const h1 = document.querySelector("h1");
-      const firstTeamCell = document.querySelector("table tbody tr td:nth-child(5), table tbody tr td:nth-child(4)");
+      const anchor = document.querySelector(".head-row") || document.querySelector("h1");
+      const firstTeamCell = document.querySelector("table tbody tr td:nth-child(6), table tbody tr td:nth-child(5)");
       const teamTxt = firstTeamCell ? firstTeamCell.textContent.trim() : "Ferrari";
-      if (h1) {
-        mountStage(h1, {
+      if (anchor) {
+        mountStage(anchor, {
           badge: `${yr} SEASON · 3D`,
           title: `${yr} Formula 1 World Championship`,
           sub: "· Interactive 3D Championship Livery",

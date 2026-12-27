@@ -52,6 +52,7 @@ NAV_GROUPS = [
     ]),
     ("GUIDE", [
         (f"{BASE_URL}/glossary/", "🧠 Knowledge", "glossary"),
+        (f"{BASE_URL}/sounds/", "🔊 Sounds", "sounds"),
         (f"{BASE_URL}/strategy/", "🛞 Strategy", "strategy"),
         (f"{BASE_URL}/calendar/", "📅 2027", "calendar"),
     ]),

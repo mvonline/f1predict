@@ -429,6 +429,19 @@ def main():
     <h2>🧠 F1 Knowledge &amp; Calendar</h2>
   </div>
   <section class="bento two">
+    <article class="hub-card gold">
+      <div class="hc-top">
+        <a class="hc-title" href="/sounds/">🔊 F1 Sound &amp; Engine Encyclopedia</a>
+        <span class="hc-badge">V12 · V10 · V8 · V6</span>
+      </div>
+      <p class="hc-desc">Hear every Formula 1 engine era (19,000 RPM V10, screaming V12, blown-diffuser V8, 2026 Hybrid), rev legendary championship cars, and experience iconic circuit acoustic flybys (Monaco Tunnel, Monza, Eau Rouge) with live RPM &amp; FFT spectrum!</p>
+      <div class="hc-links">
+        <a class="ql go" href="/sounds/">Open Sound Lab →</a>
+        <a class="ql" href="/sounds/#circuits">🏟️ Circuit Flybys</a>
+        <a class="ql" href="/sounds/#cars">🏎️ Legendary Cars</a>
+      </div>
+    </article>
+
     <article class="hub-card cyan">
       <div class="hc-top">
         <a class="hc-title" href="/glossary/">🧠 F1 Engineering &amp; Strategy Knowledge Hub</a>
@@ -512,7 +525,7 @@ def main():
   }};
 }})();
 </script>
-<script defer src="/car-animation.js?v=3d2"></script>
+<script defer src="/car-animation.js?v=3d3"></script>
 {CF_BEACON}
 </body>
 </html>

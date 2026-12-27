@@ -116,7 +116,7 @@
 </head>
 <body>
 <div class="wrap">
-  <header class="site-header"><a class="brand" href="https://f1predict.vafa.one/"><span class="brand-dot"></span><span>F1 BATTLE RADAR</span></a><nav class="nav-links" aria-label="Primary Navigation"><div class="nav-group"><span class="nav-glbl">LIVE</span><a class="nav-link" href="https://f1predict.vafa.one/telemetry/">⚡ Telemetry</a><a class="nav-link" href="https://f1predict.vafa.one/games/">🎮 Games</a><a class="nav-link" href="https://f1predict.vafa.one/predict/">🔮 Predict</a></div><div class="nav-group"><span class="nav-glbl">STATS</span><a class="nav-link" href="https://f1predict.vafa.one/standings/">📊 Standings</a><a class="nav-link" href="https://f1predict.vafa.one/compare/">⚔️ Compare</a><a class="nav-link" href="https://f1predict.vafa.one/records/">🏆 Records</a><a class="nav-link" href="https://f1predict.vafa.one/simulator/">🔄 What-If</a></div><div class="nav-group"><span class="nav-glbl">WIKI</span><a class="nav-link" href="https://f1predict.vafa.one/races/">🏁 Races</a><a class="nav-link" href="https://f1predict.vafa.one/drivers/">🏎️ Drivers</a><a class="nav-link" href="https://f1predict.vafa.one/constructors/">🏭 Teams</a><a class="nav-link active" href="https://f1predict.vafa.one/circuits/">🗺️ Circuits</a><a class="nav-link" href="https://f1predict.vafa.one/atlas/">🌍 Atlas</a></div><div class="nav-group"><span class="nav-glbl">GUIDE</span><a class="nav-link" href="https://f1predict.vafa.one/glossary/">🧠 Knowledge</a><a class="nav-link" href="https://f1predict.vafa.one/strategy/">🛞 Strategy</a><a class="nav-link" href="https://f1predict.vafa.one/calendar/">📅 2027</a></div></nav></header>
+  <header class="site-header"><a class="brand" href="https://f1predict.vafa.one/"><span class="brand-dot"></span><span>F1 BATTLE RADAR</span></a><nav class="nav-links" aria-label="Primary Navigation"><div class="nav-group"><span class="nav-glbl">LIVE</span><a class="nav-link" href="https://f1predict.vafa.one/telemetry/">⚡ Telemetry</a><a class="nav-link" href="https://f1predict.vafa.one/games/">🎮 Games</a><a class="nav-link" href="https://f1predict.vafa.one/predict/">🔮 Predict</a></div><div class="nav-group"><span class="nav-glbl">STATS</span><a class="nav-link" href="https://f1predict.vafa.one/standings/">📊 Standings</a><a class="nav-link" href="https://f1predict.vafa.one/compare/">⚔️ Compare</a><a class="nav-link" href="https://f1predict.vafa.one/records/">🏆 Records</a><a class="nav-link" href="https://f1predict.vafa.one/simulator/">🔄 What-If</a><a class="nav-link" href="https://f1predict.vafa.one/query/">🧠 Ask SQL</a></div><div class="nav-group"><span class="nav-glbl">WIKI</span><a class="nav-link" href="https://f1predict.vafa.one/races/">🏁 Races</a><a class="nav-link" href="https://f1predict.vafa.one/drivers/">🏎️ Drivers</a><a class="nav-link" href="https://f1predict.vafa.one/constructors/">🏭 Teams</a><a class="nav-link active" href="https://f1predict.vafa.one/circuits/">🗺️ Circuits</a><a class="nav-link" href="https://f1predict.vafa.one/atlas/">🌍 Atlas</a></div><div class="nav-group"><span class="nav-glbl">GUIDE</span><a class="nav-link" href="https://f1predict.vafa.one/glossary/">🧠 Knowledge</a><a class="nav-link" href="https://f1predict.vafa.one/sounds/">🔊 Sounds</a><a class="nav-link" href="https://f1predict.vafa.one/strategy/">🛞 Strategy</a><a class="nav-link" href="https://f1predict.vafa.one/calendar/">📅 2027</a></div></nav></header>
   <nav class="crumb"><a href="https://f1predict.vafa.one/">F1 Battle Radar</a> / <a href="https://f1predict.vafa.one/circuits/">F1 Circuits Wiki</a> / Hockenheimring</nav>
 
   <section class="hero">
@@ -146,6 +146,8 @@
         <button class="vbtn on" id="btn-trap">⚡ Speed Trap</button>
         <button class="vbtn on" id="btn-auto">↻ Auto-Rotate</button>
         <label class="v3d-range">3D Relief <input type="range" id="elev-range" min="0.5" max="4.0" step="0.25" value="2.0"></label>
+        <button class="vbtn" id="btn-zin" title="Zoom in (up to 6x)">🔍+</button>
+        <button class="vbtn" id="btn-zout" title="Zoom out">🔍−</button>
         <button class="vbtn" id="btn-reset3d" title="Reset camera">Reset</button>
       </div>
     </div>
@@ -242,9 +244,9 @@
   const pts = D.pts; // [x, y, zNorm, curv]
   const N = pts.length;
 
-  let yaw = 0.65, pitch = 0.68, zoom = 1.0, elevScale = 2.0;
+  let yaw = 0.65, pitch = 0.68, zoom = 1.0, elevScale = 2.0, panX = 0, panY = 0;
   let autoRot = true, colorMode = 'sectors', showMini = true, showTrap = true;
-  let dragging = false, lx = 0, ly = 0;
+  let dragging = false, panning = false, lx = 0, ly = 0;
 
   function resize() {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -291,7 +293,7 @@
     const tz = ry * sp + rz * cp;
     const dist = 3.5;
     const sc = (Math.min(w, h) * 0.46 * zoom) / (dist - ty * 0.48);
-    return { sx: w * 0.5 + rx * sc, sy: h * 0.56 - tz * sc, depth: ty };
+    return { sx: w * 0.5 + panX + rx * sc, sy: h * 0.56 + panY - tz * sc, depth: ty };
   }
 
   function draw3D() {
@@ -474,9 +476,12 @@
     requestAnimationFrame(loop);
   }
 
-  // Pointer drag to orbit 3D
+  // Pointer drag to orbit 3D (Shift+Drag or Right-Click to pan when zoomed in)
+  cv.addEventListener('contextmenu', (e) => e.preventDefault());
   cv.addEventListener('pointerdown', (e) => {
-    dragging = true; autoRot = false;
+    dragging = true;
+    panning = e.shiftKey || e.button === 2;
+    autoRot = false;
     lx = e.clientX; ly = e.clientY;
     cv.setPointerCapture(e.pointerId);
     const btn = document.getElementById('btn-auto');
@@ -484,14 +489,20 @@
   });
   cv.addEventListener('pointermove', (e) => {
     if (!dragging) return;
-    yaw += (e.clientX - lx) * 0.01;
-    pitch = Math.max(0.18, Math.min(1.48, pitch + (e.clientY - ly) * 0.008));
+    if (panning) {
+      panX += (e.clientX - lx);
+      panY += (e.clientY - ly);
+    } else {
+      yaw += (e.clientX - lx) * 0.01;
+      pitch = Math.max(0.12, Math.min(1.52, pitch + (e.clientY - ly) * 0.008));
+    }
     lx = e.clientX; ly = e.clientY;
   });
-  cv.addEventListener('pointerup', () => { dragging = false; });
+  cv.addEventListener('pointerup', () => { dragging = false; panning = false; });
   cv.addEventListener('wheel', (e) => {
     e.preventDefault();
-    zoom = Math.max(0.65, Math.min(2.0, zoom - e.deltaY * 0.0008));
+    const factor = e.deltaY > 0 ? 0.88 : 1.14;
+    zoom = Math.max(0.45, Math.min(6.0, zoom * factor));
   }, { passive: false });
 
   // UI controls
@@ -506,8 +517,12 @@
   if (btnMini) btnMini.addEventListener('click', () => { showMini = !showMini; btnMini.classList.toggle('on', showMini); });
   const btnTrap = document.getElementById('btn-trap');
   if (btnTrap) btnTrap.addEventListener('click', () => { showTrap = !showTrap; btnTrap.classList.toggle('on', showTrap); });
+  const btnZin = document.getElementById('btn-zin');
+  if (btnZin) btnZin.addEventListener('click', () => { zoom = Math.min(6.0, zoom * 1.35); });
+  const btnZout = document.getElementById('btn-zout');
+  if (btnZout) btnZout.addEventListener('click', () => { zoom = Math.max(0.45, zoom / 1.35); });
   const btnReset = document.getElementById('btn-reset3d');
-  if (btnReset) btnReset.addEventListener('click', () => { yaw = 0.65; pitch = 0.68; zoom = 1.0; elevScale = 2.0; document.getElementById('elev-range').value = '2.0'; });
+  if (btnReset) btnReset.addEventListener('click', () => { yaw = 0.65; pitch = 0.68; zoom = 1.0; panX = 0; panY = 0; elevScale = 2.0; document.getElementById('elev-range').value = '2.0'; });
   const rng = document.getElementById('elev-range');
   if (rng) rng.addEventListener('input', () => { elevScale = parseFloat(rng.value); });
 
