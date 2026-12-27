@@ -25,9 +25,8 @@ def main():
         ('href="./races/"', 'href="/races/"'),
         ('href="./drivers/"', 'href="/drivers/"'),
         ('href="./constructors/"', 'href="/constructors/"'),
-        ('href="./circuits/"', 'href="/circuits/"'),
-        ('fetch(`./demos/', 'fetch(`../demos/'),
-        ('fetch("./demos/', 'fetch("../demos/'),
+        ('href="./circuits/', 'href="/circuits/'),
+        ('./demos/', '../demos/'),
     ]
     for old, new in replacements:
         html = html.replace(old, new)

@@ -630,26 +630,26 @@
       </div>
     </div>
     <div class="explore-links">
-      <a href="./circuits/silverstone/">🇬🇧 Silverstone</a>
-      <a href="./circuits/spa/">🇧🇪 Spa-Francorchamps</a>
-      <a href="./circuits/monza/">🇮🇹 Monza</a>
-      <a href="./circuits/monaco/">🇲🇨 Monaco</a>
-      <a href="./circuits/suzuka/">🇯🇵 Suzuka</a>
-      <a href="./circuits/interlagos/">🇧🇷 Interlagos</a>
-      <a href="./circuits/red-bull-ring/">🇦🇹 Red Bull Ring</a>
-      <a href="./circuits/albert-park/">🇦🇺 Albert Park</a>
-      <a href="./circuits/villeneuve/">🇨🇦 Montreal</a>
-      <a href="./circuits/yas-marina/">🇦🇪 Yas Marina</a>
-      <a href="./circuits/madring/">🇪🇸 Madring (2026)</a>
-      <a href="./circuits/imola/">🇮🇹 Imola</a>
-      <a href="./circuits/nurburgring/">🇩🇪 Nürburgring</a>
-      <a href="./circuits/hockenheimring/">🇩🇪 Hockenheimring</a>
-      <a href="./circuits/sepang/">🇲🇾 Sepang</a>
-      <a href="./circuits/istanbul/">🇹🇷 Istanbul Park</a>
-      <a href="./circuits/adelaide/">🇦🇺 Adelaide</a>
-      <a href="./circuits/watkins-glen/">🇺🇸 Watkins Glen</a>
-      <a href="./circuits/kyalami/">🇿🇦 Kyalami</a>
-      <a href="./circuits/pescara/">🇮🇹 Pescara (25.6 km)</a>
+      <a href="/circuits/silverstone/">🇬🇧 Silverstone</a>
+      <a href="/circuits/spa/">🇧🇪 Spa-Francorchamps</a>
+      <a href="/circuits/monza/">🇮🇹 Monza</a>
+      <a href="/circuits/monaco/">🇲🇨 Monaco</a>
+      <a href="/circuits/suzuka/">🇯🇵 Suzuka</a>
+      <a href="/circuits/interlagos/">🇧🇷 Interlagos</a>
+      <a href="/circuits/red-bull-ring/">🇦🇹 Red Bull Ring</a>
+      <a href="/circuits/albert-park/">🇦🇺 Albert Park</a>
+      <a href="/circuits/villeneuve/">🇨🇦 Montreal</a>
+      <a href="/circuits/yas-marina/">🇦🇪 Yas Marina</a>
+      <a href="/circuits/madring/">🇪🇸 Madring (2026)</a>
+      <a href="/circuits/imola/">🇮🇹 Imola</a>
+      <a href="/circuits/nurburgring/">🇩🇪 Nürburgring</a>
+      <a href="/circuits/hockenheimring/">🇩🇪 Hockenheimring</a>
+      <a href="/circuits/sepang/">🇲🇾 Sepang</a>
+      <a href="/circuits/istanbul/">🇹🇷 Istanbul Park</a>
+      <a href="/circuits/adelaide/">🇦🇺 Adelaide</a>
+      <a href="/circuits/watkins-glen/">🇺🇸 Watkins Glen</a>
+      <a href="/circuits/kyalami/">🇿🇦 Kyalami</a>
+      <a href="/circuits/pescara/">🇮🇹 Pescara (25.6 km)</a>
     </div>
   </section>
 
@@ -1316,7 +1316,7 @@ async function loadTrack(sessionKey) {
   currentTrackSession = sessionKey;
   document.getElementById("track-info").textContent = "loading circuit...";
   try {
-    const url = staticMode ? `./demos/track_${sessionKey}.json` : `/api/track/${sessionKey}`;
+    const url = staticMode ? `../demos/track_${sessionKey}.json` : `/api/track/${sessionKey}`;
     const res = await fetch(url);
     trackPts = await res.json();
     document.getElementById("track-info").textContent =
@@ -2085,7 +2085,7 @@ async function initSessions() {
     } catch {}
   }
   if (!data) {
-    // Fallback to 100% static GitHub Pages bundle under ./demos/
+    // Fallback to 100% static GitHub Pages bundle under ../demos/
     staticMode = true;
     document.getElementById("btn-settings").style.display = "none";
     document.getElementById("p-sse").style.display = "none";
