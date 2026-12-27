@@ -2035,7 +2035,12 @@ async function startStaticPlayback(sessionKey, speed, startLap = 1, reloadData =
     const hasCars = fr.k === "status" && Array.isArray(fr.d.cars) && fr.d.cars.length > 0;
     if (startLap > 1) {
       if (fr.k === "status" && (fr.d.lap || 1) >= startLap) break;
-      if (fr.k === "status") recordWormPoint(fr.d.standings, fr.d.lap, fr.d.flag);
+      if (fr.k === "status") {
+        if (Array.isArray(fr.d.standings) && fr.d.standings.length) {
+          latestStandingsRows = [...fr.d.standings].sort((a, b) => (a.pos || 99) - (b.pos || 99));
+        }
+        recordWormPoint(fr.d.standings, fr.d.lap, fr.d.flag);
+      }
       else if (fr.k === "alert") handleAlert(fr.d, true);
       else if (fr.k === "outcome") outcomes.set(fr.d.alert_id, fr.d);
       else if (fr.k === "overtake") overtakesList.unshift(fr.d);
@@ -2068,7 +2073,7 @@ async function startStaticPlayback(sessionKey, speed, startLap = 1, reloadData =
       if (fr.k === "status") handleStatus(fr.d);
       else if (fr.k === "alert") handleAlert(fr.d, false);
       else if (fr.k === "outcome") { outcomes.set(fr.d.alert_id, fr.d); renderAlerts(); }
-      else if (fr.k === "overtake") { overtakesList.unshift(fr.d); renderOvertakes(); }
+      else if (fr.k === "overtake") { overtakesList.unshift(fr.d); renderOvertakes(); applyOvertakeToStandings(fr.d); }
     }
   }, tickMs);
 }
@@ -2748,6 +2753,37 @@ document.getElementById("btn-report").onclick = () => {
 };
 
 let prevLiveDriverPos = new Map();
+
+function applyOvertakeToStandings(ov) {
+  if (!ov || !Array.isArray(latestStandingsRows) || !latestStandingsRows.length) return;
+  const rows = latestStandingsRows.map(r => ({ ...r }));
+  const pIdx = rows.findIndex(r =>
+    (ov.passer != null && r.driver === ov.passer) ||
+    (ov.passer_code && r.code === ov.passer_code)
+  );
+  const dIdx = rows.findIndex(r =>
+    (ov.passed != null && r.driver === ov.passed) ||
+    (ov.passed_code && r.code === ov.passed_code)
+  );
+  if (pIdx === -1) return;
+
+  let targetIdx = -1;
+  if (dIdx !== -1 && pIdx > dIdx) {
+    targetIdx = dIdx;
+  } else if (ov.new_pos != null && ov.new_pos >= 1 && ov.new_pos <= rows.length && pIdx > ov.new_pos - 1) {
+    targetIdx = ov.new_pos - 1;
+  }
+  if (targetIdx === -1 || targetIdx === pIdx) return;
+
+  const [mover] = rows.splice(pIdx, 1);
+  rows.splice(targetIdx, 0, mover);
+  for (let i = 0; i < rows.length; i++) {
+    rows[i].pos = i + 1;
+    const c = cars.get(rows[i].driver);
+    if (c) c.pos = i + 1;
+  }
+  renderStandings(rows);
+}
 
 function renderStandings(rows) {
   if (!Array.isArray(rows) || !rows.length) return;
@@ -3496,6 +3532,7 @@ function connectSse() {
     const ov = JSON.parse(e.data);
     overtakesList.unshift(ov);
     renderOvertakes();
+    applyOvertakeToStandings(ov);
   });
 }
 </script>
