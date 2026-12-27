@@ -56,6 +56,7 @@ TOP_NAV_CSS = """
 def top_nav_html(active: str = "races") -> str:
     links = [
         (f"{BASE_URL}/", "⚡ Live Telemetry", "live"),
+        (f"{BASE_URL}/calendar/", "📅 2027 Calendar", "calendar"),
         (f"{BASE_URL}/races/", "🏁 Races (1950–2026)", "races"),
         (f"{BASE_URL}/classic/", "📼 Classic 2021–2022", "classic"),
         (f"{BASE_URL}/circuits/", "🗺️ F1 Circuits Wiki", "circuits"),
@@ -451,6 +452,7 @@ def main():
 
     sitemap_urls = [
         (f"{BASE_URL}/", "1.0", "daily"),
+        (f"{BASE_URL}/calendar/", "0.95", "weekly"),
         (f"{BASE_URL}/races/", "0.9", "weekly"),
         (f"{BASE_URL}/classic/", "0.8", "monthly"),
         (f"{BASE_URL}/circuits/", "0.9", "weekly"),

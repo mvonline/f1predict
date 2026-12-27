@@ -246,6 +246,7 @@ def rating_bars(val: int, max_val: int = 5, color: str = "#e10600") -> str:
 def nav_bar(active: str = "circuits") -> str:
     links = [
         (f"{BASE_URL}/", "⚡ Live Telemetry", "live"),
+        (f"{BASE_URL}/calendar/", "📅 2027 Calendar", "calendar"),
         (f"{BASE_URL}/races/", "🏁 Races (1950–2026)", "races"),
         (f"{BASE_URL}/classic/", "📼 Classic 2021–2022", "classic"),
         (f"{BASE_URL}/circuits/", "🗺️ F1 Circuits Wiki", "circuits"),
@@ -576,9 +577,9 @@ def render_circuit_page(c: dict, wiki: dict, tech: dict, races: list, sessions: 
 
     is_active = wiki["status"] == "active"
     status_badge = (
-        '<span class="badge active">🟢 ACTIVE · 2026 F1 CALENDAR</span>'
+        '<span class="badge active">🟢 ACTIVE · 2027 F1 CALENDAR</span>'
         if is_active
-        else '<span class="badge historic">🏛 HISTORIC / FORMER F1 CIRCUIT</span>'
+        else '<span class="badge historic">🏛 HISTORIC / OFF-CALENDAR</span>'
     )
 
     total_gps = len(races)
@@ -1068,7 +1069,7 @@ def render_directory_page(entries: list) -> str:
     title = f"Formula 1 Circuits Wiki · All {total_circuits} Active & Historic F1 Tracks (3D Elevation Maps & 1950–2026 Winners)"
     desc = (
         f"Complete technical encyclopedia of all {total_circuits} Formula 1 World Championship circuits "
-        f"({active_count} active 2026 tracks & {historic_count} historic venues) with interactive 3D rotatable elevation maps, "
+        f"({active_count} active 2027 tracks & {historic_count} historic venues) with interactive 3D rotatable elevation maps, "
         f"sectors, mini-sectors, speed traps, layout changes, and {total_gps}+ winners."
     )
 
@@ -1147,12 +1148,12 @@ def render_directory_page(entries: list) -> str:
 <div class="wrap">
   {nav_bar("circuits")}
   <h1>🗺️ Formula 1 Circuits Wiki (1950–2026)</h1>
-  <p class="lead">The complete technical encyclopedia of every Formula 1 World Championship circuit — all <strong>{active_count} active 2026 tracks</strong> and <strong>{historic_count} historic venues</strong>. Every circuit page features an <strong>interactive 3D rotatable elevation map</strong>, FIA sectors &amp; mini-sectors, speed traps, technical engineering specs, layout evolution timelines, and full 1950–2026 winners.</p>
+  <p class="lead">The complete technical encyclopedia of every Formula 1 World Championship circuit — all <strong>{active_count} active 2027 calendar tracks</strong> and <strong>{historic_count} historic / off-calendar venues</strong>. Every circuit page features an <strong>interactive 3D rotatable elevation map</strong>, FIA sectors &amp; mini-sectors, speed traps, technical engineering specs, layout evolution timelines, and full 1950–2026 winners.</p>
 
   <section class="kpis">
     <div class="kpi"><div class="k">Total F1 Circuits</div><div class="v">{total_circuits}</div></div>
-    <div class="kpi"><div class="k">Active (2026 Calendar)</div><div class="v" style="color:#00e075">{active_count}</div></div>
-    <div class="kpi"><div class="k">Historic / Former</div><div class="v" style="color:#ffd600">{historic_count}</div></div>
+    <div class="kpi"><div class="k">Active (2027 Calendar)</div><div class="v" style="color:#00e075">{active_count}</div></div>
+    <div class="kpi"><div class="k">Historic / Off-Calendar</div><div class="v" style="color:#ffd600">{historic_count}</div></div>
     <div class="kpi"><div class="k">Championship GPs</div><div class="v" style="color:#e10600">{total_gps:,}</div></div>
   </section>
 

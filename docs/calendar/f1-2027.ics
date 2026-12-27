@@ -1,0 +1,966 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//F1 Battle Radar//2027 F1 Calendar//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:Formula 1 2027 Calendar (F1 Battle Radar)
+BEGIN:VEVENT
+UID:f1-2027-r01-fp1@f1predict.vafa.one
+DTSTART:20270312T133000Z
+DTEND:20270312T143000Z
+SUMMARY:F1 R01 Bahrain Grand Prix — Practice 1
+LOCATION:Bahrain International Circuit, Sakhir, Bahrain
+DESCRIPTION:2027 Formula 1 Round 1 at Bahrain International Circuit. 3D Circuit Wiki: https://f1predict.vafa.one/circuits/bahrain/
+END:VEVENT
+BEGIN:VEVENT
+UID:f1-2027-r01-sq@f1predict.vafa.one
+DTSTART:20270312T163000Z
+DTEND:20270312T171500Z
+SUMMARY:F1 R01 Bahrain Grand Prix — Sprint Qualifying
+LOCATION:Bahrain International Circuit, Sakhir, Bahrain
+DESCRIPTION:2027 Formula 1 Round 1 at Bahrain International Circuit. 3D Circuit Wiki: https://f1predict.vafa.one/circuits/bahrain/
+END:VEVENT
+BEGIN:VEVENT
+UID:f1-2027-r01-spr@f1predict.vafa.one
+DTSTART:20270313T120000Z
+DTEND:20270313T124500Z
+SUMMARY:F1 R01 Bahrain Grand Prix — Sprint Race
+LOCATION:Bahrain International Circuit, Sakhir, Bahrain
+DESCRIPTION:2027 Formula 1 Round 1 at Bahrain International Circuit. 3D Circuit Wiki: https://f1predict.vafa.one/circuits/bahrain/
+END:VEVENT
+BEGIN:VEVENT
+UID:f1-2027-r01-q@f1predict.vafa.one
+DTSTART:20270313T160000Z
+DTEND:20270313T170000Z
+SUMMARY:F1 R01 Bahrain Grand Prix — Qualifying
+LOCATION:Bahrain International Circuit, Sakhir, Bahrain
+DESCRIPTION:2027 Formula 1 Round 1 at Bahrain International Circuit. 3D Circuit Wiki: https://f1predict.vafa.one/circuits/bahrain/
+END:VEVENT
+BEGIN:VEVENT
+UID:f1-2027-r01-gp@f1predict.vafa.one
+DTSTART:20270314T150000Z
+DTEND:20270314T170000Z
+SUMMARY:F1 R01 Bahrain Grand Prix — Grand Prix Race
+LOCATION:Bahrain International Circuit, Sakhir, Bahrain
+DESCRIPTION:2027 Formula 1 Round 1 at Bahrain International Circuit. 3D Circuit Wiki: https://f1predict.vafa.one/circuits/bahrain/
+END:VEVENT
+BEGIN:VEVENT
+UID:f1-2027-r02-fp1@f1predict.vafa.one
+DTSTART:20270319T153000Z
+DTEND:20270319T163000Z
+SUMMARY:F1 R02 Saudi Arabian Grand Prix — Practice 1
+LOCATION:Jeddah Corniche Circuit, Jeddah, Saudi Arabia
+DESCRIPTION:2027 Formula 1 Round 2 at Jeddah Corniche Circuit. 3D Circuit Wiki: https://f1predict.vafa.one/circuits/jeddah/
+END:VEVENT
+BEGIN:VEVENT
+UID:f1-2027-r02-fp2@f1predict.vafa.one
+DTSTART:20270319T180000Z
+DTEND:20270319T190000Z
+SUMMARY:F1 R02 Saudi Arabian Grand Prix — Practice 2
+LOCATION:Jeddah Corniche Circuit, Jeddah, Saudi Arabia
+DESCRIPTION:2027 Formula 1 Round 2 at Jeddah Corniche Circuit. 3D Circuit Wiki: https://f1predict.vafa.one/circuits/jeddah/
+END:VEVENT
+BEGIN:VEVENT
+UID:f1-2027-r02-fp3@f1predict.vafa.one
+DTSTART:20270320T143000Z
+DTEND:20270320T153000Z
+SUMMARY:F1 R02 Saudi Arabian Grand Prix — Practice 3
+LOCATION:Jeddah Corniche Circuit, Jeddah, Saudi Arabia
+DESCRIPTION:2027 Formula 1 Round 2 at Jeddah Corniche Circuit. 3D Circuit Wiki: https://f1predict.vafa.one/circuits/jeddah/
+END:VEVENT
+BEGIN:VEVENT
+UID:f1-2027-r02-q@f1predict.vafa.one
+DTSTART:20270320T180000Z
+DTEND:20270320T190000Z
+SUMMARY:F1 R02 Saudi Arabian Grand Prix — Qualifying
+LOCATION:Jeddah Corniche Circuit, Jeddah, Saudi Arabia
+DESCRIPTION:2027 Formula 1 Round 2 at Jeddah Corniche Circuit. 3D Circuit Wiki: https://f1predict.vafa.one/circuits/jeddah/
+END:VEVENT
+BEGIN:VEVENT
+UID:f1-2027-r02-gp@f1predict.vafa.one
+DTSTART:20270321T170000Z
+DTEND:20270321T190000Z
+SUMMARY:F1 R02 Saudi Arabian Grand Prix — Grand Prix Race
+LOCATION:Jeddah Corniche Circuit, Jeddah, Saudi Arabia
+DESCRIPTION:2027 Formula 1 Round 2 at Jeddah Corniche Circuit. 3D Circuit Wiki: https://f1predict.vafa.one/circuits/jeddah/
+END:VEVENT
+BEGIN:VEVENT
+UID:f1-2027-r03-fp1@f1predict.vafa.one
+DTSTART:20270402T033000Z
+DTEND:20270402T043000Z
+SUMMARY:F1 R03 Australian Grand Prix — Practice 1
+LOCATION:Albert Park Grand Prix Circuit, Melbourne, Australia
+DESCRIPTION:2027 Formula 1 Round 3 at Albert Park Grand Prix Circuit. 3D Circuit Wiki: https://f1predict.vafa.one/circuits/albert-park/
+END:VEVENT
+BEGIN:VEVENT
+UID:f1-2027-r03-sq@f1predict.vafa.one
+DTSTART:20270402T063000Z
+DTEND:20270402T071500Z
+SUMMARY:F1 R03 Australian Grand Prix — Sprint Qualifying
+LOCATION:Albert Park Grand Prix Circuit, Melbourne, Australia
+DESCRIPTION:2027 Formula 1 Round 3 at Albert Park Grand Prix Circuit. 3D Circuit Wiki: https://f1predict.vafa.one/circuits/albert-park/
+END:VEVENT
+BEGIN:VEVENT
+UID:f1-2027-r03-spr@f1predict.vafa.one
+DTSTART:20270403T020000Z
+DTEND:20270403T024500Z
+SUMMARY:F1 R03 Australian Grand Prix — Sprint Race
+LOCATION:Albert Park Grand Prix Circuit, Melbourne, Australia
+DESCRIPTION:2027 Formula 1 Round 3 at Albert Park Grand Prix Circuit. 3D Circuit Wiki: https://f1predict.vafa.one/circuits/albert-park/
+END:VEVENT
+BEGIN:VEVENT
+UID:f1-2027-r03-q@f1predict.vafa.one
+DTSTART:20270403T060000Z
+DTEND:20270403T070000Z
+SUMMARY:F1 R03 Australian Grand Prix — Qualifying
+LOCATION:Albert Park Grand Prix Circuit, Melbourne, Australia
+DESCRIPTION:2027 Formula 1 Round 3 at Albert Park Grand Prix Circuit. 3D Circuit Wiki: https://f1predict.vafa.one/circuits/albert-park/
+END:VEVENT
+BEGIN:VEVENT
+UID:f1-2027-r03-gp@f1predict.vafa.one
+DTSTART:20270404T050000Z
+DTEND:20270404T070000Z
+SUMMARY:F1 R03 Australian Grand Prix — Grand Prix Race
+LOCATION:Albert Park Grand Prix Circuit, Melbourne, Australia
+DESCRIPTION:2027 Formula 1 Round 3 at Albert Park Grand Prix Circuit. 3D Circuit Wiki: https://f1predict.vafa.one/circuits/albert-park/
+END:VEVENT
+BEGIN:VEVENT
+UID:f1-2027-r04-fp1@f1predict.vafa.one
+DTSTART:20270409T033000Z
+DTEND:20270409T043000Z
+SUMMARY:F1 R04 Japanese Grand Prix — Practice 1
+LOCATION:Suzuka Circuit, Suzuka, Japan
+DESCRIPTION:2027 Formula 1 Round 4 at Suzuka Circuit. 3D Circuit Wiki: https://f1predict.vafa.one/circuits/suzuka/
+END:VEVENT
+BEGIN:VEVENT
+UID:f1-2027-r04-sq@f1predict.vafa.one
+DTSTART:20270409T063000Z
+DTEND:20270409T071500Z
+SUMMARY:F1 R04 Japanese Grand Prix — Sprint Qualifying
+LOCATION:Suzuka Circuit, Suzuka, Japan
+DESCRIPTION:2027 Formula 1 Round 4 at Suzuka Circuit. 3D Circuit Wiki: https://f1predict.vafa.one/circuits/suzuka/
+END:VEVENT
+BEGIN:VEVENT
+UID:f1-2027-r04-spr@f1predict.vafa.one
+DTSTART:20270410T020000Z
+DTEND:20270410T024500Z
+SUMMARY:F1 R04 Japanese Grand Prix — Sprint Race
+LOCATION:Suzuka Circuit, Suzuka, Japan
+DESCRIPTION:2027 Formula 1 Round 4 at Suzuka Circuit. 3D Circuit Wiki: https://f1predict.vafa.one/circuits/suzuka/
+END:VEVENT
+BEGIN:VEVENT
+UID:f1-2027-r04-q@f1predict.vafa.one
+DTSTART:20270410T060000Z
+DTEND:20270410T070000Z
+SUMMARY:F1 R04 Japanese Grand Prix — Qualifying
+LOCATION:Suzuka Circuit, Suzuka, Japan
+DESCRIPTION:2027 Formula 1 Round 4 at Suzuka Circuit. 3D Circuit Wiki: https://f1predict.vafa.one/circuits/suzuka/
+END:VEVENT
+BEGIN:VEVENT
+UID:f1-2027-r04-gp@f1predict.vafa.one
+DTSTART:20270411T050000Z
+DTEND:20270411T070000Z
+SUMMARY:F1 R04 Japanese Grand Prix — Grand Prix Race
+LOCATION:Suzuka Circuit, Suzuka, Japan
+DESCRIPTION:2027 Formula 1 Round 4 at Suzuka Circuit. 3D Circuit Wiki: https://f1predict.vafa.one/circuits/suzuka/
+END:VEVENT
+BEGIN:VEVENT
+UID:f1-2027-r05-fp1@f1predict.vafa.one
+DTSTART:20270416T053000Z
+DTEND:20270416T063000Z
+SUMMARY:F1 R05 Chinese Grand Prix — Practice 1
+LOCATION:Shanghai International Circuit, Shanghai, China
+DESCRIPTION:2027 Formula 1 Round 5 at Shanghai International Circuit. 3D Circuit Wiki: https://f1predict.vafa.one/circuits/shanghai/
+END:VEVENT
+BEGIN:VEVENT
+UID:f1-2027-r05-fp2@f1predict.vafa.one
+DTSTART:20270416T080000Z
+DTEND:20270416T090000Z
+SUMMARY:F1 R05 Chinese Grand Prix — Practice 2
+LOCATION:Shanghai International Circuit, Shanghai, China
+DESCRIPTION:2027 Formula 1 Round 5 at Shanghai International Circuit. 3D Circuit Wiki: https://f1predict.vafa.one/circuits/shanghai/
+END:VEVENT
+BEGIN:VEVENT
+UID:f1-2027-r05-fp3@f1predict.vafa.one
+DTSTART:20270417T043000Z
+DTEND:20270417T053000Z
+SUMMARY:F1 R05 Chinese Grand Prix — Practice 3
+LOCATION:Shanghai International Circuit, Shanghai, China
+DESCRIPTION:2027 Formula 1 Round 5 at Shanghai International Circuit. 3D Circuit Wiki: https://f1predict.vafa.one/circuits/shanghai/
+END:VEVENT
+BEGIN:VEVENT
+UID:f1-2027-r05-q@f1predict.vafa.one
+DTSTART:20270417T080000Z
+DTEND:20270417T090000Z
+SUMMARY:F1 R05 Chinese Grand Prix — Qualifying
+LOCATION:Shanghai International Circuit, Shanghai, China
+DESCRIPTION:2027 Formula 1 Round 5 at Shanghai International Circuit. 3D Circuit Wiki: https://f1predict.vafa.one/circuits/shanghai/
+END:VEVENT
+BEGIN:VEVENT
+UID:f1-2027-r05-gp@f1predict.vafa.one
+DTSTART:20270418T070000Z
+DTEND:20270418T090000Z
+SUMMARY:F1 R05 Chinese Grand Prix — Grand Prix Race
+LOCATION:Shanghai International Circuit, Shanghai, China
+DESCRIPTION:2027 Formula 1 Round 5 at Shanghai International Circuit. 3D Circuit Wiki: https://f1predict.vafa.one/circuits/shanghai/
+END:VEVENT
+BEGIN:VEVENT
+UID:f1-2027-r06-fp1@f1predict.vafa.one
+DTSTART:20270430T183000Z
+DTEND:20270430T193000Z
+SUMMARY:F1 R06 Miami Grand Prix — Practice 1
+LOCATION:Miami International Autodrome, Miami, USA
+DESCRIPTION:2027 Formula 1 Round 6 at Miami International Autodrome. 3D Circuit Wiki: https://f1predict.vafa.one/circuits/miami/
+END:VEVENT
+BEGIN:VEVENT
+UID:f1-2027-r06-fp2@f1predict.vafa.one
+DTSTART:20270430T210000Z
+DTEND:20270430T220000Z
+SUMMARY:F1 R06 Miami Grand Prix — Practice 2
+LOCATION:Miami International Autodrome, Miami, USA
+DESCRIPTION:2027 Formula 1 Round 6 at Miami International Autodrome. 3D Circuit Wiki: https://f1predict.vafa.one/circuits/miami/
+END:VEVENT
+BEGIN:VEVENT
+UID:f1-2027-r06-fp3@f1predict.vafa.one
+DTSTART:20270501T173000Z
+DTEND:20270501T183000Z
+SUMMARY:F1 R06 Miami Grand Prix — Practice 3
+LOCATION:Miami International Autodrome, Miami, USA
+DESCRIPTION:2027 Formula 1 Round 6 at Miami International Autodrome. 3D Circuit Wiki: https://f1predict.vafa.one/circuits/miami/
+END:VEVENT
+BEGIN:VEVENT
+UID:f1-2027-r06-q@f1predict.vafa.one
+DTSTART:20270501T210000Z
+DTEND:20270501T220000Z
+SUMMARY:F1 R06 Miami Grand Prix — Qualifying
+LOCATION:Miami International Autodrome, Miami, USA
+DESCRIPTION:2027 Formula 1 Round 6 at Miami International Autodrome. 3D Circuit Wiki: https://f1predict.vafa.one/circuits/miami/
+END:VEVENT
+BEGIN:VEVENT
+UID:f1-2027-r06-gp@f1predict.vafa.one
+DTSTART:20270502T200000Z
+DTEND:20270502T220000Z
+SUMMARY:F1 R06 Miami Grand Prix — Grand Prix Race
+LOCATION:Miami International Autodrome, Miami, USA
+DESCRIPTION:2027 Formula 1 Round 6 at Miami International Autodrome. 3D Circuit Wiki: https://f1predict.vafa.one/circuits/miami/
+END:VEVENT
+BEGIN:VEVENT
+UID:f1-2027-r07-fp1@f1predict.vafa.one
+DTSTART:20270521T163000Z
+DTEND:20270521T173000Z
+SUMMARY:F1 R07 Canadian Grand Prix — Practice 1
+LOCATION:Circuit Gilles Villeneuve, Montreal, Canada
+DESCRIPTION:2027 Formula 1 Round 7 at Circuit Gilles Villeneuve. 3D Circuit Wiki: https://f1predict.vafa.one/circuits/villeneuve/
+END:VEVENT
+BEGIN:VEVENT
+UID:f1-2027-r07-sq@f1predict.vafa.one
+DTSTART:20270521T193000Z
+DTEND:20270521T201500Z
+SUMMARY:F1 R07 Canadian Grand Prix — Sprint Qualifying
+LOCATION:Circuit Gilles Villeneuve, Montreal, Canada
+DESCRIPTION:2027 Formula 1 Round 7 at Circuit Gilles Villeneuve. 3D Circuit Wiki: https://f1predict.vafa.one/circuits/villeneuve/
+END:VEVENT
+BEGIN:VEVENT
+UID:f1-2027-r07-spr@f1predict.vafa.one
+DTSTART:20270522T150000Z
+DTEND:20270522T154500Z
+SUMMARY:F1 R07 Canadian Grand Prix — Sprint Race
+LOCATION:Circuit Gilles Villeneuve, Montreal, Canada
+DESCRIPTION:2027 Formula 1 Round 7 at Circuit Gilles Villeneuve. 3D Circuit Wiki: https://f1predict.vafa.one/circuits/villeneuve/
+END:VEVENT
+BEGIN:VEVENT
+UID:f1-2027-r07-q@f1predict.vafa.one
+DTSTART:20270522T190000Z
+DTEND:20270522T200000Z
+SUMMARY:F1 R07 Canadian Grand Prix — Qualifying
+LOCATION:Circuit Gilles Villeneuve, Montreal, Canada
+DESCRIPTION:2027 Formula 1 Round 7 at Circuit Gilles Villeneuve. 3D Circuit Wiki: https://f1predict.vafa.one/circuits/villeneuve/
+END:VEVENT
+BEGIN:VEVENT
+UID:f1-2027-r07-gp@f1predict.vafa.one
+DTSTART:20270523T180000Z
+DTEND:20270523T200000Z
+SUMMARY:F1 R07 Canadian Grand Prix — Grand Prix Race
+LOCATION:Circuit Gilles Villeneuve, Montreal, Canada
+DESCRIPTION:2027 Formula 1 Round 7 at Circuit Gilles Villeneuve. 3D Circuit Wiki: https://f1predict.vafa.one/circuits/villeneuve/
+END:VEVENT
+BEGIN:VEVENT
+UID:f1-2027-r08-fp1@f1predict.vafa.one
+DTSTART:20270604T113000Z
+DTEND:20270604T123000Z
+SUMMARY:F1 R08 Monaco Grand Prix — Practice 1
+LOCATION:Circuit de Monaco, Monte Carlo, Monaco
+DESCRIPTION:2027 Formula 1 Round 8 at Circuit de Monaco. 3D Circuit Wiki: https://f1predict.vafa.one/circuits/monaco/
+END:VEVENT
+BEGIN:VEVENT
+UID:f1-2027-r08-sq@f1predict.vafa.one
+DTSTART:20270604T143000Z
+DTEND:20270604T151500Z
+SUMMARY:F1 R08 Monaco Grand Prix — Sprint Qualifying
+LOCATION:Circuit de Monaco, Monte Carlo, Monaco
+DESCRIPTION:2027 Formula 1 Round 8 at Circuit de Monaco. 3D Circuit Wiki: https://f1predict.vafa.one/circuits/monaco/
+END:VEVENT
+BEGIN:VEVENT
+UID:f1-2027-r08-spr@f1predict.vafa.one
+DTSTART:20270605T100000Z
+DTEND:20270605T104500Z
+SUMMARY:F1 R08 Monaco Grand Prix — Sprint Race
+LOCATION:Circuit de Monaco, Monte Carlo, Monaco
+DESCRIPTION:2027 Formula 1 Round 8 at Circuit de Monaco. 3D Circuit Wiki: https://f1predict.vafa.one/circuits/monaco/
+END:VEVENT
+BEGIN:VEVENT
+UID:f1-2027-r08-q@f1predict.vafa.one
+DTSTART:20270605T140000Z
+DTEND:20270605T150000Z
+SUMMARY:F1 R08 Monaco Grand Prix — Qualifying
+LOCATION:Circuit de Monaco, Monte Carlo, Monaco
+DESCRIPTION:2027 Formula 1 Round 8 at Circuit de Monaco. 3D Circuit Wiki: https://f1predict.vafa.one/circuits/monaco/
+END:VEVENT
+BEGIN:VEVENT
+UID:f1-2027-r08-gp@f1predict.vafa.one
+DTSTART:20270606T130000Z
+DTEND:20270606T150000Z
+SUMMARY:F1 R08 Monaco Grand Prix — Grand Prix Race
+LOCATION:Circuit de Monaco, Monte Carlo, Monaco
+DESCRIPTION:2027 Formula 1 Round 8 at Circuit de Monaco. 3D Circuit Wiki: https://f1predict.vafa.one/circuits/monaco/
+END:VEVENT
+BEGIN:VEVENT
+UID:f1-2027-r09-fp1@f1predict.vafa.one
+DTSTART:20270618T123000Z
+DTEND:20270618T133000Z
+SUMMARY:F1 R09 Portuguese Grand Prix — Practice 1
+LOCATION:Autódromo Internacional do Algarve, Portimão, Portugal
+DESCRIPTION:2027 Formula 1 Round 9 at Autódromo Internacional do Algarve. 3D Circuit Wiki: https://f1predict.vafa.one/circuits/portimao/
+END:VEVENT
+BEGIN:VEVENT
+UID:f1-2027-r09-fp2@f1predict.vafa.one
+DTSTART:20270618T150000Z
+DTEND:20270618T160000Z
+SUMMARY:F1 R09 Portuguese Grand Prix — Practice 2
+LOCATION:Autódromo Internacional do Algarve, Portimão, Portugal
+DESCRIPTION:2027 Formula 1 Round 9 at Autódromo Internacional do Algarve. 3D Circuit Wiki: https://f1predict.vafa.one/circuits/portimao/
+END:VEVENT
+BEGIN:VEVENT
+UID:f1-2027-r09-fp3@f1predict.vafa.one
+DTSTART:20270619T113000Z
+DTEND:20270619T123000Z
+SUMMARY:F1 R09 Portuguese Grand Prix — Practice 3
+LOCATION:Autódromo Internacional do Algarve, Portimão, Portugal
+DESCRIPTION:2027 Formula 1 Round 9 at Autódromo Internacional do Algarve. 3D Circuit Wiki: https://f1predict.vafa.one/circuits/portimao/
+END:VEVENT
+BEGIN:VEVENT
+UID:f1-2027-r09-q@f1predict.vafa.one
+DTSTART:20270619T150000Z
+DTEND:20270619T160000Z
+SUMMARY:F1 R09 Portuguese Grand Prix — Qualifying
+LOCATION:Autódromo Internacional do Algarve, Portimão, Portugal
+DESCRIPTION:2027 Formula 1 Round 9 at Autódromo Internacional do Algarve. 3D Circuit Wiki: https://f1predict.vafa.one/circuits/portimao/
+END:VEVENT
+BEGIN:VEVENT
+UID:f1-2027-r09-gp@f1predict.vafa.one
+DTSTART:20270620T140000Z
+DTEND:20270620T160000Z
+SUMMARY:F1 R09 Portuguese Grand Prix — Grand Prix Race
+LOCATION:Autódromo Internacional do Algarve, Portimão, Portugal
+DESCRIPTION:2027 Formula 1 Round 9 at Autódromo Internacional do Algarve. 3D Circuit Wiki: https://f1predict.vafa.one/circuits/portimao/
+END:VEVENT
+BEGIN:VEVENT
+UID:f1-2027-r10-fp1@f1predict.vafa.one
+DTSTART:20270702T123000Z
+DTEND:20270702T133000Z
+SUMMARY:F1 R10 British Grand Prix — Practice 1
+LOCATION:Silverstone Circuit, Silverstone, UK
+DESCRIPTION:2027 Formula 1 Round 10 at Silverstone Circuit. 3D Circuit Wiki: https://f1predict.vafa.one/circuits/silverstone/
+END:VEVENT
+BEGIN:VEVENT
+UID:f1-2027-r10-sq@f1predict.vafa.one
+DTSTART:20270702T153000Z
+DTEND:20270702T161500Z
+SUMMARY:F1 R10 British Grand Prix — Sprint Qualifying
+LOCATION:Silverstone Circuit, Silverstone, UK
+DESCRIPTION:2027 Formula 1 Round 10 at Silverstone Circuit. 3D Circuit Wiki: https://f1predict.vafa.one/circuits/silverstone/
+END:VEVENT
+BEGIN:VEVENT
+UID:f1-2027-r10-spr@f1predict.vafa.one
+DTSTART:20270703T110000Z
+DTEND:20270703T114500Z
+SUMMARY:F1 R10 British Grand Prix — Sprint Race
+LOCATION:Silverstone Circuit, Silverstone, UK
+DESCRIPTION:2027 Formula 1 Round 10 at Silverstone Circuit. 3D Circuit Wiki: https://f1predict.vafa.one/circuits/silverstone/
+END:VEVENT
+BEGIN:VEVENT
+UID:f1-2027-r10-q@f1predict.vafa.one
+DTSTART:20270703T150000Z
+DTEND:20270703T160000Z
+SUMMARY:F1 R10 British Grand Prix — Qualifying
+LOCATION:Silverstone Circuit, Silverstone, UK
+DESCRIPTION:2027 Formula 1 Round 10 at Silverstone Circuit. 3D Circuit Wiki: https://f1predict.vafa.one/circuits/silverstone/
+END:VEVENT
+BEGIN:VEVENT
+UID:f1-2027-r10-gp@f1predict.vafa.one
+DTSTART:20270704T140000Z
+DTEND:20270704T160000Z
+SUMMARY:F1 R10 British Grand Prix — Grand Prix Race
+LOCATION:Silverstone Circuit, Silverstone, UK
+DESCRIPTION:2027 Formula 1 Round 10 at Silverstone Circuit. 3D Circuit Wiki: https://f1predict.vafa.one/circuits/silverstone/
+END:VEVENT
+BEGIN:VEVENT
+UID:f1-2027-r11-fp1@f1predict.vafa.one
+DTSTART:20270709T113000Z
+DTEND:20270709T123000Z
+SUMMARY:F1 R11 Austrian Grand Prix — Practice 1
+LOCATION:Red Bull Ring, Spielberg, Austria
+DESCRIPTION:2027 Formula 1 Round 11 at Red Bull Ring. 3D Circuit Wiki: https://f1predict.vafa.one/circuits/red-bull-ring/
+END:VEVENT
+BEGIN:VEVENT
+UID:f1-2027-r11-fp2@f1predict.vafa.one
+DTSTART:20270709T140000Z
+DTEND:20270709T150000Z
+SUMMARY:F1 R11 Austrian Grand Prix — Practice 2
+LOCATION:Red Bull Ring, Spielberg, Austria
+DESCRIPTION:2027 Formula 1 Round 11 at Red Bull Ring. 3D Circuit Wiki: https://f1predict.vafa.one/circuits/red-bull-ring/
+END:VEVENT
+BEGIN:VEVENT
+UID:f1-2027-r11-fp3@f1predict.vafa.one
+DTSTART:20270710T103000Z
+DTEND:20270710T113000Z
+SUMMARY:F1 R11 Austrian Grand Prix — Practice 3
+LOCATION:Red Bull Ring, Spielberg, Austria
+DESCRIPTION:2027 Formula 1 Round 11 at Red Bull Ring. 3D Circuit Wiki: https://f1predict.vafa.one/circuits/red-bull-ring/
+END:VEVENT
+BEGIN:VEVENT
+UID:f1-2027-r11-q@f1predict.vafa.one
+DTSTART:20270710T140000Z
+DTEND:20270710T150000Z
+SUMMARY:F1 R11 Austrian Grand Prix — Qualifying
+LOCATION:Red Bull Ring, Spielberg, Austria
+DESCRIPTION:2027 Formula 1 Round 11 at Red Bull Ring. 3D Circuit Wiki: https://f1predict.vafa.one/circuits/red-bull-ring/
+END:VEVENT
+BEGIN:VEVENT
+UID:f1-2027-r11-gp@f1predict.vafa.one
+DTSTART:20270711T130000Z
+DTEND:20270711T150000Z
+SUMMARY:F1 R11 Austrian Grand Prix — Grand Prix Race
+LOCATION:Red Bull Ring, Spielberg, Austria
+DESCRIPTION:2027 Formula 1 Round 11 at Red Bull Ring. 3D Circuit Wiki: https://f1predict.vafa.one/circuits/red-bull-ring/
+END:VEVENT
+BEGIN:VEVENT
+UID:f1-2027-r12-fp1@f1predict.vafa.one
+DTSTART:20270723T113000Z
+DTEND:20270723T123000Z
+SUMMARY:F1 R12 Belgian Grand Prix — Practice 1
+LOCATION:Circuit de Spa-Francorchamps, Spa, Belgium
+DESCRIPTION:2027 Formula 1 Round 12 at Circuit de Spa-Francorchamps. 3D Circuit Wiki: https://f1predict.vafa.one/circuits/spa/
+END:VEVENT
+BEGIN:VEVENT
+UID:f1-2027-r12-fp2@f1predict.vafa.one
+DTSTART:20270723T140000Z
+DTEND:20270723T150000Z
+SUMMARY:F1 R12 Belgian Grand Prix — Practice 2
+LOCATION:Circuit de Spa-Francorchamps, Spa, Belgium
+DESCRIPTION:2027 Formula 1 Round 12 at Circuit de Spa-Francorchamps. 3D Circuit Wiki: https://f1predict.vafa.one/circuits/spa/
+END:VEVENT
+BEGIN:VEVENT
+UID:f1-2027-r12-fp3@f1predict.vafa.one
+DTSTART:20270724T103000Z
+DTEND:20270724T113000Z
+SUMMARY:F1 R12 Belgian Grand Prix — Practice 3
+LOCATION:Circuit de Spa-Francorchamps, Spa, Belgium
+DESCRIPTION:2027 Formula 1 Round 12 at Circuit de Spa-Francorchamps. 3D Circuit Wiki: https://f1predict.vafa.one/circuits/spa/
+END:VEVENT
+BEGIN:VEVENT
+UID:f1-2027-r12-q@f1predict.vafa.one
+DTSTART:20270724T140000Z
+DTEND:20270724T150000Z
+SUMMARY:F1 R12 Belgian Grand Prix — Qualifying
+LOCATION:Circuit de Spa-Francorchamps, Spa, Belgium
+DESCRIPTION:2027 Formula 1 Round 12 at Circuit de Spa-Francorchamps. 3D Circuit Wiki: https://f1predict.vafa.one/circuits/spa/
+END:VEVENT
+BEGIN:VEVENT
+UID:f1-2027-r12-gp@f1predict.vafa.one
+DTSTART:20270725T130000Z
+DTEND:20270725T150000Z
+SUMMARY:F1 R12 Belgian Grand Prix — Grand Prix Race
+LOCATION:Circuit de Spa-Francorchamps, Spa, Belgium
+DESCRIPTION:2027 Formula 1 Round 12 at Circuit de Spa-Francorchamps. 3D Circuit Wiki: https://f1predict.vafa.one/circuits/spa/
+END:VEVENT
+BEGIN:VEVENT
+UID:f1-2027-r13-fp1@f1predict.vafa.one
+DTSTART:20270730T113000Z
+DTEND:20270730T123000Z
+SUMMARY:F1 R13 Hungarian Grand Prix — Practice 1
+LOCATION:Hungaroring, Budapest, Hungary
+DESCRIPTION:2027 Formula 1 Round 13 at Hungaroring. 3D Circuit Wiki: https://f1predict.vafa.one/circuits/hungaroring/
+END:VEVENT
+BEGIN:VEVENT
+UID:f1-2027-r13-fp2@f1predict.vafa.one
+DTSTART:20270730T140000Z
+DTEND:20270730T150000Z
+SUMMARY:F1 R13 Hungarian Grand Prix — Practice 2
+LOCATION:Hungaroring, Budapest, Hungary
+DESCRIPTION:2027 Formula 1 Round 13 at Hungaroring. 3D Circuit Wiki: https://f1predict.vafa.one/circuits/hungaroring/
+END:VEVENT
+BEGIN:VEVENT
+UID:f1-2027-r13-fp3@f1predict.vafa.one
+DTSTART:20270731T103000Z
+DTEND:20270731T113000Z
+SUMMARY:F1 R13 Hungarian Grand Prix — Practice 3
+LOCATION:Hungaroring, Budapest, Hungary
+DESCRIPTION:2027 Formula 1 Round 13 at Hungaroring. 3D Circuit Wiki: https://f1predict.vafa.one/circuits/hungaroring/
+END:VEVENT
+BEGIN:VEVENT
+UID:f1-2027-r13-q@f1predict.vafa.one
+DTSTART:20270731T140000Z
+DTEND:20270731T150000Z
+SUMMARY:F1 R13 Hungarian Grand Prix — Qualifying
+LOCATION:Hungaroring, Budapest, Hungary
+DESCRIPTION:2027 Formula 1 Round 13 at Hungaroring. 3D Circuit Wiki: https://f1predict.vafa.one/circuits/hungaroring/
+END:VEVENT
+BEGIN:VEVENT
+UID:f1-2027-r13-gp@f1predict.vafa.one
+DTSTART:20270801T130000Z
+DTEND:20270801T150000Z
+SUMMARY:F1 R13 Hungarian Grand Prix — Grand Prix Race
+LOCATION:Hungaroring, Budapest, Hungary
+DESCRIPTION:2027 Formula 1 Round 13 at Hungaroring. 3D Circuit Wiki: https://f1predict.vafa.one/circuits/hungaroring/
+END:VEVENT
+BEGIN:VEVENT
+UID:f1-2027-r14-fp1@f1predict.vafa.one
+DTSTART:20270903T113000Z
+DTEND:20270903T123000Z
+SUMMARY:F1 R14 Italian Grand Prix — Practice 1
+LOCATION:Autodromo Nazionale di Monza, Monza, Italy
+DESCRIPTION:2027 Formula 1 Round 14 at Autodromo Nazionale di Monza. 3D Circuit Wiki: https://f1predict.vafa.one/circuits/monza/
+END:VEVENT
+BEGIN:VEVENT
+UID:f1-2027-r14-sq@f1predict.vafa.one
+DTSTART:20270903T143000Z
+DTEND:20270903T151500Z
+SUMMARY:F1 R14 Italian Grand Prix — Sprint Qualifying
+LOCATION:Autodromo Nazionale di Monza, Monza, Italy
+DESCRIPTION:2027 Formula 1 Round 14 at Autodromo Nazionale di Monza. 3D Circuit Wiki: https://f1predict.vafa.one/circuits/monza/
+END:VEVENT
+BEGIN:VEVENT
+UID:f1-2027-r14-spr@f1predict.vafa.one
+DTSTART:20270904T100000Z
+DTEND:20270904T104500Z
+SUMMARY:F1 R14 Italian Grand Prix — Sprint Race
+LOCATION:Autodromo Nazionale di Monza, Monza, Italy
+DESCRIPTION:2027 Formula 1 Round 14 at Autodromo Nazionale di Monza. 3D Circuit Wiki: https://f1predict.vafa.one/circuits/monza/
+END:VEVENT
+BEGIN:VEVENT
+UID:f1-2027-r14-q@f1predict.vafa.one
+DTSTART:20270904T140000Z
+DTEND:20270904T150000Z
+SUMMARY:F1 R14 Italian Grand Prix — Qualifying
+LOCATION:Autodromo Nazionale di Monza, Monza, Italy
+DESCRIPTION:2027 Formula 1 Round 14 at Autodromo Nazionale di Monza. 3D Circuit Wiki: https://f1predict.vafa.one/circuits/monza/
+END:VEVENT
+BEGIN:VEVENT
+UID:f1-2027-r14-gp@f1predict.vafa.one
+DTSTART:20270905T130000Z
+DTEND:20270905T150000Z
+SUMMARY:F1 R14 Italian Grand Prix — Grand Prix Race
+LOCATION:Autodromo Nazionale di Monza, Monza, Italy
+DESCRIPTION:2027 Formula 1 Round 14 at Autodromo Nazionale di Monza. 3D Circuit Wiki: https://f1predict.vafa.one/circuits/monza/
+END:VEVENT
+BEGIN:VEVENT
+UID:f1-2027-r15-fp1@f1predict.vafa.one
+DTSTART:20270910T113000Z
+DTEND:20270910T123000Z
+SUMMARY:F1 R15 Spanish Grand Prix — Practice 1
+LOCATION:Madring, Madrid, Spain
+DESCRIPTION:2027 Formula 1 Round 15 at Madring. 3D Circuit Wiki: https://f1predict.vafa.one/circuits/madring/
+END:VEVENT
+BEGIN:VEVENT
+UID:f1-2027-r15-fp2@f1predict.vafa.one
+DTSTART:20270910T140000Z
+DTEND:20270910T150000Z
+SUMMARY:F1 R15 Spanish Grand Prix — Practice 2
+LOCATION:Madring, Madrid, Spain
+DESCRIPTION:2027 Formula 1 Round 15 at Madring. 3D Circuit Wiki: https://f1predict.vafa.one/circuits/madring/
+END:VEVENT
+BEGIN:VEVENT
+UID:f1-2027-r15-fp3@f1predict.vafa.one
+DTSTART:20270911T103000Z
+DTEND:20270911T113000Z
+SUMMARY:F1 R15 Spanish Grand Prix — Practice 3
+LOCATION:Madring, Madrid, Spain
+DESCRIPTION:2027 Formula 1 Round 15 at Madring. 3D Circuit Wiki: https://f1predict.vafa.one/circuits/madring/
+END:VEVENT
+BEGIN:VEVENT
+UID:f1-2027-r15-q@f1predict.vafa.one
+DTSTART:20270911T140000Z
+DTEND:20270911T150000Z
+SUMMARY:F1 R15 Spanish Grand Prix — Qualifying
+LOCATION:Madring, Madrid, Spain
+DESCRIPTION:2027 Formula 1 Round 15 at Madring. 3D Circuit Wiki: https://f1predict.vafa.one/circuits/madring/
+END:VEVENT
+BEGIN:VEVENT
+UID:f1-2027-r15-gp@f1predict.vafa.one
+DTSTART:20270912T130000Z
+DTEND:20270912T150000Z
+SUMMARY:F1 R15 Spanish Grand Prix — Grand Prix Race
+LOCATION:Madring, Madrid, Spain
+DESCRIPTION:2027 Formula 1 Round 15 at Madring. 3D Circuit Wiki: https://f1predict.vafa.one/circuits/madring/
+END:VEVENT
+BEGIN:VEVENT
+UID:f1-2027-r16-fp1@f1predict.vafa.one
+DTSTART:20270924T093000Z
+DTEND:20270924T103000Z
+SUMMARY:F1 R16 Azerbaijan Grand Prix — Practice 1
+LOCATION:Baku City Circuit, Baku, Azerbaijan
+DESCRIPTION:2027 Formula 1 Round 16 at Baku City Circuit. 3D Circuit Wiki: https://f1predict.vafa.one/circuits/baku/
+END:VEVENT
+BEGIN:VEVENT
+UID:f1-2027-r16-fp2@f1predict.vafa.one
+DTSTART:20270924T120000Z
+DTEND:20270924T130000Z
+SUMMARY:F1 R16 Azerbaijan Grand Prix — Practice 2
+LOCATION:Baku City Circuit, Baku, Azerbaijan
+DESCRIPTION:2027 Formula 1 Round 16 at Baku City Circuit. 3D Circuit Wiki: https://f1predict.vafa.one/circuits/baku/
+END:VEVENT
+BEGIN:VEVENT
+UID:f1-2027-r16-fp3@f1predict.vafa.one
+DTSTART:20270925T083000Z
+DTEND:20270925T093000Z
+SUMMARY:F1 R16 Azerbaijan Grand Prix — Practice 3
+LOCATION:Baku City Circuit, Baku, Azerbaijan
+DESCRIPTION:2027 Formula 1 Round 16 at Baku City Circuit. 3D Circuit Wiki: https://f1predict.vafa.one/circuits/baku/
+END:VEVENT
+BEGIN:VEVENT
+UID:f1-2027-r16-q@f1predict.vafa.one
+DTSTART:20270925T120000Z
+DTEND:20270925T130000Z
+SUMMARY:F1 R16 Azerbaijan Grand Prix — Qualifying
+LOCATION:Baku City Circuit, Baku, Azerbaijan
+DESCRIPTION:2027 Formula 1 Round 16 at Baku City Circuit. 3D Circuit Wiki: https://f1predict.vafa.one/circuits/baku/
+END:VEVENT
+BEGIN:VEVENT
+UID:f1-2027-r16-gp@f1predict.vafa.one
+DTSTART:20270926T110000Z
+DTEND:20270926T130000Z
+SUMMARY:F1 R16 Azerbaijan Grand Prix — Grand Prix Race
+LOCATION:Baku City Circuit, Baku, Azerbaijan
+DESCRIPTION:2027 Formula 1 Round 16 at Baku City Circuit. 3D Circuit Wiki: https://f1predict.vafa.one/circuits/baku/
+END:VEVENT
+BEGIN:VEVENT
+UID:f1-2027-r17-fp1@f1predict.vafa.one
+DTSTART:20271001T103000Z
+DTEND:20271001T113000Z
+SUMMARY:F1 R17 Turkish Grand Prix — Practice 1
+LOCATION:Istanbul Park, Istanbul, Turkey
+DESCRIPTION:2027 Formula 1 Round 17 at Istanbul Park. 3D Circuit Wiki: https://f1predict.vafa.one/circuits/istanbul/
+END:VEVENT
+BEGIN:VEVENT
+UID:f1-2027-r17-fp2@f1predict.vafa.one
+DTSTART:20271001T130000Z
+DTEND:20271001T140000Z
+SUMMARY:F1 R17 Turkish Grand Prix — Practice 2
+LOCATION:Istanbul Park, Istanbul, Turkey
+DESCRIPTION:2027 Formula 1 Round 17 at Istanbul Park. 3D Circuit Wiki: https://f1predict.vafa.one/circuits/istanbul/
+END:VEVENT
+BEGIN:VEVENT
+UID:f1-2027-r17-fp3@f1predict.vafa.one
+DTSTART:20271002T093000Z
+DTEND:20271002T103000Z
+SUMMARY:F1 R17 Turkish Grand Prix — Practice 3
+LOCATION:Istanbul Park, Istanbul, Turkey
+DESCRIPTION:2027 Formula 1 Round 17 at Istanbul Park. 3D Circuit Wiki: https://f1predict.vafa.one/circuits/istanbul/
+END:VEVENT
+BEGIN:VEVENT
+UID:f1-2027-r17-q@f1predict.vafa.one
+DTSTART:20271002T130000Z
+DTEND:20271002T140000Z
+SUMMARY:F1 R17 Turkish Grand Prix — Qualifying
+LOCATION:Istanbul Park, Istanbul, Turkey
+DESCRIPTION:2027 Formula 1 Round 17 at Istanbul Park. 3D Circuit Wiki: https://f1predict.vafa.one/circuits/istanbul/
+END:VEVENT
+BEGIN:VEVENT
+UID:f1-2027-r17-gp@f1predict.vafa.one
+DTSTART:20271003T120000Z
+DTEND:20271003T140000Z
+SUMMARY:F1 R17 Turkish Grand Prix — Grand Prix Race
+LOCATION:Istanbul Park, Istanbul, Turkey
+DESCRIPTION:2027 Formula 1 Round 17 at Istanbul Park. 3D Circuit Wiki: https://f1predict.vafa.one/circuits/istanbul/
+END:VEVENT
+BEGIN:VEVENT
+UID:f1-2027-r18-fp1@f1predict.vafa.one
+DTSTART:20271008T103000Z
+DTEND:20271008T113000Z
+SUMMARY:F1 R18 Singapore Grand Prix — Practice 1
+LOCATION:Marina Bay Street Circuit, Marina Bay, Singapore
+DESCRIPTION:2027 Formula 1 Round 18 at Marina Bay Street Circuit. 3D Circuit Wiki: https://f1predict.vafa.one/circuits/marina-bay/
+END:VEVENT
+BEGIN:VEVENT
+UID:f1-2027-r18-fp2@f1predict.vafa.one
+DTSTART:20271008T130000Z
+DTEND:20271008T140000Z
+SUMMARY:F1 R18 Singapore Grand Prix — Practice 2
+LOCATION:Marina Bay Street Circuit, Marina Bay, Singapore
+DESCRIPTION:2027 Formula 1 Round 18 at Marina Bay Street Circuit. 3D Circuit Wiki: https://f1predict.vafa.one/circuits/marina-bay/
+END:VEVENT
+BEGIN:VEVENT
+UID:f1-2027-r18-fp3@f1predict.vafa.one
+DTSTART:20271009T093000Z
+DTEND:20271009T103000Z
+SUMMARY:F1 R18 Singapore Grand Prix — Practice 3
+LOCATION:Marina Bay Street Circuit, Marina Bay, Singapore
+DESCRIPTION:2027 Formula 1 Round 18 at Marina Bay Street Circuit. 3D Circuit Wiki: https://f1predict.vafa.one/circuits/marina-bay/
+END:VEVENT
+BEGIN:VEVENT
+UID:f1-2027-r18-q@f1predict.vafa.one
+DTSTART:20271009T130000Z
+DTEND:20271009T140000Z
+SUMMARY:F1 R18 Singapore Grand Prix — Qualifying
+LOCATION:Marina Bay Street Circuit, Marina Bay, Singapore
+DESCRIPTION:2027 Formula 1 Round 18 at Marina Bay Street Circuit. 3D Circuit Wiki: https://f1predict.vafa.one/circuits/marina-bay/
+END:VEVENT
+BEGIN:VEVENT
+UID:f1-2027-r18-gp@f1predict.vafa.one
+DTSTART:20271010T120000Z
+DTEND:20271010T140000Z
+SUMMARY:F1 R18 Singapore Grand Prix — Grand Prix Race
+LOCATION:Marina Bay Street Circuit, Marina Bay, Singapore
+DESCRIPTION:2027 Formula 1 Round 18 at Marina Bay Street Circuit. 3D Circuit Wiki: https://f1predict.vafa.one/circuits/marina-bay/
+END:VEVENT
+BEGIN:VEVENT
+UID:f1-2027-r19-fp1@f1predict.vafa.one
+DTSTART:20271022T173000Z
+DTEND:20271022T183000Z
+SUMMARY:F1 R19 United States Grand Prix — Practice 1
+LOCATION:Circuit of the Americas, Austin, USA
+DESCRIPTION:2027 Formula 1 Round 19 at Circuit of the Americas. 3D Circuit Wiki: https://f1predict.vafa.one/circuits/americas/
+END:VEVENT
+BEGIN:VEVENT
+UID:f1-2027-r19-fp2@f1predict.vafa.one
+DTSTART:20271022T200000Z
+DTEND:20271022T210000Z
+SUMMARY:F1 R19 United States Grand Prix — Practice 2
+LOCATION:Circuit of the Americas, Austin, USA
+DESCRIPTION:2027 Formula 1 Round 19 at Circuit of the Americas. 3D Circuit Wiki: https://f1predict.vafa.one/circuits/americas/
+END:VEVENT
+BEGIN:VEVENT
+UID:f1-2027-r19-fp3@f1predict.vafa.one
+DTSTART:20271023T163000Z
+DTEND:20271023T173000Z
+SUMMARY:F1 R19 United States Grand Prix — Practice 3
+LOCATION:Circuit of the Americas, Austin, USA
+DESCRIPTION:2027 Formula 1 Round 19 at Circuit of the Americas. 3D Circuit Wiki: https://f1predict.vafa.one/circuits/americas/
+END:VEVENT
+BEGIN:VEVENT
+UID:f1-2027-r19-q@f1predict.vafa.one
+DTSTART:20271023T200000Z
+DTEND:20271023T210000Z
+SUMMARY:F1 R19 United States Grand Prix — Qualifying
+LOCATION:Circuit of the Americas, Austin, USA
+DESCRIPTION:2027 Formula 1 Round 19 at Circuit of the Americas. 3D Circuit Wiki: https://f1predict.vafa.one/circuits/americas/
+END:VEVENT
+BEGIN:VEVENT
+UID:f1-2027-r19-gp@f1predict.vafa.one
+DTSTART:20271024T190000Z
+DTEND:20271024T210000Z
+SUMMARY:F1 R19 United States Grand Prix — Grand Prix Race
+LOCATION:Circuit of the Americas, Austin, USA
+DESCRIPTION:2027 Formula 1 Round 19 at Circuit of the Americas. 3D Circuit Wiki: https://f1predict.vafa.one/circuits/americas/
+END:VEVENT
+BEGIN:VEVENT
+UID:f1-2027-r20-fp1@f1predict.vafa.one
+DTSTART:20271029T183000Z
+DTEND:20271029T193000Z
+SUMMARY:F1 R20 Mexico City Grand Prix — Practice 1
+LOCATION:Autódromo Hermanos Rodríguez, Mexico City, Mexico
+DESCRIPTION:2027 Formula 1 Round 20 at Autódromo Hermanos Rodríguez. 3D Circuit Wiki: https://f1predict.vafa.one/circuits/rodriguez/
+END:VEVENT
+BEGIN:VEVENT
+UID:f1-2027-r20-fp2@f1predict.vafa.one
+DTSTART:20271029T210000Z
+DTEND:20271029T220000Z
+SUMMARY:F1 R20 Mexico City Grand Prix — Practice 2
+LOCATION:Autódromo Hermanos Rodríguez, Mexico City, Mexico
+DESCRIPTION:2027 Formula 1 Round 20 at Autódromo Hermanos Rodríguez. 3D Circuit Wiki: https://f1predict.vafa.one/circuits/rodriguez/
+END:VEVENT
+BEGIN:VEVENT
+UID:f1-2027-r20-fp3@f1predict.vafa.one
+DTSTART:20271030T173000Z
+DTEND:20271030T183000Z
+SUMMARY:F1 R20 Mexico City Grand Prix — Practice 3
+LOCATION:Autódromo Hermanos Rodríguez, Mexico City, Mexico
+DESCRIPTION:2027 Formula 1 Round 20 at Autódromo Hermanos Rodríguez. 3D Circuit Wiki: https://f1predict.vafa.one/circuits/rodriguez/
+END:VEVENT
+BEGIN:VEVENT
+UID:f1-2027-r20-q@f1predict.vafa.one
+DTSTART:20271030T210000Z
+DTEND:20271030T220000Z
+SUMMARY:F1 R20 Mexico City Grand Prix — Qualifying
+LOCATION:Autódromo Hermanos Rodríguez, Mexico City, Mexico
+DESCRIPTION:2027 Formula 1 Round 20 at Autódromo Hermanos Rodríguez. 3D Circuit Wiki: https://f1predict.vafa.one/circuits/rodriguez/
+END:VEVENT
+BEGIN:VEVENT
+UID:f1-2027-r20-gp@f1predict.vafa.one
+DTSTART:20271031T200000Z
+DTEND:20271031T220000Z
+SUMMARY:F1 R20 Mexico City Grand Prix — Grand Prix Race
+LOCATION:Autódromo Hermanos Rodríguez, Mexico City, Mexico
+DESCRIPTION:2027 Formula 1 Round 20 at Autódromo Hermanos Rodríguez. 3D Circuit Wiki: https://f1predict.vafa.one/circuits/rodriguez/
+END:VEVENT
+BEGIN:VEVENT
+UID:f1-2027-r21-fp1@f1predict.vafa.one
+DTSTART:20271105T153000Z
+DTEND:20271105T163000Z
+SUMMARY:F1 R21 São Paulo Grand Prix — Practice 1
+LOCATION:Autódromo José Carlos Pace, São Paulo, Brazil
+DESCRIPTION:2027 Formula 1 Round 21 at Autódromo José Carlos Pace. 3D Circuit Wiki: https://f1predict.vafa.one/circuits/interlagos/
+END:VEVENT
+BEGIN:VEVENT
+UID:f1-2027-r21-sq@f1predict.vafa.one
+DTSTART:20271105T183000Z
+DTEND:20271105T191500Z
+SUMMARY:F1 R21 São Paulo Grand Prix — Sprint Qualifying
+LOCATION:Autódromo José Carlos Pace, São Paulo, Brazil
+DESCRIPTION:2027 Formula 1 Round 21 at Autódromo José Carlos Pace. 3D Circuit Wiki: https://f1predict.vafa.one/circuits/interlagos/
+END:VEVENT
+BEGIN:VEVENT
+UID:f1-2027-r21-spr@f1predict.vafa.one
+DTSTART:20271106T140000Z
+DTEND:20271106T144500Z
+SUMMARY:F1 R21 São Paulo Grand Prix — Sprint Race
+LOCATION:Autódromo José Carlos Pace, São Paulo, Brazil
+DESCRIPTION:2027 Formula 1 Round 21 at Autódromo José Carlos Pace. 3D Circuit Wiki: https://f1predict.vafa.one/circuits/interlagos/
+END:VEVENT
+BEGIN:VEVENT
+UID:f1-2027-r21-q@f1predict.vafa.one
+DTSTART:20271106T180000Z
+DTEND:20271106T190000Z
+SUMMARY:F1 R21 São Paulo Grand Prix — Qualifying
+LOCATION:Autódromo José Carlos Pace, São Paulo, Brazil
+DESCRIPTION:2027 Formula 1 Round 21 at Autódromo José Carlos Pace. 3D Circuit Wiki: https://f1predict.vafa.one/circuits/interlagos/
+END:VEVENT
+BEGIN:VEVENT
+UID:f1-2027-r21-gp@f1predict.vafa.one
+DTSTART:20271107T170000Z
+DTEND:20271107T190000Z
+SUMMARY:F1 R21 São Paulo Grand Prix — Grand Prix Race
+LOCATION:Autódromo José Carlos Pace, São Paulo, Brazil
+DESCRIPTION:2027 Formula 1 Round 21 at Autódromo José Carlos Pace. 3D Circuit Wiki: https://f1predict.vafa.one/circuits/interlagos/
+END:VEVENT
+BEGIN:VEVENT
+UID:f1-2027-r22-fp1@f1predict.vafa.one
+DTSTART:20271119T023000Z
+DTEND:20271119T033000Z
+SUMMARY:F1 R22 Las Vegas Grand Prix — Practice 1
+LOCATION:Las Vegas Strip Street Circuit, Las Vegas, USA
+DESCRIPTION:2027 Formula 1 Round 22 at Las Vegas Strip Street Circuit. 3D Circuit Wiki: https://f1predict.vafa.one/circuits/vegas/
+END:VEVENT
+BEGIN:VEVENT
+UID:f1-2027-r22-fp2@f1predict.vafa.one
+DTSTART:20271119T060000Z
+DTEND:20271119T070000Z
+SUMMARY:F1 R22 Las Vegas Grand Prix — Practice 2
+LOCATION:Las Vegas Strip Street Circuit, Las Vegas, USA
+DESCRIPTION:2027 Formula 1 Round 22 at Las Vegas Strip Street Circuit. 3D Circuit Wiki: https://f1predict.vafa.one/circuits/vegas/
+END:VEVENT
+BEGIN:VEVENT
+UID:f1-2027-r22-fp3@f1predict.vafa.one
+DTSTART:20271120T023000Z
+DTEND:20271120T033000Z
+SUMMARY:F1 R22 Las Vegas Grand Prix — Practice 3
+LOCATION:Las Vegas Strip Street Circuit, Las Vegas, USA
+DESCRIPTION:2027 Formula 1 Round 22 at Las Vegas Strip Street Circuit. 3D Circuit Wiki: https://f1predict.vafa.one/circuits/vegas/
+END:VEVENT
+BEGIN:VEVENT
+UID:f1-2027-r22-quali@f1predict.vafa.one
+DTSTART:20271120T060000Z
+DTEND:20271120T070000Z
+SUMMARY:F1 R22 Las Vegas Grand Prix — Qualifying
+LOCATION:Las Vegas Strip Street Circuit, Las Vegas, USA
+DESCRIPTION:2027 Formula 1 Round 22 at Las Vegas Strip Street Circuit. 3D Circuit Wiki: https://f1predict.vafa.one/circuits/vegas/
+END:VEVENT
+BEGIN:VEVENT
+UID:f1-2027-r22-race@f1predict.vafa.one
+DTSTART:20271121T060000Z
+DTEND:20271121T080000Z
+SUMMARY:F1 R22 Las Vegas Grand Prix — Grand Prix Race
+LOCATION:Las Vegas Strip Street Circuit, Las Vegas, USA
+DESCRIPTION:2027 Formula 1 Round 22 at Las Vegas Strip Street Circuit. 3D Circuit Wiki: https://f1predict.vafa.one/circuits/vegas/
+END:VEVENT
+BEGIN:VEVENT
+UID:f1-2027-r23-fp1@f1predict.vafa.one
+DTSTART:20271203T143000Z
+DTEND:20271203T153000Z
+SUMMARY:F1 R23 Qatar Grand Prix — Practice 1
+LOCATION:Lusail International Circuit, Lusail, Qatar
+DESCRIPTION:2027 Formula 1 Round 23 at Lusail International Circuit. 3D Circuit Wiki: https://f1predict.vafa.one/circuits/losail/
+END:VEVENT
+BEGIN:VEVENT
+UID:f1-2027-r23-sq@f1predict.vafa.one
+DTSTART:20271203T173000Z
+DTEND:20271203T181500Z
+SUMMARY:F1 R23 Qatar Grand Prix — Sprint Qualifying
+LOCATION:Lusail International Circuit, Lusail, Qatar
+DESCRIPTION:2027 Formula 1 Round 23 at Lusail International Circuit. 3D Circuit Wiki: https://f1predict.vafa.one/circuits/losail/
+END:VEVENT
+BEGIN:VEVENT
+UID:f1-2027-r23-spr@f1predict.vafa.one
+DTSTART:20271204T130000Z
+DTEND:20271204T134500Z
+SUMMARY:F1 R23 Qatar Grand Prix — Sprint Race
+LOCATION:Lusail International Circuit, Lusail, Qatar
+DESCRIPTION:2027 Formula 1 Round 23 at Lusail International Circuit. 3D Circuit Wiki: https://f1predict.vafa.one/circuits/losail/
+END:VEVENT
+BEGIN:VEVENT
+UID:f1-2027-r23-q@f1predict.vafa.one
+DTSTART:20271204T170000Z
+DTEND:20271204T180000Z
+SUMMARY:F1 R23 Qatar Grand Prix — Qualifying
+LOCATION:Lusail International Circuit, Lusail, Qatar
+DESCRIPTION:2027 Formula 1 Round 23 at Lusail International Circuit. 3D Circuit Wiki: https://f1predict.vafa.one/circuits/losail/
+END:VEVENT
+BEGIN:VEVENT
+UID:f1-2027-r23-gp@f1predict.vafa.one
+DTSTART:20271205T160000Z
+DTEND:20271205T180000Z
+SUMMARY:F1 R23 Qatar Grand Prix — Grand Prix Race
+LOCATION:Lusail International Circuit, Lusail, Qatar
+DESCRIPTION:2027 Formula 1 Round 23 at Lusail International Circuit. 3D Circuit Wiki: https://f1predict.vafa.one/circuits/losail/
+END:VEVENT
+BEGIN:VEVENT
+UID:f1-2027-r24-fp1@f1predict.vafa.one
+DTSTART:20271210T113000Z
+DTEND:20271210T123000Z
+SUMMARY:F1 R24 Abu Dhabi Grand Prix — Practice 1
+LOCATION:Yas Marina Circuit, Abu Dhabi, UAE
+DESCRIPTION:2027 Formula 1 Round 24 at Yas Marina Circuit. 3D Circuit Wiki: https://f1predict.vafa.one/circuits/yas-marina/
+END:VEVENT
+BEGIN:VEVENT
+UID:f1-2027-r24-sq@f1predict.vafa.one
+DTSTART:20271210T143000Z
+DTEND:20271210T151500Z
+SUMMARY:F1 R24 Abu Dhabi Grand Prix — Sprint Qualifying
+LOCATION:Yas Marina Circuit, Abu Dhabi, UAE
+DESCRIPTION:2027 Formula 1 Round 24 at Yas Marina Circuit. 3D Circuit Wiki: https://f1predict.vafa.one/circuits/yas-marina/
+END:VEVENT
+BEGIN:VEVENT
+UID:f1-2027-r24-spr@f1predict.vafa.one
+DTSTART:20271211T100000Z
+DTEND:20271211T104500Z
+SUMMARY:F1 R24 Abu Dhabi Grand Prix — Sprint Race
+LOCATION:Yas Marina Circuit, Abu Dhabi, UAE
+DESCRIPTION:2027 Formula 1 Round 24 at Yas Marina Circuit. 3D Circuit Wiki: https://f1predict.vafa.one/circuits/yas-marina/
+END:VEVENT
+BEGIN:VEVENT
+UID:f1-2027-r24-q@f1predict.vafa.one
+DTSTART:20271211T140000Z
+DTEND:20271211T150000Z
+SUMMARY:F1 R24 Abu Dhabi Grand Prix — Qualifying
+LOCATION:Yas Marina Circuit, Abu Dhabi, UAE
+DESCRIPTION:2027 Formula 1 Round 24 at Yas Marina Circuit. 3D Circuit Wiki: https://f1predict.vafa.one/circuits/yas-marina/
+END:VEVENT
+BEGIN:VEVENT
+UID:f1-2027-r24-gp@f1predict.vafa.one
+DTSTART:20271212T130000Z
+DTEND:20271212T150000Z
+SUMMARY:F1 R24 Abu Dhabi Grand Prix — Grand Prix Race
+LOCATION:Yas Marina Circuit, Abu Dhabi, UAE
+DESCRIPTION:2027 Formula 1 Round 24 at Yas Marina Circuit. 3D Circuit Wiki: https://f1predict.vafa.one/circuits/yas-marina/
+END:VEVENT
+END:VCALENDAR

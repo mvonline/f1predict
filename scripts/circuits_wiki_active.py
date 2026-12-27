@@ -178,7 +178,7 @@ ACTIVE_AND_MODERN = {
         ],
     },
     "catalunya": {
-        "status": "active",
+        "status": "historic",
         "continent": "Europe",
         "type": "Permanent",
         "direction": "Clockwise",
@@ -290,7 +290,7 @@ ACTIVE_AND_MODERN = {
         ],
     },
     "zandvoort": {
-        "status": "active",
+        "status": "historic",
         "continent": "Europe",
         "type": "Permanent",
         "direction": "Clockwise",
@@ -610,7 +610,7 @@ ACTIVE_AND_MODERN = {
         ],
     },
     "istanbul": {
-        "status": "historic",
+        "status": "active",
         "continent": "Europe",
         "type": "Permanent",
         "direction": "Counter-clockwise",
@@ -630,7 +630,7 @@ ACTIVE_AND_MODERN = {
         ],
     },
     "portimao": {
-        "status": "historic",
+        "status": "active",
         "continent": "Europe",
         "type": "Permanent",
         "direction": "Clockwise",
