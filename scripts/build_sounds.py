@@ -1,21 +1,23 @@
 #!/usr/bin/env python3
-"""Build the F1 Real Sound Archive & Engine Encyclopedia at docs/sounds/index.html.
-100% REAL track-recorded Formula 1 audio clips (CC BY-SA Wikimedia Commons)
-with native MP3 + OGG playback (Chrome/Firefox/Safari/iOS), era filters,
-and real-time audio spectrum visualizer.
+"""Build the F1 Real Sound Archive & 30-Engine Acoustic Encyclopedia at docs/sounds/index.html.
+100% REAL track-recorded Formula 1 audio clips (CC BY / CC BY-SA Wikimedia Commons)
+including Fernando Alonso's Renault R29 V8, Renault F1 V8s, Ferrari/McLaren/Brawn/Red Bull V8s,
+V10s, V12s, 1980s Turbos, Cosworth DFVs, 1950s Silver Arrows & 2021 V6 Hybrids,
+plus the 30-Engine F1 Acoustic Encyclopedia.
 """
 import html as H
 import json
 import os
 import sys
+import urllib.parse
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from site_layout import BASE_URL, THEME_HEAD, CF_BEACON, nav_bar
 
 OUT_HTML = "docs/sounds/index.html"
 REAL_SOUNDS_JSON = "data/real_f1_sounds.json"
+EXTRA_SOUNDS_JSON = "data/extra_real_f1_sounds.json"
 
-# Rich F1 metadata for each verified Wikimedia Commons real F1 audio recording
 META = {
     "Ferrari F60 (2009).ogg": ("Ferrari F60", 2009, "V8", "2.4L Ferrari 056 V8 (18,000 RPM)", "Kimi Räikkönen · Felipe Massa", "ferrari", "Raw real-world recording of Ferrari's 2.4L naturally aspirated V8 screaming up the rev range."),
     "Brawn-Mercedes BGP 001 (2009).ogg": ("Brawn-Mercedes BGP 001", 2009, "V8", "2.4L Mercedes FO 108W V8", "Jenson Button (2009 WDC)", "brawn", "The fairytale 2009 World Champion car's razor-sharp Mercedes 2.4L V8 recorded live."),
@@ -48,11 +50,54 @@ META = {
     "F1-start-echoing-in-the-grounds-of-Goodwood-House.ogg": ("F1 Launch & Echo — Goodwood", 2009, "Track", "Trackside F1 Standing Start", "Live Trackside Recording", "", "Real trackside recording of an F1 car launching hard and echoing across Goodwood grounds."),
 }
 
+EXTRA_META = {
+    "alonso_renault_r29_2009.mp3": ("Renault R29 — Fernando Alonso (Garage Rev)", 2009, "V8", "2.4L Renault RS27 V8", "Fernando Alonso (2009 Turkish GP)", "renault", "Real garage warm-up & revving of Fernando Alonso's Renault R29 2.4L RS27 V8 at Istanbul Park!"),
+    "renault_r29_piquet_2009.mp3": ("Renault R29 — Pit Lane Warm-Up", 2009, "V8", "2.4L Renault RS27 V8", "Nelson Piquet Jr. · Renault F1 Team", "renault", "Authentic brassy Renault RS27 2.4L V8 pit-lane fire-up and throttle blips at the 2009 Turkish GP."),
+    "renault_f1_brno_2010.mp3": ("Renault F1 V8 — Brno Track Flyby", 2010, "V8", "2.4L Renault RS27 V8", "Renault F1 Demo (World Series by Renault)", "renault", "Screaming 2.4L Renault F1 V8 flying past trackside at Brno Circuit in 2010."),
+    "aus_gp_2011_v8.mp3": ("2011 Australian GP — Full V8 Grid Flyby", 2011, "V8", "2.4L V8 Pack (Blown Diffuser Era)", "Albert Park Melbourne Trackside", "", "Real trackside recording of the 2011 2.4L V8 Formula 1 pack roaring through Albert Park."),
+    "ferrari_v8_fisichella_2011.mp3": ("Ferrari F60/F10 V8 — Drift & Revs", 2011, "V8", "2.4L Ferrari 056 V8", "Giancarlo Fisichella · Scuderia Ferrari", "ferrari", "Piercing Ferrari 056 2.4L V8 drifting and banging off the 18,000 RPM limiter."),
+    "mclaren_mp4_23_burnout_2008.mp3": ("McLaren-Mercedes MP4-23 V8 — Burnout", 2008, "V8", "2.4L Mercedes FO 108V V8", "Chris Goodwin · Goodwood Burnout", "mclaren", "Lewis Hamilton's 2008 title-winning McLaren-Mercedes V8 doing a screaming burnout."),
+    "turkish_gp_2021_v6.mp3": ("2021 Turkish GP — V6 Turbo-Hybrid Trackside", 2021, "V6", "1.6L V6 Turbo-Hybrid Pack", "Istanbul Park (2021 Season)", "", "Real trackside recording of the 2021 1.6L V6 Turbo-Hybrid cars (Honda, Mercedes, Ferrari, Renault)."),
+    "turkish_gp_2021_v6_2.mp3": ("2021 Turkish GP — V6 Hybrid Corner Exit", 2021, "V6", "1.6L V6 Turbo-Hybrid Pack", "Istanbul Park Trackside #2", "", "Deep V6 Turbo-Hybrid growl and turbo spool exiting a corner at the 2021 Turkish Grand Prix."),
+}
+
+# Complete 30-Engine Formula 1 Acoustic Encyclopedia (curated reference)
+ENGINE_ENCYCLOPEDIA = [
+    ("Ferrari 044/1 3.0L V12", "1995", "Ferrari 412 T2", "V12", "16,000+ RPM", "The last V12 to race in Formula 1. High-pitched, metallic, and theatrical, revving past 16,000 RPM with a distinct howling harmonic.", "Alfa Romeo 182"),
+    ("Ferrari 053 3.0L V10", "2004", "Ferrari F2004", "V10", "19,000 RPM", "Widely considered the acoustic peak of the V10 era. A blistering, tearing scream approaching 19,000 RPM with razor-sharp upshifts.", "Williams-Renault FW18"),
+    ("Mercedes-Benz FO 110J / 110K 3.0L V10", "2000–2001", "McLaren MP4/15 & MP4-16", "V10", "18,000+ RPM", "Distinctively sharper and more dissonant than the Ferrari V10, known for its aggressive downshifts and piercing high-RPM shriek.", "Red Bull-Cosworth RB1"),
+    ("BMW P83 3.0L V10", "2003", "Williams FW25", "V10", "19,200 RPM", "One of the most powerful naturally aspirated V10s ever built. Deep, violent mid-range bark transitioning into a glass-shattering scream at 19,000+ RPM.", "Williams-Renault FW18"),
+    ("Matra MS73 / MS81 3.0L V12", "1970s–1981", "Matra & Ligier", "V12", "12,500 RPM", "Raw, guttural, and echoing—famous for a tearing shriek that stood completely apart from the flatter Cosworth V8s of its era.", "Alfa Romeo 182"),
+    ("Renault RS27 2.4L V8 (Blown Diffuser)", "2011", "Red Bull RB7", "V8", "18,000 RPM", "Known for the frantic, gargling off-throttle crackle generated by feeding hot exhaust gases through the rear diffuser for downforce, layered beneath an 18,000 RPM wail.", "Renault R29 — Fernando Alonso (Garage Rev)"),
+    ("Renault RS26 / RS27 2.4L V8", "2006–2009", "Renault R26 & R29 (Alonso)", "V8", "19,000 RPM", "Distinctly brassier and harsher in tone than the Ferrari V8, with crisp downshift blips.", "Renault R29 — Fernando Alonso (Garage Rev)"),
+    ("Ferrari 056 2.4L V8", "2006–2013", "Ferrari 248 F1 to F138", "V8", "18,000–19,000 RPM", "High-strung and piercing, hitting the 18,000–19,000 RPM limit with a clean, metallic buzzing wail.", "Ferrari F60"),
+    ("Cosworth CA2006 2.4L V8", "2006", "Williams FW28", "V8", "20,000 RPM", "The first engine in F1 history to break the 20,000 RPM barrier in race trim; noticeably sharper and higher-pitched than rival V8s.", "Williams-Cosworth FW32"),
+    ("Mercedes-Benz FO 108S / 108Z 2.4L V8", "2006–2013", "McLaren MP4-21 to MP4-28", "V8", "18,000–19,000 RPM", "Sharp, clean, and clinical, with distinctive rapid-fire downshifts and a biting mid-range rasp.", "McLaren-Mercedes MP4-23"),
+    ("Ford-Cosworth DFV 3.0L V8", "1967–1983", "Lotus 49, Lotus 79, McLaren M23", "DFV", "10,800 RPM", "The defining sound of 1970s F1. Raspy, mechanical, and throaty, lacking the high-frequency wail of later V10s/V12s but carrying pure industrial grit.", "Lotus-Cosworth 79"),
+    ("Honda RA121E 3.5L V12", "1991", "McLaren MP4/6", "V12", "15,000 RPM", "Smooth, dense, and operatic—less shrill than the later 3.0L Ferrari V12, with a deeper, heavier harmonic resonance under full load.", "V12 Track Flyby — Brands Hatch"),
+    ("BMW M12/13 1.5L Inline-4 Turbo", "1986", "Benetton B186", "Turbo", "11,500 RPM", "Ferocious, whistling boost paired with a raw four-cylinder snarl and brutal wastegate flutter during 1,300+ hp qualifying trims.", "Lola-Hart THL1"),
+    ("BRM H16 3.0L", "1966–1967", "BRM P83 & Lotus 43", "Classic", "10,500 RPM", "Mechanically unreliable and heavy, yet unmistakably aggressive—essentially two flat-8 engines stacked together, producing a deep, rumbling roar unlike anything else in F1 history.", "BRM P578"),
+    ("Alfa Romeo 158 / 159 'Alfetta' 1.5L Supercharged S8", "1950–1951", "Alfa Romeo 158/159", "Classic", "9,300 RPM", "A frantic, buzzing mechanical howl backed by the unmistakable shriek of a Roots-type supercharger.", "Mercedes-Benz W196"),
+    ("Maserati 250F 2.5L Straight-6", "1954–1957", "Maserati 250F", "Classic", "8,000 RPM", "Smooth, guttural, and resonant—the classic barking exhaust note of front-engined 1950s Grand Prix racing.", "Mercedes-Benz W196"),
+    ("Ferrari 156 'Sharknose' 1.5L V6", "1961", "Ferrari 156 F1", "Classic", "9,500 RPM", "Crisp, buzzing, and eager, revving cleanly with a lighter, higher-pitched voice than the heavy inline engines of the prior decade.", "Lotus-Climax 12"),
+    ("BRM P56 1.5L V8", "1962–1965", "BRM P57 / P578", "Classic", "11,000 RPM", "Aggressive and raspy, famously characterized by its high-revving metallic crackle at full song.", "BRM P578"),
+    ("Honda RA168E 1.5L V6 Twin-Turbo", "1988", "McLaren MP4/4", "Turbo", "12,500 RPM", "Compact, dense, and whistling under boost, with a sharp, pulsing exhaust bark at upshifts.", "McLaren-Honda MP4/4"),
+    ("Renault EF15 1.5L V6 Twin-Turbo", "1985–1986", "Lotus 97T / 98T", "Turbo", "12,000 RPM", "Heavy turbo whistle layered over a raw, raspy V6 growl and loud wastegate flutters on deceleration.", "McLaren-TAG MP4/2C"),
+    ("Ferrari Tipo 043 3.5L V12", "1994", "Ferrari 412 T1", "V12", "15,800 RPM", "Slightly deeper and heavier than the 1995 3.0L V12, with a rich, thundering lower-register howl.", "Alfa Romeo 182"),
+    ("Lamborghini 3512 3.5L V12", "1989–1993", "Lola, Lotus, Minardi, Ligier", "V12", "13,800 RPM", "One of the angriest, most brutal V12 sounds ever built—raw, tearing, and vibrating with mechanical violence.", "V12 Track Flyby — Brands Hatch"),
+    ("Yamaha OX99 / OX10 3.5L V12 & V10", "1992–1994", "Jordan & Tyrrell", "V10", "14,000 RPM", "Shrill, thin, and piercing at top RPM, often sounding like a metallic siren from the grandstands.", "Williams-Renault FW18"),
+    ("Judd GV10 / V10", "1991–1992", "Dallara & Brabham", "V10", "13,500 RPM", "Deeper and throatier than the Honda or Ferrari V12s, with a punchy mid-range bark.", "Red Bull-Cosworth RB1"),
+    ("Ford-Cosworth Zetec-R 3.5L V8", "1994", "Benetton B194", "V8-3.5", "14,500 RPM", "Industrial and booming—lacked the silky harmonics of the V12s and V10s, replacing them with a gritty, punchy roar.", "Benetton-Ford B192"),
+    ("BMW P80 / P82 3.0L V10", "2000–2002", "Williams FW22–FW24", "V10", "19,050 RPM", "The precursor to the P83; raw, booming, and violently loud with a sharp, metallic crack on upshifts.", "Williams-Renault FW18"),
+    ("Honda RA000E / RA004E 3.0L V10", "2000–2004", "BAR 002–006", "V10", "19,000 RPM", "Tight, buzzing, and intensely high-pitched, reaching past 19,000 RPM with a notably clean, whistling scream.", "Red Bull-Cosworth RB1"),
+    ("Toyota RVX-05 3.0L V10", "2005", "Toyota TF105", "V10", "19,000 RPM", "Often overlooked, yet one of the cleanest, purest high-RPM V10 wails of the final 3.0L season.", "Red Bull-Cosworth RB1"),
+    ("Ferrari 066/7 / 066/10 1.6L V6 Turbo-Hybrid", "2022–2023", "Ferrari F1-75 & SF-23", "V6", "12,500 RPM", "Generally regarded as the most aggressive-sounding of the ground-effect turbo-hybrids, with a noticeable wastegate bark and lower-tone growl on throttle application.", "2021 Turkish GP — V6 Turbo-Hybrid Trackside"),
+    ("Honda RA621H 1.6L V6 Turbo-Hybrid", "2021", "Red Bull RB16B", "V6", "12,500 RPM", "Famous for its signature gravelly, rattling off-throttle deceleration sound caused by aggressive engine mapping and exhaust cylinder deactivation.", "2021 Turkish GP — V6 Hybrid Corner Exit"),
+]
+
 
 def to_mp3_url(ogg_url):
     base = ogg_url.split("?")[0]
-    # https://upload.wikimedia.org/wikipedia/commons/a/aa/File.ogg
-    # -> https://upload.wikimedia.org/wikipedia/commons/transcoded/a/aa/File.ogg/File.ogg.mp3
     marker = "/wikipedia/commons/"
     if marker not in base:
         return ""
@@ -63,38 +108,67 @@ def to_mp3_url(ogg_url):
 
 def main():
     os.makedirs("docs/sounds", exist_ok=True)
-    raw = json.load(open(REAL_SOUNDS_JSON, encoding="utf-8"))
     tracks = []
-    for item in raw:
-        t = item["title"]
-        if t not in META:
-            continue
-        name, yr, era, engine, driver, team, desc = META[t]
-        ogg_clean = item["url"].split("?")[0]
-        tracks.append({
-            "name": name,
-            "year": yr,
-            "era": era,
-            "engine": engine,
-            "driver": driver,
-            "team": team,
-            "desc": desc,
-            "ogg": ogg_clean,
-            "mp3": to_mp3_url(ogg_clean),
-            "source": item["desc_url"],
-            "license": item["license"],
-            "kb": round(item["size"] / 1024),
-        })
 
-    # Sort newest iconic screamers first (V8/V10/V12/Turbo/DFV/Classic)
-    era_order = {"V10": 0, "V12": 1, "V8": 2, "Turbo": 3, "V8-3.5": 4, "DFV": 5, "Classic": 6, "Track": 7}
-    tracks.sort(key=lambda x: (era_order.get(x["era"], 9), -x["year"], x["name"]))
+    # 1. Local extracted real MP3 clips (Alonso Renault R29 V8, Renault F1 V8s, V8 pack, V6s)
+    if os.path.exists(EXTRA_SOUNDS_JSON):
+        for item in json.load(open(EXTRA_SOUNDS_JSON, encoding="utf-8")):
+            fn = item["fname"]
+            if fn not in EXTRA_META:
+                continue
+            name, yr, era, engine, driver, team, desc = EXTRA_META[fn]
+            tracks.append({
+                "name": name,
+                "year": yr,
+                "era": era,
+                "engine": engine,
+                "driver": driver,
+                "team": team,
+                "desc": desc,
+                "ogg": "",
+                "mp3": item["mp3"],
+                "source": item["source"],
+                "license": item["license"],
+                "kb": item["kb"],
+                "featured": "alonso" in fn or "renault" in fn,
+            })
 
-    title = "F1 Real Engine Sound Archive (1954–2010 · V12, V10, V8, Turbo & DFV) · F1 Battle Radar"
+    # 2. Wikimedia Commons real F1 audio recordings
+    if os.path.exists(REAL_SOUNDS_JSON):
+        for item in json.load(open(REAL_SOUNDS_JSON, encoding="utf-8")):
+            t = item["title"]
+            if t not in META:
+                continue
+            name, yr, era, engine, driver, team, desc = META[t]
+            ogg_clean = item["url"].split("?")[0]
+            tracks.append({
+                "name": name,
+                "year": yr,
+                "era": era,
+                "engine": engine,
+                "driver": driver,
+                "team": team,
+                "desc": desc,
+                "ogg": ogg_clean,
+                "mp3": to_mp3_url(ogg_clean),
+                "source": item["desc_url"],
+                "license": item["license"],
+                "kb": round(item["size"] / 1024),
+                "featured": "renault" in name.lower(),
+            })
+
+    # Sort: Alonso Renault R29 V8 first, then V8s (Renault/Ferrari/McLaren/Brawn), V10, V12, Turbo, V6, DFV, Classic
+    era_order = {"V8": 0, "V10": 1, "V12": 2, "Turbo": 3, "V6": 4, "V8-3.5": 5, "DFV": 6, "Classic": 7, "Track": 8}
+    tracks.sort(key=lambda x: (0 if "Alonso" in x["name"] else (1 if "Renault" in x["name"] and x["era"] == "V8" else 2), era_order.get(x["era"], 9), -x["year"], x["name"]))
+
+    v8_cnt = sum(1 for t in tracks if t["era"] == "V8")
+    ren_cnt = sum(1 for t in tracks if "renault" in (t["name"] + " " + t["engine"] + " " + t["driver"]).lower() or "alonso" in t["driver"].lower())
+
+    title = f"F1 Real Engine Sound Archive ({len(tracks)} Recordings + 30-Engine Encyclopedia) · F1 Battle Radar"
     desc = (
-        f"Listen to {len(tracks)} 100% real, track-recorded Formula 1 engine & car audio clips "
-        "(Ferrari F60 V8, Williams FW18 V10, McLaren MP4/4 Honda Turbo, Brawn BGP 001, Alfa Romeo V12, "
-        "Lotus 79 DFV, Mercedes W196 Straight-8) with live spectrum visualizer."
+        f"Listen to {len(tracks)} 100% real, track-recorded Formula 1 engine audio clips — including "
+        f"Fernando Alonso's Renault R29 RS27 V8, {v8_cnt} screaming 2.4L V8s, V10s, V12s, 1980s Turbos & "
+        "Cosworth DFVs — plus the complete 30-Engine Formula 1 Acoustic Encyclopedia."
     )
     canonical = f"{BASE_URL}/sounds/"
     jsonld = json.dumps({
@@ -106,6 +180,15 @@ def main():
     })
 
     tracks_json = json.dumps(tracks, ensure_ascii=False)
+    enc_rows = []
+    for ename, era_yr, cars, era_cat, rpm, edesc, match_name in ENGINE_ENCYCLOPEDIA:
+        yt_q = urllib.parse.quote_plus(f"{ename} {cars} F1 engine sound")
+        enc_rows.append({
+            "name": ename, "yr": era_yr, "cars": cars, "cat": era_cat,
+            "rpm": rpm, "desc": edesc, "match": match_name,
+            "yt": f"https://www.youtube.com/results?search_query={yt_q}",
+        })
+    enc_json = json.dumps(enc_rows, ensure_ascii=False)
 
     page = f"""<!doctype html>
 <html lang="en">
@@ -124,13 +207,13 @@ def main():
   <style>
     .snd-hero{{background:radial-gradient(circle at 85% 15%,rgba(225,6,0,.22),transparent 46%),radial-gradient(circle at 12% 85%,rgba(0,210,190,.16),transparent 46%),#141522;border:1px solid #2b2d44;border-radius:14px;padding:24px;margin-bottom:20px}}
     .snd-hero h1{{margin:0 0 8px;font-size:30px;letter-spacing:-.4px}}
-    .snd-hero p{{margin:0;color:#b4b6d0;font-size:14.5px;max-width:860px}}
+    .snd-hero p{{margin:0;color:#b4b6d0;font-size:14.5px;max-width:880px}}
     .player-deck{{background:linear-gradient(180deg,#131422,#0b0c14);border:1px solid #2d2f4a;border-radius:14px;padding:18px 20px;margin-bottom:20px;box-shadow:0 16px 38px rgba(0,0,0,.48)}}
     .deck-top{{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:12px}}
     .deck-title{{font-size:20px;font-weight:900;color:#fff}}
     .deck-meta{{font-size:13px;color:#9ea0bc;margin-top:3px}}
     .deck-badge{{background:rgba(0,210,190,.14);border:1px solid rgba(0,210,190,.45);color:#4de8d8;font-family:ui-monospace,monospace;font-size:11px;font-weight:800;padding:4px 10px;border-radius:99px}}
-    .spec-canvas{{width:100%;height:110px;background:#090a11;border:1px solid #25273e;border-radius:10px;display:block;margin-bottom:12px}}
+    .spec-canvas{{width:100%;height:106px;background:#090a11;border:1px solid #25273e;border-radius:10px;display:block;margin-bottom:12px}}
     .deck-controls{{display:flex;flex-wrap:wrap;gap:10px;align-items:center}}
     .pbtn{{background:#181a2a;border:1px solid #323452;color:#e6e8f8;padding:9px 15px;border-radius:9px;font-weight:800;font-size:13.5px;cursor:pointer;transition:all .15s}}
     .pbtn:hover{{border-color:#00d2be;color:#fff}}
@@ -143,6 +226,7 @@ def main():
     .pills{{display:flex;flex-wrap:wrap;gap:6px}}
     .pill{{background:#121320;border:1px solid #2c2e48;color:#c8cae0;padding:6px 12px;border-radius:99px;font-size:12.5px;font-weight:800;cursor:pointer}}
     .pill:hover,.pill.on{{border-color:#e10600;background:rgba(225,6,0,.18);color:#fff}}
+    .pill.gold.on,.pill.gold:hover{{border-color:#ffd600;background:rgba(255,214,0,.16);color:#fff}}
     .f-search{{background:#0d0e17;border:1px solid #2e304c;color:#fff;padding:8px 12px;border-radius:8px;font-size:13px;min-width:230px;outline:none}}
     .f-search:focus{{border-color:#00d2be}}
     .snd-grid{{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}}
@@ -155,18 +239,21 @@ def main():
     .scard-tags{{display:flex;flex-wrap:wrap;gap:5px;font-family:ui-monospace,monospace;font-size:11px;color:#a4a6c2}}
     .scard-tags span{{background:#0d0e17;padding:2px 7px;border-radius:5px;border:1px solid #23253a}}
     .scard-desc{{font-size:12.5px;color:#b2b4ce;line-height:1.45;margin:0}}
-    .scard-foot{{margin-top:auto;display:flex;gap:7px;align-items:center;padding-top:6px}}
+    .scard-foot{{margin-top:auto;display:flex;gap:7px;align-items:center;flex-wrap:wrap;padding-top:6px}}
     .scard-foot button,.scard-foot a{{font-size:12px;font-weight:800;padding:6px 11px;border-radius:7px;border:1px solid #30324c;background:#0f101a;color:#e0e2f6;cursor:pointer;text-decoration:none}}
     .scard-foot button.play-btn{{background:rgba(225,6,0,.16);border-color:rgba(225,6,0,.5);color:#fff}}
     .scard-foot button:hover,.scard-foot a:hover{{border-color:#00d2be;color:#fff}}
+    .enc-head{{margin:34px 0 14px;padding-top:20px;border-top:1px solid #26283e;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:10px}}
+    .enc-head h2{{margin:0;font-size:23px}}
+    .enc-head p{{margin:4px 0 0;color:#9a9cb8;font-size:13.5px}}
   </style>
 </head>
 <body>
 {nav_bar("sounds")}
 <main class="wrap">
   <section class="snd-hero">
-    <h1>🔊 F1 Real Engine Sound Archive ({len(tracks)} Authentic Recordings)</h1>
-    <p>100% <strong>real, track-recorded Formula 1 audio</strong> — zero synthesized effects. Hear the authentic roar of V10 screamers, V12 symphonies, 18,000 RPM V8s, 1980s Honda &amp; TAG-Porsche Turbos, Cosworth DFVs, and 1950s Silver Arrows (CC BY-SA Wikimedia Commons Archive).</p>
+    <h1>🔊 F1 Real Engine Sound Archive ({len(tracks)} Recordings + 30-Engine Encyclopedia)</h1>
+    <p>100% <strong>real, track-recorded Formula 1 audio</strong> — zero synthesized effects. Featuring <strong>Fernando Alonso's Renault R29 RS27 V8</strong>, {v8_cnt} screaming 2.4L V8 recordings, V10s, V12s, 1980s Turbos, Cosworth DFVs, 1950s Silver Arrows, and 2021 V6 Hybrids — plus the complete <strong>30-Engine Acoustic Encyclopedia</strong> below.</p>
   </section>
 
   <!-- Now-Playing Deck -->
@@ -179,7 +266,7 @@ def main():
       <span class="deck-badge" id="d-badge">🎙️ REAL RECORDING</span>
     </div>
 
-    <canvas id="spec-canvas" class="spec-canvas" width="900" height="110"></canvas>
+    <canvas id="spec-canvas" class="spec-canvas" width="900" height="106"></canvas>
 
     <div class="deck-controls">
       <button type="button" class="pbtn" id="btn-prev">⏮ Prev</button>
@@ -194,35 +281,46 @@ def main():
   <div class="filter-bar">
     <div class="pills" id="era-pills">
       <button type="button" class="pill on" data-era="all">All ({len(tracks)})</button>
+      <button type="button" class="pill gold" data-era="renault">💛 Renault &amp; Alonso ({ren_cnt})</button>
+      <button type="button" class="pill" data-era="V8">⚡ 2.4L V8 ({v8_cnt})</button>
       <button type="button" class="pill" data-era="V10">🔥 V10</button>
       <button type="button" class="pill" data-era="V12">🎶 V12</button>
-      <button type="button" class="pill" data-era="V8">⚡ 2.4L V8</button>
       <button type="button" class="pill" data-era="Turbo">💨 1980s Turbo</button>
-      <button type="button" class="pill" data-era="V8-3.5">🏁 3.5L V8</button>
+      <button type="button" class="pill" data-era="V6">🔋 V6 Hybrid</button>
       <button type="button" class="pill" data-era="DFV">🔧 Cosworth DFV</button>
       <button type="button" class="pill" data-era="Classic">🕰️ 1950s–60s</button>
-      <button type="button" class="pill" data-era="Track">🏟️ Trackside</button>
     </div>
-    <input type="search" id="f-search" class="f-search" placeholder="🔍 Search car, engine, driver, year...">
+    <input type="search" id="f-search" class="f-search" placeholder="🔍 Search Alonso, Renault, V8, Ferrari, V10...">
   </div>
 
   <div class="snd-grid" id="snd-grid"></div>
+
+  <!-- 30-Engine Acoustic Encyclopedia -->
+  <div class="enc-head" id="encyclopedia">
+    <div>
+      <h2>📖 The 30 Most Iconic Formula 1 Engines — Acoustic Encyclopedia (1950–2023)</h2>
+      <p>Every legendary F1 power unit's exact acoustic signature, redline &amp; character — click <b>▶ Hear Similar Real Clip</b> to play from our archive or <b>🎬 Real Trackside Video</b>.</p>
+    </div>
+  </div>
+  <div class="snd-grid" id="enc-grid"></div>
 </main>
 
 <footer style="margin:32px auto 0;max-width:1280px;padding:16px 20px 28px;border-top:1px solid #242436;font-size:12px;color:#8e8ea8;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px">
-  <span>F1 Battle Radar · Real F1 Audio Archive (CC BY-SA via Wikimedia Commons) · <a href="https://www.instagram.com/f1zerotoengineer/" target="_blank" rel="noopener me" style="color:#4de8d8">📸 @f1zerotoengineer</a></span>
-  <span><a href="{BASE_URL}/" style="color:#4de8d8">Home</a> · <a href="{BASE_URL}/constructors/" style="color:#4de8d8">Constructors</a> · <a href="{BASE_URL}/circuits/" style="color:#4de8d8">3D Circuits</a> · <a href="{BASE_URL}/query/" style="color:#4de8d8">Ask SQL</a></span>
+  <span>F1 Battle Radar · Real F1 Audio Archive (CC BY / CC BY-SA via Wikimedia Commons) · <a href="https://www.instagram.com/f1zerotoengineer/" target="_blank" rel="noopener me" style="color:#4de8d8">📸 @f1zerotoengineer</a></span>
+  <span><a href="{BASE_URL}/" style="color:#4de8d8">Home</a> · <a href="{BASE_URL}/constructors/" style="color:#4de8d8">Constructors</a> · <a href="{BASE_URL}/circuits/" style="color:#4de8d8">3D Circuits</a> · <a href="{BASE_URL}/query/" style="color:#4de8d8">SQL Lab</a></span>
 </footer>
 {CF_BEACON}
 
 <script>
 (function(){{
   const TRACKS = {tracks_json};
+  const ENCYCLOPEDIA = {enc_json};
   let curIdx = 0;
   let curEra = "all";
 
   const audio = document.getElementById("f1-audio");
   const grid = document.getElementById("snd-grid");
+  const encGrid = document.getElementById("enc-grid");
   const playBtn = document.getElementById("btn-play");
   const canvas = document.getElementById("spec-canvas");
   const ctx = canvas.getContext("2d");
@@ -239,7 +337,6 @@ def main():
       srcNode.connect(analyser);
       analyser.connect(ac.destination);
     }} catch (e) {{
-      // Fallback: audio still plays cleanly even if CORS blocks analyser
       analyser = null;
     }}
   }}
@@ -257,11 +354,12 @@ def main():
     links.push(`<a href="${{t.source}}" target="_blank" rel="noopener">📜 Source (${{t.license}}) ↗</a>`);
     document.getElementById("d-links").innerHTML = links.join(" · ");
 
-    // Prefer MP3 (works on Safari + Chrome + Firefox), fallback to OGG
-    audio.innerHTML = `<source src="${{t.mp3}}" type="audio/mpeg"><source src="${{t.ogg}}" type="audio/ogg">`;
+    const srcs = [`<source src="${{t.mp3}}" type="audio/mpeg">`];
+    if (t.ogg) srcs.push(`<source src="${{t.ogg}}" type="audio/ogg">`);
+    audio.innerHTML = srcs.join("");
     audio.load();
 
-    document.querySelectorAll(".scard").forEach(c => c.classList.toggle("playing", Number(c.dataset.idx) === curIdx));
+    document.querySelectorAll(".scard[data-idx]").forEach(c => c.classList.toggle("playing", Number(c.dataset.idx) === curIdx));
     if (autoplay) {{
       initVisualizer();
       audio.play().catch(() => {{}});
@@ -284,8 +382,13 @@ def main():
     const q = document.getElementById("f-search").value.trim().toLowerCase();
     grid.innerHTML = "";
     TRACKS.forEach((t, idx) => {{
-      if (curEra !== "all" && t.era !== curEra) return;
-      if (q && !`${{t.name}} ${{t.year}} ${{t.engine}} ${{t.driver}} ${{t.desc}}`.toLowerCase().includes(q)) return;
+      const hay = `${{t.name}} ${{t.year}} ${{t.engine}} ${{t.driver}} ${{t.desc}}`.toLowerCase();
+      if (curEra === "renault") {{
+        if (!hay.includes("renault") && !hay.includes("alonso")) return;
+      }} else if (curEra !== "all" && t.era !== curEra) {{
+        return;
+      }}
+      if (q && !hay.includes(q)) return;
       const d = document.createElement("article");
       d.className = "scard" + (idx === curIdx ? " playing" : "");
       d.dataset.idx = idx;
@@ -312,6 +415,38 @@ def main():
     }});
   }}
 
+  function renderEncyclopedia() {{
+    encGrid.innerHTML = "";
+    ENCYCLOPEDIA.forEach((e) => {{
+      const matchIdx = TRACKS.findIndex(t => t.name === e.match);
+      const d = document.createElement("article");
+      d.className = "scard";
+      d.innerHTML = `
+        <div class="scard-top">
+          <div class="scard-name">${{e.name}}</div>
+          <span class="scard-yr">${{e.yr}}</span>
+        </div>
+        <div class="scard-tags">
+          <span>🏎️ ${{e.cars}}</span>
+          <span>🔴 ${{e.rpm}}</span>
+        </div>
+        <p class="scard-desc">${{e.desc}}</p>
+        <div class="scard-foot">
+          ${{matchIdx !== -1 ? `<button type="button" class="play-btn enc-play">▶ Play Archive Clip</button>` : ""}}
+          <a href="${{e.yt}}" target="_blank" rel="noopener">🎬 Real Trackside Video ↗</a>
+        </div>`;
+      const pb = d.querySelector(".enc-play");
+      if (pb) {{
+        pb.onclick = (ev) => {{
+          ev.stopPropagation();
+          loadTrack(matchIdx, true);
+          document.getElementById("deck").scrollIntoView({{ behavior: "smooth", block: "center" }});
+        }};
+      }}
+      encGrid.appendChild(d);
+    }});
+  }}
+
   document.querySelectorAll("#era-pills .pill").forEach(p => {{
     p.onclick = () => {{
       document.querySelectorAll("#era-pills .pill").forEach(x => x.classList.remove("on"));
@@ -322,7 +457,6 @@ def main():
   }});
   document.getElementById("f-search").addEventListener("input", renderGrid);
 
-  // Live FFT Spectrum Visualizer for real audio
   function drawSpec() {{
     requestAnimationFrame(drawSpec);
     const W = canvas.width, H = canvas.height;
@@ -345,6 +479,7 @@ def main():
   }}
 
   renderGrid();
+  renderEncyclopedia();
   loadTrack(0, false);
   drawSpec();
 }})();
@@ -354,7 +489,7 @@ def main():
 """
     with open(OUT_HTML, "w", encoding="utf-8") as f:
         f.write(page)
-    print(f"Generated {OUT_HTML} with {len(tracks)} REAL F1 audio recordings!")
+    print(f"Generated {OUT_HTML} with {len(tracks)} REAL F1 audio recordings ({v8_cnt} V8s, {ren_cnt} Renault/Alonso) + {len(enc_rows)} Engine Encyclopedia entries!")
 
 
 if __name__ == "__main__":
