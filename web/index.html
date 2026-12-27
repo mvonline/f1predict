@@ -467,7 +467,7 @@
         <span style="display:flex;align-items:center;gap:6px">
           <button class="sim-btn" id="btn-clear-focus" style="display:none;border-color:var(--cyan);color:var(--cyan)" onclick="setFocusedDriver(null)">🎯 Clear ✕</button>
           <label for="pit-loss" style="font-size:10px;color:var(--muted)">PIT</label>
-          <input id="pit-loss" type="number" min="15" max="35" value="22" style="width:46px;background:var(--bg);color:#fff;border:1px solid var(--border);padding:2px 5px;border-radius:3px;font-family:ui-monospace,monospace;font-size:11px" title="Pit lane time loss (seconds)">s
+          <input id="pit-loss" type="number" min="15" max="35" value="22" style="width:46px;background:var(--bg);color:var(--text);border:1px solid var(--border);padding:2px 5px;border-radius:3px;font-family:ui-monospace,monospace;font-size:11px" title="Pit lane time loss (seconds)">s
           <span id="drv-count">0</span>
         </span>
       </div>
@@ -3353,6 +3353,7 @@ function drawTrack(now) {
   ctx.clearRect(0, 0, w, h);
 
   if (trackPts.length > 2) {
+    const isLight = document.documentElement.getAttribute("data-theme") === "light";
     const size = Math.min(w, h) - pad * 2;
     const ox = (w - size) / 2, oy = (h - size) / 2;
 
@@ -3362,8 +3363,8 @@ function drawTrack(now) {
       if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
     });
     ctx.closePath();
-    ctx.strokeStyle = "#2E2E42"; ctx.lineWidth = 10; ctx.lineJoin = "round"; ctx.stroke();
-    ctx.strokeStyle = "#4B4B66"; ctx.lineWidth = 2; ctx.stroke();
+    ctx.strokeStyle = isLight ? "#c7beaa" : "#2E2E42"; ctx.lineWidth = 10; ctx.lineJoin = "round"; ctx.stroke();
+    ctx.strokeStyle = isLight ? "#9a907d" : "#4B4B66"; ctx.lineWidth = 2; ctx.stroke();
 
     // Highlight 2026 clipping zones on the circuit outline when Energy Radar is loaded for this session
     if (energyData && energyData.session_key === currentTrackSession && energyData.clips) {
@@ -3418,11 +3419,13 @@ function drawTrack(now) {
       ctx.beginPath();
       ctx.arc(pt.x, pt.y, (inBattle || isSpotlight) ? 6.5 : 4.5, 0, Math.PI * 2);
       ctx.fillStyle = colorHex(c.colour); ctx.fill();
-      ctx.strokeStyle = isSpotlight ? "#00D2BE" : "#15151E"; ctx.lineWidth = 1.5; ctx.stroke();
+      ctx.strokeStyle = isSpotlight ? (isLight ? "#0b7369" : "#00D2BE") : (isLight ? "#f5f0e5" : "#15151E"); ctx.lineWidth = 1.5; ctx.stroke();
 
       if (inBattle || isSpotlight || c.pos <= 3) {
         ctx.font = "bold 10px ui-monospace, monospace";
-        ctx.fillStyle = isSpotlight ? "#00D2BE" : (inBattle ? "#FFFFFF" : "#C5C5D6");
+        ctx.fillStyle = isSpotlight
+          ? (isLight ? "#0b7369" : "#00D2BE")
+          : (inBattle ? (isLight ? "#1c1a16" : "#FFFFFF") : (isLight ? "#4f4a40" : "#C5C5D6"));
         ctx.fillText(c.code, pt.x + 8, pt.y + 3);
       }
     }
