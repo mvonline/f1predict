@@ -34,12 +34,12 @@ THEME_HEAD = (
     '<meta property="og:site_name" content="F1 Battle Radar">\n  '
     '<meta name="twitter:card" content="summary_large_image">\n  '
     '<script>(function(){try{if(localStorage.getItem("f1_theme")==="light"){document.documentElement.setAttribute("data-theme","light");document.documentElement.style.background="#ebe5d8";}}catch(e){}})();</script>\n  '
-    f'<link rel="stylesheet" href="/site-theme.css?v=th6">\n  {FAVICON_TAG}'
+    f'<link rel="stylesheet" href="/site-theme.css?v=th7">\n  {FAVICON_TAG}'
 )
 
 CF_BEACON = (
-    "<script defer src='/table-tools.js?v=th6'></script>"
-    "<script defer src='/global-search.js?v=th6'></script>"
+    "<script defer src='/table-tools.js?v=th7'></script>"
+    "<script defer src='/global-search.js?v=th7'></script>"
     "<!-- Cloudflare Web Analytics -->"
     "<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' "
     "data-cf-beacon='{\"token\": \"8062e42f3ebc4730af98e3300bcddc65\"}'></script>"
