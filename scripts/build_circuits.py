@@ -21,6 +21,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from circuits_wiki_active import ACTIVE_AND_MODERN
 from circuits_wiki_historic import HISTORIC_CLASSIC
 from circuits_tech_data import get_circuit_tech
+from site_layout import THEME_HEAD, nav_bar as shared_nav_bar
 
 BASE_URL = "https://f1predict.vafa.one"
 RAW_PATH = "data/circuits_raw.json"
@@ -245,25 +246,7 @@ def rating_bars(val: int, max_val: int = 5, color: str = "#e10600") -> str:
 
 
 def nav_bar(active: str = "circuits") -> str:
-    links = [
-        (f"{BASE_URL}/", "⚡ Live Telemetry (2021–2026)", "live"),
-        (f"{BASE_URL}/games/", "🎮 F1 Games", "games"),
-        (f"{BASE_URL}/calendar/", "📅 2027 Calendar", "calendar"),
-        (f"{BASE_URL}/races/", "🏁 Races (1950–2026)", "races"),
-        (f"{BASE_URL}/drivers/", "🏎️ Drivers Wiki", "drivers"),
-        (f"{BASE_URL}/constructors/", "🏭 Constructors", "constructors"),
-        (f"{BASE_URL}/circuits/", "🗺️ Circuits Wiki", "circuits"),
-    ]
-    items = []
-    for href, label, key in links:
-        cls = "nav-link active" if key == active else "nav-link"
-        items.append(f'<a class="{cls}" href="{href}">{label}</a>')
-    return (
-        '<header class="top-nav">'
-        f'<a class="brand" href="{BASE_URL}/"><span class="brand-dot"></span><span>F1 BATTLE RADAR</span></a>'
-        f'<nav class="nav-links" aria-label="Primary Navigation">{"".join(items)}</nav>'
-        "</header>"
-    )
+    return shared_nav_bar(active)
 
 
 SHARED_NAV_CSS = """
@@ -910,6 +893,7 @@ def render_circuit_page(c: dict, wiki: dict, tech: dict, races: list, sessions: 
     .chip:hover{{border-color:#e10600;color:#fff;text-decoration:none}}
     footer{{margin-top:36px;padding-top:16px;border-top:1px solid #242436;font-size:12px;color:#8e8ea8;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}}
   </style>
+  {THEME_HEAD}
 </head>
 <body>
 <div class="wrap">
@@ -1181,6 +1165,7 @@ def render_directory_page(entries: list) -> str:
     .super-card .s{{font-size:12px;color:#9a9ab4}}
     footer{{margin-top:36px;padding-top:16px;border-top:1px solid #242436;font-size:12px;color:#8e8ea8;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}}
   </style>
+  {THEME_HEAD}
 </head>
 <body>
 <div class="wrap">

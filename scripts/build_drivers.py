@@ -9,7 +9,11 @@
 import html
 import json
 import os
+import sys
 from collections import defaultdict
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from site_layout import THEME_HEAD, CF_BEACON, nav_bar as shared_nav_bar
 from datetime import date
 
 BASE_URL = "https://f1predict.vafa.one"
@@ -36,24 +40,7 @@ TOP_NAV_CSS = """
 
 
 def nav_bar(active: str = "drivers") -> str:
-    links = [
-        (f"{BASE_URL}/", "⚡ Live Telemetry (2021–2026)", "live"),
-        (f"{BASE_URL}/games/", "🎮 F1 Games", "games"),
-        (f"{BASE_URL}/calendar/", "📅 2027 Calendar", "calendar"),
-        (f"{BASE_URL}/races/", "🏁 Races (1950–2026)", "races"),
-        (f"{BASE_URL}/drivers/", "🏎️ Drivers Wiki", "drivers"),
-        (f"{BASE_URL}/constructors/", "🏭 Constructors", "constructors"),
-        (f"{BASE_URL}/circuits/", "🗺️ Circuits Wiki", "circuits"),
-    ]
-    items = "".join(
-        f'<a class="nav-link{" active" if k == active else ""}" href="{u}">{lbl}</a>'
-        for u, lbl, k in links
-    )
-    return (
-        f'<header class="top-nav"><a class="brand" href="{BASE_URL}/">'
-        f'<span class="brand-dot"></span><span>F1 BATTLE RADAR</span></a>'
-        f'<nav class="nav-links">{items}</nav></header>'
-    )
+    return shared_nav_bar(active)
 
 
 def alpha2_to_flag(code: str) -> str:
@@ -376,6 +363,7 @@ def main():
     .t-tag.dotd{{background:rgba(0,210,190,.15);color:#00d2be}}
     footer{{margin-top:36px;padding-top:16px;border-top:1px solid #242436;font-size:12px;color:#8e8ea8;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}}
   </style>
+  {THEME_HEAD}
 </head>
 <body>
 <div class="wrap">
@@ -510,6 +498,7 @@ def main():
     .pager{{display:flex;gap:8px;align-items:center;margin-top:14px}}
     footer{{margin-top:36px;padding-top:16px;border-top:1px solid #242436;font-size:12px;color:#8e8ea8;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}}
   </style>
+  {THEME_HEAD}
 </head>
 <body>
 <div class="wrap">

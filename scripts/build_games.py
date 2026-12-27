@@ -7,7 +7,11 @@
 import html
 import json
 import os
+import sys
 from collections import defaultdict
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from site_layout import THEME_HEAD, nav_bar as shared_nav_bar
 
 BASE_URL = "https://f1predict.vafa.one"
 F1DB = "data/f1db"
@@ -341,21 +345,11 @@ def main():
     .next-btn:hover{{filter:brightness(1.1)}}
     footer{{margin-top:36px;padding-top:16px;border-top:1px solid #242436;font-size:12px;color:#8e8ea8;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}}
   </style>
+  {THEME_HEAD}
 </head>
 <body>
 <div class="wrap">
-  <header class="top-nav">
-    <a class="brand" href="{BASE_URL}/"><span class="brand-dot"></span><span>F1 BATTLE RADAR</span></a>
-    <nav class="nav-links">
-      <a class="nav-link" href="{BASE_URL}/">⚡ Live Telemetry (2021–2026)</a>
-      <a class="nav-link active" href="{BASE_URL}/games/">🎮 F1 Games (10)</a>
-      <a class="nav-link" href="{BASE_URL}/calendar/">📅 2027 Calendar</a>
-      <a class="nav-link" href="{BASE_URL}/races/">🏁 Races (1950–2026)</a>
-      <a class="nav-link" href="{BASE_URL}/drivers/">🏎️ Drivers Wiki</a>
-      <a class="nav-link" href="{BASE_URL}/constructors/">🏭 Constructors</a>
-      <a class="nav-link" href="{BASE_URL}/circuits/">🗺️ Circuits Wiki</a>
-    </nav>
-  </header>
+  {shared_nav_bar("games")}
 
   <h1>🎮 F1 Battle Radar · 10 Interactive F1 Games</h1>
   <p class="lead">Test your Formula 1 knowledge and start-line reflexes across <strong>10 real-data games</strong> built on 1950–2026 official F1 history, GPS circuits, and constructor records.</p>

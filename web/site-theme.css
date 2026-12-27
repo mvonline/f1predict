@@ -1,0 +1,199 @@
+/* F1 Battle Radar — Unified Site Design System & Header/Template Styles
+ * Single source of truth loaded on every page (f1predict.vafa.one)
+ */
+:root {
+  --bg: #12121a;
+  --surface: #181824;
+  --surface-hi: #202030;
+  --card: #181824;
+  --card-hi: #222232;
+  --border: #2b2b40;
+  --f1-red: #e10600;
+  --text: #f2f2f7;
+  --muted: #9898b2;
+  --green: #00d26a;
+  --yellow: #ffd600;
+  --cyan: #00d2be;
+  --orange: #ff8700;
+}
+
+* {
+  box-sizing: border-box;
+  scrollbar-width: thin;
+  scrollbar-color: #3a3a52 var(--bg);
+}
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--bg); border-radius: 3px; }
+::-webkit-scrollbar-thumb { background: #3a3a52; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--f1-red); }
+
+body {
+  margin: 0 !important;
+  background: var(--bg) !important;
+  color: var(--text) !important;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, system-ui, sans-serif !important;
+  line-height: 1.55;
+  min-height: 100vh;
+}
+
+.wrap {
+  width: 100% !important;
+  max-width: 1640px !important;
+  margin: 0 auto !important;
+  padding: 14px 18px 48px !important;
+}
+
+a { color: var(--cyan); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* ── Unified Global Header (identical across every page) ── */
+header.site-header,
+header.top-nav {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 12px !important;
+  padding: 6px 0 14px !important;
+  margin: 0 0 18px !important;
+  border-bottom: 2px solid var(--f1-red) !important;
+  background: transparent !important;
+}
+
+header.site-header .brand,
+header.top-nav .brand {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  color: #ffffff !important;
+  font-weight: 900 !important;
+  letter-spacing: 1px !important;
+  font-size: 16px !important;
+  text-transform: uppercase !important;
+  text-decoration: none !important;
+  white-space: nowrap;
+}
+header.site-header .brand:hover,
+header.top-nav .brand:hover {
+  text-decoration: none !important;
+  opacity: 0.92;
+}
+header.site-header .brand-dot,
+header.top-nav .brand-dot {
+  width: 10px !important;
+  height: 24px !important;
+  background: var(--f1-red) !important;
+  transform: skewX(-16deg) !important;
+  display: inline-block !important;
+  flex-shrink: 0;
+}
+
+header.site-header .nav-links,
+header.top-nav .nav-links {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 6px !important;
+}
+
+header.site-header .nav-link,
+header.top-nav .nav-link {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 5px;
+  background: var(--surface) !important;
+  border: 1px solid var(--border) !important;
+  color: #d6d6ea !important;
+  padding: 6px 11px !important;
+  border-radius: 6px !important;
+  font-size: 12.5px !important;
+  font-weight: 700 !important;
+  line-height: 1.2 !important;
+  text-decoration: none !important;
+  transition: border-color .15s ease, background .15s ease, color .15s ease;
+  white-space: nowrap;
+}
+header.site-header .nav-link:hover,
+header.top-nav .nav-link:hover {
+  border-color: var(--f1-red) !important;
+  color: #ffffff !important;
+  background: var(--surface-hi) !important;
+  text-decoration: none !important;
+}
+header.site-header .nav-link.active,
+header.top-nav .nav-link.active {
+  border-color: var(--f1-red) !important;
+  background: rgba(225, 6, 0, 0.18) !important;
+  color: #ffffff !important;
+}
+
+/* ── Live Telemetry Toolbar (Homepage below unified header) ── */
+.radar-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin-bottom: 12px;
+}
+
+/* ── Unified Breadcrumb, Headings, Cards & Tables ── */
+.crumb {
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+
+.hero,
+.kpi,
+.filters,
+.c-card,
+.sc-card,
+.era-card,
+.widget {
+  background: var(--surface);
+  border-color: var(--border);
+}
+
+.table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--surface);
+}
+th {
+  background: #1f1f2f;
+  color: var(--muted);
+}
+
+/* ── Unified Global Footer ── */
+footer,
+footer.site-footer {
+  margin-top: 38px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+  font-size: 12px;
+  color: var(--muted);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+@media (max-width: 720px) {
+  .wrap { padding: 12px 12px 40px !important; }
+  header.site-header,
+  header.top-nav { gap: 10px !important; }
+  header.site-header .nav-link,
+  header.top-nav .nav-link { padding: 5px 9px !important; font-size: 12px !important; }
+}

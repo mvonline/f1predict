@@ -7,7 +7,11 @@
 import html
 import json
 import os
+import sys
 from datetime import datetime, timedelta, timezone
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from site_layout import THEME_HEAD, nav_bar as shared_nav_bar
 
 BASE_URL = "https://f1predict.vafa.one"
 
@@ -274,21 +278,11 @@ def main():
     .wiki-btn{{font-size:12px;font-weight:700;color:#00d2be}}
     footer{{margin-top:36px;padding-top:16px;border-top:1px solid #242436;font-size:12px;color:#8e8ea8;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}}
   </style>
+  {THEME_HEAD}
 </head>
 <body>
 <div class="wrap">
-  <header class="top-nav">
-    <a class="brand" href="{BASE_URL}/"><span class="brand-dot"></span><span>F1 BATTLE RADAR</span></a>
-    <nav class="nav-links">
-      <a class="nav-link" href="{BASE_URL}/">⚡ Live Telemetry (2021–2026)</a>
-      <a class="nav-link" href="{BASE_URL}/games/">🎮 F1 Games</a>
-      <a class="nav-link active" href="{BASE_URL}/calendar/">📅 2027 Calendar</a>
-      <a class="nav-link" href="{BASE_URL}/races/">🏁 Races (1950–2026)</a>
-      <a class="nav-link" href="{BASE_URL}/drivers/">🏎️ Drivers Wiki</a>
-      <a class="nav-link" href="{BASE_URL}/constructors/">🏭 Constructors</a>
-      <a class="nav-link" href="{BASE_URL}/circuits/">🗺️ Circuits Wiki</a>
-    </nav>
-  </header>
+  {shared_nav_bar("calendar")}
 
   <h1>📅 2027 Formula 1 Calendar &amp; Full Session Schedule</h1>
   <p class="lead">Complete <strong>2027 FIA Formula One World Championship</strong> schedule: all <strong>24 Grands Prix</strong>, expanded <strong>10 Sprint Weekends</strong>, and every <strong>Practice (FP1/FP2/FP3)</strong>, <strong>Sprint Qualifying</strong>, <strong>Sprint Race</strong>, <strong>Qualifying</strong>, and <strong>Grand Prix Race</strong> session automatically converted to your local time. Welcoming back <strong>Portimão (Portugal)</strong> and <strong>Istanbul Park (Turkey)</strong>.</p>

@@ -1,0 +1,48 @@
+#!/usr/bin/env python3
+"""Single-source-of-truth layout template for all F1 Battle Radar pages.
+Provides the unified stylesheet link, favicon, canonical top navigation header,
+footer, and analytics/table-tools scripts so every page shares one exact design system.
+"""
+
+BASE_URL = "https://f1predict.vafa.one"
+
+FAVICON_TAG = (
+    "<link rel=\"icon\" type=\"image/svg+xml\" href=\"data:image/svg+xml,"
+    "%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E"
+    "%3Crect width='32' height='32' rx='6' fill='%2312121A'/%3E"
+    "%3Cpolygon points='10,6 22,6 18,26 6,26' fill='%23E10600'/%3E"
+    "%3Ccircle cx='22' cy='22' r='4' fill='%2300D2BE'/%3E%3C/svg%3E\">"
+)
+
+THEME_HEAD = f'<link rel="stylesheet" href="/site-theme.css">\n  {FAVICON_TAG}'
+
+CF_BEACON = (
+    "<script defer src='/table-tools.js'></script>"
+    "<!-- Cloudflare Web Analytics -->"
+    "<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' "
+    "data-cf-beacon='{\"token\": \"8062e42f3ebc4730af98e3300bcddc65\"}'></script>"
+    "<!-- End Cloudflare Web Analytics -->"
+)
+
+NAV_ITEMS = [
+    (f"{BASE_URL}/", "⚡ Live Telemetry", "live"),
+    (f"{BASE_URL}/games/", "🎮 F1 Games", "games"),
+    (f"{BASE_URL}/calendar/", "📅 2027 Calendar", "calendar"),
+    (f"{BASE_URL}/races/", "🏁 Races", "races"),
+    (f"{BASE_URL}/drivers/", "🏎️ Drivers", "drivers"),
+    (f"{BASE_URL}/constructors/", "🏭 Constructors", "constructors"),
+    (f"{BASE_URL}/circuits/", "🗺️ Circuits", "circuits"),
+]
+
+
+def nav_bar(active: str = "") -> str:
+    items = "".join(
+        f'<a class="nav-link{" active" if key == active else ""}" href="{href}">{label}</a>'
+        for href, label, key in NAV_ITEMS
+    )
+    return (
+        f'<header class="site-header">'
+        f'<a class="brand" href="{BASE_URL}/"><span class="brand-dot"></span><span>F1 BATTLE RADAR</span></a>'
+        f'<nav class="nav-links" aria-label="Primary Navigation">{items}</nav>'
+        f"</header>"
+    )

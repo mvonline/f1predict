@@ -13,6 +13,9 @@ import os
 import re
 from collections import Counter
 from datetime import datetime, timezone
+import sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from site_layout import THEME_HEAD, nav_bar as shared_nav_bar
 
 BASE_URL = "https://f1predict.vafa.one"
 F1_PTS = [25, 18, 15, 12, 10, 8, 6, 4, 2, 1]
@@ -55,24 +58,7 @@ TOP_NAV_CSS = """
 
 
 def top_nav_html(active: str = "races") -> str:
-    links = [
-        (f"{BASE_URL}/", "⚡ Live Telemetry (2021–2026)", "live"),
-        (f"{BASE_URL}/games/", "🎮 F1 Games", "games"),
-        (f"{BASE_URL}/calendar/", "📅 2027 Calendar", "calendar"),
-        (f"{BASE_URL}/races/", "🏁 Races (1950–2026)", "races"),
-        (f"{BASE_URL}/drivers/", "🏎️ Drivers Wiki", "drivers"),
-        (f"{BASE_URL}/constructors/", "🏭 Constructors", "constructors"),
-        (f"{BASE_URL}/circuits/", "🗺️ Circuits Wiki", "circuits"),
-    ]
-    items = "".join(
-        f'<a class="nav-link{" active" if k == active else ""}" href="{u}">{lbl}</a>'
-        for u, lbl, k in links
-    )
-    return (
-        f'<header class="top-nav"><a class="brand" href="{BASE_URL}/">'
-        f'<span class="brand-dot"></span><span>F1 BATTLE RADAR</span></a>'
-        f'<nav class="nav-links">{items}</nav></header>'
-    )
+    return shared_nav_bar(active)
 
 
 def slugify(text: str) -> str:
@@ -249,6 +235,7 @@ def render_race_page(s: dict, slug: str, stats: dict, season_links: list) -> str
     .chip{{background:#181824;border:1px solid #2a2a3e;padding:4px 9px;border-radius:4px;font-size:12px;color:#d6d6e6}}
     {TOP_NAV_CSS}
   </style>
+  {THEME_HEAD}
 </head>
 <body>
 <div class="wrap">
@@ -403,6 +390,7 @@ def render_season_page(year: int, races: list, all_years: list) -> str:
     .act-btn.wiki{{background:#181826;color:#9a9ab4;border:1px solid #2b2b40}}
     .act-btn:hover{{filter:brightness(1.12);text-decoration:none}}
   </style>
+  {THEME_HEAD}
 </head>
 <body>
 <div class="wrap">
@@ -701,6 +689,7 @@ def main():
     .card:hover{{border-color:#e10600;text-decoration:none}}
     .sub{{display:block;font-size:12px;color:#9a9ab0;margin-top:4px;font-family:ui-monospace,monospace}}
   </style>
+  {THEME_HEAD}
 </head>
 <body>
 <div class="wrap">
