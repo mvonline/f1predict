@@ -67,8 +67,8 @@ F1DB_TO_CIRCUIT_SLUG = {
 
 CIRCUIT_SESSION_MATCH = {
     "albert-park": ["melbourne"], "americas": ["austin"], "bahrain": ["sakhir"],
-    "baku": ["baku"], "catalunya": ["catalunya"], "hungaroring": ["hungaroring"],
-    "imola": ["imola"], "interlagos": ["interlagos"], "istanbul": ["istanbul"],
+    "baku": ["baku"], "catalunya": ["catalunya", "barcelona"], "hungaroring": ["hungaroring", "budapest"],
+    "imola": ["imola"], "interlagos": ["interlagos", "são paulo", "sao paulo"], "istanbul": ["istanbul"],
     "jeddah": ["jeddah"], "losail": ["lusail", "losail"], "madring": ["madring"],
     "marina-bay": ["singapore", "marina bay"], "miami": ["miami"],
     "monaco": ["monte carlo", "monaco"], "monza": ["monza"],
@@ -79,7 +79,7 @@ CIRCUIT_SESSION_MATCH = {
     "silverstone": ["silverstone"], "sochi": ["sochi"],
     "spa": ["spa-francorchamps", "spa"], "suzuka": ["suzuka"],
     "vegas": ["las vegas"], "villeneuve": ["montreal"],
-    "yas-marina": ["yas marina"], "zandvoort": ["zandvoort"],
+    "yas-marina": ["yas marina", "abu dhabi"], "zandvoort": ["zandvoort"],
 }
 
 
@@ -89,12 +89,11 @@ def slugify(t: str) -> str:
 
 def nav_bar() -> str:
     links = [
-        (f"{BASE_URL}/", "⚡ Live Telemetry"),
+        (f"{BASE_URL}/", "⚡ Live Telemetry (2021–2026)"),
         (f"{BASE_URL}/calendar/", "📅 2027 Calendar"),
         (f"{BASE_URL}/races/", "🏁 Races (1950–2026)"),
         (f"{BASE_URL}/drivers/", "🏎️ Drivers Wiki"),
         (f"{BASE_URL}/circuits/", "🗺️ Circuits Wiki"),
-        (f"{BASE_URL}/classic/", "📼 Classic 21–22"),
     ]
     items = "".join(
         f'<a class="nav-link{" active" if "Races" in lbl else ""}" href="{u}">{lbl}</a>'
@@ -243,10 +242,7 @@ def main():
         # Replay / Circuit CTA buttons
         ctas = []
         if tm:
-            if tm["is_classic"]:
-                ctas.append(f'<a class="cta" href="{BASE_URL}/classic/?session={tm["sk"]}">▶ Launch Classic Telemetry Replay</a>')
-            else:
-                ctas.append(f'<a class="cta" href="{BASE_URL}/?session={tm["sk"]}">▶ Launch Live Telemetry &amp; ML Replay</a>')
+            ctas.append(f'<a class="cta" href="{BASE_URL}/?session={tm["sk"]}">▶ Launch Interactive Telemetry Replay</a>')
         if c_href:
             ctas.append(f'<a class="cta-sec" href="{c_href}">🌐 3D Circuit Wiki: {html.escape(c_name)}</a>')
 

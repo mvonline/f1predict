@@ -47,8 +47,8 @@ COUNTRY_FLAG = {
 
 CIRCUIT_SESSION_MATCH = {
     "albert_park": ["melbourne"], "americas": ["austin"], "bahrain": ["sakhir"],
-    "baku": ["baku"], "catalunya": ["catalunya"], "hungaroring": ["hungaroring"],
-    "imola": ["imola"], "interlagos": ["interlagos"], "istanbul": ["istanbul"],
+    "baku": ["baku"], "catalunya": ["catalunya", "barcelona"], "hungaroring": ["hungaroring", "budapest"],
+    "imola": ["imola"], "interlagos": ["interlagos", "são paulo", "sao paulo"], "istanbul": ["istanbul"],
     "jeddah": ["jeddah"], "losail": ["lusail", "losail"], "madring": ["madring"],
     "marina_bay": ["singapore", "marina bay"], "miami": ["miami"],
     "monaco": ["monte carlo", "monaco"], "monza": ["monza"],
@@ -59,7 +59,7 @@ CIRCUIT_SESSION_MATCH = {
     "silverstone": ["silverstone"], "sochi": ["sochi"],
     "spa": ["spa-francorchamps", "spa"], "suzuka": ["suzuka"],
     "vegas": ["las vegas"], "villeneuve": ["montreal"],
-    "yas_marina": ["yas marina"], "zandvoort": ["zandvoort"],
+    "yas_marina": ["yas marina", "abu dhabi"], "zandvoort": ["zandvoort"],
 }
 
 
@@ -245,12 +245,11 @@ def rating_bars(val: int, max_val: int = 5, color: str = "#e10600") -> str:
 
 def nav_bar(active: str = "circuits") -> str:
     links = [
-        (f"{BASE_URL}/", "⚡ Live Telemetry", "live"),
+        (f"{BASE_URL}/", "⚡ Live Telemetry (2021–2026)", "live"),
         (f"{BASE_URL}/calendar/", "📅 2027 Calendar", "calendar"),
         (f"{BASE_URL}/races/", "🏁 Races (1950–2026)", "races"),
         (f"{BASE_URL}/drivers/", "🏎️ Drivers Wiki", "drivers"),
         (f"{BASE_URL}/circuits/", "🗺️ Circuits Wiki", "circuits"),
-        (f"{BASE_URL}/classic/", "📼 Classic 21–22", "classic"),
     ]
     items = []
     for href, label, key in links:
@@ -691,8 +690,8 @@ def render_circuit_page(c: dict, wiki: dict, tech: dict, races: list, sessions: 
         chips = []
         for s in sessions:
             if s["is_classic"]:
-                href = f"{BASE_URL}/classic/?session={s['session_key']}"
-                chips.append(f'<a class="replay-chip classic" href="{href}">▶ {s["year"]} Replay (Classic)</a>')
+                href = f"{BASE_URL}/?session={s['session_key']}"
+                chips.append(f'<a class="replay-chip" href="{href}">▶ {s["year"]} Telemetry Replay</a>')
             else:
                 rp_href = f"{BASE_URL}/races/{s['race_slug']}/"
                 live_href = f"{BASE_URL}/?session={s['session_key']}"

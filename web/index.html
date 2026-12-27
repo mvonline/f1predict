@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>F1 Battle Radar · Real-Time F1 Overtake Predictions, Undercut &amp; Telemetry (2023–2026)</title>
-<meta name="description" content="Real-time Formula 1 Battle & Pass Predictions, Undercut/Overcut Pit Window Radar, 2023-2026 Energy & Clipping Telemetry, Tyre Cliff Detection, and Synced Team Radio.">
+<title>F1 Battle Radar · Real-Time F1 Overtake Predictions, Undercut &amp; Telemetry (2021–2026)</title>
+<meta name="description" content="Real-time Formula 1 Battle & Pass Predictions, Undercut/Overcut Pit Window Radar, 2021-2026 Telemetry Replays (126 GPs), Energy & Clipping Telemetry, Tyre Cliff Detection, and Synced Team Radio.">
 <link rel="canonical" href="https://f1predict.vafa.one/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://f1predict.vafa.one/">
@@ -382,6 +382,15 @@
   }
   .explore-links a:hover { border-color: var(--f1-red); color: #fff; }
   .explore-links a.primary { border-color: rgba(225,6,0,.55); color: #fff; font-weight: 700; background: rgba(225,6,0,.14); }
+  /* Automatic Classic (2021-2022) mode: hide OpenF1-only panels cleanly */
+  body.classic-season .widget[data-widget="energy"],
+  body.classic-season .widget[data-widget="radio"],
+  body.classic-season .widget[data-widget="tyredeg"],
+  body.classic-season .widget[data-widget="undercut"] { display: none !important; }
+  body.classic-season .dashboard.layout-default .widget[data-widget="timeline"] { grid-row: 3 !important; }
+  body.classic-season .dashboard.layout-default .widget[data-widget="worm"]     { grid-row: 4 !important; }
+  body.classic-season .dashboard.layout-default .widget[data-widget="poschart"] { grid-row: 5 !important; }
+  body.classic-season .dashboard.layout-default .widget[data-widget="drivers"]  { grid-row: 1 / 6 !important; }
 </style>
 </head>
 <body>
@@ -395,7 +404,6 @@
         <a href="./races/" title="Complete 1950–2026 Formula 1 Grand Prix Archive (1,172+ Races)">🏁 Races (1950–2026)</a>
         <a class="nav-hl" href="./drivers/" title="Complete Formula 1 Drivers Wiki: all 921 drivers, DOB, POB, Trophies &amp; Stats">🏎️ Drivers Wiki (921)</a>
         <a class="nav-hl" href="./circuits/" title="3D Elevation Maps &amp; Encyclopedia of all 78 Active &amp; Historic F1 Circuits">🗺️ 3D Circuits (78)</a>
-        <a href="./classic/" title="2021–2022 Classic F1 Telemetry Archive">📼 Classic 21–22</a>
       </nav>
     </div>
     <div class="controls">
@@ -606,7 +614,6 @@
         <a class="primary" href="./drivers/">🏎️ All 921 F1 Drivers Wiki (DOB, POB, Trophies &amp; Full Results) →</a>
         <a class="primary" href="./circuits/">🗺️ All 78 F1 Circuits (3D Elevation Maps &amp; Tech Wiki) →</a>
         <a class="primary" href="./races/">🏁 Complete 1950–2026 GP Archive (1,172 Races · Full DNF/DNS &amp; Stats) →</a>
-        <a class="primary" href="./classic/">📼 Classic 2021–2022 Telemetry Archive →</a>
       </div>
     </div>
     <div class="explore-links">
@@ -634,7 +641,7 @@
   </section>
 
   <footer class="site-footer">
-    <span>F1 Battle Radar · Unofficial telemetry analytics powered by <a href="https://openf1.org/" target="_blank" rel="noopener" style="color:var(--cyan);text-decoration:none">OpenF1</a> · <a href="./calendar/" style="color:var(--cyan);text-decoration:none">📅 2027 Calendar</a> · <a href="./drivers/" style="color:var(--cyan);text-decoration:none">🏎️ Drivers Wiki (921)</a> · <a href="./races/" style="color:var(--cyan);text-decoration:none">🏁 Races Archive (1950–2026)</a> · <a href="./circuits/" style="color:var(--cyan);text-decoration:none">🗺️ 3D Circuits (78)</a> · <a href="./classic/" style="color:var(--cyan);text-decoration:none">📼 Classic 21–22</a></span>
+    <span>F1 Battle Radar · Unofficial telemetry analytics powered by <a href="https://openf1.org/" target="_blank" rel="noopener" style="color:var(--cyan);text-decoration:none">OpenF1</a> · <a href="./calendar/" style="color:var(--cyan);text-decoration:none">📅 2027 Calendar</a> · <a href="./drivers/" style="color:var(--cyan);text-decoration:none">🏎️ Drivers Wiki (921)</a> · <a href="./races/" style="color:var(--cyan);text-decoration:none">🏁 Races Archive (1950–2026)</a> · <a href="./circuits/" style="color:var(--cyan);text-decoration:none">🗺️ 3D Circuits (78)</a></span>
     <div class="footer-links">
       <a class="support-link" href="mailto:f1predict@vafa.one">✉ Support: f1predict@vafa.one</a>
       <a class="coffee-btn" href="https://buymeacoffee.com/vafaone" target="_blank" rel="noopener">☕ Buy Me a Coffee</a>
@@ -2101,10 +2108,16 @@ async function initSessions() {
     document.getElementById("btn-reset").disabled = true;
     lapSlider.disabled = true;
   }
+  const applySeasonMode = (sObj) => {
+    const isClassic = !!(sObj && sObj.year && sObj.year <= 2022);
+    document.body.classList.toggle("classic-season", isClassic);
+    return isClassic;
+  };
   if (curObj) syncCircuitPitLoss(curObj.circuit);
+  const initClassic = applySeasonMode(curObj);
   desiredSessionKey = initSession;
   loadTrack(initSession);
-  loadTeamRadio(initSession);
+  if (!initClassic) loadTeamRadio(initSession);
   if (staticMode) {
     startStaticPlayback(initSession, Number(spd.value), qLap, true).then(() => {
       if (qDriver) setFocusedDriver(qDriver);
@@ -2122,11 +2135,12 @@ async function initSessions() {
     clearSessionState(true);
     const sObj = allSessions.find(s => s.session_key === sKey);
     if (sObj) syncCircuitPitLoss(sObj.circuit);
+    const isClassic = applySeasonMode(sObj);
     if (staticMode) {
       loadTrack(sKey);
-      loadTeamRadio(sKey);
+      if (!isClassic) loadTeamRadio(sKey);
       startStaticPlayback(sKey, speed, 1, true);
-      syncStaticEnergyToSession(sKey);
+      if (!isClassic) syncStaticEnergyToSession(sKey);
       return;
     }
     if (sObj && !sObj.cached) {

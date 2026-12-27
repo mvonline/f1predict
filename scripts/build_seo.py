@@ -27,8 +27,8 @@ CF_BEACON = (
 
 CIRCUIT_SESSION_MATCH = {
     "albert_park": ["melbourne"], "americas": ["austin"], "bahrain": ["sakhir"],
-    "baku": ["baku"], "catalunya": ["catalunya"], "hungaroring": ["hungaroring"],
-    "imola": ["imola"], "interlagos": ["interlagos"], "istanbul": ["istanbul"],
+    "baku": ["baku"], "catalunya": ["catalunya", "barcelona"], "hungaroring": ["hungaroring", "budapest"],
+    "imola": ["imola"], "interlagos": ["interlagos", "são paulo", "sao paulo"], "istanbul": ["istanbul"],
     "jeddah": ["jeddah"], "losail": ["lusail", "losail"], "madring": ["madring"],
     "marina_bay": ["singapore", "marina bay"], "miami": ["miami"],
     "monaco": ["monte carlo", "monaco"], "monza": ["monza"],
@@ -39,7 +39,7 @@ CIRCUIT_SESSION_MATCH = {
     "silverstone": ["silverstone"], "sochi": ["sochi"],
     "spa": ["spa-francorchamps", "spa"], "suzuka": ["suzuka"],
     "vegas": ["las vegas"], "villeneuve": ["montreal"],
-    "yas_marina": ["yas marina"], "zandvoort": ["zandvoort"],
+    "yas_marina": ["yas marina", "abu dhabi"], "zandvoort": ["zandvoort"],
 }
 
 TOP_NAV_CSS = """
@@ -55,12 +55,11 @@ TOP_NAV_CSS = """
 
 def top_nav_html(active: str = "races") -> str:
     links = [
-        (f"{BASE_URL}/", "⚡ Live Telemetry", "live"),
+        (f"{BASE_URL}/", "⚡ Live Telemetry (2021–2026)", "live"),
         (f"{BASE_URL}/calendar/", "📅 2027 Calendar", "calendar"),
         (f"{BASE_URL}/races/", "🏁 Races (1950–2026)", "races"),
         (f"{BASE_URL}/drivers/", "🏎️ Drivers Wiki", "drivers"),
         (f"{BASE_URL}/circuits/", "🗺️ Circuits Wiki", "circuits"),
-        (f"{BASE_URL}/classic/", "📼 Classic 21–22", "classic"),
     ]
     items = "".join(
         f'<a class="nav-link{" active" if k == active else ""}" href="{u}">{lbl}</a>'
@@ -318,14 +317,20 @@ def render_season_page(year: int, races: list, all_years: list) -> str:
     rows = []
     for r in sorted(races, key=lambda x: x["round"]):
         c_href = f"{BASE_URL}/circuits/{circuit_slug(r['cid'])}/"
-        pole = html.escape(r["pole"]) if r.get("pole") else "—"
+        pole_html = (
+            f'<a href="{BASE_URL}/drivers/{r["pole_id"]}/">{html.escape(r["pole"])}</a>'
+            if r.get("pole") and r.get("pole_id")
+            else (html.escape(r["pole"]) if r.get("pole") else "—")
+        )
+        win_parts = []
+        for wn, wid in zip([x.strip() for x in r["winner"].split("/")], r.get("winner_ids") or []):
+            win_parts.append(f'<a href="{BASE_URL}/drivers/{wid}/"><b>{html.escape(wn)}</b></a>' if wid else f'<b>{html.escape(wn)}</b>')
+        win_html = " / ".join(win_parts) if win_parts else f'<b>{html.escape(r["winner"])}</b>'
         fl = html.escape(r["fl"]) if r.get("fl") else "—"
         gp_full_url = f"{BASE_URL}/races/gp/{year}-r{r['round']:02d}/"
         action_bits = [f'<a class="act-btn rep" href="{gp_full_url}">Full Results</a>']
         if r.get("replay_url"):
-            lbl = "▶ Classic" if r.get("is_classic") else "▶ Replay"
-            cls = "act-btn classic" if r.get("is_classic") else "act-btn live"
-            action_bits.append(f'<a class="{cls}" href="{r["replay_url"]}">{lbl}</a>')
+            action_bits.append(f'<a class="act-btn live" href="{r["replay_url"]}">▶ Replay</a>')
         act_html = " ".join(action_bits)
 
         rows.append(
@@ -334,9 +339,9 @@ def render_season_page(year: int, races: list, all_years: list) -> str:
             f"<td class='mono'>{html.escape(r['date'])}</td>"
             f"<td><a href='{gp_full_url}'><b>{html.escape(r['raceName'])}</b></a></td>"
             f"<td><a href='{c_href}'>{html.escape(r['circuitName'])}</a></td>"
-            f"<td><b>{html.escape(r['winner'])}</b></td>"
+            f"<td>{win_html}</td>"
             f"<td>{html.escape(r['constructor'])}</td>"
-            f"<td>{pole}</td>"
+            f"<td>{pole_html}</td>"
             f"<td class='mono'>{html.escape(str(r.get('laps') or '—'))}</td>"
             f"<td class='mono'>{html.escape(r.get('time') or '—')}</td>"
             f"<td class='mono'>{fl}</td>"
@@ -497,9 +502,25 @@ def main():
             )
         featured_sections.append(f"<h3>{yr} Season Telemetry Replays ({len(cards)} Races)</h3><div class='grid'>{''.join(cards)}</div>")
 
-    # 2. Load complete 1950-2026 history from data/circuits_raw.json
+    # 2. Load complete 1950-2026 history from data/circuits_raw.json + exact F1DB driver IDs
     raw = json.load(open("data/circuits_raw.json", encoding="utf-8"))
     circuit_meta = {c["circuitId"]: c for c in raw["circuits"]}
+
+    f1db_drivers = json.load(open("data/f1db/f1db-drivers.json", encoding="utf-8"))
+    drv_name_to_id = {}
+    for d in f1db_drivers:
+        drv_name_to_id[d["name"].lower()] = d["id"]
+        if d.get("fullName"):
+            drv_name_to_id[d["fullName"].lower()] = d["id"]
+    f1db_results = json.load(open("data/f1db/f1db-races-race-results.json", encoding="utf-8"))
+    win_ids_by_yr_rd = {}
+    pole_id_by_yr_rd = {}
+    for fr in f1db_results:
+        k = (fr["year"], fr["round"])
+        if fr.get("positionNumber") == 1:
+            win_ids_by_yr_rd.setdefault(k, []).append(fr["driverId"])
+        if fr.get("polePosition"):
+            pole_id_by_yr_rd[k] = fr["driverId"]
 
     all_races = []
     races_by_season = {}
@@ -509,6 +530,7 @@ def main():
         country = (cinfo.get("Location") or {}).get("country") or ""
         for r in rlist:
             yr = r["year"]
+            rd = r["round"]
             rep_url = None
             report_url = None
             is_classic = False
@@ -516,24 +538,36 @@ def main():
                 sk, rslug = main_lookup[(yr, cid)]
                 rep_url = f"{BASE_URL}/?session={sk}"
                 report_url = f"{BASE_URL}/races/{rslug}/"
+                is_classic = (yr <= 2022)
             elif (yr, cid) in classic_lookup:
                 sk = classic_lookup[(yr, cid)]
-                rep_url = f"{BASE_URL}/classic/?session={sk}"
+                rep_url = f"{BASE_URL}/?session={sk}"
                 is_classic = True
 
             fl_obj = r.get("fastest_lap")
             fl_str = f"{fl_obj['time']} ({fl_obj['driver']})" if fl_obj and fl_obj.get("time") else ""
+            w_names = [x.strip() for x in (r.get("winner") or "").split("/") if x.strip()]
+            f1db_wids = win_ids_by_yr_rd.get((yr, rd), [])
+            w_ids = []
+            for idx_w, wn in enumerate(w_names):
+                wid = drv_name_to_id.get(wn.lower()) or (f1db_wids[idx_w] if idx_w < len(f1db_wids) else "")
+                w_ids.append(wid)
+            pole_name = (r.get("pole") or {}).get("driver") or ""
+            pole_id = pole_id_by_yr_rd.get((yr, rd)) or drv_name_to_id.get(pole_name.lower(), "")
+
             rec = {
                 "year": yr,
-                "round": r["round"],
+                "round": rd,
                 "date": r.get("date") or "",
                 "raceName": r.get("raceName") or "",
                 "cid": cid,
                 "circuitName": cname,
                 "country": country,
                 "winner": r.get("winner") or "",
+                "winner_ids": w_ids,
                 "constructor": r.get("constructor") or "",
-                "pole": (r.get("pole") or {}).get("driver") or "",
+                "pole": pole_name,
+                "pole_id": pole_id,
                 "laps": r.get("laps") or "",
                 "time": r.get("time") or "",
                 "fl": fl_str,
@@ -547,12 +581,13 @@ def main():
     all_races.sort(key=lambda x: (x["year"], x["round"]), reverse=True)
     all_years = sorted(races_by_season.keys(), reverse=True)
 
-    # Save compact searchable JSON for /races/index.html
+    # Save compact searchable JSON for /races/index.html (includes driver wiki IDs!)
     compact_races = [
         [
             r["year"], r["round"], r["date"], r["raceName"], r["cid"], r["circuitName"],
             r["winner"], r["constructor"], r["pole"], r["laps"], r["time"],
             r["replay_url"] or "", r["report_url"] or "", 1 if r["is_classic"] else 0,
+            r["winner_ids"], r["pole_id"],
         ]
         for r in all_races
     ]
@@ -718,19 +753,25 @@ def main():
     document.getElementById('rnext').disabled = page >= pages - 1;
 
     tbody.innerHTML = slice.map(r => {{
-      const [yr, rd, dt, name, cid, cname, win, con, pole, laps, tm, repUrl, repPage, isCls] = r;
+      const [yr, rd, dt, name, cid, cname, win, con, pole, laps, tm, repUrl, repPage, isCls, wIds, poleId] = r;
       const cSlug = cid.replace(/_/g, '-');
       const gpUrl = `${{BASE}}/races/gp/${{yr}}-r${{String(rd).padStart(2,'0')}}/`;
+      const wNames = String(win || '').split('/').map(x => x.trim()).filter(Boolean);
+      const winHtml = wNames.map((wn, i) => {{
+        const wid = (wIds && wIds[i]) ? wIds[i] : '';
+        return wid ? `<a href="${{BASE}}/drivers/${{wid}}/"><b>${{esc(wn)}}</b></a>` : `<b>${{esc(wn)}}</b>`;
+      }}).join(' / ');
+      const poleHtml = pole ? (poleId ? `<a href="${{BASE}}/drivers/${{poleId}}/">${{esc(pole)}}</a>` : esc(pole)) : '—';
       let acts = `<a class="act-btn rep" href="${{gpUrl}}">Full Results</a>`;
-      if (repUrl) acts += `<a class="act-btn ${{isCls ? 'cls' : 'live'}}" href="${{repUrl}}">${{isCls ? '▶ Classic' : '▶ Replay'}}</a>`;
+      if (repUrl) acts += `<a class="act-btn live" href="${{repUrl}}">▶ Replay</a>`;
       return `<tr>` +
         `<td><a href="${{BASE}}/races/season/${{yr}}/"><b>${{yr}}</b></a></td>` +
         `<td class="mono">R${{rd}}</td>` +
         `<td><a href="${{gpUrl}}"><b>${{esc(name)}}</b></a></td>` +
         `<td><a href="${{BASE}}/circuits/${{cSlug}}/">${{esc(cname)}}</a></td>` +
-        `<td><b>${{esc(win)}}</b></td>` +
+        `<td>${{winHtml}}</td>` +
         `<td>${{esc(con)}}</td>` +
-        `<td>${{esc(pole || '—')}}</td>` +
+        `<td>${{poleHtml}}</td>` +
         `<td class="mono">${{esc(laps || '—')}}</td>` +
         `<td class="mono">${{esc(tm || '—')}}</td>` +
         `<td style="white-space:nowrap">${{acts}}</td>` +

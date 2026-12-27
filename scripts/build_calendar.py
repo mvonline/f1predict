@@ -279,12 +279,11 @@ def main():
   <header class="top-nav">
     <a class="brand" href="{BASE_URL}/"><span class="brand-dot"></span><span>F1 BATTLE RADAR</span></a>
     <nav class="nav-links">
-      <a class="nav-link" href="{BASE_URL}/">⚡ Live Telemetry</a>
+      <a class="nav-link" href="{BASE_URL}/">⚡ Live Telemetry (2021–2026)</a>
       <a class="nav-link active" href="{BASE_URL}/calendar/">📅 2027 Calendar</a>
       <a class="nav-link" href="{BASE_URL}/races/">🏁 Races (1950–2026)</a>
       <a class="nav-link" href="{BASE_URL}/drivers/">🏎️ Drivers Wiki</a>
       <a class="nav-link" href="{BASE_URL}/circuits/">🗺️ Circuits Wiki</a>
-      <a class="nav-link" href="{BASE_URL}/classic/">📼 Classic 21–22</a>
     </nav>
   </header>
 
