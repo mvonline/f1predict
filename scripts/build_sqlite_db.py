@@ -377,9 +377,9 @@ def build_database():
 
 def build_page(stats):
     os.makedirs("docs/query", exist_ok=True)
-    title = "Ask F1 & SQLite Data Lab (1950–2026) · Zero-Server F1 Query Engine"
+    title = "F1 SQLite Data Lab (1950–2026) · Interactive Read-Only Formula 1 SQL Studio"
     desc = (
-        f"Ask complex Formula 1 questions or run instant SQL queries against {stats['races']:,} Grands Prix, "
+        f"Run instant read-only SQL queries against {stats['races']:,} Grands Prix, "
         f"{stats['results']:,} race results, {stats['qualifying']:,} qualifying sessions, {stats['drivers']:,} drivers "
         f"and {stats['constructors']:,} constructors (1950–2026) directly in your browser via WebAssembly SQLite."
     )
@@ -463,8 +463,8 @@ def build_page(stats):
 {nav_bar("query")}
 <main class="wrap">
   <section class="ql-hero">
-    <h1>🧠 Ask F1 &amp; SQLite Data Lab (1950–2026)</h1>
-    <p>100% browser-based WebAssembly SQLite engine running directly on GitHub Pages — <strong>zero server, instant answers, zero hallucinations</strong>. Ask complex F1 questions in English or Persian/Finglish, or write any custom SQL query across 77 seasons of Formula 1 history.</p>
+    <h1>🗄️ F1 SQLite Data Lab (1950–2026)</h1>
+    <p>100% client-side WebAssembly SQLite sandbox running directly in your browser — <strong>zero server, read-only SELECT queries, instant results</strong> across 77 seasons of Formula 1 history.</p>
     <div class="ql-badges">
       <span class="ql-badge live" id="db-status">⏳ Loading SQLite DB ({stats['gz_mb']} MB)…</span>
       <span class="ql-badge">🏁 {stats['races']:,} Races</span>
@@ -475,26 +475,13 @@ def build_page(stats):
       <span class="ql-badge">🗺️ {stats['circuits']:,} Circuits</span>
     </div>
 
-    <div class="ql-ask-wrap">
-      <input id="ask-input" class="ql-ask-input" type="text" placeholder="Ask anything: e.g. 'Who won the most races at Monza?' · 'Hamilton vs Verstappen' · 'قهرمان 2026 کی شد؟' · 'best comebacks from P15+'" autocomplete="off">
-      <button type="button" id="ask-btn" class="ql-btn">⚡ Ask F1</button>
-      <button type="button" id="ai-btn" class="ql-btn cyan" title="Uses your own browser-stored Gemini/OpenAI API key for open-ended Text-to-SQL">✨ AI Text→SQL</button>
-    </div>
-
-    <div class="ql-chips" id="quick-chips">
-      <button type="button" class="ql-chip" data-q="2026 standings">🏆 2026 Standings</button>
-      <button type="button" class="ql-chip" data-q="most wins at monza">🇮🇹 Most wins at Monza</button>
-      <button type="button" class="ql-chip" data-q="wins without championship">💔 Most wins without a title</button>
-      <button type="button" class="ql-chip" data-q="best comebacks">🚀 Wins from lowest grid</button>
-      <button type="button" class="ql-chip" data-q="hamilton vs verstappen">⚔️ Hamilton vs Verstappen</button>
-      <button type="button" class="ql-chip" data-q="youngest winners">👶 Youngest F1 winners</button>
-      <button type="button" class="ql-chip" data-q="most dnf at monaco">💥 Most DNFs at Monaco</button>
-      <button type="button" class="ql-chip" data-q="ferrari wins by decade">🔴 Ferrari wins by decade</button>
-    </div>
-
     <details class="ql-byok">
-      <summary>🔑 Optional AI Mode (Bring Your Own Key — 100% Client-Side, Never Leaves Your Browser)</summary>
-      <p style="margin:6px 0 0">Built-in <b>⚡ Ask F1</b> works completely offline with zero API key. For any arbitrary ultra-complex question, optionally paste a free <b>Google Gemini</b> or <b>OpenAI</b> API key (saved only in your browser's <code>localStorage</code>) — it converts your question into pure SQL and runs it locally on the verified SQLite DB.</p>
+      <summary>✨ Optional AI Text→SQL (Bring Your Own Gemini / OpenAI Key — Stored Locally in Browser)</summary>
+      <p style="margin:6px 0 0">Optionally paste a <b>Google Gemini</b> or <b>OpenAI</b> API key (saved only in your browser's <code>localStorage</code>) to convert natural-language questions into read-only SQLite <code>SELECT</code> queries executed locally.</p>
+      <div class="ql-ask-wrap" style="margin-top:10px">
+        <input id="ask-input" class="ql-ask-input" type="text" placeholder="e.g. 'Who won the most races at Monza?' or 'Top 10 youngest Grand Prix winners'" autocomplete="off">
+        <button type="button" id="ai-btn" class="ql-btn cyan">✨ Generate &amp; Run SQL</button>
+      </div>
       <div class="ql-byok-row">
         <select id="ai-provider">
           <option value="gemini">Google Gemini (gemini-2.5-flash)</option>
@@ -779,10 +766,10 @@ GROUP BY r.driver_id ORDER BY Monaco_DNFs DESC LIMIT 20;`
   function runSql(sql) {{
     showError("");
     if (!db) {{ showError("Database is still loading — please wait 1 second."); return; }}
-    const clean = (sql || "").trim();
+    const clean = (sql || "").trim().replace(/;+\\s*$/, "");
     if (!clean) return;
-    if (/\\b(DROP|DELETE|UPDATE|INSERT|ALTER|ATTACH|PRAGMA)\\b/i.test(clean)) {{
-      showError("Read-only lab: only SELECT / WITH queries are allowed.");
+    if (!/^\\s*(SELECT|WITH)\\b/i.test(clean) || clean.includes(";") || /\\b(DROP|DELETE|UPDATE|INSERT|ALTER|ATTACH|DETACH|PRAGMA|CREATE|REPLACE|VACUUM|REINDEX)\\b/i.test(clean)) {{
+      showError("Read-only sandbox: only a single SELECT or WITH query is allowed.");
       return;
     }}
     const t0 = performance.now();
@@ -841,206 +828,17 @@ GROUP BY r.driver_id ORDER BY Monaco_DNFs DESC LIMIT 20;`
     }}
   }}
 
-  // Smart Offline Natural Language -> SQL Parser (English + Persian/Finglish!)
-  function nlToSql(raw) {{
-    const q = (raw || "").trim();
-    const low = q.toLowerCase();
-
-    // Normalize Persian numerals & common terms
-    const norm = low
-      .replace(/[۰-۹]/g, d => "0123456789"["۰۱۲۳۴۵۶۷۸۹".indexOf(d)])
-      .replace(/فراری/g, "ferrari").replace(/مرسدس/g, "mercedes").replace(/ردبول|رد بول/g, "red bull")
-      .replace(/مکلارن/g, "mclaren").replace(/ویلیامز/g, "williams").replace(/همیلتون/g, "hamilton")
-      .replace(/ورشتپن|فرستپن/g, "verstappen").replace(/شوماخر/g, "schumacher").replace(/سنا/g, "senna")
-      .replace(/آلونسو/g, "alonso").replace(/لکلرک/g, "leclerc").replace(/نوریس/g, "norris")
-      .replace(/آنتونلی/g, "antonelli").replace(/پیاستری/g, "piastri").replace(/فتل/g, "vettel")
-      .replace(/مونزا/g, "monza").replace(/موناکو/g, "monaco").replace(/سیلورستون/g, "silverstone")
-      .replace(/اسپا/g, "spa").replace(/سوزوکا/g, "suzuka").replace(/یاس مارینا|ابوظبی/g, "yas marina")
-      .replace(/قهرمان/g, "champion").replace(/جدول/g, "standings").replace(/برد/g, "wins")
-      .replace(/سکو|پودیوم/g, "podiums").replace(/پل پوزیشن/g, "poles").replace(/تصادف|خروج/g, "dnf");
-
-    const yearM = norm.match(/\\b(19[5-9]\\d|20[0-2]\\d)\\b/);
-    const year = yearM ? Number(yearM[1]) : null;
-
-    // 1. Head-to-head: "X vs Y"
-    const vsM = norm.match(/([a-z\\-]+)\\s+(?:vs\\.?|versus|مقابل|برابر)\\s+([a-z\\-]+)/);
-    if (vsM) {{
-      const a = vsM[1].replace(/'/g, ""), b = vsM[2].replace(/'/g, "");
-      return {{
-        label: `⚔️ Head-to-Head: ${{a.toUpperCase()}} vs ${{b.toUpperCase()}} (Career & Shared Races)`,
-        sql: `SELECT d.name AS Driver, d.id AS driver_id, d.wdc AS Titles, d.wins AS Wins,
-       d.podiums AS Podiums, d.poles AS Poles, d.fastest_laps AS FastestLaps, d.starts AS Starts,
-       (SELECT COUNT(*) FROM results r1 JOIN results r2 ON r1.race_id = r2.race_id
-        WHERE r1.driver_id = d.id AND r2.driver_id IN (SELECT id FROM drivers WHERE LOWER(name) LIKE '%${{a}}%' OR LOWER(name) LIKE '%${{b}}%')
-          AND r2.driver_id != d.id AND r1.pos IS NOT NULL AND r2.pos IS NOT NULL AND r1.pos < r2.pos) AS SharedRacesAhead
-FROM drivers d
-WHERE LOWER(d.name) LIKE '%${{a}}%' OR LOWER(d.name) LIKE '%${{b}}%'
-ORDER BY d.wins DESC LIMIT 6;`
-      }};
-    }}
-
-    // 2. Comebacks / lowest grid
-    if (/comeback|lowest grid|p15|p14|from back|از عقب/.test(norm)) {{
-      return {{ label: PRESETS[1].title, sql: PRESETS[1].sql }};
-    }}
-
-    // 3. Wins without title
-    if (/without.*(title|championship|wdc)|بدون قهرمانی/.test(norm)) {{
-      return {{ label: PRESETS[2].title, sql: PRESETS[2].sql }};
-    }}
-
-    // 4. Podiums without win
-    if (/podium.*without.*win|بدون برد/.test(norm)) {{
-      return {{ label: PRESETS[3].title, sql: PRESETS[3].sql }};
-    }}
-
-    // 5. Youngest winners
-    if (/youngest|جوان/.test(norm)) {{
-      return {{ label: PRESETS[5].title, sql: PRESETS[5].sql }};
-    }}
-
-    // 6. Ferrari / team wins by decade
-    const decTeamM = norm.match(/(ferrari|mercedes|mclaren|red bull|williams|lotus|renault|alpine).*decade/);
-    if (decTeamM) {{
-      const tm = decTeamM[1];
-      return {{
-        label: `📊 ${{tm.toUpperCase()}} Wins by Decade`,
-        sql: `SELECT (r.year / 10) * 10 || 's' AS Decade, COUNT(*) AS Wins,
-       COUNT(DISTINCT r.driver_id) AS Drivers
-FROM results r JOIN constructors c ON c.id = r.constructor_id
-WHERE r.pos = 1 AND LOWER(c.name) LIKE '%${{tm}}%'
-GROUP BY Decade ORDER BY Decade;`
-      }};
-    }}
-
-    // 7. Most DNFs at a circuit
-    const dnfCirM = norm.match(/dnf.*(?:at|in|در)\\s+([a-z\\s]+)/);
-    if (dnfCirM) {{
-      const cir = dnfCirM[1].trim().split(/\\s+/)[0].replace(/'/g, "");
-      return {{
-        label: `💥 Most DNFs at ${{cir.toUpperCase()}}`,
-        sql: `SELECT d.name AS Driver, d.id AS driver_id, ci.name AS Circuit, COUNT(*) AS DNFs
-FROM results r
-JOIN races ra ON ra.id = r.race_id
-JOIN circuits ci ON ci.id = ra.circuit_id
-JOIN drivers d ON d.id = r.driver_id
-WHERE (LOWER(ci.name) LIKE '%${{cir}}%' OR LOWER(ci.id) LIKE '%${{cir}}%' OR LOWER(ra.name) LIKE '%${{cir}}%')
-  AND r.pos IS NULL
-GROUP BY r.driver_id, ci.id ORDER BY DNFs DESC LIMIT 25;`
-      }};
-    }}
-
-    // 8. Most wins at a specific circuit
-    const cirWinM = norm.match(/(?:wins|won|برد).*(?:at|in|در)\\s+([a-z\\s]+)/);
-    if (cirWinM) {{
-      const cir = cirWinM[1].trim().replace(/[?؟]/g, "").split(/\\s+/).slice(0, 2).join(" ").replace(/'/g, "");
-      return {{
-        label: `🏟️ Most Wins at ${{cir.toUpperCase()}}`,
-        sql: `SELECT d.name AS Driver, d.id AS driver_id, ci.name AS Circuit, ci.id AS circuit_id,
-       COUNT(*) AS Wins, MIN(r.year) || '–' || MAX(r.year) AS Span
-FROM results r
-JOIN races ra ON ra.id = r.race_id
-JOIN circuits ci ON ci.id = ra.circuit_id
-JOIN drivers d ON d.id = r.driver_id
-WHERE r.pos = 1 AND (LOWER(ci.name) LIKE '%${{cir}}%' OR LOWER(ci.id) LIKE '%${{cir}}%' OR LOWER(ra.name) LIKE '%${{cir}}%')
-GROUP BY r.driver_id, ci.id ORDER BY Wins DESC LIMIT 25;`
-      }};
-    }}
-
-    // 9. Specific year standings / champion / races
-    if (year) {{
-      if (/constructor|team|تیم/.test(norm)) {{
-        return {{
-          label: `🏭 ${{year}} Constructors' Championship Standings`,
-          sql: `SELECT cs.pos AS Pos, c.name AS Constructor, c.id AS constructor_id, cs.engine AS Engine,
-       cs.points AS Points, CASE WHEN cs.champion=1 THEN '🏆 Champion' ELSE '' END AS Title
-FROM constructor_standings cs JOIN constructors c ON c.id = cs.constructor_id
-WHERE cs.year = ${{year}} ORDER BY cs.pos;`
-        }};
-      }}
-      if (/race|calendar|winner|مسابقه/.test(norm) && !/standings|champion/.test(norm)) {{
-        return {{
-          label: `🏁 All ${{year}} Grand Prix Winners`,
-          sql: `SELECT ra.round AS Round, ra.date AS Date, ra.name AS GrandPrix, ra.year,
-       d.name AS Driver, d.id AS driver_id, c.name AS Team, c.id AS constructor_id
-FROM results r
-JOIN races ra ON ra.id = r.race_id
-JOIN drivers d ON d.id = r.driver_id
-JOIN constructors c ON c.id = r.constructor_id
-WHERE ra.year = ${{year}} AND r.pos = 1 ORDER BY ra.round;`
-        }};
-      }}
-      return {{
-        label: `🏆 ${{year}} World Drivers' Championship Standings`,
-        sql: `SELECT ds.pos AS Pos, d.name AS Driver, d.id AS driver_id, ds.points AS Points,
-       CASE WHEN ds.champion=1 THEN '🏆 Champion' ELSE '' END AS Title
-FROM driver_standings ds JOIN drivers d ON d.id = ds.driver_id
-WHERE ds.year = ${{year}} ORDER BY ds.pos;`
-      }};
-    }}
-
-    // 10. All champions list
-    if (/champion/.test(norm)) {{
-      return {{
-        label: "🏆 All F1 World Drivers' Champions (1950–2026)",
-        sql: `SELECT ds.year AS Year, d.name AS Driver, d.id AS driver_id, ds.points AS Points
-FROM driver_standings ds JOIN drivers d ON d.id = ds.driver_id
-WHERE ds.champion = 1 ORDER BY ds.year DESC;`
-      }};
-    }}
-
-    // 11. Constructor search
-    const teamM = norm.match(/\\b(ferrari|mercedes|mclaren|red bull|williams|aston martin|alpine|renault|lotus|brawn|haas|sauber|alfa romeo|benetton|tyrrell|brabham|jordan|honda|cadillac|audi)\\b/);
-    if (teamM) {{
-      const tm = teamM[1];
-      return {{
-        label: `🏭 ${{tm.toUpperCase()}} Top Drivers by Wins`,
-        sql: `SELECT d.name AS Driver, d.id AS driver_id, c.name AS Constructor, c.id AS constructor_id,
-       SUM(CASE WHEN r.pos=1 THEN 1 ELSE 0 END) AS Wins,
-       SUM(CASE WHEN r.pos<=3 THEN 1 ELSE 0 END) AS Podiums,
-       COUNT(*) AS Starts, MIN(r.year) || '–' || MAX(r.year) AS Years
-FROM results r
-JOIN drivers d ON d.id = r.driver_id
-JOIN constructors c ON c.id = r.constructor_id
-WHERE LOWER(c.name) LIKE '%${{tm}}%'
-GROUP BY r.driver_id, r.constructor_id
-ORDER BY Wins DESC, Podiums DESC LIMIT 25;`
-      }};
-    }}
-
-    // 12. Driver search fallback (matches any driver name)
-    const cleanWord = norm.replace(/\\b(who|what|most|show|list|f1|stats|wins|podiums|poles|races|of|for|the|in|by|all|top)\\b/g, "").trim().replace(/[?؟]/g, "").replace(/'/g, "");
-    if (cleanWord.length >= 3) {{
-      return {{
-        label: `🔎 Searching Drivers & Stats matching "${{cleanWord}}"`,
-        sql: `SELECT name AS Driver, id AS driver_id, nationality AS Nation, wdc AS Titles,
-       wins AS Wins, podiums AS Podiums, poles AS Poles, fastest_laps AS FLs, starts AS Starts, points AS Points
-FROM drivers
-WHERE LOWER(name) LIKE '%${{cleanWord}}%' OR LOWER(nationality) LIKE '%${{cleanWord}}%'
-ORDER BY wins DESC, starts DESC LIMIT 25;`
-      }};
-    }}
-
-    // Default top winners
-    return {{
-      label: "🏆 All-Time Most F1 Grand Prix Wins",
-      sql: `SELECT name AS Driver, id AS driver_id, nationality AS Nation, wdc AS Titles,
-       wins AS Wins, podiums AS Podiums, poles AS Poles, starts AS Starts
-FROM drivers ORDER BY wins DESC LIMIT 30;`
-    }};
-  }}
-
   // Optional Client-Side BYOK AI Text-to-SQL
   async function askWithAI(question) {{
     const provider = localStorage.getItem("f1_ai_provider") || "gemini";
     const key = (localStorage.getItem("f1_ai_key") || "").trim();
     if (!key) {{
-      showError("No API key saved yet. Open '🔑 Optional AI Mode' above to paste a Gemini or OpenAI key, or use ⚡ Ask F1 (offline, free).");
+      showError("No API key saved yet. Paste a Gemini or OpenAI key below, or write/pick any SQL query directly.");
       return;
     }}
     showError("");
-    showAnswer("✨ Asking AI to write SQLite query…");
-    const sysPrompt = `You are a Formula 1 SQLite expert. Convert the user's question (English or Persian/Finglish) into ONE valid read-only SQLite SELECT query using ONLY this schema:\\n${{SCHEMA_SUMMARY}}\\nRules: Return ONLY raw SQL (no markdown fences, no explanation). Include driver_id/constructor_id/circuit_id when selecting names so links work. Limit to 50 rows unless user asks for all.`;
+    showAnswer("✨ Generating read-only SQLite query…");
+    const sysPrompt = `You are a Formula 1 SQLite expert. Convert the user's question into ONE valid read-only SQLite SELECT query using ONLY this schema:\\n${{SCHEMA_SUMMARY}}\\nRules: Return ONLY raw SQL (no markdown fences, no explanation, single SELECT/WITH statement). Include driver_id/constructor_id/circuit_id when selecting names so links work. Limit to 50 rows unless asked for all.`;
 
     try {{
       let sql = "";
@@ -1085,26 +883,12 @@ FROM drivers ORDER BY wins DESC LIMIT 30;`
 
   // Wire UI events
   const askInput = document.getElementById("ask-input");
-  function doAsk() {{
-    const q = askInput.value.trim();
-    if (!q) return;
-    const plan = nlToSql(q);
-    document.getElementById("sql-editor").value = plan.sql;
-    showAnswer(plan.label);
-    runSql(plan.sql);
-  }}
-  document.getElementById("ask-btn").onclick = doAsk;
-  askInput.addEventListener("keydown", e => {{ if (e.key === "Enter") doAsk(); }});
   document.getElementById("ai-btn").onclick = () => {{
     const q = askInput.value.trim();
     if (q) askWithAI(q);
   }};
-
-  document.querySelectorAll(".ql-chip").forEach(ch => {{
-    ch.onclick = () => {{
-      askInput.value = ch.dataset.q;
-      doAsk();
-    }};
+  askInput.addEventListener("keydown", e => {{
+    if (e.key === "Enter" && askInput.value.trim()) askWithAI(askInput.value.trim());
   }});
 
   document.getElementById("run-btn").onclick = () => {{

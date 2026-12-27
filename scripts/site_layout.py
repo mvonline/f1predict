@@ -41,7 +41,7 @@ NAV_GROUPS = [
         (f"{BASE_URL}/compare/", "⚔️ Compare", "compare"),
         (f"{BASE_URL}/records/", "🏆 Records", "records"),
         (f"{BASE_URL}/simulator/", "🔄 What-If", "simulator"),
-        (f"{BASE_URL}/query/", "🧠 Ask SQL", "query"),
+        (f"{BASE_URL}/query/", "🗄️ SQL Lab", "query"),
     ]),
     ("WIKI", [
         (f"{BASE_URL}/races/", "🏁 Races", "races"),
