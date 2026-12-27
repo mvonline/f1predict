@@ -155,6 +155,10 @@ def main():
     circuits = {c["id"]: c for c in json.load(open(f"{F1DB}/f1db-circuits.json", encoding="utf-8"))}
     results = json.load(open(f"{F1DB}/f1db-races-race-results.json", encoding="utf-8"))
     fls = json.load(open(f"{F1DB}/f1db-races-fastest-laps.json", encoding="utf-8"))
+    qual_path = f"{F1DB}/f1db-races-qualifying-results.json"
+    quals = json.load(open(qual_path, encoding="utf-8")) if os.path.exists(qual_path) else []
+    sq_path = f"{F1DB}/f1db-races-sprint-qualifying-results.json"
+    squals = json.load(open(sq_path, encoding="utf-8")) if os.path.exists(sq_path) else []
 
     res_by_race = defaultdict(list)
     for r in results:
@@ -162,6 +166,12 @@ def main():
     fl_by_race = defaultdict(list)
     for f in fls:
         fl_by_race[f["raceId"]].append(f)
+    qual_by_race = defaultdict(list)
+    for q in quals:
+        qual_by_race[q["raceId"]].append(q)
+    squal_by_race = defaultdict(list)
+    for q in squals:
+        squal_by_race[q["raceId"]].append(q)
 
     telem = load_telemetry_stats()
     races.sort(key=lambda x: (x["year"], x["round"]))
@@ -183,6 +193,8 @@ def main():
 
         rlist = sorted(res_by_race.get(rid, []), key=lambda x: x["positionDisplayOrder"])
         flist = sorted(fl_by_race.get(rid, []), key=lambda x: x["positionDisplayOrder"])
+        qlist = sorted(qual_by_race.get(rid, []), key=lambda x: x["positionDisplayOrder"])
+        sqlist = sorted(squal_by_race.get(rid, []), key=lambda x: x["positionDisplayOrder"])
 
         # Stats
         podium = [r for r in rlist if r.get("positionNumber") in (1, 2, 3)][:3]
@@ -222,7 +234,12 @@ def main():
             fl_sub = "Not recorded"
 
         pole_val = drivers.get(pole_r["driverId"], pole_r["driverId"]) if pole_r else "—"
-        pole_sub = constructors.get(pole_r["constructorId"], "") if pole_r else "—"
+        pole_q_time = ""
+        if qlist:
+            q0 = qlist[0]
+            pole_q_time = q0.get("q3") or q0.get("q2") or q0.get("q1") or q0.get("time") or ""
+        pole_team = constructors.get(pole_r["constructorId"], "") if pole_r else ""
+        pole_sub = f"{pole_team} · {pole_q_time}".strip(" ·") if (pole_team or pole_q_time) else "—"
 
         podium_html = " · ".join(
             f'<a href="{BASE_URL}/drivers/{r["driverId"]}/">{["🥇","🥈","🥉"][i]} {html.escape(drivers.get(r["driverId"], r["driverId"]))}</a>'
@@ -298,6 +315,67 @@ def main():
                 f"<td>{''.join(tags)}</td>"
                 f"</tr>"
             )
+
+        # Qualifying (Q1 / Q2 / Q3 or Classic Single-Session) table
+        def build_qual_section(rows_q: list, heading: str, is_sprint: bool = False) -> str:
+            if not rows_q:
+                return ""
+            has_q123 = any(q.get("q1") or q.get("q2") or q.get("q3") for q in rows_q)
+            best_q1 = min((q["q1Millis"] for q in rows_q if q.get("q1Millis")), default=None)
+            best_q2 = min((q["q2Millis"] for q in rows_q if q.get("q2Millis")), default=None)
+            best_q3 = min((q["q3Millis"] for q in rows_q if q.get("q3Millis")), default=None)
+            q_trs = []
+            for q in rows_q:
+                did = q["driverId"]
+                dname = drivers.get(did, did)
+                tname = constructors.get(q["constructorId"], q["constructorId"])
+                laps_q = str(q["laps"]) if q.get("laps") is not None else "—"
+                gap_q = q.get("gap") or ("POLE" if q.get("positionNumber") == 1 else "—")
+                if has_q123:
+                    def fmt_qt(val, ms, best_ms):
+                        if not val:
+                            return "<td class='mono muted'>—</td>"
+                        if best_ms is not None and ms == best_ms:
+                            return f"<td class='mono' style='color:#d29aff'><b>{html.escape(val)}</b></td>"
+                        return f"<td class='mono'>{html.escape(val)}</td>"
+                    q_trs.append(
+                        f"<tr>"
+                        f"<td>{pos_badge(q.get('positionText'))}</td>"
+                        f"<td><a href='{BASE_URL}/drivers/{did}/'><b>{html.escape(dname)}</b></a></td>"
+                        f"<td><a href='{BASE_URL}/constructors/{q['constructorId']}/'>{html.escape(tname)}</a></td>"
+                        f"{fmt_qt(q.get('q1'), q.get('q1Millis'), best_q1)}"
+                        f"{fmt_qt(q.get('q2'), q.get('q2Millis'), best_q2)}"
+                        f"{fmt_qt(q.get('q3'), q.get('q3Millis'), best_q3)}"
+                        f"<td class='mono'>{html.escape(str(gap_q))}</td>"
+                        f"<td class='mono'>{laps_q}</td>"
+                        f"</tr>"
+                    )
+                else:
+                    bt = q.get("time") or "—"
+                    bt_cell = f"<td class='mono' style='color:#d29aff'><b>{html.escape(bt)}</b></td>" if q.get("positionNumber") == 1 and bt != "—" else f"<td class='mono'>{html.escape(bt)}</td>"
+                    q_trs.append(
+                        f"<tr>"
+                        f"<td>{pos_badge(q.get('positionText'))}</td>"
+                        f"<td><a href='{BASE_URL}/drivers/{did}/'><b>{html.escape(dname)}</b></a></td>"
+                        f"<td><a href='{BASE_URL}/constructors/{q['constructorId']}/'>{html.escape(tname)}</a></td>"
+                        f"{bt_cell}"
+                        f"<td class='mono'>{html.escape(str(gap_q))}</td>"
+                        f"<td class='mono'>{laps_q}</td>"
+                        f"</tr>"
+                    )
+            if has_q123:
+                c1, c2, c3 = ("SQ1", "SQ2", "SQ3") if is_sprint else ("Q1", "Q2", "Q3")
+                thead = f"<thead><tr><th>Pos</th><th>Driver</th><th>Constructor</th><th>{c1}</th><th>{c2}</th><th>{c3}</th><th>Gap</th><th>Laps</th></tr></thead>"
+            else:
+                thead = "<thead><tr><th>Pos</th><th>Driver</th><th>Constructor</th><th>Best Time</th><th>Gap</th><th>Laps</th></tr></thead>"
+            return (
+                f'<section><h2>⏱️ {heading} ({len(rows_q)} Drivers)</h2>'
+                f'<div class="table-wrap"><table>{thead}'
+                f'<tbody>{"".join(q_trs)}</tbody></table></div></section>'
+            )
+
+        qual_section = build_qual_section(qlist, "Qualifying Timing (Q1 · Q2 · Q3)" if any(q.get("q1") for q in qlist) else "Qualifying Classification", is_sprint=False)
+        squal_section = build_qual_section(sqlist, "Sprint Qualifying Timing (SQ1 · SQ2 · SQ3)", is_sprint=True)
 
         # Fastest Laps Top 10 table
         fl_section = ""
@@ -435,6 +513,10 @@ def main():
       <tbody>{"".join(cls_rows)}</tbody>
     </table>
   </div>
+
+  {qual_section}
+
+  {squal_section}
 
   {fl_section}
 
