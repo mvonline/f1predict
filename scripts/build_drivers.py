@@ -332,7 +332,7 @@ def main():
     .kpi .k{{font-size:10.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}}
     .kpi .v{{font-size:22px;font-weight:900;margin-top:3px}}
     .kpi .s{{font-size:11px;color:var(--muted);margin-top:2px}}
-    h2{{font-size:17px;margin:26px 0 12px;color:#fff;border-left:3px solid var(--f1-red);padding-left:10px}}
+    h2{{font-size:17px;margin:26px 0 12px;color:var(--text);border-left:3px solid var(--f1-red);padding-left:10px}}
     .table-wrap{{overflow-x:auto;border:1px solid var(--border);border-radius:8px}}
     table{{width:100%;border-collapse:collapse;background:var(--surface);font-size:12.5px}}
     th,td{{padding:8px 10px;border-bottom:1px solid var(--border);text-align:left;vertical-align:middle}}
@@ -473,13 +473,13 @@ def main():
     .kpi{{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:13px 15px}}
     .kpi .k{{font-size:11px;color:var(--muted);text-transform:uppercase}} .kpi .v{{font-size:24px;font-weight:900;margin-top:3px}}
     .filters{{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:14px;margin-bottom:14px;display:flex;flex-wrap:wrap;gap:9px;align-items:center}}
-    .filters input,.filters select{{background:var(--bg);color:#fff;border:1px solid var(--border-hi);border-radius:6px;padding:8px 11px;font-size:13px}}
+    .filters input,.filters select{{background:var(--input-bg);color:var(--text);border:1px solid var(--border-hi);border-radius:6px;padding:8px 11px;font-size:13px}}
     .filters input{{flex:1 1 220px;min-width:190px}}
     .f-btn{{background:var(--surface-hi);color:var(--text-soft);border:1px solid var(--border-hi);border-radius:6px;padding:7px 11px;font-size:12px;font-weight:700;cursor:pointer}}
     .f-btn.on{{background:var(--f1-red);border-color:var(--f1-red);color:#fff}}
     .count-bar{{font-size:12.5px;color:var(--muted);margin:0 0 10px;font-family:ui-monospace,monospace}}
     .grid{{display:grid;grid-template-columns:repeat(auto-fill,minmax(275px,1fr));gap:11px}}
-    .d-card{{display:block;background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:13px 14px;color:#fff}}
+    .d-card{{display:block;background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:13px 14px;color:var(--text)}}
     .d-card:hover{{border-color:var(--f1-red);text-decoration:none}}
     .d-top{{display:flex;justify-content:space-between;align-items:center;gap:6px}}
     .d-sub{{font-size:12px;color:var(--muted);margin-top:4px}}

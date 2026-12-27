@@ -340,13 +340,14 @@ VIEWER_3D_JS = r"""
     }
 
     // Ground shadow
+    const lt = document.documentElement.getAttribute('data-theme') === 'light';
     ctx.beginPath();
     for (let i = 0; i < N; i++) {
       const p = botP[i];
       if (i === 0) ctx.moveTo(p.sx, p.sy); else ctx.lineTo(p.sx, p.sy);
     }
     ctx.closePath();
-    ctx.strokeStyle = 'rgba(0,0,0,0.45)';
+    ctx.strokeStyle = lt ? 'rgba(60,50,35,0.2)' : 'rgba(0,0,0,0.45)';
     ctx.lineWidth = 6;
     ctx.stroke();
 
@@ -367,13 +368,13 @@ VIEWER_3D_JS = r"""
       ctx.lineTo(t1.sx, t1.sy); ctx.lineTo(b1.sx, b1.sy);
       ctx.closePath();
       ctx.fillStyle = col;
-      ctx.globalAlpha = 0.16;
+      ctx.globalAlpha = lt ? 0.22 : 0.16;
       ctx.fill();
       ctx.globalAlpha = 1.0;
 
       // Track casing + colored ribbon
       ctx.beginPath(); ctx.moveTo(t0.sx, t0.sy); ctx.lineTo(t1.sx, t1.sy);
-      ctx.strokeStyle = '#0e0e14'; ctx.lineWidth = 8; ctx.lineCap = 'round'; ctx.stroke();
+      ctx.strokeStyle = lt ? '#c4baa6' : '#0e0e14'; ctx.lineWidth = 8; ctx.lineCap = 'round'; ctx.stroke();
       ctx.beginPath(); ctx.moveTo(t0.sx, t0.sy); ctx.lineTo(t1.sx, t1.sy);
       ctx.strokeStyle = col; ctx.lineWidth = 4.2; ctx.lineCap = 'round'; ctx.stroke();
     }
@@ -386,9 +387,9 @@ VIEWER_3D_JS = r"""
         const p = topP[idx];
         ctx.beginPath();
         ctx.arc(p.sx, p.sy, 2.7, 0, Math.PI * 2);
-        ctx.fillStyle = '#ffffff';
+        ctx.fillStyle = lt ? '#1c1a16' : '#ffffff';
         ctx.fill();
-        ctx.strokeStyle = '#0e0e14';
+        ctx.strokeStyle = lt ? '#f5f0e5' : '#0e0e14';
         ctx.lineWidth = 1;
         ctx.stroke();
       }
@@ -405,13 +406,13 @@ VIEWER_3D_JS = r"""
       const p = topP[sl.idx];
       ctx.beginPath(); ctx.arc(p.sx, p.sy, 5.5, 0, Math.PI * 2);
       ctx.fillStyle = sl.col; ctx.fill();
-      ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.8; ctx.stroke();
-      ctx.fillStyle = 'rgba(14,14,20,0.88)';
+      ctx.strokeStyle = lt ? '#f5f0e5' : '#fff'; ctx.lineWidth = 1.8; ctx.stroke();
+      ctx.fillStyle = lt ? 'rgba(245,240,229,0.95)' : 'rgba(14,14,20,0.88)';
       const tw = ctx.measureText(sl.txt).width + 10;
       ctx.fillRect(p.sx + 8, p.sy - 10, tw, 18);
       ctx.strokeStyle = sl.col; ctx.lineWidth = 1;
       ctx.strokeRect(p.sx + 8, p.sy - 10, tw, 18);
-      ctx.fillStyle = '#fff';
+      ctx.fillStyle = lt ? '#1c1a16' : '#fff';
       ctx.fillText(sl.txt, p.sx + 13, p.sy + 3);
     }
 
@@ -836,9 +837,9 @@ def render_circuit_page(c: dict, wiki: dict, tech: dict, races: list, sessions: 
     .kpis{{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:10px;margin:18px 0}}
     .kpi{{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:13px 14px}}
     .kpi .k{{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.6px}}
-    .kpi .v{{font-size:19px;font-weight:800;margin-top:4px;color:#fff}}
+    .kpi .v{{font-size:19px;font-weight:800;margin-top:4px;color:var(--text)}}
     .kpi .s{{font-size:11.5px;color:var(--muted);margin-top:2px}}
-    h2{{font-size:17px;margin:26px 0 12px;color:#fff;border-left:3px solid var(--f1-red);padding-left:10px}}
+    h2{{font-size:17px;margin:26px 0 12px;color:var(--text);border-left:3px solid var(--f1-red);padding-left:10px}}
     .card-panel{{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:16px 18px;margin:18px 0}}
     .card-panel h2{{margin-top:0}}
     .muted{{color:var(--muted)}}
@@ -846,7 +847,7 @@ def render_circuit_page(c: dict, wiki: dict, tech: dict, races: list, sessions: 
     .v3d-bar{{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:space-between;margin-bottom:10px}}
     .v3d-ctrls{{display:flex;flex-wrap:wrap;gap:6px;align-items:center}}
     .vbtn{{background:var(--surface-hi);color:var(--text-soft);border:1px solid var(--border-hi);border-radius:5px;padding:5px 10px;font-size:11.5px;font-weight:700;cursor:pointer;font-family:ui-monospace,monospace}}
-    .vbtn:hover{{border-color:var(--f1-red);color:#fff}}
+    .vbtn:hover{{border-color:var(--f1-red);color:var(--text)}}
     .vbtn.on{{background:var(--f1-red);border-color:var(--f1-red);color:#fff}}
     .v3d-range{{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;color:var(--muted);font-family:ui-monospace,monospace;background:var(--input-bg);border:1px solid var(--border);padding:4px 9px;border-radius:5px}}
     .v3d-range input{{width:72px;accent-color:var(--cyan)}}
@@ -859,21 +860,21 @@ def render_circuit_page(c: dict, wiki: dict, tech: dict, races: list, sessions: 
     .tech-grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin-bottom:16px}}
     .t-box{{background:var(--surface-hi);border:1px solid var(--border);border-radius:7px;padding:11px 13px}}
     .t-box .tk{{font-size:10.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}}
-    .t-box .tv{{font-size:15px;font-weight:800;color:#fff;margin-top:3px}}
+    .t-box .tv{{font-size:15px;font-weight:800;color:var(--text);margin-top:3px}}
     .t-box .ts{{font-size:11.5px;color:var(--muted);margin-top:2px}}
     .rbars{{display:inline-flex;align-items:center;gap:3px;font-family:ui-monospace,monospace;font-size:12px}}
     .rbar{{display:inline-block;width:16px;height:7px;border-radius:2px}}
     .sec-grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin:12px 0 14px}}
     .sec-card{{background:var(--surface-hi);border:1px solid var(--border);border-radius:7px;padding:12px 14px}}
-    .sec-hdr{{font-size:12px;font-weight:800;font-family:ui-monospace,monospace;margin-bottom:5px}}
+    .sec-hdr{{font-size:12px;font-weight:800;font-family:ui-monospace,monospace;margin-bottom:5px;color:var(--text)}}
     .sec-card p{{margin:0;font-size:13px;color:var(--text-soft)}}
     .replay-chips{{display:flex;flex-wrap:wrap;gap:8px}}
     .replay-pair{{display:inline-flex;border-radius:6px;overflow:hidden;border:1px solid var(--border-hi)}}
     .replay-chip{{display:inline-block;background:var(--f1-red);color:#fff;font-weight:700;font-size:12.5px;padding:7px 12px;text-decoration:none}}
     .replay-chip:hover{{filter:brightness(1.1);text-decoration:none}}
-    .replay-chip.classic{{background:var(--border);border:1px solid var(--border-hi);border-radius:6px;color:var(--cyan)}}
+    .replay-chip.classic{{background:var(--surface-hi);border:1px solid var(--border-hi);border-radius:6px;color:var(--cyan)}}
     .replay-sub{{display:inline-block;background:var(--surface-hi);color:var(--text-soft);font-size:12px;padding:7px 10px;text-decoration:none;border-left:1px solid var(--border-hi)}}
-    .replay-sub:hover{{background:var(--border);color:#fff;text-decoration:none}}
+    .replay-sub:hover{{background:var(--border);color:var(--text);text-decoration:none}}
     .two-col{{display:grid;grid-template-columns:1.25fr 1fr;gap:16px;margin:18px 0}}
     @media(max-width:780px){{.two-col{{grid-template-columns:1fr}}}}
     .table-wrap{{overflow-x:auto;border:1px solid var(--border);border-radius:8px}}

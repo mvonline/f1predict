@@ -412,7 +412,7 @@ def main():
     .kpi .k{{font-size:10.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}}
     .kpi .v{{font-size:22px;font-weight:900;margin-top:3px}}
     .kpi .s{{font-size:11px;color:var(--muted);margin-top:2px}}
-    h2{{font-size:17px;margin:26px 0 12px;color:#fff;border-left:3px solid var(--f1-red);padding-left:10px}}
+    h2{{font-size:17px;margin:26px 0 12px;color:var(--text);border-left:3px solid var(--f1-red);padding-left:10px}}
     .sc-list{{display:flex;flex-direction:column;gap:10px}}
     .sc-card{{display:grid;grid-template-columns:270px 1fr;gap:16px;align-items:center;background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:13px 16px}}
     @media(max-width:720px){{.sc-card{{grid-template-columns:1fr}}}}
@@ -423,9 +423,9 @@ def main():
     .car-wrap.fb .car-photo{{display:none}}
     .car-wrap.fb .car-fb{{display:block}}
     .car-svg{{width:100%;max-width:240px;height:auto;display:block;margin:0 auto}}
-    .sc-chassis{{font-family:ui-monospace,monospace;font-size:11.5px;font-weight:800;color:#fff;margin-top:5px}}
+    .sc-chassis{{font-family:ui-monospace,monospace;font-size:11.5px;font-weight:800;color:var(--text);margin-top:5px}}
     .sc-head{{display:flex;align-items:center;gap:10px;margin-bottom:6px}}
-    .sc-yr{{font-size:17px;font-weight:900;color:#fff}}
+    .sc-yr{{font-size:17px;font-weight:900;color:var(--text)}}
     .sc-eng{{font-size:12.5px;color:var(--text-soft);margin-bottom:5px}}
     .sc-drvs{{font-size:13px;color:var(--text-soft);margin-bottom:8px}}
     .sc-stats{{display:flex;flex-wrap:wrap;gap:12px;font-family:ui-monospace,monospace;font-size:12px;color:var(--muted);padding-top:7px;border-top:1px solid var(--border)}}
@@ -565,13 +565,13 @@ def main():
     .kpi{{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:13px 15px}}
     .kpi .k{{font-size:11px;color:var(--muted);text-transform:uppercase}} .kpi .v{{font-size:24px;font-weight:900;margin-top:3px}}
     .filters{{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:14px;margin-bottom:14px;display:flex;flex-wrap:wrap;gap:9px;align-items:center}}
-    .filters input,.filters select{{background:var(--bg);color:#fff;border:1px solid var(--border-hi);border-radius:6px;padding:8px 11px;font-size:13px}}
+    .filters input,.filters select{{background:var(--input-bg);color:var(--text);border:1px solid var(--border-hi);border-radius:6px;padding:8px 11px;font-size:13px}}
     .filters input{{flex:1 1 220px;min-width:190px}}
     .f-btn{{background:var(--surface-hi);color:var(--text-soft);border:1px solid var(--border-hi);border-radius:6px;padding:7px 11px;font-size:12px;font-weight:700;cursor:pointer}}
     .f-btn.on{{background:var(--f1-red);border-color:var(--f1-red);color:#fff}}
     .count-bar{{font-size:12.5px;color:var(--muted);margin:0 0 10px;font-family:ui-monospace,monospace}}
     .grid{{display:grid;grid-template-columns:repeat(auto-fill,minmax(285px,1fr));gap:11px}}
-    .c-card{{display:block;background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:13px 14px;color:#fff}}
+    .c-card{{display:block;background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:13px 14px;color:var(--text)}}
     .c-card:hover{{border-color:var(--f1-red);text-decoration:none}}
     .c-head{{display:flex;align-items:center;gap:11px}}
     .logo-wrap{{display:inline-flex;align-items:center;justify-content:center;background:var(--text);border-radius:6px;padding:4px 7px;min-width:56px;height:40px;flex-shrink:0}}

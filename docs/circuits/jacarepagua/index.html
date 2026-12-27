@@ -20,9 +20,9 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Who has the most Formula 1 wins at Aut\u00f3dromo Internacional Nelson Piquet?","acceptedAnswer":{"@type":"Answer","text":"Alain Prost holds the record with 5 wins at Aut\u00f3dromo Internacional Nelson Piquet, while McLaren leads constructors with 4 victories."}},{"@type":"Question","name":"What is the elevation change and speed trap at Aut\u00f3dromo Internacional Nelson Piquet?","acceptedAnswer":{"@type":"Answer","text":"Aut\u00f3dromo Internacional Nelson Piquet sits at 40 m altitude with 5.5 m of elevation change (max grade 2.0%). Peak speed trap reaches ~318 km/h at Main Straight Braking Approach."}},{"@type":"Question","name":"What is the official F1 lap record at Aut\u00f3dromo Internacional Nelson Piquet?","acceptedAnswer":{"@type":"Answer","text":"The official F1 race lap record at Aut\u00f3dromo Internacional Nelson Piquet is 1:32.507, set by Riccardo Patrese in 1989 (Williams FW12C)."}}]}</script>
   <style>
     *{box-sizing:border-box}
-    body{margin:0;background:#0e0e14;color:#f1f1f5;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.6}
+    body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.6}
     .wrap{width:100%;max-width:1640px;margin:0 auto;padding:16px 18px 48px}
-    a{color:#00d2be;text-decoration:none} a:hover{text-decoration:underline}
+    a{color:var(--cyan);text-decoration:none} a:hover{text-decoration:underline}
     
   .top-nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:12px 0 14px;border-bottom:2px solid #e10600;margin-bottom:20px}
   .brand{display:flex;align-items:center;gap:9px;color:#fff;font-weight:900;letter-spacing:1px;font-size:15px;text-decoration:none}
@@ -33,91 +33,91 @@
   .nav-link:hover{border-color:#e10600;color:#fff;text-decoration:none}
   .nav-link.active{border-color:#e10600;background:rgba(225,6,0,.16);color:#fff}
 
-    .crumb{font-size:12px;color:#8e8ea8;margin-bottom:14px}
-    .hero{background:#161622;border:1px solid #28283c;border-radius:10px;padding:22px}
+    .crumb{font-size:12px;color:var(--muted);margin-bottom:14px}
+    .hero{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:22px}
     .badge{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.7px;padding:4px 10px;border-radius:99px;margin-bottom:10px;font-family:ui-monospace,monospace}
-    .badge.active{background:rgba(0,210,106,.14);color:#00e075;border:1px solid rgba(0,210,106,.38)}
-    .badge.historic{background:rgba(255,214,0,.12);color:#ffd600;border:1px solid rgba(255,214,0,.35)}
+    .badge.active{background:rgba(0,210,106,.14);color:var(--green);border:1px solid rgba(0,210,106,.38)}
+    .badge.historic{background:rgba(255,214,0,.12);color:var(--yellow);border:1px solid rgba(255,214,0,.35)}
     h1{margin:0 0 6px;font-size:30px;line-height:1.2}
-    .loc-line{font-size:13.5px;color:#a8a8be;margin:0 0 12px}
-    .summary{color:#d8d8e8;margin:0;font-size:15px}
+    .loc-line{font-size:13.5px;color:var(--muted);margin:0 0 12px}
+    .summary{color:var(--text);margin:0;font-size:15px}
     .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:10px;margin:18px 0}
-    .kpi{background:#181824;border:1px solid #28283a;border-radius:8px;padding:13px 14px}
-    .kpi .k{font-size:11px;color:#8e8ea8;text-transform:uppercase;letter-spacing:.6px}
-    .kpi .v{font-size:19px;font-weight:800;margin-top:4px;color:#fff}
-    .kpi .s{font-size:11.5px;color:#9a9ab4;margin-top:2px}
-    h2{font-size:17px;margin:26px 0 12px;color:#fff;border-left:3px solid #e10600;padding-left:10px}
-    .card-panel{background:#161622;border:1px solid #28283c;border-radius:8px;padding:16px 18px;margin:18px 0}
+    .kpi{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:13px 14px}
+    .kpi .k{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.6px}
+    .kpi .v{font-size:19px;font-weight:800;margin-top:4px;color:var(--text)}
+    .kpi .s{font-size:11.5px;color:var(--muted);margin-top:2px}
+    h2{font-size:17px;margin:26px 0 12px;color:var(--text);border-left:3px solid var(--f1-red);padding-left:10px}
+    .card-panel{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:16px 18px;margin:18px 0}
     .card-panel h2{margin-top:0}
-    .muted{color:#9a9ab4}
+    .muted{color:var(--muted)}
     /* 3D Track Viewer */
     .v3d-bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:space-between;margin-bottom:10px}
     .v3d-ctrls{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-    .vbtn{background:#1e1e30;color:#d0d0e6;border:1px solid #303048;border-radius:5px;padding:5px 10px;font-size:11.5px;font-weight:700;cursor:pointer;font-family:ui-monospace,monospace}
-    .vbtn:hover{border-color:#e10600;color:#fff}
-    .vbtn.on{background:#e10600;border-color:#e10600;color:#fff}
-    .v3d-range{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;color:#9a9ab4;font-family:ui-monospace,monospace;background:#101018;border:1px solid #28283c;padding:4px 9px;border-radius:5px}
-    .v3d-range input{width:72px;accent-color:#00d2be}
-    #track3d{width:100%;height:390px;display:block;background:radial-gradient(circle at 50% 42%,#1a1a2c 0%,#0d0d14 78%);border:1px solid #26263a;border-radius:8px;cursor:grab;touch-action:none}
+    .vbtn{background:var(--surface-hi);color:var(--text-soft);border:1px solid var(--border-hi);border-radius:5px;padding:5px 10px;font-size:11.5px;font-weight:700;cursor:pointer;font-family:ui-monospace,monospace}
+    .vbtn:hover{border-color:var(--f1-red);color:var(--text)}
+    .vbtn.on{background:var(--f1-red);border-color:var(--f1-red);color:#fff}
+    .v3d-range{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;color:var(--muted);font-family:ui-monospace,monospace;background:var(--input-bg);border:1px solid var(--border);padding:4px 9px;border-radius:5px}
+    .v3d-range input{width:72px;accent-color:var(--cyan)}
+    #track3d{width:100%;height:390px;display:block;background:radial-gradient(circle at 50% 42%,var(--surface-hi) 0%,var(--bg) 78%);border:1px solid var(--border);border-radius:8px;cursor:grab;touch-action:none}
     #track3d:active{cursor:grabbing}
-    #elevChart{width:100%;height:135px;display:block;background:#101018;border:1px solid #26263a;border-radius:8px;margin-top:10px}
-    .v3d-legend{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px;font-size:11.5px;color:#9a9ab4;font-family:ui-monospace,monospace}
+    #elevChart{width:100%;height:135px;display:block;background:var(--input-bg);border:1px solid var(--border);border-radius:8px;margin-top:10px}
+    .v3d-legend{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px;font-size:11.5px;color:var(--muted);font-family:ui-monospace,monospace}
     .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px;vertical-align:middle}
     /* Technical Engineering Grid */
     .tech-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin-bottom:16px}
-    .t-box{background:#11111a;border:1px solid #252538;border-radius:7px;padding:11px 13px}
-    .t-box .tk{font-size:10.5px;color:#8e8ea8;text-transform:uppercase;letter-spacing:.5px}
-    .t-box .tv{font-size:15px;font-weight:800;color:#fff;margin-top:3px}
-    .t-box .ts{font-size:11.5px;color:#9a9ab4;margin-top:2px}
+    .t-box{background:var(--surface-hi);border:1px solid var(--border);border-radius:7px;padding:11px 13px}
+    .t-box .tk{font-size:10.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
+    .t-box .tv{font-size:15px;font-weight:800;color:var(--text);margin-top:3px}
+    .t-box .ts{font-size:11.5px;color:var(--muted);margin-top:2px}
     .rbars{display:inline-flex;align-items:center;gap:3px;font-family:ui-monospace,monospace;font-size:12px}
     .rbar{display:inline-block;width:16px;height:7px;border-radius:2px}
     .sec-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin:12px 0 14px}
-    .sec-card{background:#11111a;border:1px solid #252538;border-radius:7px;padding:12px 14px}
-    .sec-hdr{font-size:12px;font-weight:800;font-family:ui-monospace,monospace;margin-bottom:5px}
-    .sec-card p{margin:0;font-size:13px;color:#d0d0e4}
+    .sec-card{background:var(--surface-hi);border:1px solid var(--border);border-radius:7px;padding:12px 14px}
+    .sec-hdr{font-size:12px;font-weight:800;font-family:ui-monospace,monospace;margin-bottom:5px;color:var(--text)}
+    .sec-card p{margin:0;font-size:13px;color:var(--text-soft)}
     .replay-chips{display:flex;flex-wrap:wrap;gap:8px}
-    .replay-pair{display:inline-flex;border-radius:6px;overflow:hidden;border:1px solid #303048}
-    .replay-chip{display:inline-block;background:#e10600;color:#fff;font-weight:700;font-size:12.5px;padding:7px 12px;text-decoration:none}
+    .replay-pair{display:inline-flex;border-radius:6px;overflow:hidden;border:1px solid var(--border-hi)}
+    .replay-chip{display:inline-block;background:var(--f1-red);color:#fff;font-weight:700;font-size:12.5px;padding:7px 12px;text-decoration:none}
     .replay-chip:hover{filter:brightness(1.1);text-decoration:none}
-    .replay-chip.classic{background:#282840;border:1px solid #3c3c5c;border-radius:6px;color:#00d2be}
-    .replay-sub{display:inline-block;background:#1e1e30;color:#d0d0e6;font-size:12px;padding:7px 10px;text-decoration:none;border-left:1px solid #303048}
-    .replay-sub:hover{background:#2a2a42;color:#fff;text-decoration:none}
+    .replay-chip.classic{background:var(--surface-hi);border:1px solid var(--border-hi);border-radius:6px;color:var(--cyan)}
+    .replay-sub{display:inline-block;background:var(--surface-hi);color:var(--text-soft);font-size:12px;padding:7px 10px;text-decoration:none;border-left:1px solid var(--border-hi)}
+    .replay-sub:hover{background:var(--border);color:var(--text);text-decoration:none}
     .two-col{display:grid;grid-template-columns:1.25fr 1fr;gap:16px;margin:18px 0}
     @media(max-width:780px){.two-col{grid-template-columns:1fr}}
-    .table-wrap{overflow-x:auto;border:1px solid #28283c;border-radius:8px}
-    table{width:100%;border-collapse:collapse;background:#161622;font-size:13px}
-    th,td{padding:9px 11px;border-bottom:1px solid #232336;text-align:left;vertical-align:top}
-    th{background:#1c1c2c;color:#9a9ab4;font-size:11px;text-transform:uppercase;letter-spacing:.5px;white-space:nowrap}
+    .table-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:8px}
+    table{width:100%;border-collapse:collapse;background:var(--surface);font-size:13px}
+    th,td{padding:9px 11px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}
+    th{background:var(--surface-hi);color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.5px;white-space:nowrap}
     tr:last-child td{border-bottom:none}
-    tr:hover td{background:#1c1c2b}
-    .num{font-family:ui-monospace,monospace;font-weight:800;color:#00d2be;white-space:nowrap}
-    .yrs{font-size:11.5px;color:#9a9ab4;font-family:ui-monospace,monospace}
+    tr:hover td{background:var(--surface-hi)}
+    .num{font-family:ui-monospace,monospace;font-weight:800;color:var(--cyan);white-space:nowrap}
+    .yrs{font-size:11.5px;color:var(--muted);font-family:ui-monospace,monospace}
     .mono{font-family:ui-monospace,monospace;font-size:12px;white-space:nowrap}
-    .sub-drv{color:#9a9ab4;font-family:system-ui,sans-serif;font-size:11.5px}
+    .sub-drv{color:var(--muted);font-family:system-ui,sans-serif;font-size:11.5px}
     .corners{display:flex;flex-wrap:wrap;gap:8px}
-    .corner-chip{background:#1c1c2c;border:1px solid #32324c;padding:6px 11px;border-radius:6px;font-size:12.5px;color:#e6e6f4;font-weight:600}
-    .timeline{border-left:2px solid #e10600;margin-left:8px;padding-left:18px;display:flex;flex-direction:column;gap:14px}
+    .corner-chip{background:var(--surface-hi);border:1px solid var(--border-hi);padding:6px 11px;border-radius:6px;font-size:12.5px;color:var(--text);font-weight:600}
+    .timeline{border-left:2px solid var(--f1-red);margin-left:8px;padding-left:18px;display:flex;flex-direction:column;gap:14px}
     .tl-item{position:relative}
-    .tl-item::before{content:"";position:absolute;left:-24px;top:5px;width:10px;height:10px;border-radius:50%;background:#e10600;border:2px solid #0e0e14}
-    .tl-year{font-family:ui-monospace,monospace;font-weight:800;color:#00d2be;font-size:13px}
-    .tl-body{color:#d8d8e8;font-size:14px;margin-top:2px}
-    .facts-list{margin:0;padding-left:20px;color:#d8d8e8}
+    .tl-item::before{content:"";position:absolute;left:-24px;top:5px;width:10px;height:10px;border-radius:50%;background:var(--f1-red);border:2px solid var(--bg)}
+    .tl-year{font-family:ui-monospace,monospace;font-weight:800;color:var(--cyan);font-size:13px}
+    .tl-body{color:var(--text);font-size:14px;margin-top:2px}
+    .facts-list{margin:0;padding-left:20px;color:var(--text)}
     .facts-list li{margin-bottom:8px}
     .chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}
-    .chip{background:#181824;border:1px solid #2b2b40;padding:6px 11px;border-radius:5px;font-size:12.5px;color:#d8d8ea}
-    .chip:hover{border-color:#e10600;color:#fff;text-decoration:none}
-    footer{margin-top:36px;padding-top:16px;border-top:1px solid #242436;font-size:12px;color:#8e8ea8;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+    .chip{background:var(--surface);border:1px solid var(--border);padding:6px 11px;border-radius:5px;font-size:12.5px;color:var(--text)}
+    .chip:hover{border-color:var(--f1-red);color:#fff;text-decoration:none}
+    footer{margin-top:36px;padding-top:16px;border-top:1px solid var(--border);font-size:12px;color:var(--muted);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
   </style>
   <meta name="robots" content="index,follow,max-image-preview:large">
   <meta property="og:site_name" content="F1 Battle Radar">
   <meta name="twitter:card" content="summary_large_image">
   <script>(function(){try{if(localStorage.getItem("f1_theme")==="light"){document.documentElement.setAttribute("data-theme","light");document.documentElement.style.background="#ebe5d8";}}catch(e){}})();</script>
-  <link rel="stylesheet" href="/site-theme.css?v=th5">
+  <link rel="stylesheet" href="/site-theme.css?v=th7">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2312121A'/%3E%3Cpolygon points='10,6 22,6 18,26 6,26' fill='%23E10600'/%3E%3Ccircle cx='22' cy='22' r='4' fill='%2300D2BE'/%3E%3C/svg%3E">
 </head>
 <body>
 <div class="wrap">
-  <header class="site-header"><a class="brand" href="https://f1predict.vafa.one/"><span class="brand-dot"></span><span>F1 BATTLE RADAR</span></a><nav class="nav-links" aria-label="Primary Navigation"><div class="nav-group"><span class="nav-glbl">LIVE</span><a class="nav-link" href="https://f1predict.vafa.one/telemetry/">⚡ Telemetry</a><a class="nav-link" href="https://f1predict.vafa.one/games/">🎮 Games</a><a class="nav-link" href="https://f1predict.vafa.one/predict/">🔮 Predict</a></div><div class="nav-group"><span class="nav-glbl">STATS</span><a class="nav-link" href="https://f1predict.vafa.one/standings/">📊 Standings</a><a class="nav-link" href="https://f1predict.vafa.one/compare/">⚔️ Compare</a><a class="nav-link" href="https://f1predict.vafa.one/records/">🏆 Records</a><a class="nav-link" href="https://f1predict.vafa.one/simulator/">🔄 What-If</a><a class="nav-link" href="https://f1predict.vafa.one/query/">🧠 Ask SQL</a></div><div class="nav-group"><span class="nav-glbl">WIKI</span><a class="nav-link" href="https://f1predict.vafa.one/races/">🏁 Races</a><a class="nav-link" href="https://f1predict.vafa.one/drivers/">🏎️ Drivers</a><a class="nav-link" href="https://f1predict.vafa.one/constructors/">🏭 Teams</a><a class="nav-link active" href="https://f1predict.vafa.one/circuits/">🗺️ Circuits</a><a class="nav-link" href="https://f1predict.vafa.one/atlas/">🌍 Atlas</a></div><div class="nav-group"><span class="nav-glbl">GUIDE</span><a class="nav-link" href="https://f1predict.vafa.one/glossary/">🧠 Knowledge</a><a class="nav-link" href="https://f1predict.vafa.one/sounds/">🔊 Sounds</a><a class="nav-link" href="https://f1predict.vafa.one/strategy/">🛞 Strategy</a><a class="nav-link" href="https://f1predict.vafa.one/calendar/">📅 2027</a></div></nav></header>
+  <header class="site-header"><a class="brand" href="https://f1predict.vafa.one/"><span class="brand-dot"></span><span>F1 BATTLE RADAR</span></a><nav class="nav-links" aria-label="Primary Navigation"><div class="nav-group"><span class="nav-glbl">LIVE</span><a class="nav-link" href="https://f1predict.vafa.one/telemetry/">⚡ Telemetry</a><a class="nav-link" href="https://f1predict.vafa.one/games/">🎮 Games</a><a class="nav-link" href="https://f1predict.vafa.one/predict/">🔮 Predict</a></div><div class="nav-group"><span class="nav-glbl">STATS</span><a class="nav-link" href="https://f1predict.vafa.one/standings/">📊 Standings</a><a class="nav-link" href="https://f1predict.vafa.one/compare/">⚔️ Compare</a><a class="nav-link" href="https://f1predict.vafa.one/records/">🏆 Records</a><a class="nav-link" href="https://f1predict.vafa.one/simulator/">🔄 What-If</a><a class="nav-link" href="https://f1predict.vafa.one/query/">🗄️ SQL Lab</a></div><div class="nav-group"><span class="nav-glbl">WIKI</span><a class="nav-link" href="https://f1predict.vafa.one/races/">🏁 Races</a><a class="nav-link" href="https://f1predict.vafa.one/drivers/">🏎️ Drivers</a><a class="nav-link" href="https://f1predict.vafa.one/constructors/">🏭 Teams</a><a class="nav-link active" href="https://f1predict.vafa.one/circuits/">🗺️ Circuits</a><a class="nav-link" href="https://f1predict.vafa.one/atlas/">🌍 Atlas</a><a class="nav-link" href="https://f1predict.vafa.one/on-this-day/">📅 On This Day</a></div><div class="nav-group"><span class="nav-glbl">GUIDE</span><a class="nav-link" href="https://f1predict.vafa.one/glossary/">🧠 Knowledge</a><a class="nav-link" href="https://f1predict.vafa.one/wheel/">🎛️ Wheel</a><a class="nav-link" href="https://f1predict.vafa.one/sounds/">🔊 Sounds</a><a class="nav-link" href="https://f1predict.vafa.one/strategy/">🛞 Strategy</a><a class="nav-link" href="https://f1predict.vafa.one/calendar/">📅 2027</a></div></nav></header>
   <nav class="crumb"><a href="https://f1predict.vafa.one/">F1 Battle Radar</a> / <a href="https://f1predict.vafa.one/circuits/">F1 Circuits Wiki</a> / Autódromo Internacional Nelson Piquet</nav>
 
   <section class="hero">
@@ -128,10 +128,10 @@
   </section>
 
   <section class="kpis" aria-label="Circuit Key Facts">
-    <div class="kpi"><div class="k">F1 GPs Hosted</div><div class="v" style="color:#e10600">10</div><div class="s">1978–1989</div></div>
+    <div class="kpi"><div class="k">F1 GPs Hosted</div><div class="v" style="color:var(--f1-red)">10</div><div class="s">1978–1989</div></div>
     <div class="kpi"><div class="k">Circuit Length</div><div class="v">5.031 km</div><div class="s">11 turns · Counter-clockwise</div></div>
-    <div class="kpi"><div class="k">Elevation Change</div><div class="v" style="color:#00d2be">Δ 5.5 m</div><div class="s">Alt 40 m · Max grade 2.0%</div></div>
-    <div class="kpi"><div class="k">Speed Trap</div><div class="v" style="color:#ff8700">318 km/h</div><div class="s">Avg 202 km/h · 65% full throttle</div></div>
+    <div class="kpi"><div class="k">Elevation Change</div><div class="v" style="color:var(--cyan)">Δ 5.5 m</div><div class="s">Alt 40 m · Max grade 2.0%</div></div>
+    <div class="kpi"><div class="k">Speed Trap</div><div class="v" style="color:var(--orange)">318 km/h</div><div class="s">Avg 202 km/h · 65% full throttle</div></div>
     <div class="kpi"><div class="k">Official Lap Record</div><div class="v" style="font-size:17px">1:32.507</div><div class="s">Riccardo Patrese (1989, Williams FW12C)</div></div>
     <div class="kpi"><div class="k">Most Wins</div><div class="v" style="font-size:16px">Alain Prost (5)</div><div class="s">Team: McLaren (4) · Poles: Ayrton Senna (3)</div></div>
   </section>
@@ -156,11 +156,11 @@
     <canvas id="elevChart"></canvas>
     <div class="v3d-legend">
       <span>🖱️ Drag to rotate 360° &amp; tilt · Scroll to zoom</span>
-      <span><i class="dot" style="background:#E10600"></i>Sector 1</span>
-      <span><i class="dot" style="background:#00D2BE"></i>Sector 2</span>
-      <span><i class="dot" style="background:#FFD600"></i>Sector 3</span>
+      <span><i class="dot" style="background:var(--f1-red)"></i>Sector 1</span>
+      <span><i class="dot" style="background:var(--cyan)"></i>Sector 2</span>
+      <span><i class="dot" style="background:var(--yellow)"></i>Sector 3</span>
       <span><i class="dot" style="background:#fff"></i>17 Mini-Sectors</span>
-      <span><i class="dot" style="background:#FF8700"></i>Speed Trap: 318 km/h (Main Straight Braking Approach)</span>
+      <span><i class="dot" style="background:var(--orange)"></i>Speed Trap: 318 km/h (Main Straight Braking Approach)</span>
     </div>
   </section>
 
@@ -168,9 +168,9 @@
     <h2>⚙️ Technical Engineering, Sectors &amp; Setup Profile</h2>
     <div class="tech-grid">
       <div class="t-box"><div class="tk">Aero / Downforce Spec</div><div class="tv">Medium</div><div class="ts">DRS Zones: 0 · 33 gear shifts/lap</div></div>
-      <div class="t-box"><div class="tk">Speed Trap &amp; Duty Cycle</div><div class="tv" style="color:#ff8700">318 km/h</div><div class="ts">Main Straight Braking Approach</div></div>
+      <div class="t-box"><div class="tk">Speed Trap &amp; Duty Cycle</div><div class="tv" style="color:var(--orange)">318 km/h</div><div class="ts">Main Straight Braking Approach</div></div>
       <div class="t-box"><div class="tk">Braking Severity (Medium-High)</div><div class="tv" style="font-size:13.5px">Turn 1 Braking Zone (318 → 85 km/h)</div><div class="ts">Pit-lane time loss: ~22.0 s</div></div>
-      <div class="t-box"><div class="tk">Elevation &amp; Altitude</div><div class="tv" style="color:#00d2be">40 m ASL (Δ5.5 m)</div><div class="ts">Steepest gradient: 2.0%</div></div>
+      <div class="t-box"><div class="tk">Elevation &amp; Altitude</div><div class="tv" style="color:var(--cyan)">40 m ASL (Δ5.5 m)</div><div class="ts">Steepest gradient: 2.0%</div></div>
       <div class="t-box"><div class="tk">Tyre Stress</div><div class="tv"><span class="rbars" aria-label="3 out of 5"><span class="rbar" style="background:#E10600"></span><span class="rbar" style="background:#E10600"></span><span class="rbar" style="background:#E10600"></span><span class="rbar" style="background:#252538"></span><span class="rbar" style="background:#252538"></span> <b>3/5</b></span></div><div class="ts">Thermal &amp; structural tyre load</div></div>
       <div class="t-box"><div class="tk">Track Abrasion</div><div class="tv"><span class="rbars" aria-label="3 out of 5"><span class="rbar" style="background:#FFD600"></span><span class="rbar" style="background:#FFD600"></span><span class="rbar" style="background:#FFD600"></span><span class="rbar" style="background:#252538"></span><span class="rbar" style="background:#252538"></span> <b>3/5</b></span></div><div class="ts">Asphalt roughness &amp; wear</div></div>
       <div class="t-box"><div class="tk">Lateral G-Force Load</div><div class="tv"><span class="rbars" aria-label="4 out of 5"><span class="rbar" style="background:#00D2BE"></span><span class="rbar" style="background:#00D2BE"></span><span class="rbar" style="background:#00D2BE"></span><span class="rbar" style="background:#00D2BE"></span><span class="rbar" style="background:#252538"></span> <b>4/5</b></span></div><div class="ts">High-speed cornering energy</div></div>
@@ -319,13 +319,14 @@
     }
 
     // Ground shadow
+    const lt = document.documentElement.getAttribute('data-theme') === 'light';
     ctx.beginPath();
     for (let i = 0; i < N; i++) {
       const p = botP[i];
       if (i === 0) ctx.moveTo(p.sx, p.sy); else ctx.lineTo(p.sx, p.sy);
     }
     ctx.closePath();
-    ctx.strokeStyle = 'rgba(0,0,0,0.45)';
+    ctx.strokeStyle = lt ? 'rgba(60,50,35,0.2)' : 'rgba(0,0,0,0.45)';
     ctx.lineWidth = 6;
     ctx.stroke();
 
@@ -346,13 +347,13 @@
       ctx.lineTo(t1.sx, t1.sy); ctx.lineTo(b1.sx, b1.sy);
       ctx.closePath();
       ctx.fillStyle = col;
-      ctx.globalAlpha = 0.16;
+      ctx.globalAlpha = lt ? 0.22 : 0.16;
       ctx.fill();
       ctx.globalAlpha = 1.0;
 
       // Track casing + colored ribbon
       ctx.beginPath(); ctx.moveTo(t0.sx, t0.sy); ctx.lineTo(t1.sx, t1.sy);
-      ctx.strokeStyle = '#0e0e14'; ctx.lineWidth = 8; ctx.lineCap = 'round'; ctx.stroke();
+      ctx.strokeStyle = lt ? '#c4baa6' : '#0e0e14'; ctx.lineWidth = 8; ctx.lineCap = 'round'; ctx.stroke();
       ctx.beginPath(); ctx.moveTo(t0.sx, t0.sy); ctx.lineTo(t1.sx, t1.sy);
       ctx.strokeStyle = col; ctx.lineWidth = 4.2; ctx.lineCap = 'round'; ctx.stroke();
     }
@@ -365,9 +366,9 @@
         const p = topP[idx];
         ctx.beginPath();
         ctx.arc(p.sx, p.sy, 2.7, 0, Math.PI * 2);
-        ctx.fillStyle = '#ffffff';
+        ctx.fillStyle = lt ? '#1c1a16' : '#ffffff';
         ctx.fill();
-        ctx.strokeStyle = '#0e0e14';
+        ctx.strokeStyle = lt ? '#f5f0e5' : '#0e0e14';
         ctx.lineWidth = 1;
         ctx.stroke();
       }
@@ -384,13 +385,13 @@
       const p = topP[sl.idx];
       ctx.beginPath(); ctx.arc(p.sx, p.sy, 5.5, 0, Math.PI * 2);
       ctx.fillStyle = sl.col; ctx.fill();
-      ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.8; ctx.stroke();
-      ctx.fillStyle = 'rgba(14,14,20,0.88)';
+      ctx.strokeStyle = lt ? '#f5f0e5' : '#fff'; ctx.lineWidth = 1.8; ctx.stroke();
+      ctx.fillStyle = lt ? 'rgba(245,240,229,0.95)' : 'rgba(14,14,20,0.88)';
       const tw = ctx.measureText(sl.txt).width + 10;
       ctx.fillRect(p.sx + 8, p.sy - 10, tw, 18);
       ctx.strokeStyle = sl.col; ctx.lineWidth = 1;
       ctx.strokeRect(p.sx + 8, p.sy - 10, tw, 18);
-      ctx.fillStyle = '#fff';
+      ctx.fillStyle = lt ? '#1c1a16' : '#fff';
       ctx.fillText(sl.txt, p.sx + 13, p.sy + 3);
     }
 
@@ -532,6 +533,6 @@
   loop();
 })();
 </script>
-<script defer src='/table-tools.js'></script><script defer src='/global-search.js?v=th5'></script><!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "8062e42f3ebc4730af98e3300bcddc65"}'></script><!-- End Cloudflare Web Analytics -->
+<script defer src='/table-tools.js?v=th7'></script><script defer src='/global-search.js?v=th7'></script><!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "8062e42f3ebc4730af98e3300bcddc65"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
