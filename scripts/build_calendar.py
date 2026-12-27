@@ -12,6 +12,7 @@ from datetime import datetime, timedelta, timezone
 BASE_URL = "https://f1predict.vafa.one"
 
 CF_BEACON = (
+    "<script defer src='/table-tools.js'></script>"
     "<!-- Cloudflare Web Analytics -->"
     "<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' "
     "data-cf-beacon='{\"token\": \"8062e42f3ebc4730af98e3300bcddc65\"}'></script>"
