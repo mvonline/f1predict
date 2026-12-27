@@ -564,7 +564,41 @@ VIEWER_3D_JS = r"""
 """
 
 
-def render_circuit_page(c: dict, wiki: dict, tech: dict, races: list, sessions: list, related: list) -> str:
+def load_f1db_name_maps():
+    drv_map, con_map = {}, {}
+    if os.path.exists("data/f1db/f1db-drivers.json"):
+        for d in json.load(open("data/f1db/f1db-drivers.json", encoding="utf-8")):
+            drv_map[d["name"].lower()] = d["id"]
+            if d.get("fullName"):
+                drv_map[d["fullName"].lower()] = d["id"]
+    if os.path.exists("data/f1db/f1db-constructors.json"):
+        for c in json.load(open("data/f1db/f1db-constructors.json", encoding="utf-8")):
+            con_map[c["name"].lower()] = c["id"]
+            if c.get("fullName"):
+                con_map[c["fullName"].lower()] = c["id"]
+    return drv_map, con_map
+
+
+def link_driver(name: str, drv_map: dict, bold: bool = False) -> str:
+    if not name or name in ("—", "TBD", "--"):
+        return html.escape(name or "—")
+    parts = []
+    for p in [x.strip() for x in name.split("/") if x.strip()]:
+        did = drv_map.get(p.lower(), "")
+        inner = f"<b>{html.escape(p)}</b>" if bold else html.escape(p)
+        parts.append(f'<a href="{BASE_URL}/drivers/{did}/">{inner}</a>' if did else inner)
+    return " / ".join(parts)
+
+
+def link_constructor(name: str, con_map: dict, bold: bool = False) -> str:
+    if not name or name in ("—", "TBD", "--"):
+        return html.escape(name or "—")
+    cid = con_map.get(name.lower(), "")
+    inner = f"<b>{html.escape(name)}</b>" if bold else html.escape(name)
+    return f'<a href="{BASE_URL}/constructors/{cid}/">{inner}</a>' if cid else inner
+
+
+def render_circuit_page(c: dict, wiki: dict, tech: dict, races: list, sessions: list, related: list, drv_map: dict, con_map: dict) -> str:
     cid = c["circuitId"]
     slug = circuit_slug(cid)
     name = c["circuitName"]
@@ -726,11 +760,11 @@ def render_circuit_page(c: dict, wiki: dict, tech: dict, races: list, sessions: 
     tech_notes_html = "".join(f"<li>{html.escape(n)}</li>" for n in tech.get("tech_notes", []))
 
     drv_rows = [
-        f"<tr><td><b>{html.escape(drv)}</b></td><td class='num'>{cnt}</td><td class='yrs'>{', '.join(str(y) for y in sorted(driver_win_years[drv]))}</td></tr>"
+        f"<tr><td>{link_driver(drv, drv_map, bold=True)}</td><td class='num'>{cnt}</td><td class='yrs'>{', '.join(str(y) for y in sorted(driver_win_years[drv]))}</td></tr>"
         for drv, cnt in driver_wins.most_common(8)
     ]
     con_rows = [
-        f"<tr><td><b>{html.escape(con)}</b></td><td class='num'>{cnt}</td></tr>"
+        f"<tr><td>{link_constructor(con, con_map, bold=True)}</td><td class='num'>{cnt}</td></tr>"
         for con, cnt in constructor_wins.most_common(8)
     ]
 
@@ -743,18 +777,18 @@ def render_circuit_page(c: dict, wiki: dict, tech: dict, races: list, sessions: 
 
     race_rows = []
     for r in races:
-        pole_txt = html.escape(r["pole"]["driver"]) if r.get("pole") else "—"
+        pole_txt = link_driver(r["pole"]["driver"], drv_map) if r.get("pole") else "—"
         fl = r.get("fastest_lap")
         fl_txt = (
-            f"{html.escape(fl['time'])} <span class='sub-drv'>({html.escape(fl['driver'])})</span>"
+            f"{html.escape(fl['time'])} <span class='sub-drv'>({link_driver(fl['driver'], drv_map)})</span>"
             if fl and fl.get("time")
             else "—"
         )
         yr_link = f'<a href="{BASE_URL}/races/season/{r["year"]}/"><b>{r["year"]}</b></a>'
         gp_link = f'<a href="{BASE_URL}/races/gp/{r["year"]}-r{r["round"]:02d}/">{html.escape(r["raceName"])}</a>'
         race_rows.append(
-            f"<tr><td>{yr_link}</td><td>{gp_link}</td><td><b>{html.escape(r['winner'])}</b></td>"
-            f"<td>{html.escape(r['constructor'])}</td><td>{pole_txt}</td><td>{html.escape(str(r.get('laps') or '—'))}</td>"
+            f"<tr><td>{yr_link}</td><td>{gp_link}</td><td>{link_driver(r['winner'], drv_map, bold=True)}</td>"
+            f"<td>{link_constructor(r['constructor'], con_map)}</td><td>{pole_txt}</td><td>{html.escape(str(r.get('laps') or '—'))}</td>"
             f"<td class='mono'>{html.escape(r.get('time') or '—')}</td><td class='mono'>{fl_txt}</td></tr>"
         )
     winners_table_html = (
@@ -797,7 +831,7 @@ def render_circuit_page(c: dict, wiki: dict, tech: dict, races: list, sessions: 
   <style>
     *{{box-sizing:border-box}}
     body{{margin:0;background:#0e0e14;color:#f1f1f5;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.6}}
-    .wrap{{max-width:1140px;margin:0 auto;padding:12px 18px 48px}}
+    .wrap{{width:100%;max-width:1640px;margin:0 auto;padding:16px 18px 48px}}
     a{{color:#00d2be;text-decoration:none}} a:hover{{text-decoration:underline}}
     {SHARED_NAV_CSS}
     .crumb{{font-size:12px;color:#8e8ea8;margin-bottom:14px}}
@@ -1105,7 +1139,7 @@ def render_directory_page(entries: list) -> str:
   <style>
     *{{box-sizing:border-box}}
     body{{margin:0;background:#0e0e14;color:#f1f1f5;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.55}}
-    .wrap{{max-width:1240px;margin:0 auto;padding:12px 18px 48px}}
+    .wrap{{width:100%;max-width:1640px;margin:0 auto;padding:16px 18px 48px}}
     a{{color:#00d2be;text-decoration:none}} a:hover{{text-decoration:underline}}
     {SHARED_NAV_CSS}
     h1{{margin:0 0 8px;font-size:30px}}
@@ -1292,6 +1326,7 @@ def main():
         raise SystemExit(f"Missing {RAW_PATH}. Run scripts/fetch_circuits_data.py first.")
 
     raw = json.load(open(RAW_PATH, encoding="utf-8"))
+    drv_map, con_map = load_f1db_name_maps()
     wiki_map = {**ACTIVE_AND_MODERN, **HISTORIC_CLASSIC}
     all_sessions = load_replay_sessions()
 
@@ -1333,7 +1368,7 @@ def main():
         out_dir = os.path.join("docs", "circuits", slug)
         os.makedirs(out_dir, exist_ok=True)
         with open(os.path.join(out_dir, "index.html"), "w", encoding="utf-8") as out:
-            out.write(render_circuit_page(c, w, t, e["races"], e["sessions"], related))
+            out.write(render_circuit_page(c, w, t, e["races"], e["sessions"], related, drv_map, con_map))
         sitemap_entries.append(f"{BASE_URL}/circuits/{slug}/")
 
     with open("data/circuits_sitemap_urls.json", "w", encoding="utf-8") as out:

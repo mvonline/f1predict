@@ -329,7 +329,7 @@ def main():
   <style>
     *{{box-sizing:border-box}}
     body{{margin:0;background:#0e0e14;color:#f1f1f5;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.55}}
-    .wrap{{max-width:1160px;margin:0 auto;padding:12px 18px 48px}}
+    .wrap{{width:100%;max-width:1640px;margin:0 auto;padding:16px 18px 48px}}
     a{{color:#00d2be;text-decoration:none}} a:hover{{text-decoration:underline}}
     {TOP_NAV_CSS}
     .crumb{{font-size:12px;color:#8e8ea8;margin-bottom:12px}}
@@ -480,7 +480,7 @@ def main():
   <style>
     *{{box-sizing:border-box}}
     body{{margin:0;background:#0e0e14;color:#f1f1f5;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.55}}
-    .wrap{{max-width:1240px;margin:0 auto;padding:12px 18px 48px}}
+    .wrap{{width:100%;max-width:1640px;margin:0 auto;padding:16px 18px 48px}}
     a{{color:#00d2be;text-decoration:none}} a:hover{{text-decoration:underline}}
     {TOP_NAV_CSS}
     h1{{margin:0 0 8px;font-size:30px}}

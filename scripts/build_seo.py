@@ -230,7 +230,7 @@ def render_race_page(s: dict, slug: str, stats: dict, season_links: list) -> str
   <script type="application/ld+json">{json.dumps(ld_crumb, separators=(",", ":"))}</script>
   <style>
     body{{margin:0;background:#0e0e14;color:#f1f1f5;font-family:system-ui,-apple-system,sans-serif;line-height:1.55}}
-    .wrap{{max-width:960px;margin:0 auto;padding:24px 18px}}
+    .wrap{{width:100%;max-width:1640px;margin:0 auto;padding:16px 18px 48px}}
     a{{color:#00d2be;text-decoration:none}} a:hover{{text-decoration:underline}}
     .crumb{{font-size:12px;color:#8e8ea8;margin-bottom:12px}}
     h1{{margin:0 0 8px;font-size:26px}} h2{{font-size:16px;margin:24px 0 10px;color:#fff;border-left:3px solid #e10600;padding-left:8px}}
@@ -376,7 +376,7 @@ def render_season_page(year: int, races: list, all_years: list) -> str:
   <style>
     *{{box-sizing:border-box}}
     body{{margin:0;background:#0e0e14;color:#f1f1f5;font-family:system-ui,-apple-system,sans-serif;line-height:1.55}}
-    .wrap{{max-width:1200px;margin:0 auto;padding:20px 18px 48px}}
+    .wrap{{width:100%;max-width:1640px;margin:0 auto;padding:16px 18px 48px}}
     a{{color:#00d2be;text-decoration:none}} a:hover{{text-decoration:underline}}
     {TOP_NAV_CSS}
     .crumb{{font-size:12px;color:#8e8ea8;margin-bottom:10px}}
@@ -661,7 +661,7 @@ def main():
   <style>
     *{{box-sizing:border-box}}
     body{{margin:0;background:#0e0e14;color:#f1f1f5;font-family:system-ui,-apple-system,sans-serif;line-height:1.55}}
-    .wrap{{max-width:1200px;margin:0 auto;padding:20px 18px 48px}}
+    .wrap{{width:100%;max-width:1640px;margin:0 auto;padding:16px 18px 48px}}
     a{{color:#00d2be;text-decoration:none}} a:hover{{text-decoration:underline}}
     {TOP_NAV_CSS}
     h1{{margin:0 0 8px;font-size:30px}}
