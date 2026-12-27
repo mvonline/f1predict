@@ -46,15 +46,15 @@ body {
 a { color: var(--cyan); text-decoration: none; }
 a:hover { text-decoration: underline; }
 
-/* ── Unified Global Header (identical across every page) ── */
+/* ── Unified Global 2-Row Header (Row 1: Brand + Search | Row 2: Nav Items) ── */
 header.site-header,
 header.top-nav {
-  display: flex !important;
-  flex-wrap: wrap !important;
+  display: grid !important;
+  grid-template-columns: auto minmax(0, 1fr) !important;
   align-items: center !important;
-  justify-content: space-between !important;
-  gap: 12px !important;
-  padding: 6px 0 14px !important;
+  row-gap: 11px !important;
+  column-gap: 16px !important;
+  padding: 6px 0 12px !important;
   margin: 0 0 18px !important;
   border-bottom: 2px solid var(--f1-red) !important;
   background: transparent !important;
@@ -62,13 +62,15 @@ header.top-nav {
 
 header.site-header .brand,
 header.top-nav .brand {
+  grid-column: 1 !important;
+  grid-row: 1 !important;
   display: inline-flex !important;
   align-items: center !important;
   gap: 10px !important;
   color: #ffffff !important;
   font-weight: 900 !important;
   letter-spacing: 1px !important;
-  font-size: 16px !important;
+  font-size: 17px !important;
   text-transform: uppercase !important;
   text-decoration: none !important;
   white-space: nowrap;
@@ -88,12 +90,43 @@ header.top-nav .brand-dot {
   flex-shrink: 0;
 }
 
+header.site-header .gs-trigger,
+header.top-nav .gs-trigger {
+  grid-column: 2 !important;
+  grid-row: 1 !important;
+  justify-self: end !important;
+  width: 100% !important;
+  max-width: 380px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 10px !important;
+  background: #0d0d15 !important;
+  border: 1px solid #30304a !important;
+  color: #9e9eb8 !important;
+  padding: 7px 12px !important;
+  border-radius: 8px !important;
+  font-size: 12.5px !important;
+  font-weight: 600 !important;
+  cursor: pointer;
+  transition: border-color .15s ease, color .15s ease;
+}
+header.site-header .gs-trigger:hover,
+header.top-nav .gs-trigger:hover {
+  border-color: var(--cyan) !important;
+  color: #ffffff !important;
+}
+
 header.site-header .nav-links,
 header.top-nav .nav-links {
+  grid-column: 1 / -1 !important;
+  grid-row: 2 !important;
   display: flex !important;
   flex-wrap: wrap !important;
   align-items: center !important;
   gap: 6px !important;
+  padding-top: 10px !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.07) !important;
 }
 
 header.site-header .nav-link,
@@ -207,7 +240,15 @@ a.coffee-btn:hover { filter: brightness(1.06); }
 @media (max-width: 720px) {
   .wrap { padding: 12px 12px 40px !important; }
   header.site-header,
-  header.top-nav { gap: 10px !important; }
+  header.top-nav { row-gap: 9px !important; column-gap: 10px !important; }
   header.site-header .nav-link,
   header.top-nav .nav-link { padding: 5px 9px !important; font-size: 12px !important; }
+}
+@media (max-width: 580px) {
+  header.site-header,
+  header.top-nav { grid-template-columns: 1fr !important; }
+  header.site-header .gs-trigger,
+  header.top-nav .gs-trigger { grid-column: 1 !important; grid-row: 2 !important; max-width: 100% !important; justify-self: stretch !important; }
+  header.site-header .nav-links,
+  header.top-nav .nav-links { grid-row: 3 !important; }
 }

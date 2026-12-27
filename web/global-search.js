@@ -32,15 +32,17 @@
       s.textContent = CSS;
       document.head.appendChild(s);
     }
-    const nav = document.querySelector("header.site-header .nav-links, header.top-nav .nav-links");
-    if (nav && !document.getElementById("gs-open-btn")) {
+    const hdr = document.querySelector("header.site-header, header.top-nav");
+    if (hdr && !document.getElementById("gs-open-btn")) {
       const btn = document.createElement("button");
       btn.type = "button";
       btn.id = "gs-open-btn";
       btn.className = "gs-trigger";
-      btn.innerHTML = '🔍 Search <span class="gs-kbd">Ctrl+K</span>';
+      btn.innerHTML = '<span>🔍 Search drivers, teams, circuits, games...</span><span class="gs-kbd">Ctrl+K</span>';
       btn.onclick = openModal;
-      nav.appendChild(btn);
+      const navEl = hdr.querySelector(".nav-links");
+      if (navEl) hdr.insertBefore(btn, navEl);
+      else hdr.appendChild(btn);
     }
     const foot = document.querySelector("footer");
     if (foot && !foot.querySelector('a[href*="buymeacoffee.com"]')) {
