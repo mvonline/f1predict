@@ -75,29 +75,110 @@ def main():
   <meta property="og:image" content="{BASE_URL}/og-card.png">
   <script type="application/ld+json">{json.dumps({"@context":"https://schema.org","@type":"WebApplication","name":title,"url":f"{BASE_URL}/chain/","applicationCategory":"GameApplication","operatingSystem":"Web","description":desc}, separators=(",", ":"))}</script>
   <style>
-    h1{{margin:0 0 6px;font-size:28px}}
-    .lead{{color:#9a9ab4;margin:0 0 16px;font-size:14px}}
-    .presets{{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:16px}}
-    .pre-btn{{background:#181824;border:1px solid #2e2e46;color:#d6d6ec;padding:6px 11px;border-radius:99px;font-size:12px;font-weight:700;cursor:pointer}}
-    .pre-btn:hover{{border-color:#e10600;color:#fff}}
-    .pick-grid{{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:center;background:#181824;border:1px solid #2b2b40;border-radius:10px;padding:16px;margin-bottom:18px}}
-    @media(max-width:720px){{.pick-grid{{grid-template-columns:1fr}}}}
+    /* Mobile-First Styles for Six Degrees of F1 */
+    h1{{margin:0 0 6px;font-size:22px;line-height:1.22}}
+    .lead{{color:#9a9ab4;margin:0 0 14px;font-size:13.5px;line-height:1.5}}
+
+    /* Horizontal swipeable preset rail on mobile */
+    .presets{{
+      display:flex;flex-wrap:nowrap;gap:8px;margin:0 -12px 14px;padding:2px 12px 6px;
+      overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;
+    }}
+    .presets::-webkit-scrollbar{{display:none}}
+    .pre-btn{{
+      flex:0 0 auto;background:#181824;border:1px solid #2e2e46;color:#d6d6ec;
+      padding:8px 13px;border-radius:99px;font-size:12.5px;font-weight:700;cursor:pointer;
+      white-space:nowrap;min-height:38px;transition:border-color .15s,color .15s,background .15s;
+    }}
+    .pre-btn:hover,.pre-btn:active{{border-color:#e10600;color:#fff;background:rgba(225,6,0,.14)}}
+
+    /* Mobile-first stacked picker with Swap button */
+    .pick-grid{{
+      display:grid;grid-template-columns:1fr;gap:10px;align-items:center;
+      background:#181824;border:1px solid #2b2b40;border-radius:12px;padding:14px;margin-bottom:14px;
+    }}
     .pick-box{{position:relative}}
-    .pick-lbl{{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.7px;margin-bottom:5px;font-family:ui-monospace,monospace;color:#00d2be}}
-    .pick-in{{width:100%;background:#0e0e16;color:#fff;border:2px solid #30304a;border-radius:7px;padding:10px 12px;font-size:14px;font-weight:700;outline:none}}
+    .pick-lbl{{font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.7px;margin-bottom:5px;font-family:ui-monospace,monospace;color:#00d2be}}
+    .pick-in{{
+      width:100%;background:#0e0e16;color:#fff;border:2px solid #30304a;border-radius:9px;
+      padding:11px 13px;font-size:16px;font-weight:700;outline:none;min-height:46px;
+    }}
     .pick-in:focus{{border-color:#e10600}}
-    .pick-ac{{position:absolute;left:0;right:0;top:100%;margin-top:4px;background:#141422;border:1px solid #353552;border-radius:7px;max-height:240px;overflow-y:auto;z-index:30;display:none}}
-    .pick-it{{padding:8px 12px;cursor:pointer;display:flex;justify-content:space-between;font-size:13px;border-bottom:1px solid #232336}}
-    .pick-it:hover{{background:#222236;color:#00d2be}}
-    .chain-panel{{background:#181824;border:1px solid #2b2b40;border-radius:10px;padding:22px}}
-    .deg-badge{{display:inline-block;background:rgba(0,210,190,.16);border:1px solid rgba(0,210,190,.45);color:#00d2be;font-family:ui-monospace,monospace;font-size:13px;font-weight:900;padding:5px 12px;border-radius:99px;margin-bottom:18px}}
-    .chain-flow{{display:flex;flex-wrap:wrap;align-items:center;gap:10px}}
-    .drv-node{{background:#11111a;border:2px solid #32324c;border-top:3px solid #e10600;border-radius:9px;padding:12px 15px;min-width:155px;text-align:center}}
-    .drv-node a{{color:#fff;font-weight:900;font-size:15px;display:block}}
-    .drv-node span{{font-size:11px;color:#ffd600;font-family:ui-monospace,monospace}}
-    .edge-link{{display:flex;flex-direction:column;align-items:center;font-size:11.5px;color:#00d2be;font-family:ui-monospace,monospace;padding:0 4px}}
+    .pick-ac{{
+      position:absolute;left:0;right:0;top:100%;margin-top:4px;background:#141422;
+      border:1px solid #353552;border-radius:9px;max-height:260px;overflow-y:auto;
+      z-index:40;display:none;box-shadow:0 16px 36px rgba(0,0,0,.6);
+    }}
+    .pick-it{{
+      padding:12px 13px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;
+      font-size:14px;border-bottom:1px solid #232336;min-height:46px;
+    }}
+    .pick-it:hover,.pick-it:active{{background:#222236;color:#00d2be}}
+    .swap-wrap{{display:flex;justify-content:center}}
+    .swap-btn{{
+      width:42px;height:42px;border-radius:50%;background:#121320;border:1.5px solid #343656;
+      color:#e10600;font-size:18px;font-weight:900;cursor:pointer;display:inline-flex;
+      align-items:center;justify-content:center;transition:transform .18s,border-color .15s,background .15s;
+    }}
+    .swap-btn:hover,.swap-btn:active{{border-color:#e10600;background:rgba(225,6,0,.15);transform:rotate(180deg)}}
+
+    /* Result panel: vertical timeline stepper on mobile */
+    .chain-panel{{background:#181824;border:1px solid #2b2b40;border-radius:12px;padding:16px}}
+    .chain-top{{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px}}
+    .deg-badge{{
+      display:inline-flex;align-items:center;gap:6px;background:rgba(0,210,190,.16);
+      border:1px solid rgba(0,210,190,.45);color:#00d2be;font-family:ui-monospace,monospace;
+      font-size:12.5px;font-weight:900;padding:6px 12px;border-radius:99px;
+    }}
+    .copy-btn{{
+      background:#121320;border:1px solid #323452;color:#d6d8f0;padding:7px 12px;
+      border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;min-height:36px;
+    }}
+    .copy-btn:hover{{border-color:#00d2be;color:#fff}}
+
+    .chain-flow{{display:flex;flex-direction:column;align-items:stretch;gap:0}}
+    .drv-node{{
+      background:#11111a;border:1.5px solid #32324c;border-left:4px solid #e10600;
+      border-radius:10px;padding:13px 15px;display:flex;align-items:center;
+      justify-content:space-between;gap:10px;
+    }}
+    .drv-node a{{color:#fff;font-weight:900;font-size:15px;line-height:1.25}}
+    .drv-node span{{font-size:11.5px;color:#ffd600;font-family:ui-monospace,monospace;white-space:nowrap}}
+
+    .edge-link{{
+      display:flex;align-items:center;justify-content:center;gap:8px;
+      padding:9px 10px;position:relative;font-size:12px;color:#00d2be;font-family:ui-monospace,monospace;
+    }}
+    .edge-link::before{{
+      content:"";position:absolute;left:22px;top:0;bottom:0;width:2px;
+      background:linear-gradient(180deg,#e10600,#00d2be);opacity:.55;
+    }}
+    .edge-pill{{
+      display:inline-flex;align-items:center;gap:6px;background:#10121e;
+      border:1px solid #2b2d48;border-radius:99px;padding:5px 12px;z-index:1;
+    }}
     .edge-link a{{color:#00d2be;font-weight:800}}
-    .edge-arr{{font-size:20px;color:#e10600;font-weight:900;line-height:1}}
+    .edge-yr{{color:#9ea0bc;font-size:11px}}
+    .edge-arr{{font-size:15px;color:#e10600;font-weight:900;line-height:1}}
+
+    /* Desktop enhancement (min-width: 760px) */
+    @media(min-width:760px){{
+      h1{{font-size:28px}}
+      .lead{{font-size:14px;margin-bottom:16px}}
+      .presets{{flex-wrap:wrap;margin:0 0 16px;padding:0;overflow:visible}}
+      .pick-grid{{grid-template-columns:1fr auto 1fr;gap:14px;padding:16px;margin-bottom:18px}}
+      .pick-in{{font-size:14px}}
+      .chain-panel{{padding:22px}}
+      .chain-flow{{flex-direction:row;flex-wrap:wrap;align-items:center;gap:10px}}
+      .drv-node{{
+        flex-direction:column;justify-content:center;text-align:center;
+        min-width:160px;border-left:1.5px solid #32324c;border-top:3px solid #e10600;padding:12px 15px;
+      }}
+      .edge-link{{flex-direction:column;gap:2px;padding:0 4px}}
+      .edge-link::before{{display:none}}
+      .edge-pill{{background:transparent;border:none;padding:0;flex-direction:column;gap:2px}}
+      .edge-arr{{font-size:18px;transform:rotate(-90deg)}}
+    }}
   </style>
   {THEME_HEAD}
 </head>
@@ -123,7 +204,7 @@ def main():
       <input type="search" class="pick-in" id="ch-a" placeholder="Search Start Driver..." autocomplete="off">
       <div class="pick-ac" id="ac-a"></div>
     </div>
-    <div style="font-size:22px;font-weight:900;color:#e10600;text-align:center">➔</div>
+    <div class="swap-wrap"><button type="button" class="swap-btn" id="ch-swap" title="Swap drivers" aria-label="Swap start and target drivers">⇅</button></div>
     <div class="pick-box">
       <div class="pick-lbl">TARGET DRIVER</div>
       <input type="search" class="pick-in" id="ch-b" placeholder="Search Target Driver..." autocomplete="off">
@@ -154,7 +235,7 @@ def main():
         if (DATA.d[i][1].toLowerCase().includes(q)) hits.push([i, DATA.d[i]]);
       }}
       if (!hits.length) {{ ac.style.display = 'none'; return; }}
-      ac.innerHTML = hits.map(([i, d]) => `<div class="pick-it" data-i="${{i}}"><span><b>${{esc(d[1])}}</b></span><span style="color:#9a9ab4">${{d[2] ? `🏆${{d[2]}} · ` : ''}}${{d[3]}}W</span></div>`).join('');
+      ac.innerHTML = hits.map(([i, d]) => `<div class="pick-it" data-i="${{i}}"><span><b>${{esc(d[1])}}</b></span><span style="color:#9a9ab4;font-size:12px">${{d[2] ? `🏆${{d[2]}} · ` : ''}}${{d[3]}}W</span></div>`).join('');
       ac.style.display = 'block';
       ac.querySelectorAll('.pick-it').forEach(it => it.onclick = () => {{
         if (side === 'a') idxA = Number(it.dataset.i); else idxB = Number(it.dataset.i);
@@ -162,6 +243,7 @@ def main():
         solve();
       }});
     }};
+    inp.onfocus = () => inp.select();
     document.addEventListener('click', e => {{ if (!inp.contains(e.target) && !ac.contains(e.target)) ac.style.display = 'none'; }});
   }}
 
@@ -201,19 +283,26 @@ def main():
       cur = u;
     }}
     steps.reverse();
-    let htmlF = `<span class="deg-badge">✅ ${{steps.length}} Degree${{steps.length > 1 ? 's' : ''}} of Separation</span><div class="chain-flow">`;
+    const shareTxt = [DATA.d[steps[0][0]][1], ...steps.map(([, v, , tname, yrs]) => `(${{tname}} ${{yrs}}) → ${{DATA.d[v][1]}}`)].join(' ') + ` [${{steps.length}}° · f1predict.vafa.one/chain/]`;
+    let htmlF = `<div class="chain-top"><span class="deg-badge">✅ ${{steps.length}} Degree${{steps.length > 1 ? 's' : ''}} of Separation</span><button type="button" class="copy-btn" id="ch-copy">📋 Copy Chain</button></div><div class="chain-flow">`;
     const mkDrv = idx => {{
       const [did, name, wdc, w] = DATA.d[idx];
       return `<div class="drv-node"><a href="${{BASE}}/drivers/${{did}}/">${{esc(name)}}</a><span>${{wdc ? `🏆 ${{wdc}}× WDC` : (w ? `🥇 ${{w}}W` : 'F1 Driver')}}</span></div>`;
     }};
     htmlF += mkDrv(steps[0][0]);
     for (const [, v, cid, tname, yrs] of steps) {{
-      htmlF += `<div class="edge-link"><a href="${{BASE}}/constructors/${{cid}}/">${{esc(tname)}}</a><span class="edge-arr">──▶</span><span>${{esc(yrs)}}</span></div>`;
+      htmlF += `<div class="edge-link"><div class="edge-pill"><span class="edge-arr">↓</span><a href="${{BASE}}/constructors/${{cid}}/">${{esc(tname)}}</a><span class="edge-yr">${{esc(yrs)}}</span></div></div>`;
       htmlF += mkDrv(v);
     }}
     htmlF += '</div>';
     out.innerHTML = htmlF;
+    const cp = document.getElementById('ch-copy');
+    if (cp) cp.onclick = () => {{
+      navigator.clipboard?.writeText(shareTxt).then(() => {{ cp.textContent = '✅ Copied!'; setTimeout(() => cp.textContent = '📋 Copy Chain', 1600); }});
+    }};
   }}
+
+  document.getElementById('ch-swap').onclick = () => {{ const t = idxA; idxA = idxB; idxB = t; solve(); }};
 
   document.querySelectorAll('.pre-btn').forEach(b => b.onclick = () => {{
     const [a, c] = b.dataset.p.split(',');
