@@ -152,9 +152,16 @@
         if (!navEl.contains(e.target)) closeAllDD();
       });
 
-      // 2. Right cluster: Search + Mobile Hamburger
+      // 2. Right cluster: Theme Toggle + Search + Mobile Hamburger
       const right = document.createElement("div");
       right.className = "f1-hdr-right";
+
+      const tBtn = document.createElement("button");
+      tBtn.type = "button";
+      tBtn.id = "f1-theme-btn";
+      tBtn.className = "f1-theme-btn";
+      tBtn.setAttribute("aria-label", "Toggle Light/Dark Theme");
+
       const sBtn = document.createElement("button");
       sBtn.type = "button";
       sBtn.id = "gs-open-btn";
@@ -168,6 +175,7 @@
       mBtn.setAttribute("aria-label", "Open Menu");
       mBtn.innerHTML = "☰ Menu";
 
+      right.appendChild(tBtn);
       right.appendChild(sBtn);
       right.appendChild(mBtn);
       hdr.appendChild(right);
@@ -180,11 +188,34 @@
       dr.setAttribute("aria-label", "Mobile Navigation");
       dr.innerHTML = `<div class="f1-drawer-hd"><span>🏁 F1 BATTLE RADAR</span><button type="button" class="f1-drawer-x" aria-label="Close">×</button></div>
         <div class="f1-drawer-body">
-          <button type="button" id="dr-search" style="width:100%;display:flex;align-items:center;justify-content:space-between;background:#0b0c14;border:1px solid #323452;color:#b8bad6;padding:11px 13px;border-radius:9px;font-size:13.5px;font-weight:700;cursor:pointer"><span>🔍 Search drivers, teams, circuits...</span><span>⌘K</span></button>
+          <div style="display:flex;gap:8px">
+            <button type="button" id="dr-search" class="f1-dr-search"><span>🔍 Search F1...</span><span>⌘K</span></button>
+            <button type="button" id="dr-theme-btn" class="f1-dr-theme" aria-label="Toggle Theme">☀️</button>
+          </div>
           ${MENU_GROUPS.map((g) => `<div><div class="f1-dr-grp-t">${g.label}</div><div class="f1-dr-grid">${g.items.map(([lbl, href]) => `<a class="f1-dr-link${isAct(href) ? " active" : ""}" href="${href}">${lbl}</a>`).join("")}</div></div>`).join("")}
         </div>`;
       document.body.appendChild(drOv);
       document.body.appendChild(dr);
+
+      const drThemeBtn = dr.querySelector("#dr-theme-btn");
+      function getTheme() {
+        try { return localStorage.getItem("f1_theme") === "light" ? "light" : "dark"; } catch (e) { return "dark"; }
+      }
+      function applyTheme(mode) {
+        const isLight = mode === "light";
+        document.documentElement.setAttribute("data-theme", isLight ? "light" : "dark");
+        try { localStorage.setItem("f1_theme", isLight ? "light" : "dark"); } catch (e) {}
+        const icon = isLight ? "🌙" : "☀️";
+        const tip = isLight ? "Switch to Dark Mode" : "Switch to Light Mode";
+        tBtn.textContent = icon;
+        tBtn.title = tip;
+        if (drThemeBtn) { drThemeBtn.textContent = icon; drThemeBtn.title = tip; }
+        window.dispatchEvent(new CustomEvent("f1-theme-change", { detail: isLight ? "light" : "dark" }));
+      }
+      applyTheme(getTheme());
+      const toggleTheme = () => applyTheme(document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light");
+      tBtn.onclick = toggleTheme;
+      if (drThemeBtn) drThemeBtn.onclick = toggleTheme;
 
       function openDrawer() { drOv.classList.add("open"); dr.classList.add("open"); document.body.style.overflow = "hidden"; }
       function closeDrawer() { drOv.classList.remove("open"); dr.classList.remove("open"); document.body.style.overflow = ""; }
