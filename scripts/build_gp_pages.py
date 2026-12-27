@@ -243,39 +243,129 @@ def main():
         # Replay / Circuit CTA buttons
         ctas = []
         if tm:
-            ctas.append(f'<a class="cta" href="{BASE_URL}/?session={tm["sk"]}">▶ Launch Interactive Telemetry Replay</a>')
+            ctas.append(f'<a class="cta" href="{BASE_URL}/telemetry/?session={tm["sk"]}">▶ Launch Interactive Telemetry Replay</a>')
         if c_href:
             ctas.append(f'<a class="cta-sec" href="{c_href}">🌐 3D Circuit Wiki: {html.escape(c_name)}</a>')
 
-        # DNF / DNS / DSQ callout chips
-        ret_chips = []
+        # Race Summary Report (General Overview)
+        win_r = podium[0] if podium else None
+        p2_r = podium[1] if len(podium) > 1 else None
+        p3_r = podium[2] if len(podium) > 2 else None
+        report_parts = []
+        if win_r:
+            w_name = drivers.get(win_r["driverId"], win_r["driverId"])
+            w_team = constructors.get(win_r["constructorId"], win_r["constructorId"])
+            w_grid = win_r.get("gridPositionText") or ""
+            w_time = win_r.get("time") or ""
+            margin = p2_r.get("gap") if p2_r and p2_r.get("gap") else ""
+            s1 = f"<strong>{html.escape(w_name)}</strong> ({html.escape(w_team)}) won the <strong>{yr} {html.escape(gp_title)}</strong> at {html.escape(c_name)}"
+            if w_grid == "1":
+                s1 += " from pole position"
+            elif w_grid.isdigit() and int(w_grid) > 1:
+                s1 += f" starting from P{w_grid} on the grid"
+            if p2_r:
+                p2_n = drivers.get(p2_r["driverId"], p2_r["driverId"])
+                s1 += f", finishing ahead of <strong>{html.escape(p2_n)}</strong>" + (f" by <b>{html.escape(margin)}</b>" if margin else "")
+            if p3_r:
+                p3_n = drivers.get(p3_r["driverId"], p3_r["driverId"])
+                s1 += f" and <strong>{html.escape(p3_n)}</strong>"
+            s1 += "."
+            report_parts.append(s1)
+        if fl_r and fl_r.get("time"):
+            report_parts.append(f"The fastest lap of the race was set by <strong>{html.escape(drivers.get(fl_r['driverId'], fl_r['driverId']))}</strong> in <code>{html.escape(fl_r['time'])}</code>" + (f" on Lap {fl_r['lap']}." if fl_r.get("lap") else "."))
+        if best_mover and best_mover[0] >= 3:
+            bm_n = drivers.get(best_mover[1]["driverId"], best_mover[1]["driverId"])
+            report_parts.append(f"Biggest mover of the Grand Prix: <strong>{html.escape(bm_n)}</strong> gaining <b>+{best_mover[0]} places</b> from grid to flag.")
+        if race.get("driversChampionshipDecider"):
+            report_parts.append("🏆 <b>This race decided the World Drivers' Championship!</b>")
+        if race.get("constructorsChampionshipDecider"):
+            report_parts.append("🏭 <b>This race decided the World Constructors' Championship!</b>")
+        if tm and tm.get("overtakes") is not None:
+            report_parts.append(f"Telemetry recorded <b>{tm['overtakes']} on-track overtakes</b> and <b>{tm['sc_laps']} Safety Car / Red Flag laps</b>.")
+        report_box = (
+            f'<section class="card-panel"><h2>📖 Race Summary &amp; Report</h2>'
+            f'<p style="margin:0;color:#d8d8ea;font-size:14px;line-height:1.65">{" ".join(report_parts)}</p></section>'
+        ) if report_parts else ""
+
+        # Race Day Historical Weather Card (Open-Meteo 1940-2026 Archive)
+        lat = c_obj.get("latitude")
+        lon = c_obj.get("longitude")
+        rdate = race.get("date") or ""
+        weather_box = ""
+        if lat is not None and lon is not None and len(rdate) == 10:
+            weather_box = (
+                f'<section class="card-panel" id="wx-box" data-lat="{lat}" data-lon="{lon}" data-date="{html.escape(rdate)}">'
+                f'<h2>🌦️ Race Day Weather &amp; Track Conditions ({html.escape(rdate)})</h2>'
+                f'<div class="wx-grid" id="wx-grid"><span class="muted">Loading historical weather archive for {html.escape(c_name)}...</span></div>'
+                f"</section>"
+            )
+
+        # Categorize Incidents: Accidents/Collisions vs Mechanical Failures vs DNS/DSQ
+        CRASH_KWS = ("accident", "collision", "spun", "crash", "damage", "contact", "barrier", "wall", "off", "debris", "puncture", "tyre", "tire", "fire")
+        crashes, mech_dnfs = [], []
         for r in dnfs:
+            rsn = (r.get("reasonRetired") or "Retired").lower()
+            if any(kw in rsn for kw in CRASH_KWS):
+                crashes.append(r)
+            else:
+                mech_dnfs.append(r)
+
+        def mk_ret_chip(r, cls_tag, badge_lbl):
             dname = drivers.get(r["driverId"], r["driverId"])
-            reason = r.get("reasonRetired") or "Retired"
-            lap_s = f"Lap {r['laps']}" if r.get("laps") is not None else ""
-            ret_chips.append(
-                f'<a class="ret-chip dnf" href="{BASE_URL}/drivers/{r["driverId"]}/">'
-                f'<b>DNF</b> {html.escape(dname)} <span>({html.escape(reason)}{f" · {lap_s}" if lap_s else ""})</span></a>'
+            reason = r.get("reasonRetired") or badge_lbl
+            lap_s = f" · Lap {r['laps']}" if r.get("laps") is not None else ""
+            return (
+                f'<a class="ret-chip {cls_tag}" href="{BASE_URL}/drivers/{r["driverId"]}/">'
+                f'<b>{html.escape(badge_lbl)}</b> {html.escape(dname)} <span>({html.escape(reason)}{lap_s})</span></a>'
             )
-        for r in dnss:
-            dname = drivers.get(r["driverId"], r["driverId"])
-            reason = r.get("reasonRetired") or "Did Not Start"
-            ret_chips.append(
-                f'<a class="ret-chip dns" href="{BASE_URL}/drivers/{r["driverId"]}/">'
-                f'<b>{html.escape((r.get("positionText") or "DNS").upper())}</b> {html.escape(dname)} <span>({html.escape(reason)})</span></a>'
+
+        inc_blocks = []
+        if crashes:
+            inc_blocks.append(
+                f'<div class="inc-sub"><b>💥 Accidents, Collisions &amp; Spins ({len(crashes)})</b>'
+                f'<div class="ret-grid">{"".join(mk_ret_chip(r, "dnf", "CRASH") for r in crashes)}</div></div>'
             )
-        for r in dsqs:
-            dname = drivers.get(r["driverId"], r["driverId"])
-            reason = r.get("reasonRetired") or "Disqualified"
-            ret_chips.append(
-                f'<a class="ret-chip dsq" href="{BASE_URL}/drivers/{r["driverId"]}/">'
-                f'<b>DSQ</b> {html.escape(dname)} <span>({html.escape(reason)})</span></a>'
+        if mech_dnfs:
+            inc_blocks.append(
+                f'<div class="inc-sub"><b>🔧 Mechanical &amp; Technical Retirements ({len(mech_dnfs)})</b>'
+                f'<div class="ret-grid">{"".join(mk_ret_chip(r, "mech", "DNF") for r in mech_dnfs)}</div></div>'
             )
+        if dnss or dsqs:
+            other_chips = [mk_ret_chip(r, "dns", (r.get("positionText") or "DNS").upper()) for r in dnss] + [mk_ret_chip(r, "dsq", "DSQ") for r in dsqs]
+            inc_blocks.append(
+                f'<div class="inc-sub"><b>🚩 Non-Starters (DNS: {len(dnss)}) &amp; Disqualifications (DSQ: {len(dsqs)})</b>'
+                f'<div class="ret-grid">{"".join(other_chips)}</div></div>'
+            )
+
+        # FIA Race Control Incident Log (Safety Car, Red Flag, Collisions, Penalties) when cached
+        rc_html = ""
+        if tm and os.path.exists(f"data/session_{tm['sk']}/race_control.json"):
+            try:
+                rc_raw = json.load(open(f"data/session_{tm['sk']}/race_control.json", encoding="utf-8"))
+                rc_items = []
+                seen_msg = set()
+                for m in rc_raw:
+                    msg = (m.get("message") or "").strip()
+                    up = msg.upper()
+                    if not msg or "BLUE FLAG" in up or "CLEAR IN TRACK" in up or "DRS ENABLED" in up or "GREEN LIGHT" in up:
+                        continue
+                    cat = (m.get("category") or "").upper()
+                    if cat == "SAFETYCAR" or any(k in up for k in ("SAFETY CAR", "RED FLAG", "VIRTUAL SAFETY", "COLLISION", "INCIDENT", "PENALTY", "INVESTIGATION", "DOUBLE YELLOW", "BLACK AND WHITE")):
+                        key_m = (m.get("lap_number"), msg)
+                        if key_m not in seen_msg:
+                            seen_msg.add(key_m)
+                            lp = f"Lap {m['lap_number']}" if m.get("lap_number") else "Race"
+                            rc_items.append(f'<li><span class="mono" style="color:#ffd600"><b>{lp}</b></span> · {html.escape(msg)}</li>')
+                if rc_items:
+                    rc_html = f'<div class="inc-sub"><b>🚨 Official FIA Race Control Log ({len(rc_items)} events)</b><ul class="rc-log">{"".join(rc_items[:20])}</ul></div>'
+            except Exception:
+                pass
+
         ret_box = (
-            f'<section class="card-panel"><h2>⚠️ Retirements (DNF: {len(dnfs)}), Non-Starters (DNS: {len(dnss)}) &amp; Disqualifications (DSQ: {len(dsqs)})</h2>'
-            f'<div class="ret-grid">{"".join(ret_chips)}</div></section>'
-            if ret_chips
-            else '<section class="card-panel"><h2>✅ 100% Reliability — Zero DNFs, Zero DNS!</h2><p class="muted" style="margin:0">Every starter completed this Grand Prix without retirement.</p></section>'
+            f'<section class="card-panel"><h2>💥 Incidents, Accidents &amp; Retirements (Crashes: {len(crashes)} · Mechanical: {len(mech_dnfs)} · DNS: {len(dnss)} · DSQ: {len(dsqs)})</h2>'
+            f'{"".join(inc_blocks)}{rc_html}</section>'
+            if (inc_blocks or rc_html)
+            else '<section class="card-panel"><h2>✅ Clean Race — Zero Accidents, Zero DNFs!</h2><p class="muted" style="margin:0">Every starter completed this Grand Prix without incident or retirement.</p></section>'
         )
 
         # Full Classification table
@@ -470,9 +560,17 @@ def main():
     .ret-grid{{display:flex;flex-wrap:wrap;gap:7px}}
     .ret-chip{{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:5px;font-size:12px;text-decoration:none}}
     .ret-chip span{{color:#b8b8cc;font-size:11.5px}}
-    .ret-chip.dnf{{background:rgba(225,6,0,.14);border:1px solid rgba(225,6,0,.4);color:#ff807c}}
+    .ret-chip.dnf{{background:rgba(225,6,0,.16);border:1px solid rgba(225,6,0,.45);color:#ff807c}}
+    .ret-chip.mech{{background:rgba(0,168,232,.12);border:1px solid rgba(0,168,232,.35);color:#7cd8ff}}
     .ret-chip.dns{{background:rgba(255,135,0,.14);border:1px solid rgba(255,135,0,.4);color:#ffaa44}}
     .ret-chip.dsq{{background:rgba(190,40,220,.16);border:1px solid rgba(190,40,220,.45);color:#e288ff}}
+    .inc-sub{{margin-top:12px}} .inc-sub:first-of-type{{margin-top:4px}}
+    .inc-sub>b{{display:block;font-size:12.5px;color:#d6d6ec;margin-bottom:7px}}
+    .rc-log{{margin:0;padding-left:18px;font-size:12px;color:#c8c8de;display:flex;flex-direction:column;gap:4px}}
+    .wx-grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}}
+    .wx-item{{background:#11111a;border:1px solid #26263c;border-radius:7px;padding:10px 12px}}
+    .wx-item .wk{{font-size:10.5px;color:#8e8ea8;text-transform:uppercase}}
+    .wx-item .wv{{font-size:17px;font-weight:800;color:#fff;margin-top:2px}}
     .table-wrap{{overflow-x:auto;border:1px solid #28283c;border-radius:8px}}
     table{{width:100%;border-collapse:collapse;background:#161622;font-size:12.5px}}
     th,td{{padding:8px 10px;border-bottom:1px solid #232336;text-align:left;vertical-align:middle}}
@@ -521,6 +619,10 @@ def main():
     <div class="kpi"><div class="k">📏 Race Distance</div><div class="v">{race.get("laps") or "—"} Laps</div><div class="s">{f"{race['distance']:.1f} km" if race.get("distance") else ""} {f"· {race['courseLength']:.3f} km/lap" if race.get("courseLength") else ""}</div></div>
   </section>
 
+  {report_box}
+
+  {weather_box}
+
   {ret_box}
 
   <h2>📊 Full Race Classification ({len(rlist)} Entries — Click any driver for Wiki)</h2>
@@ -542,6 +644,28 @@ def main():
     <span><a href="{BASE_URL}/races/season/{yr}/">{yr} Season</a> · <a href="{BASE_URL}/drivers/">Drivers Wiki</a> · <a href="{BASE_URL}/circuits/">3D Circuits Wiki</a></span>
   </footer>
 </div>
+<script>
+(function(){{
+  const b = document.getElementById('wx-box');
+  if (!b) return;
+  const lat = b.dataset.lat, lon = b.dataset.lon, dt = b.dataset.date;
+  const g = document.getElementById('wx-grid');
+  const WMO = {{0:'☀️ Clear Sky',1:'🌤️ Mainly Clear',2:'⛅ Partly Cloudy',3:'☁️ Overcast',45:'🌫️ Fog',51:'🌦️ Light Drizzle',53:'🌦️ Drizzle',55:'🌧️ Dense Drizzle',61:'🌧️ Light Rain',63:'🌧️ Moderate Rain',65:'⛈️ Heavy Rain',80:'🌦️ Rain Showers',81:'🌧️ Heavy Showers',95:'⛈️ Thunderstorm'}};
+  fetch(`https://archive-api.open-meteo.com/v1/archive?latitude=${{lat}}&longitude=${{lon}}&start_date=${{dt}}&end_date=${{dt}}&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,wind_speed_10m_max,weather_code&timezone=UTC`)
+    .then(r => r.json()).then(d => {{
+      const dy = d && d.daily;
+      if (!dy || !dy.temperature_2m_max) {{ g.innerHTML = '<span class="muted">Historical weather unavailable for this date.</span>'; return; }}
+      const tmax = dy.temperature_2m_max[0], tmin = dy.temperature_2m_min[0], rain = dy.precipitation_sum[0] || 0, wind = dy.wind_speed_10m_max[0], wc = dy.weather_code[0];
+      const sky = WMO[wc] || (rain >= 1 ? '🌧️ Wet / Rain' : '⛅ Cloudy / Dry');
+      const cond = rain >= 2 ? '🌧️ WET RACE CONDITIONS' : (rain > 0.2 ? '🌦️ DAMP / MIXED' : '☀️ DRY TRACK');
+      g.innerHTML = `<div class="wx-item"><div class="wk">Conditions</div><div class="wv" style="color:${{rain >= 1 ? '#00d2be' : '#ffd600'}}">${{sky}}</div></div>
+        <div class="wx-item"><div class="wk">Track Surface</div><div class="wv">${{cond}}</div></div>
+        <div class="wx-item"><div class="wk">Air Temp (Min–Max)</div><div class="wv">${{tmin}}°C – ${{tmax}}°C</div></div>
+        <div class="wx-item"><div class="wk">Rainfall</div><div class="wv" style="color:#00d2be">${{rain}} mm</div></div>
+        <div class="wx-item"><div class="wk">Max Wind Speed</div><div class="wv">${{wind}} km/h</div></div>`;
+    }}).catch(() => {{ g.innerHTML = '<span class="muted">Weather archive temporarily offline.</span>'; }});
+}})();
+</script>
 {CF_BEACON}
 </body>
 </html>

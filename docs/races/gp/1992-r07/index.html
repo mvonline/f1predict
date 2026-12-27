@@ -50,9 +50,17 @@
     .ret-grid{display:flex;flex-wrap:wrap;gap:7px}
     .ret-chip{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:5px;font-size:12px;text-decoration:none}
     .ret-chip span{color:#b8b8cc;font-size:11.5px}
-    .ret-chip.dnf{background:rgba(225,6,0,.14);border:1px solid rgba(225,6,0,.4);color:#ff807c}
+    .ret-chip.dnf{background:rgba(225,6,0,.16);border:1px solid rgba(225,6,0,.45);color:#ff807c}
+    .ret-chip.mech{background:rgba(0,168,232,.12);border:1px solid rgba(0,168,232,.35);color:#7cd8ff}
     .ret-chip.dns{background:rgba(255,135,0,.14);border:1px solid rgba(255,135,0,.4);color:#ffaa44}
     .ret-chip.dsq{background:rgba(190,40,220,.16);border:1px solid rgba(190,40,220,.45);color:#e288ff}
+    .inc-sub{margin-top:12px} .inc-sub:first-of-type{margin-top:4px}
+    .inc-sub>b{display:block;font-size:12.5px;color:#d6d6ec;margin-bottom:7px}
+    .rc-log{margin:0;padding-left:18px;font-size:12px;color:#c8c8de;display:flex;flex-direction:column;gap:4px}
+    .wx-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
+    .wx-item{background:#11111a;border:1px solid #26263c;border-radius:7px;padding:10px 12px}
+    .wx-item .wk{font-size:10.5px;color:#8e8ea8;text-transform:uppercase}
+    .wx-item .wv{font-size:17px;font-weight:800;color:#fff;margin-top:2px}
     .table-wrap{overflow-x:auto;border:1px solid #28283c;border-radius:8px}
     table{width:100%;border-collapse:collapse;background:#161622;font-size:12.5px}
     th,td{padding:8px 10px;border-bottom:1px solid #232336;text-align:left;vertical-align:middle}
@@ -105,7 +113,11 @@
     <div class="kpi"><div class="k">📏 Race Distance</div><div class="v">69 Laps</div><div class="s">305.7 km · 4.430 km/lap</div></div>
   </section>
 
-  <section class="card-panel"><h2>⚠️ Retirements (DNF: 11), Non-Starters (DNS: 0) &amp; Disqualifications (DSQ: 1)</h2><div class="ret-grid"><a class="ret-chip dnf" href="https://f1predict.vafa.one/drivers/ukyo-katayama/"><b>DNF</b> Ukyo Katayama <span>(Engine · Lap 61)</span></a><a class="ret-chip dnf" href="https://f1predict.vafa.one/drivers/martin-brundle/"><b>DNF</b> Martin Brundle <span>(Transmission · Lap 45)</span></a><a class="ret-chip dnf" href="https://f1predict.vafa.one/drivers/riccardo-patrese/"><b>DNF</b> Riccardo Patrese <span>(Gearbox · Lap 43)</span></a><a class="ret-chip dnf" href="https://f1predict.vafa.one/drivers/ayrton-senna/"><b>DNF</b> Ayrton Senna <span>(Electrical · Lap 37)</span></a><a class="ret-chip dnf" href="https://f1predict.vafa.one/drivers/stefano-modena/"><b>DNF</b> Stefano Modena <span>(Transmission · Lap 36)</span></a><a class="ret-chip dnf" href="https://f1predict.vafa.one/drivers/mika-hakkinen/"><b>DNF</b> Mika Häkkinen <span>(Gearbox · Lap 35)</span></a><a class="ret-chip dnf" href="https://f1predict.vafa.one/drivers/johnny-herbert/"><b>DNF</b> Johnny Herbert <span>(Clutch · Lap 34)</span></a><a class="ret-chip dnf" href="https://f1predict.vafa.one/drivers/ivan-capelli/"><b>DNF</b> Ivan Capelli <span>(Accident · Lap 18)</span></a><a class="ret-chip dnf" href="https://f1predict.vafa.one/drivers/nigel-mansell/"><b>DNF</b> Nigel Mansell <span>(Spun off · Lap 14)</span></a><a class="ret-chip dnf" href="https://f1predict.vafa.one/drivers/mauricio-gugelmin/"><b>DNF</b> Maurício Gugelmin <span>(Transmission · Lap 14)</span></a><a class="ret-chip dnf" href="https://f1predict.vafa.one/drivers/gabriele-tarquini/"><b>DNF</b> Gabriele Tarquini <span>(Transmission · Lap 0)</span></a><a class="ret-chip dsq" href="https://f1predict.vafa.one/drivers/bertrand-gachot/"><b>DSQ</b> Bertrand Gachot <span>(Push start)</span></a></div></section>
+  <section class="card-panel"><h2>📖 Race Summary &amp; Report</h2><p style="margin:0;color:#d8d8ea;font-size:14px;line-height:1.65"><strong>Gerhard Berger</strong> (McLaren) won the <strong>1992 Canada Grand Prix</strong> at Gilles Villeneuve starting from P4 on the grid, finishing ahead of <strong>Michael Schumacher</strong> by <b>+12.401</b> and <strong>Jean Alesi</strong>. The fastest lap of the race was set by <strong>Gerhard Berger</strong> in <code>1:22.325</code> on Lap 61. Biggest mover of the Grand Prix: <strong>Érik Comas</strong> gaining <b>+16 places</b> from grid to flag.</p></section>
+
+  <section class="card-panel" id="wx-box" data-lat="45.500578" data-lon="-73.522461" data-date="1992-06-14"><h2>🌦️ Race Day Weather &amp; Track Conditions (1992-06-14)</h2><div class="wx-grid" id="wx-grid"><span class="muted">Loading historical weather archive for Gilles Villeneuve...</span></div></section>
+
+  <section class="card-panel"><h2>💥 Incidents, Accidents &amp; Retirements (Crashes: 2 · Mechanical: 9 · DNS: 0 · DSQ: 1)</h2><div class="inc-sub"><b>💥 Accidents, Collisions &amp; Spins (2)</b><div class="ret-grid"><a class="ret-chip dnf" href="https://f1predict.vafa.one/drivers/ivan-capelli/"><b>CRASH</b> Ivan Capelli <span>(Accident · Lap 18)</span></a><a class="ret-chip dnf" href="https://f1predict.vafa.one/drivers/nigel-mansell/"><b>CRASH</b> Nigel Mansell <span>(Spun off · Lap 14)</span></a></div></div><div class="inc-sub"><b>🔧 Mechanical &amp; Technical Retirements (9)</b><div class="ret-grid"><a class="ret-chip mech" href="https://f1predict.vafa.one/drivers/ukyo-katayama/"><b>DNF</b> Ukyo Katayama <span>(Engine · Lap 61)</span></a><a class="ret-chip mech" href="https://f1predict.vafa.one/drivers/martin-brundle/"><b>DNF</b> Martin Brundle <span>(Transmission · Lap 45)</span></a><a class="ret-chip mech" href="https://f1predict.vafa.one/drivers/riccardo-patrese/"><b>DNF</b> Riccardo Patrese <span>(Gearbox · Lap 43)</span></a><a class="ret-chip mech" href="https://f1predict.vafa.one/drivers/ayrton-senna/"><b>DNF</b> Ayrton Senna <span>(Electrical · Lap 37)</span></a><a class="ret-chip mech" href="https://f1predict.vafa.one/drivers/stefano-modena/"><b>DNF</b> Stefano Modena <span>(Transmission · Lap 36)</span></a><a class="ret-chip mech" href="https://f1predict.vafa.one/drivers/mika-hakkinen/"><b>DNF</b> Mika Häkkinen <span>(Gearbox · Lap 35)</span></a><a class="ret-chip mech" href="https://f1predict.vafa.one/drivers/johnny-herbert/"><b>DNF</b> Johnny Herbert <span>(Clutch · Lap 34)</span></a><a class="ret-chip mech" href="https://f1predict.vafa.one/drivers/mauricio-gugelmin/"><b>DNF</b> Maurício Gugelmin <span>(Transmission · Lap 14)</span></a><a class="ret-chip mech" href="https://f1predict.vafa.one/drivers/gabriele-tarquini/"><b>DNF</b> Gabriele Tarquini <span>(Transmission · Lap 0)</span></a></div></div><div class="inc-sub"><b>🚩 Non-Starters (DNS: 0) &amp; Disqualifications (DSQ: 1)</b><div class="ret-grid"><a class="ret-chip dsq" href="https://f1predict.vafa.one/drivers/bertrand-gachot/"><b>DSQ</b> Bertrand Gachot <span>(Push start · Lap 14)</span></a></div></div></section>
 
   <h2>📊 Full Race Classification (31 Entries — Click any driver for Wiki)</h2>
   <div class="table-wrap">
@@ -126,6 +138,28 @@
     <span><a href="https://f1predict.vafa.one/races/season/1992/">1992 Season</a> · <a href="https://f1predict.vafa.one/drivers/">Drivers Wiki</a> · <a href="https://f1predict.vafa.one/circuits/">3D Circuits Wiki</a></span>
   </footer>
 </div>
+<script>
+(function(){
+  const b = document.getElementById('wx-box');
+  if (!b) return;
+  const lat = b.dataset.lat, lon = b.dataset.lon, dt = b.dataset.date;
+  const g = document.getElementById('wx-grid');
+  const WMO = {0:'☀️ Clear Sky',1:'🌤️ Mainly Clear',2:'⛅ Partly Cloudy',3:'☁️ Overcast',45:'🌫️ Fog',51:'🌦️ Light Drizzle',53:'🌦️ Drizzle',55:'🌧️ Dense Drizzle',61:'🌧️ Light Rain',63:'🌧️ Moderate Rain',65:'⛈️ Heavy Rain',80:'🌦️ Rain Showers',81:'🌧️ Heavy Showers',95:'⛈️ Thunderstorm'};
+  fetch(`https://archive-api.open-meteo.com/v1/archive?latitude=${lat}&longitude=${lon}&start_date=${dt}&end_date=${dt}&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,wind_speed_10m_max,weather_code&timezone=UTC`)
+    .then(r => r.json()).then(d => {
+      const dy = d && d.daily;
+      if (!dy || !dy.temperature_2m_max) { g.innerHTML = '<span class="muted">Historical weather unavailable for this date.</span>'; return; }
+      const tmax = dy.temperature_2m_max[0], tmin = dy.temperature_2m_min[0], rain = dy.precipitation_sum[0] || 0, wind = dy.wind_speed_10m_max[0], wc = dy.weather_code[0];
+      const sky = WMO[wc] || (rain >= 1 ? '🌧️ Wet / Rain' : '⛅ Cloudy / Dry');
+      const cond = rain >= 2 ? '🌧️ WET RACE CONDITIONS' : (rain > 0.2 ? '🌦️ DAMP / MIXED' : '☀️ DRY TRACK');
+      g.innerHTML = `<div class="wx-item"><div class="wk">Conditions</div><div class="wv" style="color:${rain >= 1 ? '#00d2be' : '#ffd600'}">${sky}</div></div>
+        <div class="wx-item"><div class="wk">Track Surface</div><div class="wv">${cond}</div></div>
+        <div class="wx-item"><div class="wk">Air Temp (Min–Max)</div><div class="wv">${tmin}°C – ${tmax}°C</div></div>
+        <div class="wx-item"><div class="wk">Rainfall</div><div class="wv" style="color:#00d2be">${rain} mm</div></div>
+        <div class="wx-item"><div class="wk">Max Wind Speed</div><div class="wv">${wind} km/h</div></div>`;
+    }).catch(() => { g.innerHTML = '<span class="muted">Weather archive temporarily offline.</span>'; });
+})();
+</script>
 <script defer src='/table-tools.js'></script><script defer src='/global-search.js'></script><!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "8062e42f3ebc4730af98e3300bcddc65"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

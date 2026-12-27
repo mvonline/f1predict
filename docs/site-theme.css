@@ -124,31 +124,30 @@ header.top-nav .nav-links {
   display: flex !important;
   flex-wrap: wrap !important;
   align-items: center !important;
-  gap: 8px 12px !important;
-  padding-top: 10px !important;
-  border-top: 1px solid rgba(255, 255, 255, 0.07) !important;
+  gap: 2px 6px !important;
+  padding-top: 8px !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
 }
 
 .nav-group {
   display: inline-flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 5px;
-  background: rgba(255, 255, 255, 0.025);
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  border-radius: 8px;
-  padding: 4px 6px 4px 8px;
+  gap: 2px;
+  background: transparent;
+  border: none;
+  padding: 0 10px 0 0;
+  margin-right: 4px;
+  border-right: 1px solid rgba(255, 255, 255, 0.12);
+}
+.nav-group:last-child {
+  border-right: none;
+  padding-right: 0;
+  margin-right: 0;
 }
 
 .nav-glbl {
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 9.5px;
-  font-weight: 900;
-  letter-spacing: 0.9px;
-  color: #7e7e9a;
-  text-transform: uppercase;
-  margin-right: 3px;
-  user-select: none;
+  display: none !important;
 }
 
 header.site-header .nav-link,
@@ -156,30 +155,31 @@ header.top-nav .nav-link {
   display: inline-flex !important;
   align-items: center !important;
   gap: 4px;
-  background: var(--surface) !important;
-  border: 1px solid var(--border) !important;
-  color: #d6d6ea !important;
-  padding: 5px 9px !important;
+  background: transparent !important;
+  border: 1px solid transparent !important;
+  color: #b8b8d0 !important;
+  padding: 5px 8px !important;
   border-radius: 5px !important;
-  font-size: 12px !important;
-  font-weight: 700 !important;
+  font-size: 12.5px !important;
+  font-weight: 600 !important;
   line-height: 1.2 !important;
   text-decoration: none !important;
-  transition: border-color .15s ease, background .15s ease, color .15s ease;
+  transition: background .14s ease, color .14s ease, border-color .14s ease;
   white-space: nowrap;
 }
 header.site-header .nav-link:hover,
 header.top-nav .nav-link:hover {
-  border-color: var(--f1-red) !important;
+  background: rgba(255, 255, 255, 0.07) !important;
+  border-color: transparent !important;
   color: #ffffff !important;
-  background: var(--surface-hi) !important;
   text-decoration: none !important;
 }
 header.site-header .nav-link.active,
 header.top-nav .nav-link.active {
-  border-color: var(--f1-red) !important;
   background: rgba(225, 6, 0, 0.18) !important;
+  border-color: rgba(225, 6, 0, 0.55) !important;
   color: #ffffff !important;
+  font-weight: 800 !important;
 }
 
 /* ── Live Telemetry Toolbar (Homepage below unified header) ── */

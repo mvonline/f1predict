@@ -50,9 +50,17 @@
     .ret-grid{display:flex;flex-wrap:wrap;gap:7px}
     .ret-chip{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:5px;font-size:12px;text-decoration:none}
     .ret-chip span{color:#b8b8cc;font-size:11.5px}
-    .ret-chip.dnf{background:rgba(225,6,0,.14);border:1px solid rgba(225,6,0,.4);color:#ff807c}
+    .ret-chip.dnf{background:rgba(225,6,0,.16);border:1px solid rgba(225,6,0,.45);color:#ff807c}
+    .ret-chip.mech{background:rgba(0,168,232,.12);border:1px solid rgba(0,168,232,.35);color:#7cd8ff}
     .ret-chip.dns{background:rgba(255,135,0,.14);border:1px solid rgba(255,135,0,.4);color:#ffaa44}
     .ret-chip.dsq{background:rgba(190,40,220,.16);border:1px solid rgba(190,40,220,.45);color:#e288ff}
+    .inc-sub{margin-top:12px} .inc-sub:first-of-type{margin-top:4px}
+    .inc-sub>b{display:block;font-size:12.5px;color:#d6d6ec;margin-bottom:7px}
+    .rc-log{margin:0;padding-left:18px;font-size:12px;color:#c8c8de;display:flex;flex-direction:column;gap:4px}
+    .wx-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
+    .wx-item{background:#11111a;border:1px solid #26263c;border-radius:7px;padding:10px 12px}
+    .wx-item .wk{font-size:10.5px;color:#8e8ea8;text-transform:uppercase}
+    .wx-item .wv{font-size:17px;font-weight:800;color:#fff;margin-top:2px}
     .table-wrap{overflow-x:auto;border:1px solid #28283c;border-radius:8px}
     table{width:100%;border-collapse:collapse;background:#161622;font-size:12.5px}
     th,td{padding:8px 10px;border-bottom:1px solid #232336;text-align:left;vertical-align:middle}
@@ -93,7 +101,7 @@
     </div>
     <div class="s-nav-pair"><a class="s-nav" href="https://f1predict.vafa.one/races/gp/2024-r18/">← 2024 R18</a><a class="s-nav" href="https://f1predict.vafa.one/races/gp/2024-r20/">2024 R20 →</a></div>
   </div>
-  <div class="cta-row"><a class="cta" href="https://f1predict.vafa.one/?session=9617">▶ Launch Interactive Telemetry Replay</a><a class="cta-sec" href="https://f1predict.vafa.one/circuits/americas/">🌐 3D Circuit Wiki: Americas</a></div>
+  <div class="cta-row"><a class="cta" href="https://f1predict.vafa.one/telemetry/?session=9617">▶ Launch Interactive Telemetry Replay</a><a class="cta-sec" href="https://f1predict.vafa.one/circuits/americas/">🌐 3D Circuit Wiki: Americas</a></div>
 
   <div class="podium-bar">🏆 Podium: <a href="https://f1predict.vafa.one/drivers/charles-leclerc/">🥇 Charles Leclerc</a> · <a href="https://f1predict.vafa.one/drivers/carlos-sainz-jr/">🥈 Carlos Sainz Jr.</a> · <a href="https://f1predict.vafa.one/drivers/max-verstappen/">🥉 Max Verstappen</a></div>
 
@@ -105,7 +113,11 @@
     <div class="kpi"><div class="k">📏 Race Distance</div><div class="v">56 Laps</div><div class="s">308.4 km · 5.513 km/lap</div></div>
   </section>
 
-  <section class="card-panel"><h2>⚠️ Retirements (DNF: 1), Non-Starters (DNS: 0) &amp; Disqualifications (DSQ: 0)</h2><div class="ret-grid"><a class="ret-chip dnf" href="https://f1predict.vafa.one/drivers/lewis-hamilton/"><b>DNF</b> Lewis Hamilton <span>(Spun off · Lap 1)</span></a></div></section>
+  <section class="card-panel"><h2>📖 Race Summary &amp; Report</h2><p style="margin:0;color:#d8d8ea;font-size:14px;line-height:1.65"><strong>Charles Leclerc</strong> (Ferrari) won the <strong>2024 United States Grand Prix</strong> at Americas starting from P4 on the grid, finishing ahead of <strong>Carlos Sainz Jr.</strong> by <b>+8.562</b> and <strong>Max Verstappen</strong>. The fastest lap of the race was set by <strong>Esteban Ocon</strong> in <code>1:37.330</code> on Lap 53. Biggest mover of the Grand Prix: <strong>George Russell</strong> gaining <b>+14 places</b> from grid to flag. Telemetry recorded <b>101 on-track overtakes</b> and <b>3 Safety Car / Red Flag laps</b>.</p></section>
+
+  <section class="card-panel" id="wx-box" data-lat="30.132778" data-lon="-97.641111" data-date="2024-10-20"><h2>🌦️ Race Day Weather &amp; Track Conditions (2024-10-20)</h2><div class="wx-grid" id="wx-grid"><span class="muted">Loading historical weather archive for Americas...</span></div></section>
+
+  <section class="card-panel"><h2>💥 Incidents, Accidents &amp; Retirements (Crashes: 1 · Mechanical: 0 · DNS: 0 · DSQ: 0)</h2><div class="inc-sub"><b>💥 Accidents, Collisions &amp; Spins (1)</b><div class="ret-grid"><a class="ret-chip dnf" href="https://f1predict.vafa.one/drivers/lewis-hamilton/"><b>CRASH</b> Lewis Hamilton <span>(Spun off · Lap 1)</span></a></div></div><div class="inc-sub"><b>🚨 Official FIA Race Control Log (29 events)</b><ul class="rc-log"><li><span class="mono" style="color:#ffd600"><b>Lap 1</b></span> · DOUBLE YELLOW IN TRACK SECTOR 3</li><li><span class="mono" style="color:#ffd600"><b>Lap 3</b></span> · SAFETY CAR DEPLOYED</li><li><span class="mono" style="color:#ffd600"><b>Lap 3</b></span> · DOUBLE YELLOW IN TRACK SECTOR 19</li><li><span class="mono" style="color:#ffd600"><b>Lap 4</b></span> · LAP 1 TURN 1 INCIDENT INVOLVING CARS 23 (ALB) AND 31 (OCO) NOTED - CAUSING A COLLISION</li><li><span class="mono" style="color:#ffd600"><b>Lap 4</b></span> · FIA STEWARDS: LAP 1 TURN 1 INCIDENT INVOLVING CARS 23 (ALB) AND 31 (OCO) REVIEWED NO FURTHER INVESTIGATION - CAUSING A COLLISION</li><li><span class="mono" style="color:#ffd600"><b>Lap 5</b></span> · SAFETY CAR IN THIS LAP</li><li><span class="mono" style="color:#ffd600"><b>Lap 8</b></span> · TURN 15 INCIDENT INVOLVING CARS 18 (STR) AND 23 (ALB) NOTED - LEAVING THE TRACK AND GAINING AN ADVANTAGE</li><li><span class="mono" style="color:#ffd600"><b>Lap 9</b></span> · FIA STEWARDS: TURN 15 INCIDENT INVOLVING CARS 18 (STR) AND 23 (ALB) REVIEWED NO FURTHER INVESTIGATION - LEAVING THE TRACK AND GAINING AN ADVANTAGE</li><li><span class="mono" style="color:#ffd600"><b>Lap 10</b></span> · DOUBLE YELLOW IN TRACK SECTOR 3</li><li><span class="mono" style="color:#ffd600"><b>Lap 14</b></span> · TURN 12 INCIDENT INVOLVING CARS 63 (RUS) AND 77 (BOT) NOTED - FORCING ANOTHER DRIVER OFF THE TRACK</li><li><span class="mono" style="color:#ffd600"><b>Lap 14</b></span> · FIA STEWARDS: TURN 12 INCIDENT INVOLVING CARS 63 (RUS) AND 77 (BOT) UNDER INVESTIGATION - FORCING ANOTHER DRIVER OFF THE TRACK</li><li><span class="mono" style="color:#ffd600"><b>Lap 15</b></span> · FIA STEWARDS: 5 SECOND TIME PENALTY FOR CAR 63 (RUS) - FORCING ANOTHER DRIVER OFF THE TRACK</li><li><span class="mono" style="color:#ffd600"><b>Lap 22</b></span> · TURN 12 INCIDENT INVOLVING CARS 23 (ALB) AND 20 (MAG) NOTED - FORCING ANOTHER DRIVER OFF THE TRACK</li><li><span class="mono" style="color:#ffd600"><b>Lap 24</b></span> · FIA STEWARDS: TURN 12 INCIDENT INVOLVING CARS 23 (ALB) AND 20 (MAG) REVIEWED NO FURTHER INVESTIGATION - FORCING ANOTHER DRIVER OFF THE TRACK</li><li><span class="mono" style="color:#ffd600"><b>Lap 29</b></span> · TURN 15 INCIDENT INVOLVING CARS 10 (GAS) AND 23 (ALB) NOTED - LEAVING THE TRACK AND GAINING AN ADVANTAGE</li><li><span class="mono" style="color:#ffd600"><b>Lap 29</b></span> · BLACK AND WHITE FLAG FOR CAR 10 (GAS) - TRACK LIMITS</li><li><span class="mono" style="color:#ffd600"><b>Lap 30</b></span> · FIA STEWARDS: TURN 15 INCIDENT INVOLVING CARS 10 (GAS) AND 23 (ALB) UNDER INVESTIGATION - LEAVING THE TRACK AND GAINING AN ADVANTAGE</li><li><span class="mono" style="color:#ffd600"><b>Lap 32</b></span> · TURN 12 INCIDENT INVOLVING CARS 22 (TSU) AND 23 (ALB) NOTED - FORCING ANOTHER DRIVER OFF THE TRACK</li><li><span class="mono" style="color:#ffd600"><b>Lap 33</b></span> · FIA STEWARDS: 5 SECOND TIME PENALTY FOR CAR 10 (GAS) - LEAVING THE TRACK AND GAINING AN ADVANTAGE</li><li><span class="mono" style="color:#ffd600"><b>Lap 34</b></span> · FIA STEWARDS: TURN 12 INCIDENT INVOLVING CARS 22 (TSU) AND 23 (ALB) UNDER INVESTIGATION - FORCING ANOTHER DRIVER OFF THE TRACK</li></ul></div></section>
 
   <h2>📊 Full Race Classification (20 Entries — Click any driver for Wiki)</h2>
   <div class="table-wrap">
@@ -126,6 +138,28 @@
     <span><a href="https://f1predict.vafa.one/races/season/2024/">2024 Season</a> · <a href="https://f1predict.vafa.one/drivers/">Drivers Wiki</a> · <a href="https://f1predict.vafa.one/circuits/">3D Circuits Wiki</a></span>
   </footer>
 </div>
+<script>
+(function(){
+  const b = document.getElementById('wx-box');
+  if (!b) return;
+  const lat = b.dataset.lat, lon = b.dataset.lon, dt = b.dataset.date;
+  const g = document.getElementById('wx-grid');
+  const WMO = {0:'☀️ Clear Sky',1:'🌤️ Mainly Clear',2:'⛅ Partly Cloudy',3:'☁️ Overcast',45:'🌫️ Fog',51:'🌦️ Light Drizzle',53:'🌦️ Drizzle',55:'🌧️ Dense Drizzle',61:'🌧️ Light Rain',63:'🌧️ Moderate Rain',65:'⛈️ Heavy Rain',80:'🌦️ Rain Showers',81:'🌧️ Heavy Showers',95:'⛈️ Thunderstorm'};
+  fetch(`https://archive-api.open-meteo.com/v1/archive?latitude=${lat}&longitude=${lon}&start_date=${dt}&end_date=${dt}&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,wind_speed_10m_max,weather_code&timezone=UTC`)
+    .then(r => r.json()).then(d => {
+      const dy = d && d.daily;
+      if (!dy || !dy.temperature_2m_max) { g.innerHTML = '<span class="muted">Historical weather unavailable for this date.</span>'; return; }
+      const tmax = dy.temperature_2m_max[0], tmin = dy.temperature_2m_min[0], rain = dy.precipitation_sum[0] || 0, wind = dy.wind_speed_10m_max[0], wc = dy.weather_code[0];
+      const sky = WMO[wc] || (rain >= 1 ? '🌧️ Wet / Rain' : '⛅ Cloudy / Dry');
+      const cond = rain >= 2 ? '🌧️ WET RACE CONDITIONS' : (rain > 0.2 ? '🌦️ DAMP / MIXED' : '☀️ DRY TRACK');
+      g.innerHTML = `<div class="wx-item"><div class="wk">Conditions</div><div class="wv" style="color:${rain >= 1 ? '#00d2be' : '#ffd600'}">${sky}</div></div>
+        <div class="wx-item"><div class="wk">Track Surface</div><div class="wv">${cond}</div></div>
+        <div class="wx-item"><div class="wk">Air Temp (Min–Max)</div><div class="wv">${tmin}°C – ${tmax}°C</div></div>
+        <div class="wx-item"><div class="wk">Rainfall</div><div class="wv" style="color:#00d2be">${rain} mm</div></div>
+        <div class="wx-item"><div class="wk">Max Wind Speed</div><div class="wv">${wind} km/h</div></div>`;
+    }).catch(() => { g.innerHTML = '<span class="muted">Weather archive temporarily offline.</span>'; });
+})();
+</script>
 <script defer src='/table-tools.js'></script><script defer src='/global-search.js'></script><!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "8062e42f3ebc4730af98e3300bcddc65"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

@@ -50,9 +50,17 @@
     .ret-grid{display:flex;flex-wrap:wrap;gap:7px}
     .ret-chip{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:5px;font-size:12px;text-decoration:none}
     .ret-chip span{color:#b8b8cc;font-size:11.5px}
-    .ret-chip.dnf{background:rgba(225,6,0,.14);border:1px solid rgba(225,6,0,.4);color:#ff807c}
+    .ret-chip.dnf{background:rgba(225,6,0,.16);border:1px solid rgba(225,6,0,.45);color:#ff807c}
+    .ret-chip.mech{background:rgba(0,168,232,.12);border:1px solid rgba(0,168,232,.35);color:#7cd8ff}
     .ret-chip.dns{background:rgba(255,135,0,.14);border:1px solid rgba(255,135,0,.4);color:#ffaa44}
     .ret-chip.dsq{background:rgba(190,40,220,.16);border:1px solid rgba(190,40,220,.45);color:#e288ff}
+    .inc-sub{margin-top:12px} .inc-sub:first-of-type{margin-top:4px}
+    .inc-sub>b{display:block;font-size:12.5px;color:#d6d6ec;margin-bottom:7px}
+    .rc-log{margin:0;padding-left:18px;font-size:12px;color:#c8c8de;display:flex;flex-direction:column;gap:4px}
+    .wx-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
+    .wx-item{background:#11111a;border:1px solid #26263c;border-radius:7px;padding:10px 12px}
+    .wx-item .wk{font-size:10.5px;color:#8e8ea8;text-transform:uppercase}
+    .wx-item .wv{font-size:17px;font-weight:800;color:#fff;margin-top:2px}
     .table-wrap{overflow-x:auto;border:1px solid #28283c;border-radius:8px}
     table{width:100%;border-collapse:collapse;background:#161622;font-size:12.5px}
     th,td{padding:8px 10px;border-bottom:1px solid #232336;text-align:left;vertical-align:middle}
@@ -105,7 +113,11 @@
     <div class="kpi"><div class="k">📏 Race Distance</div><div class="v">100 Laps</div><div class="s">391.2 km · 3.912 km/lap</div></div>
   </section>
 
-  <section class="card-panel"><h2>⚠️ Retirements (DNF: 4), Non-Starters (DNS: 0) &amp; Disqualifications (DSQ: 0)</h2><div class="ret-grid"><a class="ret-chip dnf" href="https://f1predict.vafa.one/drivers/eugenio-castellotti/"><b>DNF</b> Eugenio Castellotti <span>(Wheel · Lap 75)</span></a><a class="ret-chip dnf" href="https://f1predict.vafa.one/drivers/mike-hawthorn/"><b>DNF</b> Mike Hawthorn <span>(Clutch · Lap 35)</span></a><a class="ret-chip dnf" href="https://f1predict.vafa.one/drivers/luigi-musso/"><b>DNF</b> Luigi Musso <span>(Clutch · Lap 31)</span></a><a class="ret-chip dnf" href="https://f1predict.vafa.one/drivers/peter-collins/"><b>DNF</b> Peter Collins <span>(Clutch · Lap 26)</span></a></div></section>
+  <section class="card-panel"><h2>📖 Race Summary &amp; Report</h2><p style="margin:0;color:#d8d8ea;font-size:14px;line-height:1.65"><strong>Juan Manuel Fangio</strong> (Maserati) won the <strong>1957 Argentina Grand Prix</strong> at Juan y Oscar Gálvez starting from P2 on the grid, finishing ahead of <strong>Jean Behra</strong> by <b>+18.300</b> and <strong>Carlos Menditéguy</strong>. The fastest lap of the race was set by <strong>Stirling Moss</strong> in <code>1:44.700</code> on Lap 75. Biggest mover of the Grand Prix: <strong>Jo Bonnier</strong> gaining <b>+6 places</b> from grid to flag.</p></section>
+
+  <section class="card-panel" id="wx-box" data-lat="-34.694272" data-lon="-58.459347" data-date="1957-01-13"><h2>🌦️ Race Day Weather &amp; Track Conditions (1957-01-13)</h2><div class="wx-grid" id="wx-grid"><span class="muted">Loading historical weather archive for Juan y Oscar Gálvez...</span></div></section>
+
+  <section class="card-panel"><h2>💥 Incidents, Accidents &amp; Retirements (Crashes: 0 · Mechanical: 4 · DNS: 0 · DSQ: 0)</h2><div class="inc-sub"><b>🔧 Mechanical &amp; Technical Retirements (4)</b><div class="ret-grid"><a class="ret-chip mech" href="https://f1predict.vafa.one/drivers/eugenio-castellotti/"><b>DNF</b> Eugenio Castellotti <span>(Wheel · Lap 75)</span></a><a class="ret-chip mech" href="https://f1predict.vafa.one/drivers/mike-hawthorn/"><b>DNF</b> Mike Hawthorn <span>(Clutch · Lap 35)</span></a><a class="ret-chip mech" href="https://f1predict.vafa.one/drivers/luigi-musso/"><b>DNF</b> Luigi Musso <span>(Clutch · Lap 31)</span></a><a class="ret-chip mech" href="https://f1predict.vafa.one/drivers/peter-collins/"><b>DNF</b> Peter Collins <span>(Clutch · Lap 26)</span></a></div></div></section>
 
   <h2>📊 Full Race Classification (17 Entries — Click any driver for Wiki)</h2>
   <div class="table-wrap">
@@ -126,6 +138,28 @@
     <span><a href="https://f1predict.vafa.one/races/season/1957/">1957 Season</a> · <a href="https://f1predict.vafa.one/drivers/">Drivers Wiki</a> · <a href="https://f1predict.vafa.one/circuits/">3D Circuits Wiki</a></span>
   </footer>
 </div>
+<script>
+(function(){
+  const b = document.getElementById('wx-box');
+  if (!b) return;
+  const lat = b.dataset.lat, lon = b.dataset.lon, dt = b.dataset.date;
+  const g = document.getElementById('wx-grid');
+  const WMO = {0:'☀️ Clear Sky',1:'🌤️ Mainly Clear',2:'⛅ Partly Cloudy',3:'☁️ Overcast',45:'🌫️ Fog',51:'🌦️ Light Drizzle',53:'🌦️ Drizzle',55:'🌧️ Dense Drizzle',61:'🌧️ Light Rain',63:'🌧️ Moderate Rain',65:'⛈️ Heavy Rain',80:'🌦️ Rain Showers',81:'🌧️ Heavy Showers',95:'⛈️ Thunderstorm'};
+  fetch(`https://archive-api.open-meteo.com/v1/archive?latitude=${lat}&longitude=${lon}&start_date=${dt}&end_date=${dt}&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,wind_speed_10m_max,weather_code&timezone=UTC`)
+    .then(r => r.json()).then(d => {
+      const dy = d && d.daily;
+      if (!dy || !dy.temperature_2m_max) { g.innerHTML = '<span class="muted">Historical weather unavailable for this date.</span>'; return; }
+      const tmax = dy.temperature_2m_max[0], tmin = dy.temperature_2m_min[0], rain = dy.precipitation_sum[0] || 0, wind = dy.wind_speed_10m_max[0], wc = dy.weather_code[0];
+      const sky = WMO[wc] || (rain >= 1 ? '🌧️ Wet / Rain' : '⛅ Cloudy / Dry');
+      const cond = rain >= 2 ? '🌧️ WET RACE CONDITIONS' : (rain > 0.2 ? '🌦️ DAMP / MIXED' : '☀️ DRY TRACK');
+      g.innerHTML = `<div class="wx-item"><div class="wk">Conditions</div><div class="wv" style="color:${rain >= 1 ? '#00d2be' : '#ffd600'}">${sky}</div></div>
+        <div class="wx-item"><div class="wk">Track Surface</div><div class="wv">${cond}</div></div>
+        <div class="wx-item"><div class="wk">Air Temp (Min–Max)</div><div class="wv">${tmin}°C – ${tmax}°C</div></div>
+        <div class="wx-item"><div class="wk">Rainfall</div><div class="wv" style="color:#00d2be">${rain} mm</div></div>
+        <div class="wx-item"><div class="wk">Max Wind Speed</div><div class="wv">${wind} km/h</div></div>`;
+    }).catch(() => { g.innerHTML = '<span class="muted">Weather archive temporarily offline.</span>'; });
+})();
+</script>
 <script defer src='/table-tools.js'></script><script defer src='/global-search.js'></script><!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "8062e42f3ebc4730af98e3300bcddc65"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
