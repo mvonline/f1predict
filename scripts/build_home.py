@@ -52,6 +52,28 @@ def main():
     if os.path.exists("docs/demos/sessions.json"):
         sessions_cnt = len(json.load(open("docs/demos/sessions.json", encoding="utf-8")).get("sessions", []))
 
+    # Extract 5 iconic real GPS circuit paths for the cinematic hero SVG animation
+    hero_tracks = []
+    if os.path.exists("docs/games/games_data.json"):
+        gd = json.load(open("docs/games/games_data.json", encoding="utf-8"))
+        wanted = [("monza", "🇮🇹 Monza"), ("spa", "🇧🇪 Spa"), ("monaco", "🇲🇨 Monaco"), ("silverstone", "🇬🇧 Silverstone"), ("suzuka", "🇯🇵 Suzuka")]
+        by_slug = {c.get("slug"): c for c in gd.get("circuits", [])}
+        for slug, lbl in wanted:
+            c = by_slug.get(slug)
+            if not c or not c.get("pts"):
+                continue
+            pts = c["pts"]
+            xs = [p[0] for p in pts]
+            ys = [p[1] for p in pts]
+            dx = max(max(xs) - min(xs), 1e-6)
+            dy = max(max(ys) - min(ys), 1e-6)
+            sc = min(310.0 / dx, 180.0 / dy)
+            ox = (360.0 - dx * sc) / 2.0
+            oy = (220.0 - dy * sc) / 2.0
+            d_str = "M " + " L ".join(f"{ox + (p[0]-min(xs))*sc:.1f} {oy + (p[1]-min(ys))*sc:.1f}" for p in pts) + " Z"
+            hero_tracks.append({"slug": slug, "lbl": lbl, "d": d_str})
+    hero_tracks_json = json.dumps(hero_tracks, ensure_ascii=False)
+
     title = f"F1 Battle Radar · Complete Formula 1 Telemetry, {GAME_COUNT} Paddock Games, 3D Circuits & Encyclopedia (1950–2027)"
     desc = (
         f"The complete Formula 1 data & interactive hub: {sessions_cnt} Live Telemetry Replays (2021–2026), "
@@ -153,6 +175,22 @@ def main():
     .ig-banner{{margin-top:26px;background:linear-gradient(120deg,#1a1426,#181826 55%,#21131a);border:1px solid #32324c;border-radius:12px;padding:20px 22px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px}}
     .ig-banner h3{{margin:0 0 4px;font-size:18px}}
     .ig-banner p{{margin:0;color:#b2b2c8;font-size:13.5px}}
+    .hero-split{{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(290px,0.85fr);gap:22px;align-items:center}}
+    @media(max-width:940px){{.hero-split{{grid-template-columns:1fr}}}}
+    .cine-box{{background:radial-gradient(circle at 50% 45%,rgba(0,210,190,.1),rgba(10,11,18,.92) 72%);border:1px solid #2c2e48;border-radius:12px;padding:12px 14px;position:relative;overflow:hidden}}
+    .cine-top{{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;font-family:ui-monospace,monospace;font-size:10.5px;color:#9ea0bc}}
+    .cine-lights{{display:flex;gap:4px;align-items:center}}
+    .cine-lights span{{width:7px;height:7px;border-radius:50%;background:#e10600;box-shadow:0 0 8px #e10600;animation:cinePulse 2.8s infinite}}
+    .cine-lights span:nth-child(2){{animation-delay:.18s}}
+    .cine-lights span:nth-child(3){{animation-delay:.36s}}
+    .cine-lights span:nth-child(4){{animation-delay:.54s}}
+    .cine-lights span:nth-child(5){{animation-delay:.72s}}
+    @keyframes cinePulse{{0%,100%{{opacity:.22;box-shadow:none}}40%,65%{{opacity:1;box-shadow:0 0 9px #e10600}}}}
+    .cine-svg{{width:100%;height:auto;display:block}}
+    .cine-pills{{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;margin-top:6px}}
+    .cine-pill{{background:#0e0f18;border:1px solid #2b2d46;color:#b2b4ce;padding:3px 8px;border-radius:99px;font-size:11px;font-weight:700;cursor:pointer;transition:all .15s}}
+    .cine-pill:hover,.cine-pill.on{{border-color:#00d2be;color:#fff;background:rgba(0,210,190,.16)}}
+    @media(prefers-reduced-motion:reduce){{.cine-lights span{{animation:none}}}}
   </style>
   {THEME_HEAD}
 </head>
@@ -161,25 +199,50 @@ def main():
   {shared_nav_bar("home")}
 
   <section class="hero-hub">
-    <div class="hero-kicker">🏁 FORMULA 1 TELEMETRY, GAMES &amp; ENCYCLOPEDIA (1950–2027)</div>
-    <h1>Everything Formula 1 in One Fast, Data-Driven Platform</h1>
-    <p class="hero-sub">Explore <strong>{sessions_cnt} full interactive telemetry replays</strong> (2021–2026), play <strong>{GAME_COUNT} F1 Paddock games</strong>, compare any two drivers head-to-head, replay <strong>77 championship battles</strong>, and dive into every race, driver, constructor, car photo, and 3D circuit since 1950.</p>
+    <div class="hero-split">
+      <div>
+        <div class="hero-kicker">🏁 FORMULA 1 TELEMETRY, GAMES &amp; ENCYCLOPEDIA (1950–2027)</div>
+        <h1>Everything Formula 1 in One Fast, Data-Driven Platform</h1>
+        <p class="hero-sub">Explore <strong>{sessions_cnt} full interactive telemetry replays</strong> (2021–2026), play <strong>{GAME_COUNT} F1 Paddock games</strong>, compare any two drivers head-to-head, replay <strong>77 championship battles</strong>, and dive into every race, driver, constructor, car photo, and 3D circuit since 1950.</p>
 
-    <button type="button" class="hero-search-btn" onclick="document.getElementById('gs-open-btn')?.click()">
-      <span>🔍 Search 921 drivers, 187 teams, 78 3D circuits, {GAME_COUNT} games...</span>
-      <span class="gs-kbd">Ctrl+K</span>
-    </button>
+        <button type="button" class="hero-search-btn" onclick="document.getElementById('gs-open-btn')?.click()">
+          <span>🔍 Search 921 drivers, 187 teams, 78 3D circuits, {GAME_COUNT} games...</span>
+          <span class="gs-kbd">Ctrl+K</span>
+        </button>
 
-    <div class="hero-ctas">
-      <a class="btn-primary" href="/telemetry/">⚡ Launch Live Telemetry Radar</a>
-      <a class="btn-sec" href="/games/">🎮 Play {GAME_COUNT} Paddock Games</a>
-      <a class="btn-sec" href="/compare/">⚔️ Compare Drivers H2H</a>
-      <a class="btn-sec" href="/records/">🏆 Records &amp; Chart Race</a>
+        <div class="hero-ctas">
+          <a class="btn-primary" href="/telemetry/">⚡ Launch Live Telemetry Radar</a>
+          <a class="btn-sec" href="/games/">🎮 Play {GAME_COUNT} Paddock Games</a>
+          <a class="btn-sec" href="/compare/">⚔️ Compare Drivers H2H</a>
+          <a class="btn-sec" href="/records/">🏆 Records &amp; Chart Race</a>
+        </div>
+      </div>
+
+      <div class="cine-box" aria-label="Cinematic Live GPS Circuit Telemetry">
+        <div class="cine-top">
+          <div class="cine-lights"><span></span><span></span><span></span><span></span><span></span></div>
+          <span id="cine-hud" style="color:#4de8d8;font-weight:800">GPS RACING LINE · 332 KM/H</span>
+        </div>
+        <svg class="cine-svg" viewBox="0 0 360 220" role="img" aria-label="Real GPS F1 Circuit Racing Line Animation">
+          <defs>
+            <filter id="glow-c" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="3.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          </defs>
+          <path id="cine-base" d="" fill="none" stroke="#22253a" stroke-width="11" stroke-linejoin="round" stroke-linecap="round"/>
+          <path id="cine-line" d="" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+          <path id="cine-t1" d="" fill="none" stroke="#00d2be" stroke-width="4" stroke-linecap="round" filter="url(#glow-c)"/>
+          <path id="cine-t2" d="" fill="none" stroke="#e10600" stroke-width="4" stroke-linecap="round" filter="url(#glow-c)"/>
+          <path id="cine-t3" d="" fill="none" stroke="#ff8000" stroke-width="3.5" stroke-linecap="round" filter="url(#glow-c)"/>
+          <circle id="cine-d1" r="4.8" fill="#00f5dc" filter="url(#glow-c)"/>
+          <circle id="cine-d2" r="4.5" fill="#ff3b30" filter="url(#glow-c)"/>
+          <circle id="cine-d3" r="4.2" fill="#ff9500" filter="url(#glow-c)"/>
+        </svg>
+        <div class="cine-pills" id="cine-pills"></div>
+      </div>
     </div>
 
     <div class="stat-strip">
       <div class="st-box"><div class="v" style="color:#e10600">{sessions_cnt}</div><div class="k">Live Telemetry Replays</div></div>
-      <div class="st-box"><div class="v" style="color:#ffd600">20</div><div class="k">F1 Paddock Games</div></div>
+      <div class="st-box"><div class="v" style="color:#ffd600">{GAME_COUNT}</div><div class="k">F1 Paddock Games</div></div>
       <div class="st-box"><div class="v" style="color:#00d2be">1,172</div><div class="k">GPs + Q1/Q2/Q3</div></div>
       <div class="st-box"><div class="v">921</div><div class="k">F1 Drivers Wiki</div></div>
       <div class="st-box"><div class="v">187</div><div class="k">Teams &amp; 947 Car Photos</div></div>
@@ -536,6 +599,56 @@ def main():
     const ks = Object.keys(OTD).filter(k => (OTD[k].r || []).length > 0);
     showDay(ks[Math.floor(Math.random() * ks.length)]);
   }};
+
+  // Cinematic Real GPS Circuit Racing-Line Telemetry Animation (60fps SVG)
+  const CINE_TRACKS = {hero_tracks_json};
+  if (CINE_TRACKS.length) {{
+    const pBase = document.getElementById('cine-base');
+    const pLine = document.getElementById('cine-line');
+    const trails = [document.getElementById('cine-t1'), document.getElementById('cine-t2'), document.getElementById('cine-t3')];
+    const dots = [document.getElementById('cine-d1'), document.getElementById('cine-d2'), document.getElementById('cine-d3')];
+    const hud = document.getElementById('cine-hud');
+    const pillsEl = document.getElementById('cine-pills');
+    let totalLen = 600, curTrack = 0, phase = 0;
+
+    function loadCine(idx) {{
+      curTrack = idx % CINE_TRACKS.length;
+      const tr = CINE_TRACKS[curTrack];
+      pBase.setAttribute('d', tr.d);
+      pLine.setAttribute('d', tr.d);
+      trails.forEach(t => t.setAttribute('d', tr.d));
+      totalLen = pLine.getTotalLength() || 600;
+      const tailLen = Math.max(42, totalLen * 0.14);
+      trails.forEach(t => t.setAttribute('stroke-dasharray', `${{tailLen}} ${{totalLen}}`));
+      hud.textContent = `${{tr.lbl.toUpperCase()}} · REAL GPS`;
+      pillsEl.querySelectorAll('.cine-pill').forEach((b, i) => b.classList.toggle('on', i === curTrack));
+    }}
+
+    pillsEl.innerHTML = CINE_TRACKS.map((tr, i) => `<button type="button" class="cine-pill${{i===0?' on':''}}" data-ci="${{i}}">${{tr.lbl}}</button>`).join('');
+    pillsEl.querySelectorAll('.cine-pill').forEach(b => b.onclick = () => loadCine(Number(b.dataset.ci)));
+    loadCine(0);
+
+    const offsets = [0, 0.34, 0.67];
+    const speeds = [0.115, 0.112, 0.109];
+    const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let lastT = performance.now();
+    function cineTick(now) {{
+      const dt = Math.min(0.05, (now - lastT) / 1000);
+      lastT = now;
+      if (!reduceMotion) phase += dt;
+      for (let i = 0; i < 3; i++) {{
+        const f = (offsets[i] + phase * speeds[i]) % 1;
+        const dist = f * totalLen;
+        const pt = pLine.getPointAtLength(dist);
+        dots[i].setAttribute('cx', pt.x.toFixed(1));
+        dots[i].setAttribute('cy', pt.y.toFixed(1));
+        const tailLen = Math.max(42, totalLen * 0.14);
+        trails[i].setAttribute('stroke-dashoffset', (-(dist - tailLen)).toFixed(1));
+      }}
+      if (!reduceMotion) requestAnimationFrame(cineTick);
+    }}
+    requestAnimationFrame(cineTick);
+  }}
 }})();
 </script>
 {CF_BEACON}
