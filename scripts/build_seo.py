@@ -838,7 +838,17 @@ def main():
 
     # 5. Write docs/robots.txt & docs/sitemap.xml
     with open("docs/robots.txt", "w") as out:
-        out.write(f"User-agent: *\nAllow: /\n\nSitemap: {BASE_URL}/sitemap.xml\n")
+        out.write(
+            f"# LLM content guide: {BASE_URL}/llms.txt\n"
+            "User-agent: GPTBot\n"
+            "User-agent: OAI-SearchBot\n"
+            "User-agent: ChatGPT-User\n"
+            "User-agent: ClaudeBot\n"
+            "User-agent: PerplexityBot\n"
+            "Allow: /\n\n"
+            "User-agent: *\nAllow: /\n\n"
+            f"Sitemap: {BASE_URL}/sitemap.xml\n"
+        )
 
     # Deduplicate sitemap URLs while preserving order
     seen_sm = set()

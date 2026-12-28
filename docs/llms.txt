@@ -1,0 +1,50 @@
+# F1 Battle Radar
+
+> F1 Battle Radar (F1 Zero to Engineer) is a Formula 1 archive, race replay and engineering education site. It combines historical results, driver and circuit profiles, interactive analysis tools and games.
+
+Use race reports and standings for recorded results. Battle and pass probabilities are model estimates. Simulated laps, alternative championship tables and player predictions are hypothetical. A replay shows a recorded session, even when its controls say “live”. Check the season and session before comparing data.
+
+Many interactive pages require JavaScript. For text-only access, start with the glossary, individual profiles and race reports. The search index maps names to site paths.
+
+## Historical results and profiles
+
+- [Race archive](https://f1predict.vafa.one/races/): Browse seasons and individual Grand Prix reports, including [Abu Dhabi 2021](https://f1predict.vafa.one/races/2021-abu-dhabi-gp/).
+- [Championship standings](https://f1predict.vafa.one/standings/): Driver and constructor tables by season.
+- [Drivers](https://f1predict.vafa.one/drivers/): Career records and biographies, including [Lewis Hamilton](https://f1predict.vafa.one/drivers/lewis-hamilton/).
+- [Constructors](https://f1predict.vafa.one/constructors/): Team histories and cars, including [Ferrari](https://f1predict.vafa.one/constructors/ferrari/).
+- [Circuits](https://f1predict.vafa.one/circuits/): Track layouts, elevation and circuit history, including [Monza](https://f1predict.vafa.one/circuits/monza/).
+- [Records](https://f1predict.vafa.one/records/): All-time statistics and championship progression.
+- [Calendar](https://f1predict.vafa.one/calendar/): Scheduled race weekends and session times.
+
+## Engineering and race analysis
+
+- [Engineering glossary in Markdown](https://f1predict.vafa.one/glossary/index.md): Definitions, examples and related tools without JavaScript.
+- [Knowledge Hub](https://f1predict.vafa.one/glossary/): Searchable explanations of strategy, tyres, aerodynamics, power units, telemetry, flags and penalties.
+- [Battle Radar](https://f1predict.vafa.one/telemetry/): Race replays, gaps, overtakes, pit windows, team radio and energy estimates.
+- [Predict Lab](https://f1predict.vafa.one/lab/): Simulate setup changes, aerodynamics, energy use and lap performance.
+- [Pit strategy calculator](https://f1predict.vafa.one/strategy/): Compare one-stop and two-stop strategies under different tyre and safety car assumptions.
+- [Driver comparison](https://f1predict.vafa.one/compare/): Compare race and qualifying performance.
+- [Speed evolution](https://f1predict.vafa.one/evolution/): Explore fastest lap trends by circuit.
+- [Points simulator](https://f1predict.vafa.one/simulator/): Recalculate championships using alternative scoring systems.
+
+## Games and interactive learning
+
+- [Paddock Games](https://f1predict.vafa.one/games/): Driver and circuit puzzles, strategy scenarios, steward decisions, team radio quizzes and reaction challenges.
+- [Weekend Predictor](https://f1predict.vafa.one/predict/): Make and share personal race weekend picks.
+- [Steering wheel lab](https://f1predict.vafa.one/wheel/): Explore cockpit controls.
+- [Engine sound archive](https://f1predict.vafa.one/sounds/): Engine descriptions and audio recordings.
+- [Teammate chains](https://f1predict.vafa.one/chain/): Find connections between drivers through shared teams.
+- [Tier list maker](https://f1predict.vafa.one/tierlist/): Create personal rankings of drivers, circuits and teams.
+
+## Discovery and data
+
+- [Home](https://f1predict.vafa.one/): Overview and featured experiences.
+- [Search index](https://f1predict.vafa.one/search_index.json): JSON rows containing title, category, site-relative path and description. Resolve paths against https://f1predict.vafa.one/.
+- [Sitemap](https://f1predict.vafa.one/sitemap.xml): Discover individual public pages.
+- [SQL Data Lab](https://f1predict.vafa.one/query/): Explore historical data with read-only SQL in the browser.
+
+## Optional
+
+- [On This Day](https://f1predict.vafa.one/on-this-day/): Races and driver birthdays by date.
+- [Nations Atlas](https://f1predict.vafa.one/atlas/): Explore drivers, teams and circuits by country.
+- [Historical database](https://f1predict.vafa.one/data/f1.sqlite.gz): Gzip-compressed SQLite database for offline analysis.

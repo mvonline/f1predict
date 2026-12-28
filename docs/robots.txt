@@ -1,3 +1,11 @@
+# LLM content guide: https://f1predict.vafa.one/llms.txt
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: PerplexityBot
+Allow: /
+
 User-agent: *
 Allow: /
 

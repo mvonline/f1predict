@@ -61,7 +61,7 @@ TERMS = [
      "Drivers adjust BBAL corner-by-corner on the steering wheel.", "/circuits/baku/"),
     ("Lift and Coast (LiCo)", "telemetry", "Race Management",
      "Lifting off the throttle 50–150m before the normal braking point and coasting into the corner to save fuel, harvest battery energy, or cool brakes/PU temperatures.",
-     "Saves up to 0.15 kg of fuel per lap with minimal lap-time loss.", "/circuits/spielberg/"),
+     "Saves up to 0.15 kg of fuel per lap with minimal lap-time loss.", "/circuits/red-bull-ring/"),
     ("Fuel Load Effect", "telemetry", "Physics",
      "Every 10 kg of fuel costs roughly 0.30–0.35 seconds per lap. Starting a race with ~105 kg of fuel makes Lap 1 cars ~3.2 seconds slower than on low fuel at the finish.",
      "Explains why fastest laps almost always happen in the final 5 laps.", "/records/"),
@@ -269,6 +269,11 @@ def main():
 """
     with open("docs/glossary/index.html", "w", encoding="utf-8") as out:
         out.write(page)
+    with open("docs/glossary/index.md", "w", encoding="utf-8") as out:
+        out.write(f"# F1 Battle Radar engineering glossary\n\n[Knowledge Hub]({BASE_URL}/glossary/)\n\n")
+        out.write("These educational summaries include approximate examples. Rules and penalties vary by season.\n")
+        for name, _, tag, body, note, link in TERMS:
+            out.write(f"\n## {name} ({tag})\n\n{body}\n\n{note}\n\n[Explore]({BASE_URL}{link})\n")
     print(f"Generated docs/glossary/index.html ({len(TERMS)} F1 engineering & strategy concepts).")
 
 
