@@ -594,7 +594,7 @@ def main():
   </section>
 
   <footer>
-    <span>F1 Battle Radar · Complete Formula 1 Data &amp; Telemetry Platform (1950–2027) · <a href="https://www.instagram.com/f1zerotoengineer/" target="_blank" rel="noopener me">📸 @f1zerotoengineer</a> · <a href="mailto:f1predict@vafa.one">f1predict@vafa.one</a></span>
+    <span>F1 Battle Radar · Complete Formula 1 Data &amp; Telemetry Platform (1950–2027) · <a href="https://www.instagram.com/f1zerotoengineer/" target="_blank" rel="noopener me">📸 @f1zerotoengineer</a> · <!--email_off--><a href="mailto:f1predict@vafa.one">f1predict@vafa.one</a><!--/email_off--></span>
     <span style="display:flex;flex-wrap:wrap;gap:10px;align-items:center"><a href="/telemetry/">Live Telemetry</a> · <a href="/games/">{GAME_COUNT} Games</a> · <a href="/compare/">Compare</a> · <a href="/records/">Records</a> · <a class="coffee-btn" href="https://buymeacoffee.com/vafaone" target="_blank" rel="noopener">☕ Buy Me a Coffee</a></span>
   </footer>
 </div>

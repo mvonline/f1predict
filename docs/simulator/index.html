@@ -33,7 +33,9 @@
   <meta property="og:site_name" content="F1 Battle Radar">
   <meta name="twitter:card" content="summary_large_image">
   <script>(function(){try{if(localStorage.getItem("f1_theme")==="light"){document.documentElement.setAttribute("data-theme","light");document.documentElement.style.background="#ebe5d8";}}catch(e){}})();</script>
-  <link rel="stylesheet" href="/site-theme.css?v=th9">
+  <style id="f1-crit">:root{--bg:#0d0d14;--surface:#151521;--surface-hi:#1d1d2d;--input-bg:#0e0e16;--card:#151521;--card-hi:#1f1f30;--border:#27273b;--border-hi:#353552;--f1-red:#e10600;--red-soft:#ff6b66;--text:#f3f3f8;--text-soft:#d2d2e4;--muted:#9696b0;--green:#00d26a;--yellow:#ffd600;--cyan:#00d2be;--orange:#ff8700;--on-accent:#fff}html[data-theme="light"]{--bg:#ebe5d8;--surface:#f5f0e5;--surface-hi:#e3dbcb;--input-bg:#faf6ed;--card:#f5f0e5;--card-hi:#ede6d7;--border:#cfc6b4;--border-hi:#bfb49d;--f1-red:#c41812;--red-soft:#b41610;--text:#1c1a16;--text-soft:#36322b;--muted:#585246;--green:#0a7f42;--yellow:#966400;--cyan:#0b7369;--orange:#c26400;--on-accent:#fff}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,system-ui,sans-serif;line-height:1.55}.wrap{width:100%;max-width:1640px;margin:0 auto;padding:14px 20px 56px}header.site-header,header.top-nav{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 14px;margin:0 0 20px;border-bottom:1.5px solid var(--border)}</style>
+  <link rel="preload" href="/site-theme.css?v=th9" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/site-theme.css?v=th9"></noscript>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2312121A'/%3E%3Cpolygon points='10,6 22,6 18,26 6,26' fill='%23E10600'/%3E%3Ccircle cx='22' cy='22' r='4' fill='%2300D2BE'/%3E%3C/svg%3E">
 </head>
 <body>
@@ -127,6 +129,6 @@
   fetch('./sim_data.json').then(r => r.json()).then(d => { ALL = d; run(); });
 })();
 </script>
-<script defer src='/table-tools.js?v=th9'></script><script defer src='/global-search.js?v=th9'></script><!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "8062e42f3ebc4730af98e3300bcddc65"}'></script><!-- End Cloudflare Web Analytics -->
+<script defer src='/table-tools.js?v=th9'></script><script defer src='/global-search.js?v=th9'></script>
 </body>
 </html>
