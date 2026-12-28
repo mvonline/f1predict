@@ -310,6 +310,20 @@ def main():
       </div>
     </article>
 
+    <article class="hub-card feat">
+      <div class="hc-top">
+        <a class="hc-title" href="/lab/">🧪 F1 Predict Lab (2026 Physics)</a>
+        <span class="hc-badge">DESKTOP WORKBENCH</span>
+      </div>
+      <p class="hc-desc">Physics-based 2026 Setup Lab, Virtual Wind Tunnel (Corner/Straight Active Aero), MGU-K Energy &amp; Clipping Lab, and Race Strategy &amp; Undercut Simulator validated on real GPS tracks.</p>
+      <div class="hc-links">
+        <a class="ql go" href="/lab/">Launch Lab →</a>
+        <a class="ql" href="/lab/?track=monza">🇮🇹 Monza</a>
+        <a class="ql" href="/lab/?track=hungaroring">🇭🇺 Hungaroring</a>
+        <a class="ql" href="/lab/?track=baku">🇦🇿 Baku</a>
+      </div>
+    </article>
+
     <article class="hub-card cyan">
       <div class="hc-top">
         <a class="hc-title" href="/predict/">🔮 2027 Race Weekend Predictor</a>

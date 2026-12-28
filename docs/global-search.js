@@ -41,6 +41,7 @@
           id: "live", label: "⚡ Live & Play",
           items: [
             ["⚡ Live Telemetry", "/telemetry/", "137 full race replays"],
+            ["🧪 F1 Predict Lab", "/lab/", "2026 physics, aero & energy sim"],
             ["🎮 Paddock Games", "/games/", "35 interactive F1 games"],
             ["🔮 2027 Predictor", "/predict/", "Predict the 2027 grid"],
           ],

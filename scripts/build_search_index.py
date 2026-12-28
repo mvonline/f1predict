@@ -16,6 +16,7 @@ def main():
     items = [
         ["🏠 F1 Battle Radar Home Hub", "Page", "/", "All 9 Formula 1 modules & tools"],
         ["⚡ Live Telemetry Radar (2021–2026 · 137 Races)", "Page", "/telemetry/", "Real-time overtake & pit window radar"],
+        ["🧪 F1 Predict Lab (2026 Setup, Aero, Energy & Strategy)", "Tool", "/lab/", "Desktop physics lap simulator validated on Monza, Hungaroring & Baku"],
         ["📊 Formula 1 Championship Standings (1950–2026)", "Stats", "/standings/", "WDC & WCC tables for all 77 seasons"],
         ["⚔️ Head-to-Head Driver & Team Comparator", "Stats", "/compare/", "Compare any 2 F1 drivers or constructors"],
         ["🏆 F1 All-Time Records & Championship Chart Race", "Stats", "/records/", "1950–2026 records & animated points race"],

@@ -49,6 +49,7 @@ CF_BEACON = (
 NAV_GROUPS = [
     ("LIVE", [
         (f"{BASE_URL}/telemetry/", "⚡ Telemetry", "live"),
+        (f"{BASE_URL}/lab/", "🧪 Lab", "lab"),
         (f"{BASE_URL}/games/", "🎮 Games", "games"),
         (f"{BASE_URL}/predict/", "🔮 Predict", "predict"),
     ]),
