@@ -320,8 +320,8 @@ Prioritize replayability in the existing arcade. Use the daily challenge and sha
 | 6 | Telemetry Detective | Medium | Very high | Done (`/games/telemetry/`, distance-aligned speed/throttle traces) |
 | 7 | Race weekend hub | Medium | High | Done (`docs/index.html`: live next-GP hub, 3-stage Before/During/After flow, 4 hero CTAs) |
 | 8 | Engineering Lab challenges | Medium | High | Done (`/lab/`: 6 rotating circuit setup challenges, live constraint chips, +150 XP & share card) |
-| 9 | Prediction leagues | High | High | Pending |
-| 10 | Race Engineer Career Mode | High | Very high | Pending |
+| 9 | Prediction leagues | High | High | Done (`/predict/`: serverless Friend Leagues via invite links, 2× Joker, DOTD/Margin/Stops, season scoring & accuracy) |
+| 10 | Race Engineer Career Mode | High | Very high | Done (`/career/`: 6-race Junior Engineer → Team Principal season, R&D upgrades, consequential pit-wall radio & XP) |
 
 Track daily challenge completion, next-day returns, shared challenge opens and how often a lesson leads to a game or replay. Use those results to revisit priorities.
 

@@ -469,6 +469,7 @@ def main():
         (f"{BASE_URL}/tierlist/", "0.9", "weekly"),
         (f"{BASE_URL}/calendar/", "0.95", "weekly"),
         (f"{BASE_URL}/academy/", "0.95", "weekly"),
+        (f"{BASE_URL}/career/", "0.95", "weekly"),
         (f"{BASE_URL}/races/", "0.9", "weekly"),
         (f"{BASE_URL}/drivers/", "0.9", "weekly"),
         (f"{BASE_URL}/constructors/", "0.9", "weekly"),
