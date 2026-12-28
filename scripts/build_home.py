@@ -52,9 +52,8 @@ def main():
     if os.path.exists("docs/demos/sessions.json"):
         sessions_cnt = len(json.load(open("docs/demos/sessions.json", encoding="utf-8")).get("sessions", []))
 
-    # Extract ALL 24 active 2027 F1 Calendar real GPS circuit paths + Race Weekend Hub schedule
+    # Extract ALL 24 active 2027 F1 Calendar real GPS circuit paths for the cinematic hero SVG animation
     hero_tracks = []
-    weekend_schedule = []
     if os.path.exists("docs/games/games_data.json"):
         import build_calendar as _bc
         gd = json.load(open("docs/games/games_data.json", encoding="utf-8"))
@@ -62,15 +61,6 @@ def main():
         cals = getattr(_bc, "CALENDAR_2027", getattr(_bc, "RACES_2027", []))
         for ev in cals:
             slug = ev["cid"].replace("_", "-")
-            weekend_schedule.append({
-                "r": ev["r"],
-                "gp": ev["gp"],
-                "circuit": ev["circuit"],
-                "flag": ev["flag"],
-                "slug": slug,
-                "date": ev.get("date", "2027-03-14"),
-                "sprint": bool(ev.get("sprint")),
-            })
             c = by_slug.get(slug)
             if not c or not c.get("pts"):
                 continue
@@ -87,7 +77,6 @@ def main():
             opt_lbl = f"R{ev['r']:02d} · {ev['flag']} {ev['gp']} ({ev['circuit']})"
             hero_tracks.append({"slug": slug, "lbl": short_lbl, "opt": opt_lbl, "d": d_str})
     hero_tracks_json = json.dumps(hero_tracks, ensure_ascii=False)
-    weekend_schedule_json = json.dumps(weekend_schedule, ensure_ascii=False)
 
     title = f"F1 Battle Radar · Complete Formula 1 Telemetry, Paddock Games, 3D Circuits & Encyclopedia (1950–2027)"
     desc = (
@@ -216,21 +205,6 @@ def main():
     .cine-svg{{width:100%;height:auto;display:block}}
     .cine-sel{{width:100%;margin-top:8px;background:var(--input-bg);border:1px solid var(--border-hi);color:var(--text);padding:7px 10px;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;outline:none}}
     .cine-sel:focus,.cine-sel:hover{{border-color:var(--cyan)}}
-    /* Race Weekend Hub */
-    .rwh-box{{background:linear-gradient(135deg,rgba(225,6,0,.11),rgba(0,210,190,.08)),var(--surface);border:1px solid var(--border-hi);border-left:4px solid var(--f1-red);border-radius:12px;padding:18px 20px;margin:0 0 22px}}
-    .rwh-top{{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}}
-    .rwh-kicker{{font-family:ui-monospace,monospace;font-size:11px;font-weight:900;letter-spacing:.9px;color:var(--cyan);text-transform:uppercase}}
-    .rwh-title{{margin:3px 0 0;font-size:22px;font-weight:900}}
-    .rwh-timer{{display:flex;gap:8px;align-items:center;font-family:ui-monospace,monospace}}
-    .rwh-tcell{{background:var(--input-bg);border:1px solid var(--border-hi);border-radius:8px;padding:6px 10px;text-align:center;min-width:54px}}
-    .rwh-tcell b{{display:block;font-size:17px;color:#fff}}
-    .rwh-tcell span{{font-size:9px;color:var(--cyan);letter-spacing:.8px}}
-    .rwh-stages{{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}}
-    @media(max-width:860px){{.rwh-stages{{grid-template-columns:1fr}}}}
-    .rwh-stage{{background:rgba(14,14,22,.65);border:1px solid var(--border);border-radius:9px;padding:12px 14px}}
-    .rwh-stage h3{{margin:0 0 6px;font-size:13px;text-transform:uppercase;letter-spacing:.6px;color:var(--yellow)}}
-    .rwh-stage p{{margin:0 0 10px;font-size:12.5px;color:var(--text-soft)}}
-    .rwh-links{{display:flex;flex-wrap:wrap;gap:6px}}
   </style>
   {THEME_HEAD}
 </head>
@@ -252,7 +226,7 @@ def main():
 
         <div class="hero-ctas">
           <a class="btn-primary" href="/games/daily/">📅 Play Today's Challenge</a>
-          <a class="btn-sec" href="#race-weekend-hub">🏁 Explore Next Grand Prix</a>
+          <a class="btn-sec" href="/weekend/">🏁 Race Weekend Hub</a>
           <a class="btn-sec" href="/academy/">🎓 Become a Race Engineer</a>
           <a class="btn-sec" href="/telemetry/">⚡ Analyze a Real Race</a>
         </div>
@@ -287,53 +261,6 @@ def main():
       <div class="st-box"><div class="v">921</div><div class="k">F1 Drivers Wiki</div></div>
       <div class="st-box"><div class="v">187</div><div class="k">Teams &amp; 947 Car Photos</div></div>
       <div class="st-box"><div class="v">78</div><div class="k">3D Elevation Circuits</div></div>
-    </div>
-  </section>
-
-  <section class="rwh-box" id="race-weekend-hub" aria-label="Grand Prix Race Weekend Hub">
-    <div class="rwh-top">
-      <div>
-        <div class="rwh-kicker" id="rwh-kicker">🏁 RACE WEEKEND HUB · NEXT GRAND PRIX</div>
-        <h2 class="rwh-title" id="rwh-title">🇧🇭 2027 Bahrain Grand Prix · Sakhir</h2>
-      </div>
-      <div class="rwh-timer" aria-label="Next Grand Prix Countdown">
-        <div class="rwh-tcell"><b id="rwh-d">--</b><span>DAYS</span></div>
-        <div class="rwh-tcell"><b id="rwh-h">--</b><span>HRS</span></div>
-        <div class="rwh-tcell"><b id="rwh-m">--</b><span>MIN</span></div>
-        <div class="rwh-tcell"><b id="rwh-s">--</b><span>SEC</span></div>
-      </div>
-    </div>
-    <div class="rwh-stages">
-      <div class="rwh-stage">
-        <h3>1 · Before the Race</h3>
-        <p>Lock weekend picks, optimize a 2026/27 setup for this circuit, and sharpen your reflexes.</p>
-        <div class="rwh-links">
-          <a class="ql go" href="/predict/">🔮 Lock Predictions</a>
-          <a class="ql" id="rwh-lab" href="/lab/?track=bahrain">🧪 Setup Challenge</a>
-          <a class="ql" id="rwh-cir" href="/circuits/bahrain/">🗺️ 3D Circuit Guide</a>
-          <a class="ql" href="/games/daily/">📅 Daily Challenge</a>
-        </div>
-      </div>
-      <div class="rwh-stage">
-        <h3>2 · During the Weekend</h3>
-        <p>Follow overtake probabilities, pit-window deltas, tyre cliffs, and stewarding rules.</p>
-        <div class="rwh-links">
-          <a class="ql go" href="/telemetry/">⚡ Battle Radar</a>
-          <a class="ql" href="/strategy/">🧠 Strategy Calc</a>
-          <a class="ql" href="/games/steward/">⚖️ Steward Verdict</a>
-          <a class="ql" href="/calendar/">📅 Local Schedule</a>
-        </div>
-      </div>
-      <div class="rwh-stage">
-        <h3>3 · After the Flag</h3>
-        <p>Review standings, replay decisive pit-wall moments, and diagnose telemetry traces.</p>
-        <div class="rwh-links">
-          <a class="ql go" href="/races/">🏁 Race Archive</a>
-          <a class="ql" href="/games/rewrite/">⏳ Rewrite History</a>
-          <a class="ql" href="/games/telemetry/">📈 Telemetry Detective</a>
-          <a class="ql" href="/standings/">🏆 Standings</a>
-        </div>
-      </div>
     </div>
   </section>
 
@@ -672,21 +599,8 @@ def main():
 </div>
 <script>
 (function(){{
-  const WEEKEND_SCHEDULE = {weekend_schedule_json};
-  const nowMs = Date.now();
-  let nextGp = WEEKEND_SCHEDULE.find(ev => Date.parse(ev.date + 'T15:00:00Z') > nowMs - 86400000) || WEEKEND_SCHEDULE[0] || {{ r: 1, gp: 'Bahrain Grand Prix', circuit: 'Sakhir', flag: '🇧🇭', slug: 'bahrain', date: '2027-03-14', sprint: false }};
-  const target = Date.parse(nextGp.date + 'T15:00:00Z');
-  const rwhTitle = document.getElementById('rwh-title');
-  const rwhKicker = document.getElementById('rwh-kicker');
-  const rwhLab = document.getElementById('rwh-lab');
-  const rwhCir = document.getElementById('rwh-cir');
-  if (rwhTitle) rwhTitle.textContent = `${{nextGp.flag}} 2027 R${{String(nextGp.r).padStart(2,'0')}} · ${{nextGp.gp}} (${{nextGp.circuit}})`;
-  if (rwhKicker) rwhKicker.textContent = `🏁 RACE WEEKEND HUB · ${{nextGp.sprint ? 'SPRINT WEEKEND · ' : ''}}${{nextGp.date}}`;
-  if (rwhLab) rwhLab.href = `/lab/?track=${{nextGp.slug}}`;
-  if (rwhCir) rwhCir.href = `/circuits/${{nextGp.slug}}/`;
-
+  const target = Date.parse('2027-03-14T15:00:00Z');
   const cdD = document.getElementById('cd-d'), cdH = document.getElementById('cd-h'), cdM = document.getElementById('cd-m'), cdS = document.getElementById('cd-s');
-  const rD = document.getElementById('rwh-d'), rH = document.getElementById('rwh-h'), rM = document.getElementById('rwh-m'), rS = document.getElementById('rwh-s');
   function tick(){{
     const d = Math.max(0, Math.floor((target - Date.now()) / 1000));
     const days = String(Math.floor(d / 86400)).padStart(2,'0'), hrs = String(Math.floor((d % 86400) / 3600)).padStart(2,'0'), mins = String(Math.floor((d % 3600) / 60)).padStart(2,'0'), secs = String(d % 60).padStart(2,'0');
@@ -694,10 +608,6 @@ def main():
     if (cdH) cdH.textContent = hrs;
     if (cdM) cdM.textContent = mins;
     if (cdS) cdS.textContent = secs;
-    if (rD) rD.textContent = days;
-    if (rH) rH.textContent = hrs;
-    if (rM) rM.textContent = mins;
-    if (rS) rS.textContent = secs;
   }}
   tick(); setInterval(tick, 1000);
 

@@ -318,7 +318,7 @@ Prioritize replayability in the existing arcade. Use the daily challenge and sha
 | 4 | Rewrite F1 History | Medium | Very high | Done (`/games/rewrite/`, 8 iconic races separating history vs simulation) |
 | 5 | Interactive F1 Academy | Medium | Very high | Done (`/academy/`, 5 levels, 47 interactive lessons with XP & tool/game links) |
 | 6 | Telemetry Detective | Medium | Very high | Done (`/games/telemetry/`, distance-aligned speed/throttle traces) |
-| 7 | Race weekend hub | Medium | High | Done (`docs/index.html`: live next-GP hub, 3-stage Before/During/After flow, 4 hero CTAs) |
+| 7 | Race weekend hub | Medium | High | Done (`/weekend/`: dedicated Race Weekend Hub with live next-GP countdown, 24-round preview & Before/During/After flow; clean homepage) |
 | 8 | Engineering Lab challenges | Medium | High | Done (`/lab/`: 6 rotating circuit setup challenges, live constraint chips, +150 XP & share card) |
 | 9 | Prediction leagues | High | High | Done (`/predict/`: serverless Friend Leagues via invite links, 2× Joker, DOTD/Margin/Stops, season scoring & accuracy) |
 | 10 | Race Engineer Career Mode | High | Very high | Done (`/career/`: 6-race Junior Engineer → Team Principal season, R&D upgrades, consequential pit-wall radio & XP) |

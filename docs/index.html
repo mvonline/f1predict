@@ -98,21 +98,6 @@
     .cine-svg{width:100%;height:auto;display:block}
     .cine-sel{width:100%;margin-top:8px;background:var(--input-bg);border:1px solid var(--border-hi);color:var(--text);padding:7px 10px;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;outline:none}
     .cine-sel:focus,.cine-sel:hover{border-color:var(--cyan)}
-    /* Race Weekend Hub */
-    .rwh-box{background:linear-gradient(135deg,rgba(225,6,0,.11),rgba(0,210,190,.08)),var(--surface);border:1px solid var(--border-hi);border-left:4px solid var(--f1-red);border-radius:12px;padding:18px 20px;margin:0 0 22px}
-    .rwh-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
-    .rwh-kicker{font-family:ui-monospace,monospace;font-size:11px;font-weight:900;letter-spacing:.9px;color:var(--cyan);text-transform:uppercase}
-    .rwh-title{margin:3px 0 0;font-size:22px;font-weight:900}
-    .rwh-timer{display:flex;gap:8px;align-items:center;font-family:ui-monospace,monospace}
-    .rwh-tcell{background:var(--input-bg);border:1px solid var(--border-hi);border-radius:8px;padding:6px 10px;text-align:center;min-width:54px}
-    .rwh-tcell b{display:block;font-size:17px;color:#fff}
-    .rwh-tcell span{font-size:9px;color:var(--cyan);letter-spacing:.8px}
-    .rwh-stages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-    @media(max-width:860px){.rwh-stages{grid-template-columns:1fr}}
-    .rwh-stage{background:rgba(14,14,22,.65);border:1px solid var(--border);border-radius:9px;padding:12px 14px}
-    .rwh-stage h3{margin:0 0 6px;font-size:13px;text-transform:uppercase;letter-spacing:.6px;color:var(--yellow)}
-    .rwh-stage p{margin:0 0 10px;font-size:12.5px;color:var(--text-soft)}
-    .rwh-links{display:flex;flex-wrap:wrap;gap:6px}
   </style>
   <meta name="robots" content="index,follow,max-image-preview:large">
   <meta property="og:site_name" content="F1 Battle Radar">
@@ -141,7 +126,7 @@
 
         <div class="hero-ctas">
           <a class="btn-primary" href="/games/daily/">📅 Play Today's Challenge</a>
-          <a class="btn-sec" href="#race-weekend-hub">🏁 Explore Next Grand Prix</a>
+          <a class="btn-sec" href="/weekend/">🏁 Race Weekend Hub</a>
           <a class="btn-sec" href="/academy/">🎓 Become a Race Engineer</a>
           <a class="btn-sec" href="/telemetry/">⚡ Analyze a Real Race</a>
         </div>
@@ -176,53 +161,6 @@
       <div class="st-box"><div class="v">921</div><div class="k">F1 Drivers Wiki</div></div>
       <div class="st-box"><div class="v">187</div><div class="k">Teams &amp; 947 Car Photos</div></div>
       <div class="st-box"><div class="v">78</div><div class="k">3D Elevation Circuits</div></div>
-    </div>
-  </section>
-
-  <section class="rwh-box" id="race-weekend-hub" aria-label="Grand Prix Race Weekend Hub">
-    <div class="rwh-top">
-      <div>
-        <div class="rwh-kicker" id="rwh-kicker">🏁 RACE WEEKEND HUB · NEXT GRAND PRIX</div>
-        <h2 class="rwh-title" id="rwh-title">🇧🇭 2027 Bahrain Grand Prix · Sakhir</h2>
-      </div>
-      <div class="rwh-timer" aria-label="Next Grand Prix Countdown">
-        <div class="rwh-tcell"><b id="rwh-d">--</b><span>DAYS</span></div>
-        <div class="rwh-tcell"><b id="rwh-h">--</b><span>HRS</span></div>
-        <div class="rwh-tcell"><b id="rwh-m">--</b><span>MIN</span></div>
-        <div class="rwh-tcell"><b id="rwh-s">--</b><span>SEC</span></div>
-      </div>
-    </div>
-    <div class="rwh-stages">
-      <div class="rwh-stage">
-        <h3>1 · Before the Race</h3>
-        <p>Lock weekend picks, optimize a 2026/27 setup for this circuit, and sharpen your reflexes.</p>
-        <div class="rwh-links">
-          <a class="ql go" href="/predict/">🔮 Lock Predictions</a>
-          <a class="ql" id="rwh-lab" href="/lab/?track=bahrain">🧪 Setup Challenge</a>
-          <a class="ql" id="rwh-cir" href="/circuits/bahrain/">🗺️ 3D Circuit Guide</a>
-          <a class="ql" href="/games/daily/">📅 Daily Challenge</a>
-        </div>
-      </div>
-      <div class="rwh-stage">
-        <h3>2 · During the Weekend</h3>
-        <p>Follow overtake probabilities, pit-window deltas, tyre cliffs, and stewarding rules.</p>
-        <div class="rwh-links">
-          <a class="ql go" href="/telemetry/">⚡ Battle Radar</a>
-          <a class="ql" href="/strategy/">🧠 Strategy Calc</a>
-          <a class="ql" href="/games/steward/">⚖️ Steward Verdict</a>
-          <a class="ql" href="/calendar/">📅 Local Schedule</a>
-        </div>
-      </div>
-      <div class="rwh-stage">
-        <h3>3 · After the Flag</h3>
-        <p>Review standings, replay decisive pit-wall moments, and diagnose telemetry traces.</p>
-        <div class="rwh-links">
-          <a class="ql go" href="/races/">🏁 Race Archive</a>
-          <a class="ql" href="/games/rewrite/">⏳ Rewrite History</a>
-          <a class="ql" href="/games/telemetry/">📈 Telemetry Detective</a>
-          <a class="ql" href="/standings/">🏆 Standings</a>
-        </div>
-      </div>
     </div>
   </section>
 
@@ -561,21 +499,8 @@
 </div>
 <script>
 (function(){
-  const WEEKEND_SCHEDULE = [{"r": 1, "gp": "Bahrain Grand Prix", "circuit": "Bahrain International Circuit", "flag": "🇧🇭", "slug": "bahrain", "date": "2027-03-14", "sprint": true}, {"r": 2, "gp": "Saudi Arabian Grand Prix", "circuit": "Jeddah Corniche Circuit", "flag": "🇸🇦", "slug": "jeddah", "date": "2027-03-14", "sprint": false}, {"r": 3, "gp": "Australian Grand Prix", "circuit": "Albert Park Grand Prix Circuit", "flag": "🇦🇺", "slug": "albert-park", "date": "2027-03-14", "sprint": true}, {"r": 4, "gp": "Japanese Grand Prix", "circuit": "Suzuka Circuit", "flag": "🇯🇵", "slug": "suzuka", "date": "2027-03-14", "sprint": true}, {"r": 5, "gp": "Chinese Grand Prix", "circuit": "Shanghai International Circuit", "flag": "🇨🇳", "slug": "shanghai", "date": "2027-03-14", "sprint": false}, {"r": 6, "gp": "Miami Grand Prix", "circuit": "Miami International Autodrome", "flag": "🇺🇸", "slug": "miami", "date": "2027-03-14", "sprint": false}, {"r": 7, "gp": "Canadian Grand Prix", "circuit": "Circuit Gilles Villeneuve", "flag": "🇨🇦", "slug": "villeneuve", "date": "2027-03-14", "sprint": true}, {"r": 8, "gp": "Monaco Grand Prix", "circuit": "Circuit de Monaco", "flag": "🇲🇨", "slug": "monaco", "date": "2027-03-14", "sprint": true}, {"r": 9, "gp": "Portuguese Grand Prix", "circuit": "Autódromo Internacional do Algarve", "flag": "🇵🇹", "slug": "portimao", "date": "2027-03-14", "sprint": false}, {"r": 10, "gp": "British Grand Prix", "circuit": "Silverstone Circuit", "flag": "🇬🇧", "slug": "silverstone", "date": "2027-03-14", "sprint": true}, {"r": 11, "gp": "Austrian Grand Prix", "circuit": "Red Bull Ring", "flag": "🇦🇹", "slug": "red-bull-ring", "date": "2027-03-14", "sprint": false}, {"r": 12, "gp": "Belgian Grand Prix", "circuit": "Circuit de Spa-Francorchamps", "flag": "🇧🇪", "slug": "spa", "date": "2027-03-14", "sprint": false}, {"r": 13, "gp": "Hungarian Grand Prix", "circuit": "Hungaroring", "flag": "🇭🇺", "slug": "hungaroring", "date": "2027-03-14", "sprint": false}, {"r": 14, "gp": "Italian Grand Prix", "circuit": "Autodromo Nazionale di Monza", "flag": "🇮🇹", "slug": "monza", "date": "2027-03-14", "sprint": true}, {"r": 15, "gp": "Spanish Grand Prix", "circuit": "Madring", "flag": "🇪🇸", "slug": "madring", "date": "2027-03-14", "sprint": false}, {"r": 16, "gp": "Azerbaijan Grand Prix", "circuit": "Baku City Circuit", "flag": "🇦🇿", "slug": "baku", "date": "2027-03-14", "sprint": false}, {"r": 17, "gp": "Turkish Grand Prix", "circuit": "Istanbul Park", "flag": "🇹🇷", "slug": "istanbul", "date": "2027-03-14", "sprint": false}, {"r": 18, "gp": "Singapore Grand Prix", "circuit": "Marina Bay Street Circuit", "flag": "🇸🇬", "slug": "marina-bay", "date": "2027-03-14", "sprint": false}, {"r": 19, "gp": "United States Grand Prix", "circuit": "Circuit of the Americas", "flag": "🇺🇸", "slug": "americas", "date": "2027-03-14", "sprint": false}, {"r": 20, "gp": "Mexico City Grand Prix", "circuit": "Autódromo Hermanos Rodríguez", "flag": "🇲🇽", "slug": "rodriguez", "date": "2027-03-14", "sprint": false}, {"r": 21, "gp": "São Paulo Grand Prix", "circuit": "Autódromo José Carlos Pace", "flag": "🇧🇷", "slug": "interlagos", "date": "2027-03-14", "sprint": true}, {"r": 22, "gp": "Las Vegas Grand Prix", "circuit": "Las Vegas Strip Street Circuit", "flag": "🇺🇸", "slug": "vegas", "date": "2027-03-14", "sprint": false}, {"r": 23, "gp": "Qatar Grand Prix", "circuit": "Lusail International Circuit", "flag": "🇶🇦", "slug": "losail", "date": "2027-03-14", "sprint": true}, {"r": 24, "gp": "Abu Dhabi Grand Prix", "circuit": "Yas Marina Circuit", "flag": "🇦🇪", "slug": "yas-marina", "date": "2027-03-14", "sprint": true}];
-  const nowMs = Date.now();
-  let nextGp = WEEKEND_SCHEDULE.find(ev => Date.parse(ev.date + 'T15:00:00Z') > nowMs - 86400000) || WEEKEND_SCHEDULE[0] || { r: 1, gp: 'Bahrain Grand Prix', circuit: 'Sakhir', flag: '🇧🇭', slug: 'bahrain', date: '2027-03-14', sprint: false };
-  const target = Date.parse(nextGp.date + 'T15:00:00Z');
-  const rwhTitle = document.getElementById('rwh-title');
-  const rwhKicker = document.getElementById('rwh-kicker');
-  const rwhLab = document.getElementById('rwh-lab');
-  const rwhCir = document.getElementById('rwh-cir');
-  if (rwhTitle) rwhTitle.textContent = `${nextGp.flag} 2027 R${String(nextGp.r).padStart(2,'0')} · ${nextGp.gp} (${nextGp.circuit})`;
-  if (rwhKicker) rwhKicker.textContent = `🏁 RACE WEEKEND HUB · ${nextGp.sprint ? 'SPRINT WEEKEND · ' : ''}${nextGp.date}`;
-  if (rwhLab) rwhLab.href = `/lab/?track=${nextGp.slug}`;
-  if (rwhCir) rwhCir.href = `/circuits/${nextGp.slug}/`;
-
+  const target = Date.parse('2027-03-14T15:00:00Z');
   const cdD = document.getElementById('cd-d'), cdH = document.getElementById('cd-h'), cdM = document.getElementById('cd-m'), cdS = document.getElementById('cd-s');
-  const rD = document.getElementById('rwh-d'), rH = document.getElementById('rwh-h'), rM = document.getElementById('rwh-m'), rS = document.getElementById('rwh-s');
   function tick(){
     const d = Math.max(0, Math.floor((target - Date.now()) / 1000));
     const days = String(Math.floor(d / 86400)).padStart(2,'0'), hrs = String(Math.floor((d % 86400) / 3600)).padStart(2,'0'), mins = String(Math.floor((d % 3600) / 60)).padStart(2,'0'), secs = String(d % 60).padStart(2,'0');
@@ -583,10 +508,6 @@
     if (cdH) cdH.textContent = hrs;
     if (cdM) cdM.textContent = mins;
     if (cdS) cdS.textContent = secs;
-    if (rD) rD.textContent = days;
-    if (rH) rH.textContent = hrs;
-    if (rM) rM.textContent = mins;
-    if (rS) rS.textContent = secs;
   }
   tick(); setInterval(tick, 1000);
 
