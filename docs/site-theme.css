@@ -882,9 +882,6 @@ html[data-theme="light"] .card {
 html[data-theme="light"] .hero-sub strong {
   color: #1c1a16;
 }
-html[data-theme="light"] a {
-  color: #0b7369;
-}
 
 /* Override common hardcoded inline pale text colors on wiki/hub pages */
 html[data-theme="light"] [style*="color:#b8b8cc"],
@@ -1340,10 +1337,25 @@ html[data-theme="light"] .f-btn.on,
 html[data-theme="light"] .gl-pill.on,
 html[data-theme="light"] .ev-btn.on,
 html[data-theme="light"] .rc-btn.on,
-html[data-theme="light"] .m-tab.on {
-  background: #c41812 !important;
-  border-color: #c41812 !important;
-  color: #ffffff !important;
+html[data-theme="light"] .m-tab.on,
+html[data-theme="light"] .vbtn.on,
+html[data-theme="light"] .replay-chip:not(.classic),
+html[data-theme="light"] .btn-primary,
+html[data-theme="light"] .otd-btn.red,
+html[data-theme="light"] .next-btn,
+html[data-theme="light"] .pr-btn,
+html[data-theme="light"] .ql-btn,
+html[data-theme="light"] .play-btn {
+  background: var(--f1-red) !important;
+  border-color: var(--f1-red) !important;
+  color: var(--on-accent) !important;
+}
+html[data-theme="light"] .vbtn:not(.on),
+html[data-theme="light"] .replay-sub,
+html[data-theme="light"] .replay-chip.classic {
+  background: var(--surface-hi) !important;
+  border-color: var(--border-hi) !important;
+  color: var(--text) !important;
 }
 
 /* Tables in Warm Cream Light Mode */
