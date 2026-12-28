@@ -226,6 +226,7 @@ def main():
 
         <div class="hero-ctas">
           <a class="btn-primary" href="/telemetry/">⚡ Live Telemetry</a>
+          <a class="btn-sec" href="/lab/">🧪 2026 F1 Lab</a>
           <a class="btn-sec" href="/games/">🎮 {GAME_COUNT} F1 Games</a>
           <a class="btn-sec" href="/compare/">⚔️ Compare H2H</a>
           <a class="btn-sec" href="/records/">🏆 Records</a>
