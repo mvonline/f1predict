@@ -332,6 +332,43 @@ impl StreamEngine {
             let chaser_st = self.drivers.get(&pa.chaser);
             let ahead_st = self.drivers.get(&pa.ahead);
 
+            // Invalidate pending alerts if either driver pitted at or after the alert timestamp.
+            // This prevents a pit-induced position swap from being awarded as an on-track overtake
+            // once the 45-second pit suppression window expires inside the 90-second alert horizon.
+            let pitted_since_alert = chaser_st
+                .and_then(|c| c.last_pit_ms)
+                .is_some_and(|p| p >= pa.ts_ms && p <= now_ms)
+                || ahead_st
+                    .and_then(|a| a.last_pit_ms)
+                    .is_some_and(|p| p >= pa.ts_ms && p <= now_ms);
+            if pitted_since_alert {
+                resolved.push(AlertOutcome {
+                    alert_id: pa.id,
+                    status: "CANCELLED",
+                    resolved_ts_ms: now_ms,
+                    resolved_lap: self.max_lap,
+                    elapsed_s: (elapsed_ms.max(0) as f64) / 1000.0,
+                });
+                continue;
+            }
+
+            // Enforce the 90-second horizon before awarding an overtake so late events
+            // arriving after the deadline cannot retroactively score a pass.
+            if elapsed_ms > 90_000 {
+                resolved.push(AlertOutcome {
+                    alert_id: pa.id,
+                    status: if pa.saw_close_battle {
+                        "DEFENDED"
+                    } else {
+                        "FAILED"
+                    },
+                    resolved_ts_ms: now_ms,
+                    resolved_lap: self.max_lap,
+                    elapsed_s: (elapsed_ms.max(0) as f64) / 1000.0,
+                });
+                continue;
+            }
+
             if let (Some(c), Some(a)) = (chaser_st, ahead_st) {
                 if !c.in_pit_window(now_ms) && !a.in_pit_window(now_ms) {
                     if let (Some(cp), Some(ap)) = (c.position, a.position) {
@@ -561,7 +598,12 @@ impl StreamEngine {
                 if let Some(gap) = *interval_s {
                     if gap > 0.0 {
                         d.push_interval(event.ts_ms, gap);
+                    } else {
+                        d.interval_s = None;
                     }
+                } else {
+                    // Require a fresh valid gap measurement rather than reusing a stale gap.
+                    d.interval_s = None;
                 }
                 let features = self.compute_pair_features(event.ts_ms, *driver);
                 let prediction = features.as_ref().and_then(|f| self.eval_prediction(f));
@@ -915,5 +957,87 @@ mod tests {
         events.sort_by_key(|e| (e.ts_ms, e.seq));
         let (_, preds) = replay(&events);
         assert!(preds.is_empty());
+    }
+
+    #[test]
+    fn pit_stop_invalidates_pending_alert_even_after_45s_suppression() {
+        let mut eng = StreamEngine::new();
+        let setup = vec![
+            Event { ts_ms: 1_000, seq: 0, kind: EventKind::Position { driver: 1, position: 1 } },
+            Event { ts_ms: 1_000, seq: 1, kind: EventKind::Position { driver: 16, position: 2 } },
+            Event { ts_ms: 2_000, seq: 2, kind: EventKind::LapStart { driver: 16, lap: 5, is_pit_out_lap: false, stint: None } },
+            Event { ts_ms: 10_000, seq: 3, kind: EventKind::Interval { driver: 16, interval_s: Some(1.6), gap_to_leader_s: Some(1.6), is_lapped: false } },
+            Event { ts_ms: 25_000, seq: 4, kind: EventKind::Interval { driver: 16, interval_s: Some(1.0), gap_to_leader_s: Some(1.0), is_lapped: false } },
+        ];
+        let mut alert_id = None;
+        for ev in &setup {
+            if let (_, Some(p)) = eng.step(ev) {
+                alert_id = Some(p.id);
+            }
+            eng.resolve_outcomes(ev.ts_ms);
+        }
+        assert!(alert_id.is_some(), "expected battle alert at 25s");
+
+        // Car ahead pits at 30s, then after 45s pit window expires (at 80s, still < 90s from 25s alert)
+        // chaser is now ahead on track. Must NOT be awarded OVERTAKE.
+        eng.step(&Event { ts_ms: 30_000, seq: 5, kind: EventKind::Pit { driver: 1, lap: Some(5), duration_s: Some(22.0) } });
+        let outcomes_on_pit = eng.resolve_outcomes(30_000);
+        assert_eq!(outcomes_on_pit.len(), 1);
+        assert_eq!(outcomes_on_pit[0].status, "CANCELLED");
+
+        eng.step(&Event { ts_ms: 80_000, seq: 6, kind: EventKind::Position { driver: 16, position: 1 } });
+        eng.step(&Event { ts_ms: 80_000, seq: 7, kind: EventKind::Position { driver: 1, position: 10 } });
+        let later_outcomes = eng.resolve_outcomes(80_000);
+        assert!(later_outcomes.is_empty(), "cancelled alert must not resolve as overtake later");
+    }
+
+    #[test]
+    fn missing_interval_clears_stale_gap_and_prevents_prediction() {
+        let mut eng = StreamEngine::new();
+        let events = vec![
+            Event { ts_ms: 1_000, seq: 0, kind: EventKind::Position { driver: 1, position: 1 } },
+            Event { ts_ms: 1_000, seq: 1, kind: EventKind::Position { driver: 16, position: 2 } },
+            Event { ts_ms: 2_000, seq: 2, kind: EventKind::LapStart { driver: 16, lap: 3, is_pit_out_lap: false, stint: None } },
+            Event { ts_ms: 10_000, seq: 3, kind: EventKind::Interval { driver: 16, interval_s: Some(1.6), gap_to_leader_s: Some(1.6), is_lapped: false } },
+            Event { ts_ms: 25_000, seq: 4, kind: EventKind::Interval { driver: 16, interval_s: Some(1.0), gap_to_leader_s: Some(1.0), is_lapped: false } },
+        ];
+        for ev in &events[..4] {
+            eng.step(ev);
+        }
+        // Missing interval measurement at 25s must clear stale gap and NOT emit a prediction.
+        let (feats, pred) = eng.step(&Event {
+            ts_ms: 25_000,
+            seq: 4,
+            kind: EventKind::Interval {
+                driver: 16,
+                interval_s: None,
+                gap_to_leader_s: Some(1.0),
+                is_lapped: false,
+            },
+        });
+        assert!(feats.is_none());
+        assert!(pred.is_none());
+    }
+
+    #[test]
+    fn overtake_after_90s_deadline_is_not_awarded() {
+        let mut eng = StreamEngine::new();
+        let setup = vec![
+            Event { ts_ms: 1_000, seq: 0, kind: EventKind::Position { driver: 1, position: 1 } },
+            Event { ts_ms: 1_000, seq: 1, kind: EventKind::Position { driver: 16, position: 2 } },
+            Event { ts_ms: 2_000, seq: 2, kind: EventKind::LapStart { driver: 16, lap: 4, is_pit_out_lap: false, stint: None } },
+            Event { ts_ms: 10_000, seq: 3, kind: EventKind::Interval { driver: 16, interval_s: Some(1.6), gap_to_leader_s: Some(1.6), is_lapped: false } },
+            Event { ts_ms: 25_000, seq: 4, kind: EventKind::Interval { driver: 16, interval_s: Some(1.0), gap_to_leader_s: Some(1.0), is_lapped: false } },
+        ];
+        for ev in &setup {
+            eng.step(ev);
+            eng.resolve_outcomes(ev.ts_ms);
+        }
+        // Pass happens at 120_000ms (95s after the 25_000ms alert -> past 90s deadline).
+        eng.step(&Event { ts_ms: 120_000, seq: 5, kind: EventKind::Position { driver: 16, position: 1 } });
+        eng.step(&Event { ts_ms: 120_000, seq: 6, kind: EventKind::Position { driver: 1, position: 2 } });
+        let outcomes = eng.resolve_outcomes(120_000);
+        assert_eq!(outcomes.len(), 1);
+        assert_ne!(outcomes[0].status, "OVERTAKE");
     }
 }

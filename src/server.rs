@@ -150,6 +150,7 @@ struct SettingsView {
 }
 
 struct ActiveStream {
+    generation: u64,
     session_key: u32,
     speed: f64,
     is_live: bool,
@@ -431,6 +432,59 @@ fn spawn_replay_task(
     Ok(handle)
 }
 
+/// Overlapping-window deduplicator for live polling across independently fetched OpenF1 feeds.
+/// Allows late-arriving events within `overlap_ms` of the latest seen timestamp without replaying
+/// events that were already processed.
+struct LiveEventDeduplicator {
+    overlap_ms: i64,
+    retain_ms: i64,
+    max_ts_ms: i64,
+    seen: std::collections::HashSet<(i64, String)>,
+}
+
+impl LiveEventDeduplicator {
+    fn new(overlap_ms: i64, retain_ms: i64) -> Self {
+        Self {
+            overlap_ms,
+            retain_ms,
+            max_ts_ms: 0,
+            seen: std::collections::HashSet::new(),
+        }
+    }
+
+    fn event_key(ev: &crate::openf1::Event) -> (i64, String) {
+        (ev.ts_ms, format!("{:?}", ev.kind))
+    }
+
+    fn accept<'a>(&mut self, events: &'a [crate::openf1::Event]) -> Vec<&'a crate::openf1::Event> {
+        let floor_ts = if self.max_ts_ms > 0 {
+            self.max_ts_ms.saturating_sub(self.overlap_ms)
+        } else {
+            i64::MIN
+        };
+        let mut fresh = Vec::new();
+        for ev in events {
+            if ev.ts_ms < floor_ts {
+                continue;
+            }
+            let key = Self::event_key(ev);
+            if self.seen.insert(key) {
+                if ev.ts_ms > self.max_ts_ms {
+                    self.max_ts_ms = ev.ts_ms;
+                }
+                fresh.push(ev);
+            }
+        }
+        // Bounded reordering within the newly arrived batch.
+        fresh.sort_by_key(|e| (e.ts_ms, e.seq));
+        let prune_before = self.max_ts_ms.saturating_sub(self.retain_ms);
+        if self.seen.len() > 20_000 {
+            self.seen.retain(|(ts, _)| *ts >= prune_before);
+        }
+        fresh
+    }
+}
+
 fn spawn_live_task(
     session_key: u32,
     model: Option<BattleModel>,
@@ -449,7 +503,7 @@ fn spawn_live_task(
             serde_json::json!({ "session_key": session_key, "speed": 1.0, "total_laps": null }).to_string(),
         ));
         let mut engine = StreamEngine::with_models(model, pass_model);
-        let mut last_seen_ts: i64 = 0;
+        let mut dedup = LiveEventDeduplicator::new(30_000, 120_000);
         let mut last_ok = Instant::now();
 
         loop {
@@ -469,9 +523,7 @@ fn spawn_live_task(
                         .map(|d| (d.driver_number, d))
                         .collect();
                     let t0 = Instant::now();
-                    let cutoff = last_seen_ts;
-                    for ev in events.iter().filter(|e| e.ts_ms > cutoff) {
-                        last_seen_ts = ev.ts_ms;
+                    for ev in dedup.accept(&events) {
                         let (_, pred) = engine.step(ev);
                         let outcomes = engine.resolve_outcomes(ev.ts_ms);
                         let overtakes = engine.drain_overtakes();
@@ -488,6 +540,7 @@ fn spawn_live_task(
                             let _ = tx.send(WireMsg::Overtake(enrich_overtake(&ov, &drivers)));
                         }
                     }
+                    let last_seen_ts = dedup.max_ts_ms;
                     let engine_ms = t0.elapsed().as_millis() as u64;
                     let (lap, flag) = engine.track_status();
                     let delay = if last_seen_ts > 0 {
@@ -502,7 +555,7 @@ fn spawn_live_task(
                         total_laps: None,
                         paused: false,
                         flag,
-                        race_ts_ms: last_seen_ts,
+                        race_ts_ms: dedup.max_ts_ms,
                         source_delay_ms: delay,
                         engine_ms,
                         model_version: &model_ver,
@@ -527,7 +580,7 @@ fn spawn_live_task(
                         total_laps: None,
                         paused: false,
                         flag,
-                        race_ts_ms: last_seen_ts,
+                        race_ts_ms: dedup.max_ts_ms,
                         source_delay_ms: None,
                         engine_ms: 0,
                         model_version: &model_ver,
@@ -638,16 +691,18 @@ async fn post_replay(
     let start_lap = q.start_lap.unwrap_or(1).max(1);
     let session_key = q.session;
 
-    // Immediately stop any previous stream so no stale events leak while switching/fetching.
-    {
+    // Immediately claim a new request generation and stop any previous stream so no stale events leak.
+    let my_gen = {
         let mut active = state.active.lock().unwrap();
+        active.generation = active.generation.wrapping_add(1);
         if let Some(old) = active.handle.take() {
             old.abort();
         }
-    }
+        active.generation
+    };
 
-    // Fetch on-demand if the user picked a race that is not cached locally yet.
-    if !openf1::session_dir(session_key).join("intervals.json").exists() {
+    // Fetch on-demand if the user picked a race that is not completely cached locally yet.
+    if !openf1::is_session_cached(session_key) {
         let tok = state.settings.lock().unwrap().openf1_token.clone();
         let tok_opt = if tok.trim().is_empty() { None } else { Some(tok) };
         tokio::task::spawn_blocking(move || {
@@ -656,6 +711,18 @@ async fn post_replay(
         .await
         .map_err(|e| (StatusCode::INTERNAL_SERVER_ERROR, e.to_string()))?
         .map_err(|e| (StatusCode::BAD_GATEWAY, e))?;
+    }
+
+    // Discard superseded replay switch requests before spawning playback.
+    {
+        let active = state.active.lock().unwrap();
+        if active.generation != my_gen {
+            return Ok(Json(serde_json::json!({
+                "ok": false,
+                "superseded": true,
+                "session_key": session_key
+            })));
+        }
     }
 
     let paused = Arc::new(AtomicBool::new(false));
@@ -671,6 +738,14 @@ async fn post_replay(
     .map_err(|e| (StatusCode::BAD_REQUEST, e))?;
 
     let mut active = state.active.lock().unwrap();
+    if active.generation != my_gen {
+        new_handle.abort();
+        return Ok(Json(serde_json::json!({
+            "ok": false,
+            "superseded": true,
+            "session_key": session_key
+        })));
+    }
     if let Some(old) = active.handle.take() {
         old.abort();
     }
@@ -704,6 +779,7 @@ async fn post_live(
     );
 
     let mut active = state.active.lock().unwrap();
+    active.generation = active.generation.wrapping_add(1);
     if let Some(old) = active.handle.take() {
         old.abort();
     }
@@ -814,6 +890,7 @@ pub fn run_server(mode: ServeMode, model_path: &Path, port: u16) -> Result<(), S
                     tx.clone(),
                 )?;
                 ActiveStream {
+                    generation: 0,
                     session_key,
                     speed,
                     is_live: false,
@@ -830,6 +907,7 @@ pub fn run_server(mode: ServeMode, model_path: &Path, port: u16) -> Result<(), S
                 let handle =
                     spawn_live_task(session_key, model.clone(), pass_model.clone(), tok, tx.clone());
                 ActiveStream {
+                    generation: 0,
                     session_key,
                     speed: 1.0,
                     is_live: true,
@@ -1006,4 +1084,33 @@ pub fn export_static_site(
         .map_err(|e| format!("write sessions.json: {e}"))?;
     println!("Static GitHub Pages bundle ready in docs/ (publish branch main, folder /docs)");
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::openf1::{Event, EventKind};
+
+    #[test]
+    fn live_dedup_accepts_late_events_within_overlap_without_replaying_seen() {
+        let mut dedup = LiveEventDeduplicator::new(30_000, 120_000);
+        let poll1 = vec![
+            Event { ts_ms: 100_000, seq: 0, kind: EventKind::Position { driver: 1, position: 1 } },
+            Event { ts_ms: 110_000, seq: 1, kind: EventKind::Interval { driver: 16, interval_s: Some(1.2), gap_to_leader_s: Some(1.2), is_lapped: false } },
+        ];
+        let fresh1 = dedup.accept(&poll1);
+        assert_eq!(fresh1.len(), 2);
+
+        // Second poll contains the same events PLUS a late pit event at 105_000ms (older than 110_000ms)
+        // and a new interval at 115_000ms.
+        let mut poll2 = poll1.clone();
+        poll2.push(Event { ts_ms: 105_000, seq: 2, kind: EventKind::Pit { driver: 1, lap: Some(12), duration_s: Some(21.5) } });
+        poll2.push(Event { ts_ms: 115_000, seq: 3, kind: EventKind::Interval { driver: 16, interval_s: Some(0.9), gap_to_leader_s: Some(0.9), is_lapped: false } });
+        poll2.sort_by_key(|e| (e.ts_ms, e.seq));
+
+        let fresh2 = dedup.accept(&poll2);
+        assert_eq!(fresh2.len(), 2, "must accept late pit event + new interval, skipping 2 seen events");
+        assert_eq!(fresh2[0].ts_ms, 105_000);
+        assert_eq!(fresh2[1].ts_ms, 115_000);
+    }
 }

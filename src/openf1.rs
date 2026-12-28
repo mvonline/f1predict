@@ -213,8 +213,28 @@ pub struct LoadStats {
     pub dropped_invalid_ts: usize,
 }
 
+pub const COMPLETE_MARKER: &str = ".complete";
+
 pub fn session_dir(session_key: u32) -> PathBuf {
     PathBuf::from(format!("data/session_{session_key}"))
+}
+
+/// Returns true only when all required endpoint files exist (or the atomic completion marker is present).
+pub fn is_session_cached_in(dir: &Path) -> bool {
+    if dir.join(COMPLETE_MARKER).exists() {
+        return ENDPOINTS
+            .iter()
+            .all(|ep| dir.join(format!("{ep}.json")).exists());
+    }
+    ENDPOINTS.iter().all(|ep| {
+        dir.join(format!("{ep}.json"))
+            .metadata()
+            .is_ok_and(|m| m.len() > 0)
+    })
+}
+
+pub fn is_session_cached(session_key: u32) -> bool {
+    is_session_cached_in(&session_dir(session_key))
 }
 
 pub fn fetch_session(session_key: u32, force: bool) -> Result<PathBuf, String> {
@@ -228,6 +248,10 @@ pub fn fetch_session_with_token(
 ) -> Result<PathBuf, String> {
     let dir = session_dir(session_key);
     fs::create_dir_all(&dir).map_err(|e| format!("create dir {}: {e}", dir.display()))?;
+    let marker = dir.join(COMPLETE_MARKER);
+    if force {
+        let _ = fs::remove_file(&marker);
+    }
 
     for ep in ENDPOINTS {
         let out = dir.join(format!("{ep}.json"));
@@ -241,9 +265,15 @@ pub fn fetch_session_with_token(
             Err(e) if (*ep == "pit" || *ep == "stints") && e.contains("404") => "[]".to_string(),
             Err(e) => return Err(e),
         };
-        fs::write(&out, body).map_err(|e| format!("write {}: {e}", out.display()))?;
+        let tmp = dir.join(format!("{ep}.json.tmp"));
+        fs::write(&tmp, body).map_err(|e| format!("write {}: {e}", tmp.display()))?;
+        fs::rename(&tmp, &out).map_err(|e| format!("rename {} -> {}: {e}", tmp.display(), out.display()))?;
         thread::sleep(Duration::from_millis(250));
     }
+    let marker_tmp = dir.join(".complete.tmp");
+    fs::write(&marker_tmp, b"ok\n").map_err(|e| format!("write {}: {e}", marker_tmp.display()))?;
+    fs::rename(&marker_tmp, &marker)
+        .map_err(|e| format!("rename {} -> {}: {e}", marker_tmp.display(), marker.display()))?;
     Ok(dir)
 }
 
@@ -533,4 +563,32 @@ pub fn load_session(session_key: u32) -> Result<(Vec<DriverInfo>, Vec<Event>, Lo
     events.sort_by_key(|e| (e.ts_ms, e.seq));
     stats.total_events = events.len();
     Ok((drivers, events, stats))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn cache_completeness_requires_all_endpoints_not_just_intervals() {
+        let dir = std::env::temp_dir().join(format!(
+            "f1predict_cache_test_{}",
+            std::process::id()
+        ));
+        let _ = fs::remove_dir_all(&dir);
+        fs::create_dir_all(&dir).unwrap();
+
+        // Only intervals.json present (simulating interrupted download) -> NOT cached
+        fs::write(dir.join("intervals.json"), "[]").unwrap();
+        assert!(!is_session_cached_in(&dir));
+
+        // All endpoints present + marker -> cached
+        for ep in ENDPOINTS {
+            fs::write(dir.join(format!("{ep}.json")), "[]").unwrap();
+        }
+        fs::write(dir.join(COMPLETE_MARKER), "ok\n").unwrap();
+        assert!(is_session_cached_in(&dir));
+
+        let _ = fs::remove_dir_all(&dir);
+    }
 }

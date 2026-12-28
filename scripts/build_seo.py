@@ -492,6 +492,15 @@ def main():
         with open("data/gp_sitemap_urls.json") as gf:
             for gu in json.load(gf):
                 sitemap_urls.append((gu, "0.75", "monthly"))
+    if os.path.exists("data/games_sitemap_urls.json"):
+        with open("data/games_sitemap_urls.json") as gmf:
+            for gmu in json.load(gmf):
+                if gmu == f"{BASE_URL}/games/":
+                    continue
+                if gmu.endswith("/games/daily/"):
+                    sitemap_urls.append((gmu, "0.95", "daily"))
+                else:
+                    sitemap_urls.append((gmu, "0.85", "weekly"))
 
     featured_sections = []
     gp_page_count = 0

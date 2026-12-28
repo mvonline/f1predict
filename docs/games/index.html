@@ -151,6 +151,31 @@
     .feedback.no{background:rgba(225,6,0,.14);border:1px solid rgba(225,6,0,.45)}
     .next-btn{background:var(--f1-red);color:#fff;border:none;padding:10px 18px;border-radius:6px;font-weight:800;font-size:13.5px;cursor:pointer}
     .next-btn:hover{filter:brightness(1.1)}
+    /* Gamification Profile HUD, Daily Challenge, Rewrite History & Telemetry Detective */
+    .paddock-profile-hud{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;background:var(--surface);border:1px solid var(--border);border-left:4px solid var(--cyan);border-radius:10px;padding:10px 14px;margin-bottom:12px}
+    .pp-left{display:flex;align-items:center;gap:10px;min-width:220px}
+    .pp-badge{background:linear-gradient(135deg,var(--f1-red),#ff5b2e);color:#fff;font-weight:900;font-size:12px;padding:5px 9px;border-radius:6px;letter-spacing:.6px}
+    .pp-meta{display:flex;flex-direction:column;gap:4px;min-width:160px}
+    .pp-title{font-weight:800;font-size:13.5px;display:flex;align-items:center;gap:8px}
+    .pp-xp{font-size:12px;color:var(--yellow);font-weight:800}
+    .pp-bar{height:6px;width:180px;max-width:100%;background:var(--border);border-radius:4px;overflow:hidden}
+    .pp-bar>span{display:block;height:100%;background:linear-gradient(90deg,var(--cyan),var(--green));transition:width .25s ease}
+    .pp-right{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+    .pp-chip{background:var(--input-bg);border:1px solid var(--border);border-radius:6px;padding:5px 9px;font-size:12px;color:var(--text-soft)}
+    .daily-steps{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:12px 0 16px}
+    @media(max-width:640px){.daily-steps{grid-template-columns:repeat(2,1fr)}}
+    .d-step{background:var(--input-bg);border:1px solid var(--border);border-radius:8px;padding:8px 10px;font-size:12px;text-align:center}
+    .d-step.cur{border-color:var(--cyan);box-shadow:0 0 0 1px var(--cyan)}
+    .d-step.ok{border-color:var(--green);background:rgba(0,210,106,.12)}
+    .d-step.no{border-color:var(--f1-red);background:rgba(225,6,0,.12)}
+    .rw-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin:12px 0 16px}
+    .rw-stat{background:var(--input-bg);border:1px solid var(--border);border-radius:8px;padding:9px 11px}
+    .rw-stat .k{font-size:10.5px;text-transform:uppercase;color:var(--muted);letter-spacing:.6px}
+    .rw-stat .v{font-size:14px;font-weight:800;margin-top:2px}
+    .rw-compare{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px;width:100%}
+    @media(max-width:700px){.rw-compare{grid-template-columns:1fr}}
+    .rw-box{background:var(--input-bg);border:1px solid var(--border);border-radius:8px;padding:10px 12px;font-size:13px}
+    .tel-canvas{width:100%;max-width:860px;height:260px;display:block;margin:10px auto 14px;background:var(--input-bg);border:1px solid var(--border);border-radius:10px}
     footer{margin-top:36px;padding-top:16px;border-top:1px solid var(--border);font-size:12px;color:var(--muted);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
   </style>
   <meta name="robots" content="index,follow,max-image-preview:large">
@@ -183,7 +208,10 @@
         <button class="cat-pill" data-cat="trivia">🧠 Trivia (<span data-cc="trivia">0</span>)</button>
       </div>
       <div class="game-list" id="game-tabs">
-        <button class="g-tab on" data-game="grid" data-cat="paddock"><span class="gt-ico">🟦</span><span class="gt-body"><span class="gt-top"><span class="gt-title">F1 Paddock Grid (3×3)</span><span class="gt-tag paddock">Paddock</span></span><span class="gt-sub">Immaculate Grid: 9 team/stat cells</span></span></button>
+        <button class="g-tab on" data-game="daily" data-cat="paddock"><span class="gt-ico">📅</span><span class="gt-body"><span class="gt-top"><span class="gt-title">Daily Paddock Challenge</span><span class="gt-tag paddock">DAILY</span></span><span class="gt-sub">5-round shared daily challenge + streaks &amp; XP</span></span></button>
+        <button class="g-tab" data-game="rewrite" data-cat="paddock"><span class="gt-ico">⏳</span><span class="gt-body"><span class="gt-top"><span class="gt-title">Rewrite F1 History</span><span class="gt-tag paddock">NEW</span></span><span class="gt-sub">Make the decisive pit-wall call in 8 iconic races</span></span></button>
+        <button class="g-tab" data-game="telemetry" data-cat="paddock"><span class="gt-ico">📈</span><span class="gt-body"><span class="gt-top"><span class="gt-title">Telemetry Detective</span><span class="gt-tag paddock">NEW</span></span><span class="gt-sub">Read real speed &amp; throttle traces to spot time loss</span></span></button>
+        <button class="g-tab" data-game="grid" data-cat="paddock"><span class="gt-ico">🟦</span><span class="gt-body"><span class="gt-top"><span class="gt-title">F1 Paddock Grid (3×3)</span><span class="gt-tag paddock">Paddock</span></span><span class="gt-sub">Immaculate Grid: 9 team/stat cells</span></span></button>
         <button class="g-tab" data-game="wordle" data-cat="paddock"><span class="gt-ico">🟩</span><span class="gt-body"><span class="gt-top"><span class="gt-title">F1 Wordle (Stewordle)</span><span class="gt-tag paddock">Paddock</span></span><span class="gt-sub">Guess mystery driver in 6 clues</span></span></button>
         <button class="g-tab" data-game="grill" data-cat="paddock"><span class="gt-ico">🎙️</span><span class="gt-body"><span class="gt-top"><span class="gt-title">Grill the Grid (60s)</span><span class="gt-tag paddock">Paddock</span></span><span class="gt-sub">Name F1 legends against the clock</span></span></button>
         <button class="g-tab" data-game="strategy" data-cat="paddock"><span class="gt-ico">🧠</span><span class="gt-body"><span class="gt-top"><span class="gt-title">Pit Strategy Boss</span><span class="gt-tag paddock">Paddock</span></span><span class="gt-sub">105 random pit-wall scenarios!</span></span></button>
@@ -222,15 +250,17 @@
     </aside>
 
     <div class="arcade-stage">
+      <section class="paddock-profile-hud" id="paddock-profile-hud" aria-label="Player Profile and XP"></section>
       <section class="score-bar">
         <div class="sb-pills">
-          <button class="mob-toggle" id="btn-mob-games">☰ Games (20)</button>
+          <button class="mob-toggle" id="btn-mob-games">☰ Games</button>
           <span class="sb-pill">SCORE: <b id="sc-val">0 / 0</b></span>
           <span class="sb-pill fire">STREAK: <b id="st-val">🔥 0</b></span>
           <span class="sb-pill">BEST: <b id="best-val">0</b></span>
           <span class="sb-pill">START: <b id="react-best">-- ms</b></span>
         </div>
-        <div style="display:flex;gap:6px">
+        <div style="display:flex;flex-wrap:wrap;gap:6px">
+          <button class="sb-btn" id="btn-share-card" title="Download 1080x1920 Story or 1080x1350 Post PNG">📸 Share Card</button>
           <button class="sb-btn" id="btn-share-score">📋 Copy Score</button>
           <button class="sb-btn" id="btn-reset-score">↺ Reset</button>
         </div>
@@ -241,10 +271,11 @@
   </div>
 
   <footer>
-    <span>F1 Battle Radar · 15-Game F1 Paddock Arcade · <a href="https://www.instagram.com/f1zerotoengineer/" target="_blank" rel="noopener me">📸 @f1zerotoengineer</a></span>
+    <span>F1 Battle Radar · F1 Paddock Arcade &amp; Daily Challenge · <a href="https://www.instagram.com/f1zerotoengineer/" target="_blank" rel="noopener me">📸 @f1zerotoengineer</a></span>
     <span><a href="https://f1predict.vafa.one/drivers/">Drivers Wiki (921)</a> · <a href="https://f1predict.vafa.one/constructors/">Constructors (187)</a> · <a href="https://f1predict.vafa.one/circuits/">3D Circuits (78)</a></span>
   </footer>
 </div>
+<script src="./paddock-gamification.js"></script>
 <script>
 (function(){
   const BASE = "https://f1predict.vafa.one";
@@ -271,7 +302,8 @@
     return a;
   }
 
-  let DATA = null, DRV_BY_ID = {}, game = 'grid', correctCnt = 0, totalCnt = 0, streak = 0;
+  let DATA = null, DRV_BY_ID = {}, game = window.__F1_INITIAL_GAME || 'daily', correctCnt = 0, totalCnt = 0, streak = 0;
+  const DATA_BASE = window.__F1_DATA_BASE || './';
   let best = Number(localStorage.getItem('f1games_best') || 0);
   let bestReact = Number(localStorage.getItem('f1games_react_ms') || 0);
   let bestPit = Number(localStorage.getItem('f1games_pit_ms') || 0);
@@ -295,10 +327,25 @@
     document.getElementById('react-best').textContent = bestReact ? `${bestReact} ms` : '-- ms';
   }
 
-  function recordResult(ok) {
+  function recordResult(ok, extraMeta) {
     totalCnt++;
     if (ok) { correctCnt++; streak++; } else { streak = 0; }
     updateScore();
+    if (window.F1Gamification) {
+      const tab = document.querySelector(`.g-tab[data-game="${game}"]`);
+      const cat = tab ? tab.dataset.cat : 'paddock';
+      const xpGain = ok ? (25 + Math.min(streak, 10) * 5) : 5;
+      window.F1Gamification.awardXP(xpGain, Object.assign({
+        played: true,
+        correct: ok,
+        cat,
+        streak,
+        strategy: game === 'strategy' || game === 'rewrite' || game === 'tyre' || game === 'fuel',
+        rain: game === 'radar',
+        telemetry: game === 'telemetry' || game === 'qgap',
+        historical: cat === 'trivia' || game === 'rewrite' || game === 'radio' || game === 'steward',
+      }, extraMeta || {}));
+    }
   }
 
   function showFeedback(ok, msgHtml, extraLinks = []) {
@@ -638,6 +685,9 @@
           bestReact = ms;
           localStorage.setItem('f1games_react_ms', String(bestReact));
           updateScore();
+        }
+        if (window.F1Gamification) {
+          window.F1Gamification.awardXP(ms < 250 ? 35 : 15, { played: true, correct: ms < 300, cat: 'reflex', reactMs: ms });
         }
         const rank = ms < 190 ? '🏆 SUPERHUMAN!' : ms < 240 ? '🏎️ F1 DRIVER LEVEL!' : ms < 310 ? '⚡ SOLID START!' : '🐢 WHEELSPIN!';
         out.style.color = '#00d2be';
@@ -1051,6 +1101,9 @@
         if (!bestPit || ms < bestPit) {
           bestPit = ms;
           localStorage.setItem('f1games_pit_ms', String(bestPit));
+        }
+        if (window.F1Gamification) {
+          window.F1Gamification.awardXP(ms <= 2300 ? 40 : 15, { played: true, correct: ms <= 2500, cat: 'reflex', pitMs: ms });
         }
         const rank = ms <= 1800 ? '🏆 NEW WORLD RECORD!! FASTER THAN RED BULL!' : ms <= 2300 ? '⚡ CHAMPIONSHIP PIT CREW!' : ms <= 3000 ? '👍 SOLID MIDFIELD STOP' : '🔧 STICKY WHEEL NUT! TRY AGAIN';
         subEl.innerHTML = `<b style="color:var(--green)">${rank}</b> · Best: <b>${(bestPit/1000).toFixed(2)}s</b>`;
@@ -2156,6 +2209,314 @@
     renderBoard();
   }
 
+  /* 36. DAILY PADDOCK CHALLENGE (Shared 5-round daily challenge + streaks + archive) */
+  let dailyActiveDate = null;
+  function renderDailyGame(forceDateIso) {
+    const G = window.F1Gamification;
+    if (!G || !DATA) return;
+    const today = G.todayIso();
+    const dateIso = forceDateIso || dailyActiveDate || today;
+    dailyActiveDate = dateIso;
+    const chNum = G.challengeNumber(dateIso);
+    const rng = G.mulberry32(G.hashStr(`${G.DAILY_VERSION}::${dateIso}`));
+
+    // Deterministic 5-round challenge for dateIso
+    const drvPool = DATA.drivers.filter(d => d.path.length >= 2 && (d.wins > 0 || d.pods > 0 || d.starts >= 50));
+    const r1Target = G.seededPick(drvPool, rng);
+    const r1Opts = G.seededShuffle([r1Target, ...G.seededShuffle(drvPool.filter(d => d.id !== r1Target.id), rng).slice(0, 2)], rng);
+
+    const r2Target = G.seededPick(DATA.circuits, rng);
+    const r2Opts = G.seededShuffle([r2Target, ...G.seededShuffle(DATA.circuits.filter(c => c.slug !== r2Target.slug), rng).slice(0, 2)], rng);
+
+    const r3Target = G.seededPick(DATA.radio_quotes, rng);
+    const r3Opts = G.seededShuffle([r3Target.driver, ...G.seededShuffle(r3Target.alts || [], rng).slice(0, 2)], rng);
+
+    const r4Target = G.seededPick(DATA.pit_scenarios, rng);
+    const r4Opts = G.seededShuffle(r4Target.opts.map((txt, idx) => ({ txt, ok: idx === r4Target.ans })), rng);
+
+    const r5Target = G.seededPick(DATA.telemetry_cases, rng);
+    const r5Opts = G.seededShuffle(r5Target.options, rng);
+
+    const rounds = [
+      { key: 'driver', label: 'Guess the Driver', xp: 100 },
+      { key: 'circuit', label: 'Identify the Circuit', xp: 100 },
+      { key: 'radio', label: 'Team Radio', xp: 100 },
+      { key: 'strategy', label: 'Strategy Decision', xp: 100 },
+      { key: 'telemetry', label: 'Telemetry Detective', xp: 100 },
+    ];
+
+    const prof = G.loadProfile();
+    const saved = prof.dailyHistory[dateIso];
+    let stepIdx = saved && saved.completed ? 5 : 0;
+    let results = saved && saved.completed ? saved.results.slice() : [null, null, null, null, null];
+
+    const archiveDates = [];
+    for (let i = 0; i < 14; i++) archiveDates.push(G.offsetDateIso(today, -i));
+
+    function renderDailyView() {
+      const earnedXp = results.reduce((s, r, i) => s + (r === 'ok' ? rounds[i].xp : 0), 0);
+      const stepsHtml = rounds.map((r, i) => {
+        const st = results[i];
+        const cls = st === 'ok' ? 'ok' : st === 'no' ? 'no' : (i === stepIdx ? 'cur' : '');
+        const ico = st === 'ok' ? '🟩' : st === 'no' ? '🟥' : (i === stepIdx ? '▶' : '⬜');
+        return `<div class="d-step ${cls}"><div>${ico} <b>R${i + 1}</b></div><div style="color:var(--muted);font-size:11px">${r.label}</div></div>`;
+      }).join('');
+
+      const archiveSel = `<select id="daily-date-sel" class="sb-btn" aria-label="Select Daily Challenge Date">${archiveDates.map(d => {
+        const done = prof.dailyHistory[d] && prof.dailyHistory[d].completed ? ' ✓' : '';
+        return `<option value="${d}" ${d === dateIso ? 'selected' : ''}>${d === today ? `Today (${d})` : d}${done}</option>`;
+      }).join('')}</select>`;
+
+      if (stepIdx >= 5) {
+        const pNow = G.loadProfile();
+        const emojis = results.map(r => r === 'ok' ? '🟩' : '🟥').join('');
+        const okCount = results.filter(r => r === 'ok').length;
+        const rowsHtml = rounds.map((r, i) => `<div style="display:flex;justify-content:space-between;padding:8px 12px;background:var(--input-bg);border:1px solid var(--border);border-radius:7px;font-size:13.5px"><span>${results[i] === 'ok' ? '🟩' : '🟥'} ${r.label}</span><b style="color:${results[i] === 'ok' ? 'var(--green)' : 'var(--muted)'}">${results[i] === 'ok' ? `+${r.xp} XP` : '0 XP'}</b></div>`).join('');
+        arena.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px">
+            <div class="q-kicker" style="margin:0">DAILY PADDOCK CHALLENGE #${chNum} · ${dateIso}</div>
+            ${archiveSel}
+          </div>
+          <div class="daily-steps">${stepsHtml}</div>
+          <div style="text-align:center;margin:14px 0">
+            <div style="font-size:40px;font-weight:900;color:var(--yellow)">${okCount} / 5 · ${earnedXp}/500 XP</div>
+            <div style="font-size:26px;letter-spacing:4px;margin:6px 0">${emojis}</div>
+            <div style="color:var(--cyan);font-weight:800;font-size:14px">🔥 ${pNow.dailyStreak || 0}-day Daily Streak · Best: ${pNow.bestDailyStreak || 0}d</div>
+          </div>
+          <div style="display:grid;gap:7px;max-width:560px;margin:14px auto">${rowsHtml}</div>
+          <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:16px">
+            <button class="next-btn" id="btn-daily-copy">📋 Copy Spoiler-Free Result</button>
+            <button class="sb-btn" id="btn-daily-card">📸 Download Share Card (Story / Post)</button>
+            <button class="sb-btn" id="btn-daily-replay">↺ Practice Replay</button>
+          </div>`;
+        document.getElementById('daily-date-sel').onchange = (e) => renderDailyGame(e.target.value);
+        document.getElementById('btn-daily-copy').onclick = () => {
+          const lines = [
+            `DAILY PADDOCK CHALLENGE #${chNum} · ${dateIso}`,
+            ...rounds.map((r, i) => `${results[i] === 'ok' ? '🟩' : '🟥'} ${r.label} · ${results[i] === 'ok' ? r.xp : 0} XP`),
+            `🔥 ${pNow.dailyStreak || 0}-day streak · ${earnedXp}/500 XP`,
+            `${BASE}/games/daily/`,
+          ];
+          navigator.clipboard.writeText(lines.join('\n')).then(() => {
+            const b = document.getElementById('btn-daily-copy');
+            b.textContent = '✅ Copied!';
+            setTimeout(() => b.textContent = '📋 Copy Spoiler-Free Result', 1800);
+          });
+        };
+        document.getElementById('btn-daily-card').onclick = () => {
+          const lv = G.getLevelInfo(pNow.xp);
+          G.openShareCardModal({
+            gameTitle: `DAILY PADDOCK #${chNum}`,
+            subtitle: dateIso,
+            scoreBig: `${okCount} / 5`,
+            rankLabel: `${earnedXp} XP · ${lv.title.toUpperCase()}`,
+            gridLines: [emojis, `🔥 ${pNow.dailyStreak || 0}-DAY STREAK`],
+            url: `${BASE}/games/daily/`,
+          });
+        };
+        document.getElementById('btn-daily-replay').onclick = () => { stepIdx = 0; results = [null, null, null, null, null]; renderDailyView(); };
+        return;
+      }
+
+      let bodyHtml = '';
+      if (stepIdx === 0) {
+        const chainHtml = r1Target.path.map((st, idx) => `<div class="team-node" style="border-left-color:${teamCol(st[0])}"><div class="tn">${esc(st[0])}</div><div class="ty">${st[1] === st[2] ? st[1] : `${st[1]}–${st[2]}`}</div></div>` + (idx < r1Target.path.length - 1 ? '<span class="path-arrow">→</span>' : '')).join('');
+        bodyHtml = `<h2 class="q-prompt">Round 1/5 · Guess the Driver from their Constructor Path</h2>
+          <div class="path-chain">${chainHtml}</div>
+          <div class="opts">${r1Opts.map(o => `<button class="opt-btn" data-ok="${o.id === r1Target.id ? '1' : '0'}">${o.flag} ${esc(o.name)}</button>`).join('')}</div>`;
+      } else if (stepIdx === 1) {
+        const w = 340, h = 195, pad = 18;
+        const pts = r2Target.pts || [];
+        const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]);
+        const minX = Math.min(...xs), maxX = Math.max(...xs), minY = Math.min(...ys), maxY = Math.max(...ys);
+        const sc = Math.min((w - 2 * pad) / Math.max(1e-6, maxX - minX), (h - 2 * pad) / Math.max(1e-6, maxY - minY));
+        const dPath = pts.map((p, i) => `${i ? 'L' : 'M'}${((p[0] - minX) * sc + (w - (maxX - minX) * sc) / 2).toFixed(1)},${((p[1] - minY) * sc + (h - (maxY - minY) * sc) / 2).toFixed(1)}`).join(' ') + ' Z';
+        bodyHtml = `<h2 class="q-prompt">Round 2/5 · Identify this Formula 1 Circuit</h2>
+          <div class="track-stage"><svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}"><path d="${dPath}" fill="none" stroke="var(--cyan)" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/></svg></div>
+          <div class="opts">${r2Opts.map(o => `<button class="opt-btn" data-ok="${o.slug === r2Target.slug ? '1' : '0'}">${esc(o.name)}</button>`).join('')}</div>`;
+      } else if (stepIdx === 2) {
+        bodyHtml = `<h2 class="q-prompt">Round 3/5 · Who said this Famous Team Radio?</h2>
+          <div class="track-stage"><blockquote style="font-size:21px;font-weight:800;margin:0;color:var(--yellow)">“${esc(r3Target.quote)}”</blockquote><div style="color:var(--muted);font-size:13px;margin-top:8px">${esc(r3Target.race || r3Target.yr || '')}</div></div>
+          <div class="opts">${r3Opts.map(o => `<button class="opt-btn" data-ok="${o === r3Target.driver ? '1' : '0'}">${esc(o)}</button>`).join('')}</div>`;
+      } else if (stepIdx === 3) {
+        bodyHtml = `<h2 class="q-prompt">Round 4/5 · Pit-Wall Strategy Decision</h2>
+          <div class="track-stage" style="text-align:left"><div style="font-weight:800;color:var(--cyan);margin-bottom:6px">${esc(r4Target.title || r4Target.race || 'Pit-Wall Call')}</div><p style="margin:0;font-size:14.5px">${esc(r4Target.prompt || r4Target.q)}</p></div>
+          <div class="opts">${r4Opts.map(o => `<button class="opt-btn" data-ok="${o.ok ? '1' : '0'}">${esc(o.txt)}</button>`).join('')}</div>`;
+      } else {
+        bodyHtml = `<h2 class="q-prompt">Round 5/5 · Telemetry Detective (${esc(r5Target.circuit)})</h2>
+          <p style="color:var(--text-soft);margin:0 0 8px;font-size:14px">${esc(r5Target.prompt)}</p>
+          <canvas id="daily-tel-cv" class="tel-canvas" width="840" height="250"></canvas>
+          <div class="opts">${r5Opts.map(o => `<button class="opt-btn" data-ok="${o.correct ? '1' : '0'}">${esc(o.label)}</button>`).join('')}</div>`;
+      }
+
+      arena.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px">
+          <div class="q-kicker" style="margin:0">DAILY PADDOCK CHALLENGE #${chNum} · ${dateIso}</div>
+          ${archiveSel}
+        </div>
+        <div class="daily-steps">${stepsHtml}</div>
+        ${bodyHtml}
+        <div class="feedback" id="fb"></div>`;
+
+      document.getElementById('daily-date-sel').onchange = (e) => renderDailyGame(e.target.value);
+      if (stepIdx === 4) drawTelemetryTrace('daily-tel-cv', r5Target, false);
+
+      arena.querySelectorAll('.opt-btn').forEach(btn => btn.onclick = () => {
+        const ok = btn.dataset.ok === '1';
+        results[stepIdx] = ok ? 'ok' : 'no';
+        arena.querySelectorAll('.opt-btn').forEach(b => {
+          b.disabled = true;
+          if (b.dataset.ok === '1') b.classList.add('correct');
+          else if (b === btn && !ok) b.classList.add('wrong');
+        });
+        if (stepIdx === 4) drawTelemetryTrace('daily-tel-cv', r5Target, true);
+        const fb = document.getElementById('fb');
+        fb.className = 'feedback show ' + (ok ? 'ok' : 'no');
+        const explain = stepIdx === 3 ? esc(r4Target.exp || '') : stepIdx === 4 ? esc(r5Target.explanation) : '';
+        const isLast = stepIdx === 4;
+        fb.innerHTML = `<div><strong>${ok ? '✅ +100 XP!' : '❌ 0 XP'}</strong> ${explain}</div><button class="next-btn" id="btn-daily-next">${isLast ? '🏁 Finish Daily Challenge' : 'Next Round →'}</button>`;
+        document.getElementById('btn-daily-next').onclick = () => {
+          stepIdx++;
+          if (stepIdx >= 5) {
+            const xpSum = results.reduce((s, r, i) => s + (r === 'ok' ? rounds[i].xp : 0), 0);
+            G.recordDailyCompletion(dateIso, results, xpSum);
+          }
+          renderDailyView();
+        };
+      });
+    }
+    renderDailyView();
+  }
+
+  /* 37. REWRITE F1 HISTORY */
+  function renderRewriteGame() {
+    const pool = DATA.rewrite_history || [];
+    if (!pool.length) return;
+    const sc = pick(pool);
+    const statCards = Object.entries(sc.telemetry || {}).map(([k, v]) => `<div class="rw-stat"><div class="k">${esc(k)}</div><div class="v">${esc(v)}</div></div>`).join('');
+    arena.innerHTML = `<div class="q-kicker">REWRITE F1 HISTORY · ${esc(sc.race)} · ${esc(sc.lap)}</div>
+      <h2 class="q-prompt">${esc(sc.hook)}</h2>
+      <div style="font-size:13px;color:var(--cyan);font-weight:800;margin-bottom:6px">🎧 Driver: ${esc(sc.driver)}</div>
+      <div class="rw-grid">${statCards}</div>
+      <div class="track-stage" style="text-align:left"><p style="margin:0;font-size:14.5px;line-height:1.6">${esc(sc.situation)}</p></div>
+      <div class="opts">${sc.choices.map(c => `<button class="opt-btn" data-best="${c.best ? '1' : '0'}">${esc(c.label)}</button>`).join('')}</div>
+      <div class="feedback" id="fb"></div>`;
+
+    arena.querySelectorAll('.opt-btn').forEach(btn => btn.onclick = () => {
+      const ok = btn.dataset.best === '1';
+      arena.querySelectorAll('.opt-btn').forEach(b => {
+        b.disabled = true;
+        if (b.dataset.best === '1') b.classList.add('correct');
+        else if (b === btn && !ok) b.classList.add('wrong');
+      });
+      recordResult(ok, { strategy: true, rain: Boolean(sc.wet), historical: true });
+      const fb = document.getElementById('fb');
+      fb.className = 'feedback show ' + (ok ? 'ok' : 'no');
+      fb.innerHTML = `<div style="width:100%">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+          <strong>${ok ? '✅ Optimal Pit-Wall Call!' : '⚠️ Suboptimal Strategy Call'}</strong>
+          <div>
+            <a href="${BASE}${sc.race_url}" target="_blank" style="margin-right:10px;font-weight:700">Original Race Report ↗</a>
+            <button class="next-btn" id="btn-next">Next Historical Race →</button>
+          </div>
+        </div>
+        <div class="rw-compare">
+          <div class="rw-box"><div style="font-size:11px;font-weight:800;color:var(--yellow);margin-bottom:4px">📜 RECORDED HISTORY</div>${esc(sc.actual_history)}</div>
+          <div class="rw-box"><div style="font-size:11px;font-weight:800;color:var(--cyan);margin-bottom:4px">🧪 SIMULATED OUTCOME</div>${esc(ok ? sc.simulated_best : sc.simulated_other)}</div>
+        </div>
+        <div style="margin-top:8px;font-size:12.5px;color:var(--text-soft)"><b>Engineering insight:</b> ${esc(sc.engineering)}</div>
+      </div>`;
+      document.getElementById('btn-next').onclick = nextQuestion;
+    });
+  }
+
+  /* 38. TELEMETRY DETECTIVE */
+  function drawTelemetryTrace(canvasId, tc, revealZone) {
+    const cv = document.getElementById(canvasId);
+    if (!cv) return;
+    const g = cv.getContext('2d');
+    const W = cv.width, H = cv.height;
+    g.clearRect(0, 0, W, H);
+    g.fillStyle = '#0e0e16';
+    g.fillRect(0, 0, W, H);
+
+    const padL = 52, padR = 18, padT = 20, speedH = 140, throtTop = 178, throtH = 52;
+    const plotW = W - padL - padR;
+
+    if (revealZone && tc.highlight) {
+      const x1 = padL + (tc.highlight[0] / 100) * plotW;
+      const x2 = padL + (tc.highlight[1] / 100) * plotW;
+      g.fillStyle = 'rgba(255, 214, 0, 0.16)';
+      g.fillRect(x1, padT, x2 - x1, throtTop + throtH - padT);
+      g.strokeStyle = '#ffd600';
+      g.setLineDash([5, 4]);
+      g.strokeRect(x1, padT, x2 - x1, throtTop + throtH - padT);
+      g.setLineDash([]);
+    }
+
+    g.strokeStyle = 'rgba(255,255,255,0.08)';
+    g.lineWidth = 1;
+    [50, 150, 250, 350].forEach(spd => {
+      const y = padT + speedH - ((spd - 50) / 310) * speedH;
+      g.beginPath(); g.moveTo(padL, y); g.lineTo(W - padR, y); g.stroke();
+      g.fillStyle = '#9696b0'; g.font = '11px ui-monospace,monospace';
+      g.fillText(`${spd}`, 8, y + 4);
+    });
+
+    function plotLine(arr, minV, maxV, topY, boxH, color) {
+      g.strokeStyle = color;
+      g.lineWidth = 2.8;
+      g.beginPath();
+      arr.forEach((v, i) => {
+        const x = padL + (i / (arr.length - 1)) * plotW;
+        const y = topY + boxH - ((v - minV) / (maxV - minV)) * boxH;
+        if (i === 0) g.moveTo(x, y); else g.lineTo(x, y);
+      });
+      g.stroke();
+    }
+
+    plotLine(tc.speed_a, 50, 360, padT, speedH, '#ff4d4d');
+    plotLine(tc.speed_b, 50, 360, padT, speedH, '#00d2be');
+    plotLine(tc.throt_a, 0, 100, throtTop, throtH, '#ff4d4d');
+    plotLine(tc.throt_b, 0, 100, throtTop, throtH, '#00d2be');
+
+    g.fillStyle = '#9696b0';
+    g.font = '11px ui-monospace,monospace';
+    g.fillText('km/h', 8, padT - 4);
+    g.fillText('THR%', 8, throtTop + 12);
+    (tc.dist_labels || []).forEach((lbl, i, arr) => {
+      const x = padL + (i / Math.max(1, arr.length - 1)) * plotW;
+      g.fillText(lbl, Math.min(W - 40, x), H - 4);
+    });
+
+    // Legend
+    g.fillStyle = '#ff4d4d'; g.fillRect(W - 210, 6, 12, 4);
+    g.fillStyle = '#f3f3f8'; g.fillText('Driver A', W - 192, 12);
+    g.fillStyle = '#00d2be'; g.fillRect(W - 115, 6, 12, 4);
+    g.fillStyle = '#f3f3f8'; g.fillText('Driver B', W - 97, 12);
+  }
+
+  function renderTelemetryGame() {
+    const pool = DATA.telemetry_cases || [];
+    if (!pool.length) return;
+    const tc = pick(pool);
+    arena.innerHTML = `<div class="q-kicker">TELEMETRY DETECTIVE · ${esc(tc.circuit)} · DELTA ${esc(tc.delta)}</div>
+      <h2 class="q-prompt">${esc(tc.prompt)}</h2>
+      <canvas id="tel-main-cv" class="tel-canvas" width="840" height="250"></canvas>
+      <div class="opts">${tc.options.map(o => `<button class="opt-btn" data-ok="${o.correct ? '1' : '0'}">${esc(o.label)}</button>`).join('')}</div>
+      <div class="feedback" id="fb"></div>`;
+    drawTelemetryTrace('tel-main-cv', tc, false);
+
+    arena.querySelectorAll('.opt-btn').forEach(btn => btn.onclick = () => {
+      const ok = btn.dataset.ok === '1';
+      arena.querySelectorAll('.opt-btn').forEach(b => {
+        b.disabled = true;
+        if (b.dataset.ok === '1') b.classList.add('correct');
+        else if (b === btn && !ok) b.classList.add('wrong');
+      });
+      drawTelemetryTrace('tel-main-cv', tc, true);
+      showFeedback(ok, esc(tc.explanation), [[`${BASE}/telemetry/`, 'Open Telemetry Lab']]);
+    });
+  }
+
   function nextQuestion() {
     clearAllTimers();
     setKeyHandler(null);
@@ -2163,6 +2524,7 @@
     if (activeQuizAudio) { try { activeQuizAudio.pause(); } catch (e) {} activeQuizAudio = null; }
     if (!DATA) return;
     ({
+      daily: renderDailyGame, rewrite: renderRewriteGame, telemetry: renderTelemetryGame,
       grid: renderGridGame, wordle: renderWordleGame, grill: renderGrillGame,
       strategy: renderStrategyGame, connections: renderConnectionsGame,
       radio: renderRadioGame, soundquiz: renderSoundQuizGame, steward: renderStewardGame,
@@ -2197,9 +2559,14 @@
     targetTab.classList.add('on');
     game = gKey;
     if (updateUrl && history.replaceState) {
-      const u = new URL(location.href);
-      u.searchParams.set('game', gKey);
-      history.replaceState(null, '', u.toString());
+      if (location.pathname.includes('/games/')) {
+        const baseGamesPath = location.pathname.replace(/\/games\/.*$/, '/games/');
+        history.replaceState(null, '', `${baseGamesPath}${gKey}/`);
+      } else {
+        const u = new URL(location.href);
+        u.searchParams.set('game', gKey);
+        history.replaceState(null, '', u.toString());
+      }
     }
     if (sidebarEl) sidebarEl.classList.remove('open');
     nextQuestion();
@@ -2235,26 +2602,55 @@
     selectGame(chosen.dataset.game);
   };
 
-  // Support deep-link ?game=<key>
-  const initQ = new URLSearchParams(location.search).get('game');
+  // Support dedicated /games/<slug>/ initial game OR deep-link ?game=<key>
+  const initQ = new URLSearchParams(location.search).get('game') || window.__F1_INITIAL_GAME;
   if (initQ && allTabs.some(t => t.dataset.game === initQ)) {
     game = initQ;
     allTabs.forEach(x => x.classList.toggle('on', x.dataset.game === initQ));
+  }
+  function activeGameTitle() {
+    const t = allTabs.find(x => x.dataset.game === game);
+    const tt = t ? t.querySelector('.gt-title') : null;
+    return tt ? tt.textContent.trim() : 'F1 Paddock Arcade';
+  }
+  function activeGameUrl() {
+    return `${BASE}/games/${game}/`;
   }
   document.getElementById('btn-reset-score').onclick = () => {
     correctCnt = 0; totalCnt = 0; streak = 0; updateScore(); nextQuestion();
   };
   document.getElementById('btn-share-score').onclick = () => {
-    const txt = `🎮 F1 Battle Radar Games: ${correctCnt}/${totalCnt} (Best Streak: 🔥${best}${bestReact ? `, Start: ${bestReact}ms` : ''}) — https://f1predict.vafa.one/games/`;
+    const gTitle = activeGameTitle();
+    const gUrl = activeGameUrl();
+    const p = window.F1Gamification ? window.F1Gamification.loadProfile() : null;
+    const lvlStr = p ? ` · Lvl ${window.F1Gamification.getLevelInfo(p.xp).level}` : '';
+    const txt = `🎮 ${gTitle}: ${correctCnt}/${totalCnt} (Best Streak: 🔥${best}${bestReact ? `, Start: ${bestReact}ms` : ''}${lvlStr}) — ${gUrl}`;
     navigator.clipboard.writeText(txt).then(() => {
       const b = document.getElementById('btn-share-score');
       b.textContent = '✅ Copied!';
       setTimeout(() => b.textContent = '📋 Copy Score', 1800);
     });
   };
+  const shareCardBtn = document.getElementById('btn-share-card');
+  if (shareCardBtn) shareCardBtn.onclick = () => {
+    if (!window.F1Gamification) return;
+    const p = window.F1Gamification.loadProfile();
+    const lv = window.F1Gamification.getLevelInfo(p.xp);
+    window.F1Gamification.openShareCardModal({
+      gameTitle: activeGameTitle(),
+      scoreBig: totalCnt > 0 ? `${correctCnt} / ${totalCnt}` : `LVL ${lv.level}`,
+      rankLabel: lv.title.toUpperCase(),
+      gridLines: [
+        `🔥 STREAK: ${streak} (BEST ${best})`,
+        `⭐ ${p.xp.toLocaleString()} XP · 📅 ${p.dailyStreak || 0}d DAILY`,
+      ],
+      url: activeGameUrl(),
+    });
+  };
 
+  if (window.F1Gamification) window.F1Gamification.renderProfileHud();
   updateScore();
-  fetch('./games_data.json').then(r => r.json()).then(d => {
+  fetch(`${DATA_BASE}games_data.json`).then(r => r.json()).then(d => {
     DATA = d;
     for (const drv of d.drivers) DRV_BY_ID[drv.id] = drv;
     nextQuestion();
