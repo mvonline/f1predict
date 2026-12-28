@@ -214,12 +214,12 @@ def main():
       ${{[0, 0.25, 0.5, 0.75, 1].map(f => {{
         const s = minS + f * (maxS - minS);
         const y = yOf(s);
-        return `<line x1="${{pL}}" y1="${{y}}" x2="${{W - pR}}" y2="${{y}}" stroke="#232336" stroke-width="1"/>
-                <text x="${{pL - 6}}" y="${{y + 4}}" text-anchor="end" fill="#8e8ea8" font-size="10" font-family="ui-monospace,monospace">${{s.toFixed(0)}}s</text>`;
+        return `<line x1="${{pL}}" y1="${{y}}" x2="${{W - pR}}" y2="${{y}}" stroke="var(--border)" stroke-width="1"/>
+                <text x="${{pL - 6}}" y="${{y + 4}}" text-anchor="end" fill="var(--muted)" font-size="10" font-family="ui-monospace,monospace">${{s.toFixed(0)}}s</text>`;
       }}).join('')}}
-      ${{pts.length > 1 ? `<polyline fill="none" stroke="#ffffff" stroke-opacity="0.35" stroke-width="2" points="${{poly}}"/>` : ''}}
+      ${{pts.length > 1 ? `<polyline fill="none" stroke="var(--text)" stroke-opacity="0.32" stroke-width="2" points="${{poly}}"/>` : ''}}
       ${{dots}}
-      <text x="${{pL}}" y="${{H - 8}}" fill="#9a9ab4" font-size="11" font-family="ui-monospace,monospace">${{minY}} → ${{maxY}} (Higher on chart = Faster Lap Time · Hover any dot)</text>
+      <text x="${{pL}}" y="${{H - 8}}" fill="var(--muted)" font-size="11" font-family="ui-monospace,monospace">${{minY}} → ${{maxY}} (Higher on chart = Faster Lap Time · Hover any dot)</text>
     </svg>`;
 
     document.getElementById('ev-tbl').innerHTML = `<table><thead><tr><th>Year</th><th>Fastest Lap</th><th>Driver</th><th>Constructor</th></tr></thead><tbody>` +

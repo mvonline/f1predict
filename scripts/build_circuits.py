@@ -266,7 +266,7 @@ VIEWER_3D_JS = r"""
   const pts = D.pts; // [x, y, zNorm, curv]
   const N = pts.length;
 
-  let yaw = 0.65, pitch = 0.68, zoom = 1.0, elevScale = 2.0, panX = 0, panY = 0;
+  let yaw = 0.65, pitch = 0.68, zoom = 2.45, elevScale = 2.0, panX = 0, panY = 0;
   let autoRot = true, colorMode = 'sectors', showMini = true, showTrap = true;
   let dragging = false, panning = false, lx = 0, ly = 0;
 
@@ -439,12 +439,13 @@ VIEWER_3D_JS = r"""
     const iw = w - padL - padR, ih = h - padT - padB;
     const minAlt = D.baseAlt;
     const maxAlt = D.baseAlt + D.elevDelta;
+    const lt = document.documentElement.getAttribute('data-theme') === 'light';
 
     // Grid lines
-    ectx.strokeStyle = 'rgba(120,120,160,0.16)';
+    ectx.strokeStyle = lt ? 'rgba(90,82,68,0.22)' : 'rgba(120,120,160,0.16)';
     ectx.lineWidth = 1;
     ectx.font = '10.5px ui-monospace, monospace';
-    ectx.fillStyle = '#8e8ea8';
+    ectx.fillStyle = lt ? '#585246' : '#8e8ea8';
     for (let k = 0; k <= 2; k++) {
       const yy = padT + (ih * k) / 2;
       ectx.beginPath(); ectx.moveTo(padL, yy); ectx.lineTo(w - padR, yy); ectx.stroke();
@@ -453,11 +454,13 @@ VIEWER_3D_JS = r"""
     }
 
     // Sector backgrounds
-    const sCols = ['rgba(225,6,0,0.08)', 'rgba(0,210,190,0.08)', 'rgba(255,214,0,0.08)'];
+    const sCols = lt
+      ? ['rgba(196,24,18,0.09)', 'rgba(11,115,105,0.09)', 'rgba(150,100,0,0.09)']
+      : ['rgba(225,6,0,0.08)', 'rgba(0,210,190,0.08)', 'rgba(255,214,0,0.08)'];
     for (let s = 0; s < 3; s++) {
       ectx.fillStyle = sCols[s];
       ectx.fillRect(padL + (iw * s) / 3, padT, iw / 3, ih);
-      ectx.fillStyle = ['#ff6b66', '#00d2be', '#ffd600'][s];
+      ectx.fillStyle = lt ? ['#c41812', '#0b7369', '#966400'][s] : ['#ff6b66', '#00d2be', '#ffd600'][s];
       ectx.fillText('SECTOR ' + (s + 1), padL + (iw * s) / 3 + 6, h - 6);
     }
 
@@ -469,7 +472,7 @@ VIEWER_3D_JS = r"""
       const yy = padT + ih * (1 - p[2]);
       if (i === 0) ectx.moveTo(xx, yy); else ectx.lineTo(xx, yy);
     }
-    ectx.strokeStyle = '#00d2be';
+    ectx.strokeStyle = lt ? '#0b7369' : '#00d2be';
     ectx.lineWidth = 2.4;
     ectx.stroke();
 
@@ -478,18 +481,18 @@ VIEWER_3D_JS = r"""
     ectx.lineTo(padL, padT + ih);
     ectx.closePath();
     const grad = ectx.createLinearGradient(0, padT, 0, padT + ih);
-    grad.addColorStop(0, 'rgba(0,210,190,0.32)');
-    grad.addColorStop(1, 'rgba(0,210,190,0.02)');
+    grad.addColorStop(0, lt ? 'rgba(11,115,105,0.28)' : 'rgba(0,210,190,0.32)');
+    grad.addColorStop(1, lt ? 'rgba(11,115,105,0.03)' : 'rgba(0,210,190,0.02)');
     ectx.fillStyle = grad;
     ectx.fill();
 
     // Speed trap vertical marker
     const tx = padL + (D.trapIdx / N) * iw;
-    ectx.strokeStyle = '#FF8700';
+    ectx.strokeStyle = lt ? '#b85c00' : '#FF8700';
     ectx.setLineDash([4, 3]);
     ectx.beginPath(); ectx.moveTo(tx, padT); ectx.lineTo(tx, padT + ih); ectx.stroke();
     ectx.setLineDash([]);
-    ectx.fillStyle = '#FF8700';
+    ectx.fillStyle = lt ? '#b85c00' : '#FF8700';
     ectx.fillText('⚡ ' + D.trapKph + ' km/h', Math.min(tx + 4, w - 92), padT + 11);
   }
 
@@ -545,11 +548,12 @@ VIEWER_3D_JS = r"""
   const btnZout = document.getElementById('btn-zout');
   if (btnZout) btnZout.addEventListener('click', () => { zoom = Math.max(0.45, zoom / 1.35); });
   const btnReset = document.getElementById('btn-reset3d');
-  if (btnReset) btnReset.addEventListener('click', () => { yaw = 0.65; pitch = 0.68; zoom = 1.0; panX = 0; panY = 0; elevScale = 2.0; document.getElementById('elev-range').value = '2.0'; });
+  if (btnReset) btnReset.addEventListener('click', () => { yaw = 0.65; pitch = 0.68; zoom = 2.45; panX = 0; panY = 0; elevScale = 2.0; document.getElementById('elev-range').value = '2.0'; });
   const rng = document.getElementById('elev-range');
   if (rng) rng.addEventListener('input', () => { elevScale = parseFloat(rng.value); });
 
   window.addEventListener('resize', resize);
+  window.addEventListener('f1-theme-change', resize);
   resize();
   loop();
 })();

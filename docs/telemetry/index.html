@@ -1461,7 +1461,9 @@ function drawTimelineChart() {
     }
   }
   const curX = padL + ((Math.max(1, currentLapNum) - 0.5) / maxLap) * plotW;
-  g.strokeStyle = "#FFFFFF"; g.lineWidth = 1.5;
+  // Timeline playhead
+  const isLt = document.documentElement.getAttribute("data-theme") === "light";
+  g.strokeStyle = isLt ? "#1c1a16" : "#FFFFFF"; g.lineWidth = 1.5;
   g.beginPath(); g.moveTo(curX, padT); g.lineTo(curX, padT + plotH); g.stroke();
 
   [1, Math.round(maxLap * 0.25), Math.round(maxLap * 0.5), Math.round(maxLap * 0.75), maxLap].forEach((lv, i) => {
@@ -1529,7 +1531,7 @@ function drawPositionChart(rows) {
 
   [1, 5, 10, 15, maxPos].forEach(pv => {
     const y = yOf(pv);
-    g.strokeStyle = "#232333"; g.lineWidth = 1;
+    g.strokeStyle = (document.documentElement.getAttribute("data-theme") === "light") ? "#cfc6b4" : "#232333"; g.lineWidth = 1;
     g.beginPath(); g.moveTo(padL, y); g.lineTo(w - padR, y); g.stroke();
     g.fillStyle = "#6e6e86"; g.font = "9.5px ui-monospace, monospace";
     g.fillText(`P${pv}`, 3, y + 3);
@@ -1608,7 +1610,9 @@ function drawTyreDegChart() {
 
   [0, Math.round(maxD * 5) / 10, Math.round(maxD * 10) / 10].forEach(dv => {
     const y = yOf(dv);
-    g.strokeStyle = dv === 0 ? "#35354b" : "#232333"; g.lineWidth = 1;
+    g.strokeStyle = dv === 0
+      ? ((document.documentElement.getAttribute("data-theme") === "light") ? "#a89f8d" : "#35354b")
+      : ((document.documentElement.getAttribute("data-theme") === "light") ? "#cfc6b4" : "#232333"); g.lineWidth = 1;
     g.beginPath(); g.moveTo(padL, y); g.lineTo(w - padR, y); g.stroke();
     g.fillStyle = "#6e6e86"; g.font = "9.5px ui-monospace, monospace";
     g.fillText(`${dv >= 0 ? "+" : ""}${dv.toFixed(1)}s`, 2, y + 3);
@@ -1716,7 +1720,7 @@ function drawWormChart(topRows) {
 
   [0, Math.round(maxGap / 2), Math.round(maxGap)].forEach(gv => {
     const y = yOf(gv);
-    g.strokeStyle = "#232333"; g.lineWidth = 1;
+    g.strokeStyle = (document.documentElement.getAttribute("data-theme") === "light") ? "#cfc6b4" : "#232333"; g.lineWidth = 1;
     g.beginPath(); g.moveTo(padL, y); g.lineTo(w - padR, y); g.stroke();
     g.fillStyle = "#6e6e86"; g.font = "10px ui-monospace, monospace";
     g.fillText(`+${gv}s`, 2, y + 3);
@@ -2921,12 +2925,13 @@ function drawEnergyTrace() {
   const yOf = (v) => padT + (1 - Math.min(maxV, Math.max(0, v)) / maxV) * (h - padT - padB);
   const xOf = (f) => padL + f * (w - padL - padR);
 
+  const isLtEn = document.documentElement.getAttribute("data-theme") === "light";
   [100, 200, 290, 340].forEach(v => {
     const y = yOf(v);
-    g.strokeStyle = v === 290 ? "rgba(255,214,0,.22)" : "#232333";
+    g.strokeStyle = v === 290 ? (isLtEn ? "rgba(150,100,0,.32)" : "rgba(255,214,0,.22)") : (isLtEn ? "#cfc6b4" : "#232333");
     g.lineWidth = 1;
     g.beginPath(); g.moveTo(padL, y); g.lineTo(w - padR, y); g.stroke();
-    g.fillStyle = v === 290 ? "#FFD600" : "#6e6e86";
+    g.fillStyle = v === 290 ? (isLtEn ? "#966400" : "#FFD600") : (isLtEn ? "#585246" : "#6e6e86");
     g.font = "10px ui-monospace, monospace";
     g.fillText(String(v), 4, y + 3);
   });
@@ -2967,7 +2972,7 @@ function drawEnergyTrace() {
     const px = xOf(f), py = yOf(pt.speed);
     const col = STATE_COLOR[pt.state] || "#FFFFFF";
 
-    g.strokeStyle = "rgba(255,255,255,0.28)";
+    g.strokeStyle = isLtEn ? "rgba(28,26,22,0.32)" : "rgba(255,255,255,0.28)";
     g.lineWidth = 1;
     g.beginPath(); g.moveTo(px, padT); g.lineTo(px, h - padB); g.stroke();
 
@@ -3069,7 +3074,7 @@ function drawEnergyDeltaTrace() {
   if (liveCar) {
     const f = ((liveCar.frac % 1) + 1) % 1;
     const px = xOf(f);
-    g.strokeStyle = "rgba(255,255,255,0.28)"; g.lineWidth = 1;
+    g.strokeStyle = isLtEn ? "rgba(28,26,22,0.32)" : "rgba(255,255,255,0.28)"; g.lineWidth = 1;
     g.beginPath(); g.moveTo(px, padT); g.lineTo(px, h - padB); g.stroke();
     if (deltaPts) {
       const pt = deltaPts[Math.min(deltaPts.length - 1, Math.round(f * (deltaPts.length - 1)))];

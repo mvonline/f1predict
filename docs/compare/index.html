@@ -157,14 +157,14 @@
     return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Cumulative GP Wins by Career Season">
       ${[0, 0.25, 0.5, 0.75, 1].map(f => {
         const y = padT + (1 - f) * (H - padT - padB);
-        return `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#232336" stroke-width="1"/>
-                <text x="${padL - 6}" y="${y + 4}" text-anchor="end" fill="#8e8ea8" font-size="10" font-family="ui-monospace,monospace">${Math.round(maxY * f)}</text>`;
+        return `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="var(--border)" stroke-width="1"/>
+                <text x="${padL - 6}" y="${y + 4}" text-anchor="end" fill="var(--muted)" font-size="10" font-family="ui-monospace,monospace">${Math.round(maxY * f)}</text>`;
       }).join('')}
-      ${ptsA.length > 1 ? `<polyline fill="none" stroke="#e10600" stroke-width="3" points="${poly(ptsA)}"/>` : ''}
-      ${ptsB.length > 1 ? `<polyline fill="none" stroke="#00d2be" stroke-width="3" points="${poly(ptsB)}"/>` : ''}
-      <text x="${padL}" y="${H - 8}" fill="#9a9ab4" font-size="11" font-family="ui-monospace,monospace">Season 1 → Season ${maxLen} (Cumulative GP Wins)</text>
-      <text x="${W - padR}" y="16" text-anchor="end" fill="#ff6b66" font-size="11" font-weight="800">● ${esc(a.n)} (${cumA}W)</text>
-      <text x="${W - padR}" y="31" text-anchor="end" fill="#00d2be" font-size="11" font-weight="800">● ${esc(b.n)} (${cumB}W)</text>
+      ${ptsA.length > 1 ? `<polyline fill="none" stroke="var(--f1-red)" stroke-width="3" points="${poly(ptsA)}"/>` : ''}
+      ${ptsB.length > 1 ? `<polyline fill="none" stroke="var(--cyan)" stroke-width="3" points="${poly(ptsB)}"/>` : ''}
+      <text x="${padL}" y="${H - 8}" fill="var(--muted)" font-size="11" font-family="ui-monospace,monospace">Season 1 → Season ${maxLen} (Cumulative GP Wins)</text>
+      <text x="${W - padR}" y="16" text-anchor="end" fill="var(--red-soft)" font-size="11" font-weight="800">● ${esc(a.n)} (${cumA}W)</text>
+      <text x="${W - padR}" y="31" text-anchor="end" fill="var(--cyan)" font-size="11" font-weight="800">● ${esc(b.n)} (${cumB}W)</text>
     </svg>`;
   }
 

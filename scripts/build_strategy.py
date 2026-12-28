@@ -165,11 +165,11 @@ def main():
     const yOf = v => pT + ((v - minV) / Math.max(maxV - minV, 1)) * (H - pT - pB);
     const poly = arr => arr.map((v, i) => `${{xOf(i).toFixed(1)}},${{yOf(v).toFixed(1)}}`).join(' ');
     document.getElementById('st-svg').innerHTML = `<svg viewBox="0 0 ${{W}} ${{H}}">
-      <polyline fill="none" stroke="#e10600" stroke-width="2.5" points="${{poly(resA.lapTimes)}}"/>
-      <polyline fill="none" stroke="#00d2be" stroke-width="2.5" points="${{poly(resB.lapTimes)}}"/>
-      <text x="${{pL}}" y="${{H - 6}}" fill="#9a9ab4" font-size="11" font-family="ui-monospace,monospace">Lap 1 → Lap ${{tr.laps}} (Lower = Faster Lap Time)</text>
-      <text x="${{W - pR}}" y="15" text-anchor="end" fill="#ff6b66" font-size="11" font-weight="800">● 1-Stop</text>
-      <text x="${{W - pR - 75}}" y="15" text-anchor="end" fill="#00d2be" font-size="11" font-weight="800">● 2-Stop</text>
+      <polyline fill="none" stroke="var(--f1-red)" stroke-width="2.5" points="${{poly(resA.lapTimes)}}"/>
+      <polyline fill="none" stroke="var(--cyan)" stroke-width="2.5" points="${{poly(resB.lapTimes)}}"/>
+      <text x="${{pL}}" y="${{H - 6}}" fill="var(--muted)" font-size="11" font-family="ui-monospace,monospace">Lap 1 → Lap ${{tr.laps}} (Lower = Faster Lap Time)</text>
+      <text x="${{W - pR}}" y="15" text-anchor="end" fill="var(--red-soft)" font-size="11" font-weight="800">● 1-Stop</text>
+      <text x="${{W - pR - 75}}" y="15" text-anchor="end" fill="var(--cyan)" font-size="11" font-weight="800">● 2-Stop</text>
     </svg>`;
   }}
 
