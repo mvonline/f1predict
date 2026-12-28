@@ -223,7 +223,7 @@ def main():
   {shared_nav_bar("glossary")}
 
   <h1>🧠 F1 Engineering &amp; Strategy Knowledge Hub</h1>
-  <p class="lead">Zero-to-Engineer encyclopedia of Formula 1 aerodynamics, power units, pit strategy, telemetry &amp; FIA regulations — curated for <a href="https://www.instagram.com/f1zerotoengineer/" target="_blank" rel="noopener me"><b>@f1zerotoengineer</b></a>.</p>
+  <p class="lead">Zero-to-Engineer encyclopedia of Formula 1 aerodynamics, power units, pit strategy, telemetry &amp; FIA regulations — curated for <a href="https://www.instagram.com/f1zerotoengineer/" target="_blank" rel="noopener me"><b>@f1zerotoengineer</b></a>. <a href="/academy/" style="margin-left:8px;font-weight:800;color:var(--green)">🎓 Launch 5-Level Interactive F1 Academy (+XP) →</a></p>
 
   <section class="gl-bar">
     <input type="search" id="gl-q" placeholder="🔍 Search concepts (e.g. Undercut, Clipping, Active Aero, Porpoising, Tyre Cliff)..." autocomplete="off">

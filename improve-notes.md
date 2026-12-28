@@ -316,7 +316,7 @@ Prioritize replayability in the existing arcade. Use the daily challenge and sha
 | 2 | Individual game URLs and shareable images | Low | Very high | Done (38 `/games/<slug>/` pages + `sitemap.xml` + 1080×1920 / 1080×1350 PNG cards) |
 | 3 | XP, achievements and profiles | Medium | Very high | Done (`paddock-gamification.js`: 100 levels, 9 achievements, HUD & JSON export) |
 | 4 | Rewrite F1 History | Medium | Very high | Done (`/games/rewrite/`, 8 iconic races separating history vs simulation) |
-| 5 | Interactive F1 Academy | Medium | Very high | Pending |
+| 5 | Interactive F1 Academy | Medium | Very high | Done (`/academy/`, 5 levels, 47 interactive lessons with XP & tool/game links) |
 | 6 | Telemetry Detective | Medium | Very high | Done (`/games/telemetry/`, distance-aligned speed/throttle traces) |
 | 7 | Race weekend hub | Medium | High | Pending |
 | 8 | Engineering Lab challenges | Medium | High | Pending |
