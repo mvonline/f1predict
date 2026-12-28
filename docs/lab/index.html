@@ -171,6 +171,31 @@
     .uc-verdict{padding:10px 12px;border-radius:8px;border:1px solid var(--border);background:var(--surface-hi);font-size:13px;font-weight:900;margin-bottom:8px}
     .meth-list{margin:0;padding-left:18px;color:var(--text-soft);font-size:13px;line-height:1.65}
     .meth-list li{margin-bottom:5px}
+
+    /* Help Popup Modal (Theme-Aware) */
+    .hlp-ov{
+      position:fixed;inset:0;z-index:9999;background:rgba(8,9,16,.72);backdrop-filter:blur(5px);
+      display:none;align-items:center;justify-content:center;padding:18px;
+    }
+    .hlp-ov.open{display:flex}
+    .hlp-box{
+      width:100%;max-width:740px;max-height:86vh;overflow-y:auto;
+      background:var(--surface);border:1.5px solid var(--border-hi);border-top:4px solid var(--f1-red);
+      border-radius:14px;padding:20px 22px;box-shadow:0 24px 60px rgba(0,0,0,.45);
+    }
+    .hlp-hd{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:12px;border-bottom:1px solid var(--border);margin-bottom:14px}
+    .hlp-hd h2{margin:0;font-size:18px;color:var(--text);border:none;padding:0}
+    .hlp-x{
+      width:34px;height:34px;border-radius:8px;background:var(--surface-hi);border:1px solid var(--border-hi);
+      color:var(--text);font-size:18px;font-weight:900;cursor:pointer;
+    }
+    .hlp-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+    .hlp-card{background:var(--surface-hi);border:1px solid var(--border);border-radius:10px;padding:12px 14px}
+    .hlp-card.full{grid-column:1 / -1}
+    .hlp-card h3{margin:0 0 6px;font-size:13.5px;color:var(--cyan)}
+    .hlp-card p,.hlp-card li{margin:0;font-size:12.5px;color:var(--text-soft);line-height:1.55}
+    .hlp-card ul{margin:0;padding-left:16px}
+    .hlp-card li{margin-bottom:3px}
   </style>
   <meta name="robots" content="index,follow,max-image-preview:large">
   <meta property="og:site_name" content="F1 Battle Radar">
@@ -208,6 +233,7 @@
         <button type="button" class="lab-btn pri" id="btn-opt">⚡ Optimize</button>
         <button type="button" class="lab-btn" id="btn-reset">↺ Reset</button>
         <button type="button" class="lab-btn" id="btn-share">🔗 Share</button>
+        <button type="button" class="lab-btn" id="btn-help" title="How to use F1 Predict Lab">❓ Help</button>
       </div>
     </section>
 
@@ -469,6 +495,55 @@
       </aside>
     </div>
   </main>
+
+  <!-- Comprehensive Help Popup Modal -->
+  <div class="hlp-ov" id="lab-help-ov" role="dialog" aria-modal="true" aria-label="F1 Predict Lab Help Guide">
+    <div class="hlp-box">
+      <div class="hlp-hd">
+        <h2>❓ Quick Guide — How to Use F1 Predict Lab</h2>
+        <button type="button" class="hlp-x" id="hlp-close" aria-label="Close Help">×</button>
+      </div>
+      <div class="hlp-grid">
+        <div class="hlp-card">
+          <h3>🔧 1. Setup Panel (Left)</h3>
+          <ul>
+            <li><b>Front / Rear Wing:</b> More wing = faster corners, slower top speed (quadratic drag). Keep them balanced (~46% Front) to avoid understeer/oversteer loss.</li>
+            <li><b>Ride Height:</b> Peaks near <b>20 mm</b>. Dropping below 17.5 mm triggers ground-effect plank stall.</li>
+            <li><b>Brake Balance:</b> Optimal ~<b>56% Front</b>; extreme bias causes front lockup under heavy braking.</li>
+            <li><b>Tyres, Wetness &amp; Fuel:</b> Softs are fastest but degrade earlier; Wet tarmac drastically cuts slick grip; +50 kg fuel costs ~1.0s/lap.</li>
+          </ul>
+        </div>
+        <div class="hlp-card">
+          <h3>🏁 2. Circuit Live &amp; Telemetry (Right)</h3>
+          <ul>
+            <li>Watch the car drive the real GPS racing line at simulated physical speed.</li>
+            <li>Use <b>Play/Pause</b>, <b>1× / 2× / 4×</b> speed, and switch between <b>Top View</b> and <b>Chase Zoom</b>.</li>
+            <li>The right panel updates live: <b>Speed, Gear (1–8), RPM, Throttle/Brake, Tyre Temp, Battery SoC</b> and <b>⚡ CLIPPING</b> alerts.</li>
+            <li>Check <b>Where You Won &amp; Lost</b> at the bottom-left for an instant 3-line corner vs straight breakdown.</li>
+          </ul>
+        </div>
+        <div class="hlp-card">
+          <h3>🌬️ 3. Virtual Wind Tunnel</h3>
+          <ul>
+            <li>Toggle <b>2026 Corner Mode</b> (high downforce) vs <b>Straight Mode</b> (flat flaps, lower drag).</li>
+            <li>Drag <b>Tunnel Wind Speed (80–350 km/h)</b> to inspect exact Downforce (kN), Drag (kN) and L/D ratio.</li>
+            <li>The airflow animation is an educational diagram — <b>not CFD</b>.</li>
+          </ul>
+        </div>
+        <div class="hlp-card">
+          <h3>⚡ 4. 2026 Energy &amp; 🛞 Strategy</h3>
+          <ul>
+            <li><b>Energy Lab:</b> Test 350 kW MGU-K modes (Attack / Balanced / Harvest) and <b>Overtake Mode</b> (extends boost to 337 km/h to fight red Clipping zones).</li>
+            <li><b>Strategy:</b> Compare 1-Stop vs 2-Stop race times (± uncertainty band), simulate a <b>2-Car Undercut</b>, and test <b>What-If ±1 Pit Lap</b>.</li>
+          </ul>
+        </div>
+        <div class="hlp-card full">
+          <h3>🚀 Pro Shortcuts</h3>
+          <p>Click <b>▶ Guided Demo</b> for a hands-free 4-step tour · Click <b>⚡ Optimize</b> to let the physics solver find the best wing level for any of the 25 F1 circuits · Click <b>🔗 Share</b> to copy a reproducible URL with your exact setup!</p>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <footer>
     <span>F1 Battle Radar · F1 Predict Lab v0.2 (2026 Physics Cockpit) · <a href="https://www.instagram.com/f1zerotoengineer/" target="_blank" rel="noopener me">📸 @f1zerotoengineer</a></span>
@@ -1023,15 +1098,23 @@
     navigator.clipboard?.writeText(location.href).then(() => { mobCp.textContent = "✅ Copied!"; setTimeout(() => mobCp.textContent = "📋 Copy Lab Link", 1500); });
   };
 
+  // Help Modal wiring
+  const hlpOv = document.getElementById("lab-help-ov");
+  const openHelp = () => hlpOv.classList.add("open");
+  const closeHelp = () => hlpOv.classList.remove("open");
+  document.getElementById("btn-help").onclick = openHelp;
+  document.getElementById("hlp-close").onclick = closeHelp;
+  hlpOv.onclick = (e) => { if (e.target === hlpOv) closeHelp(); };
+  window.addEventListener("keydown", (e) => { if (e.key === "Escape") closeHelp(); });
+
   window.addEventListener("f1-theme-change", () => { runAll(); updateStrategy(); });
   window.addEventListener("resize", () => { runAll(); updateStrategy(); });
 
   fetch("./lab_data.json").then(r => r.json()).then(d => {
     DATA = d; CFG = d.config;
     document.getElementById("lab-track").innerHTML = d.tracks.map(t => `<option value="${t.id}">${t.country} ${t.short}</option>`).join("");
-    document.getElementById("val-tbody").innerHTML = d.validation.map(v => {
-      const optW = v.track === "Monza" ? "20% (Low)" : v.track === "Hungaroring" ? "95% (Max)" : "35% (Med-Low)";
-      return `<tr><td><b>${v.track}</b></td><td class="mono">${fmtLap(v.sim_s)}</td><td class="mono">${fmtLap(v.ref_s)}</td><td class="mono good">${v.err_pct.toFixed(2)}%</td><td class="mono">${optW}</td></tr>`;
+    document.getElementById("val-tbody").innerHTML = d.validation.slice(0, 8).map(v => {
+      return `<tr><td><b>${v.track}</b></td><td class="mono">${fmtLap(v.sim_s)}</td><td class="mono">${fmtLap(v.ref_s)}</td><td class="mono ${v.err_pct <= 2.5 ? "good" : "mid"}">${v.err_pct.toFixed(2)}%</td><td class="mono">${v.top_kph} km/h</td></tr>`;
     }).join("");
 
     const q = new URLSearchParams(location.search);
