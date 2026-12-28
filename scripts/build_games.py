@@ -310,9 +310,9 @@ def main():
     with open("docs/games/games_data.json", "w", encoding="utf-8") as out:
         json.dump(data, out, separators=(",", ":"), ensure_ascii=False)
 
-    title = f"F1 Paddock Games Arcade · {GAME_COUNT} Interactive Formula 1 Games · F1 Battle Radar"
+    title = f"F1 Paddock Games Arcade · Interactive Formula 1 Games · F1 Battle Radar"
     desc = (
-        f"Play {GAME_COUNT} iconic Formula 1 Paddock games powered by real 1950–2026 F1 data: 3×3 F1 Paddock Grid, "
+        f"Play iconic Formula 1 Paddock games powered by real 1950–2026 F1 data: 3×3 F1 Paddock Grid, "
         "F1 Wordle (Stewordle), F1 Connections 4×4, Famous Team Radio Quiz, Guess That Real F1 Engine, "
         "FIA Steward Verdict, Perfect Braking Point, DRS Overtake Timing, Pit Strategy Boss (105 scenarios) & more!"
     )
@@ -330,7 +330,7 @@ def main():
   <meta property="og:title" content="{html.escape(title)}">
   <meta property="og:description" content="{html.escape(desc)}">
   <meta property="og:image" content="{BASE_URL}/og-card.png">
-  <script type="application/ld+json">{json.dumps({"@context":"https://schema.org","@type":"WebApplication","name":f"F1 Paddock Games Arcade ({GAME_COUNT} Games)","url":f"{BASE_URL}/games/","applicationCategory":"GameApplication","operatingSystem":"Web","description":desc}, separators=(",", ":"))}</script>
+  <script type="application/ld+json">{json.dumps({"@context":"https://schema.org","@type":"WebApplication","name":f"F1 Paddock Games Arcade ","url":f"{BASE_URL}/games/","applicationCategory":"GameApplication","operatingSystem":"Web","description":desc}, separators=(",", ":"))}</script>
   <style>
     *{{box-sizing:border-box}}
     body{{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.55}}
@@ -478,18 +478,18 @@ def main():
 <div class="wrap">
   {shared_nav_bar("games")}
 
-  <h1>🎮 F1 Paddock Games Arcade ({GAME_COUNT} Games)</h1>
-  <p class="lead">{GAME_COUNT} real-data Formula 1 &amp; Paddock games built on 1950–2026 official F1 history, real engine audio, team radios, stewarding, GPS circuits, and driver reflexes.</p>
+  <h1>🎮 F1 Paddock Games Arcade </h1>
+  <p class="lead">Real-data Formula 1 &amp; Paddock games built on 1950–2026 official F1 history, real engine audio, team radios, stewarding, GPS circuits, and driver reflexes.</p>
 
   <div class="arcade-shell">
     <aside class="arcade-sidebar" id="arcade-sidebar" aria-label="Game Catalog">
       <div class="sb-head">
-        <span class="sb-title">🎮 Games (<span id="g-vis-cnt">{GAME_COUNT}</span>)</span>
+        <span class="sb-title">🎮 Games<span id="g-vis-cnt" style="display:none"></span></span>
         <button class="sb-btn" id="btn-rand-game" title="Pick a random F1 game">🎲 Random</button>
       </div>
-      <input type="search" class="sb-search" id="g-search" placeholder="🔍 Search {GAME_COUNT} games..." autocomplete="off">
+      <input type="search" class="sb-search" id="g-search" placeholder="🔍 Search games..." autocomplete="off">
       <div class="cat-pills" id="cat-pills">
-        <button class="cat-pill on" data-cat="all">All (<span data-cc="all">{GAME_COUNT}</span>)</button>
+        <button class="cat-pill on" data-cat="all">All</button>
         <button class="cat-pill" data-cat="paddock">🏟️ Paddock (<span data-cc="paddock">0</span>)</button>
         <button class="cat-pill" data-cat="reflex">⚡ Reflex (<span data-cc="reflex">0</span>)</button>
         <button class="cat-pill" data-cat="trivia">🧠 Trivia (<span data-cc="trivia">0</span>)</button>

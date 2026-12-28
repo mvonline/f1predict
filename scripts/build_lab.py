@@ -569,7 +569,7 @@ def main():
 
   <footer>
     <span>F1 Battle Radar · F1 Predict Lab v0.2 (2026 Physics Cockpit) · <a href="https://www.instagram.com/f1zerotoengineer/" target="_blank" rel="noopener me">📸 @f1zerotoengineer</a></span>
-    <span><a href="{BASE_URL}/telemetry/">⚡ Live Telemetry</a> · <a href="{BASE_URL}/games/">🎮 {GAME_COUNT} F1 Games</a> · <a href="{BASE_URL}/circuits/">🗺️ 3D Circuits</a></span>
+    <span><a href="{BASE_URL}/telemetry/">⚡ Live Telemetry</a> · <a href="{BASE_URL}/games/">🎮 F1 Games</a> · <a href="{BASE_URL}/circuits/">🗺️ 3D Circuits</a></span>
   </footer>
 </div>
 

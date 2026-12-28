@@ -263,7 +263,7 @@ def main():
 
 <footer style="margin:32px auto 0;max-width:1280px;padding:16px 20px 28px;border-top:1px solid var(--border);font-size:12px;color:var(--muted);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px">
   <span>F1 Battle Radar · Interactive F1 Steering Wheel Lab · <a href="https://www.instagram.com/f1zerotoengineer/" target="_blank" rel="noopener me" style="color:var(--cyan)">📸 @f1zerotoengineer</a></span>
-  <span><a href="{BASE_URL}/" style="color:var(--cyan)">Home</a> · <a href="{BASE_URL}/glossary/" style="color:var(--cyan)">F1 Knowledge</a> · <a href="{BASE_URL}/sounds/" style="color:var(--cyan)">Real Sounds</a> · <a href="{BASE_URL}/games/" style="color:var(--cyan)">30 Games</a></span>
+  <span><a href="{BASE_URL}/" style="color:var(--cyan)">Home</a> · <a href="{BASE_URL}/glossary/" style="color:var(--cyan)">F1 Knowledge</a> · <a href="{BASE_URL}/sounds/" style="color:var(--cyan)">Real Sounds</a> · <a href="{BASE_URL}/games/" style="color:var(--cyan)">F1 Games</a></span>
 </footer>
 {CF_BEACON}
 

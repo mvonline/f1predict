@@ -78,10 +78,10 @@ def main():
             hero_tracks.append({"slug": slug, "lbl": short_lbl, "opt": opt_lbl, "d": d_str})
     hero_tracks_json = json.dumps(hero_tracks, ensure_ascii=False)
 
-    title = f"F1 Battle Radar · Complete Formula 1 Telemetry, {GAME_COUNT} Paddock Games, 3D Circuits & Encyclopedia (1950–2027)"
+    title = f"F1 Battle Radar · Complete Formula 1 Telemetry, Paddock Games, 3D Circuits & Encyclopedia (1950–2027)"
     desc = (
         f"The complete Formula 1 data & interactive hub: {sessions_cnt} Live Telemetry Replays (2021–2026), "
-        f"{GAME_COUNT} F1 Paddock Games, Head-to-Head Driver Comparator, All-Time Records & Chart Race, "
+        f"F1 Paddock Games, Head-to-Head Driver Comparator, All-Time Records & Chart Race, "
         "Official 2027 Calendar, 1,172 Grands Prix with Q1/Q2/Q3, 921 Drivers, 187 Constructors & 78 3D Circuits."
     )
 
@@ -100,7 +100,7 @@ def main():
             "mainEntity": [
                 {"@type": "Question", "name": "Which Formula 1 seasons have live telemetry replays on F1 Battle Radar?", "acceptedAnswer": {"@type": "Answer", "text": f"All {sessions_cnt} Formula 1 Grands Prix from 2021 to 2026 (100% coverage) with GPS track radar, overtake ML predictions, undercut pit windows, and synced team radio."}},
                 {"@type": "Question", "name": "Does F1 Battle Radar include complete historical F1 data since 1950?", "acceptedAnswer": {"@type": "Answer", "text": "Yes — all 1,172 World Championship Grands Prix (1950–2026) with Q1/Q2/Q3 qualifying, 921 drivers, 187 constructors with 947 real car photos, 78 3D circuits, and WDC/WCC standings."}},
-                {"@type": "Question", "name": "What Formula 1 games can I play on F1 Battle Radar?", "acceptedAnswer": {"@type": "Answer", "text": "20 free interactive F1 Paddock games including 3x3 F1 Immaculate Grid, F1 Wordle (Stewordle), Grill the Grid 60s Blitz, Pit Stop 1.80s Challenge, 10-Second Blind Stop, and Lights-Out Start."}},
+                {"@type": "Question", "name": "What Formula 1 games can I play on F1 Battle Radar?", "acceptedAnswer": {"@type": "Answer", "text": "Free interactive F1 Paddock games including 3x3 F1 Immaculate Grid, F1 Wordle (Stewordle), Grill the Grid 60s Blitz, Pit Stop 1.80s Challenge, 10-Second Blind Stop, and Lights-Out Start."}},
             ],
         },
     ]
@@ -217,17 +217,17 @@ def main():
       <div>
         <div class="hero-kicker">🏁 FORMULA 1 TELEMETRY, GAMES &amp; ENCYCLOPEDIA (1950–2027)</div>
         <h1>Everything Formula 1 in One Fast, Data-Driven Platform</h1>
-        <p class="hero-sub">Explore <strong>{sessions_cnt} full interactive telemetry replays</strong> (2021–2026), play <strong>{GAME_COUNT} F1 Paddock games</strong>, compare any two drivers head-to-head, replay <strong>77 championship battles</strong>, and dive into every race, driver, constructor, car photo, and 3D circuit since 1950.</p>
+        <p class="hero-sub">Explore <strong>{sessions_cnt} full interactive telemetry replays</strong> (2021–2026), play <strong>F1 Paddock games</strong>, compare any two drivers head-to-head, replay <strong>77 championship battles</strong>, and dive into every race, driver, constructor, car photo, and 3D circuit since 1950.</p>
 
         <button type="button" class="hero-search-btn" onclick="document.getElementById('gs-open-btn')?.click()">
-          <span>🔍 Search 921 drivers, 187 teams, 78 3D circuits, {GAME_COUNT} games...</span>
+          <span>🔍 Search 921 drivers, 187 teams, 78 3D circuits, games...</span>
           <span class="gs-kbd">Ctrl+K</span>
         </button>
 
         <div class="hero-ctas">
           <a class="btn-primary" href="/telemetry/">⚡ Live Telemetry</a>
           <a class="btn-sec" href="/lab/">🧪 2026 F1 Lab</a>
-          <a class="btn-sec" href="/games/">🎮 {GAME_COUNT} F1 Games</a>
+          <a class="btn-sec" href="/games/">🎮 F1 Games</a>
           <a class="btn-sec" href="/compare/">⚔️ Compare H2H</a>
           <a class="btn-sec" href="/records/">🏆 Records</a>
         </div>
@@ -257,7 +257,7 @@ def main():
 
     <div class="stat-strip">
       <div class="st-box"><div class="v st-red">{sessions_cnt}</div><div class="k">Live Telemetry Replays</div></div>
-      <div class="st-box"><div class="v st-gold">{GAME_COUNT}</div><div class="k">F1 Paddock Games</div></div>
+      <div class="st-box"><div class="v st-gold">Arcade</div><div class="k">F1 Paddock Games</div></div>
       <div class="st-box"><div class="v st-teal">1,172</div><div class="k">GPs + Q1/Q2/Q3</div></div>
       <div class="st-box"><div class="v">921</div><div class="k">F1 Drivers Wiki</div></div>
       <div class="st-box"><div class="v">187</div><div class="k">Teams &amp; 947 Car Photos</div></div>
@@ -298,8 +298,8 @@ def main():
 
     <article class="hub-card gold">
       <div class="hc-top">
-        <a class="hc-title" href="/games/">🎮 {GAME_COUNT} F1 Paddock Games</a>
-        <span class="hc-badge">{GAME_COUNT} GAMES</span>
+        <a class="hc-title" href="/games/">🎮 F1 Paddock Games</a>
+        <span class="hc-badge">ARCADE</span>
       </div>
       <p class="hc-desc">Play viral paddock classics powered by real 1950–2026 F1 data — 3×3 Immaculate Grid, F1 Wordle, Grill the Grid 60s Blitz, Pit Stop Wheel-Gun, 10s Blind Stop, Lights-Out &amp; Strategy Boss.</p>
       <div class="hc-links">
@@ -595,7 +595,7 @@ def main():
 
   <footer>
     <span>F1 Battle Radar · Complete Formula 1 Data &amp; Telemetry Platform (1950–2027) · <a href="https://www.instagram.com/f1zerotoengineer/" target="_blank" rel="noopener me">📸 @f1zerotoengineer</a> · <!--email_off--><a href="mailto:f1predict@vafa.one">f1predict@vafa.one</a><!--/email_off--></span>
-    <span style="display:flex;flex-wrap:wrap;gap:10px;align-items:center"><a href="/telemetry/">Live Telemetry</a> · <a href="/games/">{GAME_COUNT} Games</a> · <a href="/compare/">Compare</a> · <a href="/records/">Records</a> · <a class="coffee-btn" href="https://buymeacoffee.com/vafaone" target="_blank" rel="noopener">☕ Buy Me a Coffee</a></span>
+    <span style="display:flex;flex-wrap:wrap;gap:10px;align-items:center"><a href="/telemetry/">Live Telemetry</a> · <a href="/games/">F1 Games</a> · <a href="/compare/">Compare</a> · <a href="/records/">Records</a> · <a class="coffee-btn" href="https://buymeacoffee.com/vafaone" target="_blank" rel="noopener">☕ Buy Me a Coffee</a></span>
   </footer>
 </div>
 <script>

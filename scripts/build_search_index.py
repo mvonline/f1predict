@@ -28,7 +28,7 @@ def main():
         ["🔗 Six Degrees of F1 (Teammate Chain Finder)", "Interactive", "/chain/", "Connect any 2 F1 drivers via teammates"],
         ["📈 F1 Speed Evolution (1950–2026)", "Stats", "/evolution/", "Fastest lap evolution across V10, V8, Hybrid & 2026"],
         ["🏅 F1 Tier List Maker (S/A/B/C/D)", "Interactive", "/tierlist/", "Rank F1 Drivers, Circuits & Constructors"],
-        [f"🎮 {GAME_COUNT} F1 Paddock Games Arcade", "Games", "/games/", "3×3 Grid, Wordle, Connections, Radio, Pit Strategy & more"],
+        ["🎮 F1 Paddock Games Arcade", "Games", "/games/", "3×3 Grid, Wordle, Connections, Radio, Pit Strategy & more"],
         ["🗄️ F1 SQLite Data Lab (1950–2026)", "Tool", "/query/", "Run live read-only SQL queries in your browser"],
         ["🔊 F1 Real Engine Sound Archive (37 Clips)", "Guide", "/sounds/", "Real V8, V10, V12, Turbo, Alonso Renault & 30-Engine Wiki"],
         ["🎛️ Interactive F1 Steering Wheel Lab (5 Teams)", "Guide", "/wheel/", "Ferrari, Red Bull, Mercedes, McLaren & Aston Martin buttons & paddles"],

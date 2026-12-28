@@ -111,7 +111,7 @@ def main():
 
   <footer>
     <span>F1 Battle Radar · 2027 F1 Predictor · <a href="https://www.instagram.com/f1zerotoengineer/" target="_blank" rel="noopener me">📸 @f1zerotoengineer</a></span>
-    <span><a href="{BASE_URL}/calendar/">📅 2027 Calendar</a> · <a href="{BASE_URL}/games/">🎮 {GAME_COUNT} F1 Games</a> · <a href="{BASE_URL}/standings/">📊 Standings</a></span>
+    <span><a href="{BASE_URL}/calendar/">📅 2027 Calendar</a> · <a href="{BASE_URL}/games/">🎮 F1 Games</a> · <a href="{BASE_URL}/standings/">📊 Standings</a></span>
   </footer>
 </div>
 <script>

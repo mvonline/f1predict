@@ -42,7 +42,7 @@
           items: [
             ["⚡ Live Telemetry", "/telemetry/", "137 full race replays"],
             ["🧪 F1 Predict Lab", "/lab/", "2026 physics, aero & energy sim"],
-            ["🎮 Paddock Games", "/games/", "35 interactive F1 games"],
+            ["🎮 Paddock Games", "/games/", "Interactive F1 games"],
             ["🔮 2027 Predictor", "/predict/", "Predict the 2027 grid"],
           ],
         },
@@ -269,7 +269,7 @@
       ov.innerHTML = `<div class="gs-modal" role="dialog" aria-label="Global F1 Search">
         <div class="gs-head">
           <span>🔍</span>
-          <input type="search" id="gs-in" placeholder="Search 921 drivers, 187 teams, 78 circuits, 35 games, records..." autocomplete="off">
+          <input type="search" id="gs-in" placeholder="Search drivers, teams, circuits, games, records..." autocomplete="off">
           <button type="button" class="gs-close" id="gs-esc">ESC</button>
         </div>
         <div class="gs-list" id="gs-list"><div class="gs-empty">Type to search across F1 Battle Radar...</div></div>

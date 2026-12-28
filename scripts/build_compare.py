@@ -291,7 +291,7 @@ def main():
 
   <footer>
     <span>F1 Battle Radar · Head-to-Head Comparator (1950–2026) · <a href="https://www.instagram.com/f1zerotoengineer/" target="_blank" rel="noopener me">📸 @f1zerotoengineer</a></span>
-    <span><a href="{BASE_URL}/records/">F1 Records &amp; Chart Race</a> · <a href="{BASE_URL}/drivers/">Drivers Wiki</a> · <a href="{BASE_URL}/games/">{GAME_COUNT} F1 Games</a></span>
+    <span><a href="{BASE_URL}/records/">F1 Records &amp; Chart Race</a> · <a href="{BASE_URL}/drivers/">Drivers Wiki</a> · <a href="{BASE_URL}/games/">F1 Games</a></span>
   </footer>
 </div>
 <script>
