@@ -96,6 +96,15 @@ def main():
     .demo-bar.on{{display:flex}}
     .demo-step{{font-family:ui-monospace,monospace;font-size:11px;font-weight:900;color:var(--cyan);text-transform:uppercase}}
     .demo-txt{{font-size:13px;font-weight:700;color:var(--text)}}
+    /* Weekly Engineering Lab Challenge Bar */
+    .ch-bar{{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;background:var(--surface);border:1px solid var(--border);border-left:4px solid var(--yellow);border-radius:10px;padding:10px 14px;margin-bottom:10px}}
+    .ch-bar.won{{border-left-color:var(--green);background:rgba(0,210,106,.08)}}
+    .ch-l{{display:flex;flex-direction:column;gap:3px;min-width:260px}}
+    .ch-kicker{{font-family:ui-monospace,monospace;font-size:10.5px;font-weight:900;color:var(--yellow);letter-spacing:.7px;text-transform:uppercase}}
+    .ch-desc{{font-size:12.5px;color:var(--text-soft)}}
+    .ch-chips{{display:flex;flex-wrap:wrap;gap:6px;align-items:center}}
+    .ch-chip{{font-family:ui-monospace,monospace;font-size:11px;font-weight:800;padding:4px 8px;border-radius:6px;background:var(--input-bg);border:1px solid var(--border);color:var(--muted)}}
+    .ch-chip.ok{{border-color:var(--green);color:var(--green);background:rgba(0,210,106,.12)}}
 
     /* 3-Column Persistent Engineering Cockpit */
     .cockpit{{display:grid;grid-template-columns:285px minmax(0,1fr) 265px;gap:12px;align-items:start}}
@@ -266,6 +275,19 @@ def main():
       </div>
       <button type="button" class="lab-btn pri" id="btn-demo-stop">⏹ Take Control</button>
     </div>
+
+    <section class="ch-bar" id="ch-bar" aria-label="Weekly Engineering Lab Challenge">
+      <div class="ch-l">
+        <div class="ch-kicker" id="ch-title">🏆 WEEKLY ENGINEERING CHALLENGE (+150 XP)</div>
+        <div class="ch-desc" id="ch-desc">Tune the car setup manually to hit every engineering target below.</div>
+      </div>
+      <div class="ch-chips" id="ch-chips"></div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+        <select id="ch-sel" class="lab-sel" aria-label="Select Engineering Challenge"></select>
+        <button type="button" class="lab-btn pri" id="btn-ch-load">🎯 Load Challenge</button>
+        <button type="button" class="lab-btn" id="btn-ch-card" style="display:none">📸 Share Card</button>
+      </div>
+    </section>
 
     <div class="cockpit">
       <!-- LEFT COLUMN: PERSISTENT SETUP PANEL -->
@@ -940,6 +962,7 @@ def main():
 
     const ex = E.explainDelta(REF_RES, CUR_RES);
     document.getElementById("exp-1").textContent = ex.line1;
+    if (typeof evalLabChallenge === "function") evalLabChallenge();
     document.getElementById("exp-2").textContent = ex.line2;
     document.getElementById("exp-3").textContent = ex.line3;
 
@@ -1095,9 +1118,98 @@ def main():
   document.getElementById("btn-reset").onclick = () => {{ stopDemo(); loadTrack(state.track, false); }};
   document.getElementById("btn-demo").onclick = () => demoActive ? stopDemo() : startDemo();
   document.getElementById("btn-demo-stop").onclick = stopDemo;
+  // Weekly Engineering Lab Challenges (integrated with F1Gamification XP & Share Cards)
+  const LAB_CHALLENGES = [
+    {{ id: "monza-speed", title: "Monza Temple of Speed", track: "monza", wetness: "dry", fuel: 4, age: 0, comp: "SOFT", deltaTarget: -0.25, minTop: 342, desc: "Beat baseline lap by -0.25s AND reach 342+ km/h top speed at Monza." }},
+    {{ id: "hungary-quali", title: "Hungaroring Qualifying Master", track: "hungaroring", wetness: "dry", fuel: 4, age: 0, comp: "SOFT", deltaTarget: -0.20, balMin: 43, balMax: 50, desc: "Beat baseline lap by -0.20s at Hungaroring while keeping aero balance 43–50%." }},
+    {{ id: "silverstone-wet", title: "Silverstone Wet-Weather Setup", track: "silverstone", wetness: "wet", fuel: 15, age: 4, comp: "SOFT", deltaTarget: -0.25, desc: "Switch to WET track conditions at Silverstone and beat baseline by -0.25s." }},
+    {{ id: "baku-efficiency", title: "Baku Low-Drag Efficiency", track: "baku", wetness: "dry", fuel: 4, age: 0, comp: "SOFT", deltaTarget: -0.20, minTop: 336, desc: "Hit 336+ km/h down Baku's straight while beating baseline lap by -0.20s." }},
+    {{ id: "spa-race-stint", title: "Spa Heavy-Fuel Race Pace", track: "spa", wetness: "dry", fuel: 85, age: 15, comp: "MEDIUM", deltaTarget: -0.15, desc: "Run 85 kg fuel & 15-lap Mediums at Spa and beat baseline lap by -0.15s." }},
+    {{ id: "monaco-precision", title: "Monaco High-Downforce Precision", track: "monaco", wetness: "dry", fuel: 4, age: 0, comp: "SOFT", deltaTarget: -0.20, balMin: 43, balMax: 51, desc: "Maximize Monaco cornering to beat baseline by -0.20s with 43–51% aero balance." }},
+  ];
+  const CH_DONE_KEY = "f1lab_challenges_done_v1";
+  const weekIdx = Math.floor(Date.now() / (7 * 86400000)) % LAB_CHALLENGES.length;
+  let activeCh = LAB_CHALLENGES[weekIdx];
+  let chUsedOpt = false;
+  function loadChDone() {{ try {{ return JSON.parse(localStorage.getItem(CH_DONE_KEY) || "{{}}"); }} catch (e) {{ return {{}}; }} }}
+  function saveChDone(o) {{ try {{ localStorage.setItem(CH_DONE_KEY, JSON.stringify(o)); }} catch (e) {{}} }}
+
+  const chSel = document.getElementById("ch-sel");
+  if (chSel) {{
+    chSel.innerHTML = LAB_CHALLENGES.map((c, i) => `<option value="${{c.id}}" ${{i === weekIdx ? "selected" : ""}}>${{i === weekIdx ? "★ Weekly: " : ""}}${{c.title}}</option>`).join("");
+    chSel.onchange = () => {{
+      activeCh = LAB_CHALLENGES.find(c => c.id === chSel.value) || LAB_CHALLENGES[0];
+      chUsedOpt = false;
+      evalLabChallenge();
+    }};
+  }}
+  const chLoadBtn = document.getElementById("btn-ch-load");
+  if (chLoadBtn) chLoadBtn.onclick = () => {{
+    stopDemo();
+    chUsedOpt = false;
+    state.wetness = activeCh.wetness;
+    state.fuel_kg = activeCh.fuel;
+    state.tyre_age = activeCh.age;
+    state.compound = activeCh.comp;
+    loadTrack(activeCh.track, false);
+    state.wetness = activeCh.wetness;
+    state.fuel_kg = activeCh.fuel;
+    state.tyre_age = activeCh.age;
+    state.compound = activeCh.comp;
+    syncInputs();
+    REF_RES = E.simulateLap(CFG, TRACK.geom, state, state);
+    runAll();
+  }};
+
+  function evalLabChallenge() {{
+    const bar = document.getElementById("ch-bar");
+    if (!bar || !TRACK || !CUR_RES || !REF_RES) return;
+    const ch = activeCh;
+    const doneMap = loadChDone();
+    document.getElementById("ch-title").textContent = `🏆 ${{ch.title.toUpperCase()}} (+150 XP)${{doneMap[ch.id] ? " · COMPLETED ✓" : ""}}`;
+    document.getElementById("ch-desc").textContent = ch.desc;
+
+    const delta = CUR_RES.lap_s - REF_RES.lap_s;
+    const onTrack = state.track === ch.track && state.wetness === ch.wetness;
+    const checks = [
+      {{ lbl: `Track: ${{ch.track.toUpperCase()}} (${{ch.wetness.toUpperCase()}})`, ok: onTrack }},
+      {{ lbl: `Delta ${{delta.toFixed(2)}}s / ${{ch.deltaTarget.toFixed(2)}}s`, ok: onTrack && delta <= ch.deltaTarget }},
+    ];
+    if (ch.minTop) checks.push({{ lbl: `Top ${{CUR_RES.top_kph.toFixed(0)}} / ${{ch.minTop}} km/h`, ok: onTrack && CUR_RES.top_kph >= ch.minTop }});
+    if (ch.balMin) checks.push({{ lbl: `Bal ${{CUR_RES.aero_c.balPct.toFixed(1)}}% (${{ch.balMin}}–${{ch.balMax}}%)`, ok: onTrack && CUR_RES.aero_c.balPct >= ch.balMin && CUR_RES.aero_c.balPct <= ch.balMax }});
+
+    document.getElementById("ch-chips").innerHTML = checks.map(c => `<span class="ch-chip ${{c.ok ? "ok" : ""}}">${{c.ok ? "✓" : "○"}} ${{c.lbl}}</span>`).join("");
+    const allOk = checks.every(c => c.ok) && !chUsedOpt;
+    bar.classList.toggle("won", allOk || Boolean(doneMap[ch.id]));
+    const cardBtn = document.getElementById("btn-ch-card");
+    if (cardBtn) cardBtn.style.display = (allOk || doneMap[ch.id]) ? "inline-flex" : "none";
+
+    if (allOk && !doneMap[ch.id]) {{
+      doneMap[ch.id] = {{ lap: fmtLap(CUR_RES.lap_s), delta: delta.toFixed(3), top: Math.round(CUR_RES.top_kph) }};
+      saveChDone(doneMap);
+      if (window.F1Gamification) {{
+        window.F1Gamification.awardXP(150, {{ played: true, correct: true, strategy: true, telemetry: true, rain: ch.wetness === "wet" }});
+        window.F1Gamification.showToast(`🏆 Lab Challenge Cleared: <b>${{ch.title}} (+150 XP)</b>`, "#00d26a");
+      }}
+    }}
+  }}
+  const chCardBtn = document.getElementById("btn-ch-card");
+  if (chCardBtn) chCardBtn.onclick = () => {{
+    if (!window.F1Gamification || !CUR_RES) return;
+    window.F1Gamification.openShareCardModal({{
+      gameTitle: activeCh.title,
+      subtitle: "F1 PREDICT LAB CHALLENGE",
+      scoreBig: fmtLap(CUR_RES.lap_s),
+      rankLabel: `${{CUR_RES.top_kph.toFixed(0)}} KM/H · L/D ${{CUR_RES.aero_c.ld.toFixed(2)}}`,
+      gridLines: [`FW ${{state.fw}}% · RW ${{state.rw}}% · RH ${{state.rh}}mm`, `✅ ENGINEERING TARGET CLEARED`],
+      url: "https://f1predict.vafa.one/lab/",
+    }});
+  }};
+
   document.getElementById("btn-opt").onclick = () => {{
     if (!TRACK) return;
     stopDemo();
+    chUsedOpt = true;
     const opt = E.optimizeSetup(CFG, TRACK.geom, state, state);
     state.fw = opt.fw; state.rw = opt.rw; state.rh = opt.rh; state.brake_bal = opt.brake_bal;
     syncInputs(); runAll();
@@ -1161,6 +1273,7 @@ def main():
 }})();
 </script>
 {CF_BEACON}
+<script src="../games/paddock-gamification.js"></script>
 </body>
 </html>
 """
