@@ -122,25 +122,27 @@ def main():
   <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json">{json.dumps(ld_site, separators=(",", ":"))}</script>
   <style>
-    .hero-hub{{position:relative;overflow:hidden;background:radial-gradient(circle at 85% 15%,rgba(225,6,0,.22),transparent 48%),radial-gradient(circle at 12% 85%,rgba(0,210,190,.16),transparent 45%),var(--surface);border:1px solid var(--border-hi);border-radius:14px;padding:34px 28px;margin-bottom:22px}}
-    .hero-kicker{{display:inline-flex;align-items:center;gap:8px;background:rgba(225,6,0,.16);border:1px solid rgba(225,6,0,.45);color:var(--red-soft);padding:5px 12px;border-radius:99px;font-family:ui-monospace,monospace;font-size:11.5px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;margin-bottom:14px}}
-    .hero-hub h1{{margin:0 0 10px;font-size:38px;line-height:1.15;letter-spacing:-.4px;max-width:920px}}
-    @media(max-width:720px){{.hero-hub{{padding:22px 18px}}.hero-hub h1{{font-size:27px}}}}
-    .hero-sub{{color:var(--text-soft);font-size:15.5px;max-width:820px;margin:0 0 20px}}
-    .hero-ctas{{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}}
-    .btn-primary{{display:inline-flex;align-items:center;gap:8px;background:var(--f1-red);color:#fff;font-weight:800;font-size:14px;padding:12px 20px;border-radius:8px;text-decoration:none;transition:filter .15s,transform .12s}}
+    .hero-hub{{position:relative;overflow:hidden;background:radial-gradient(circle at 85% 15%,rgba(225,6,0,.22),transparent 48%),radial-gradient(circle at 12% 85%,rgba(0,210,190,.16),transparent 45%),var(--surface);border:1px solid var(--border-hi);border-radius:12px;padding:20px 22px;margin-bottom:16px}}
+    .hero-kicker{{display:inline-flex;align-items:center;gap:6px;background:rgba(225,6,0,.16);border:1px solid rgba(225,6,0,.45);color:var(--red-soft);padding:3px 10px;border-radius:99px;font-family:ui-monospace,monospace;font-size:10.5px;font-weight:800;letter-spacing:.7px;text-transform:uppercase;margin-bottom:8px}}
+    .hero-hub h1{{margin:0 0 6px;font-size:30px;line-height:1.15;letter-spacing:-.3px;max-width:860px}}
+    @media(max-width:720px){{.hero-hub{{padding:16px 14px}}.hero-hub h1{{font-size:23px}}}}
+    .hero-sub{{color:var(--text-soft);font-size:13.5px;line-height:1.45;max-width:780px;margin:0 0 12px}}
+    .hero-ctas{{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}}
+    .btn-primary{{display:inline-flex;align-items:center;gap:6px;background:var(--f1-red);color:#fff;font-weight:800;font-size:13px;padding:9px 15px;border-radius:7px;text-decoration:none;transition:filter .15s,transform .12s}}
     .btn-primary:hover{{filter:brightness(1.1);transform:translateY(-1px);text-decoration:none}}
-    .btn-sec{{display:inline-flex;align-items:center;gap:8px;background:var(--surface-hi);border:1px solid var(--border-hi);color:var(--text);font-weight:800;font-size:14px;padding:12px 18px;border-radius:8px;text-decoration:none;transition:border-color .15s}}
+    .btn-sec{{display:inline-flex;align-items:center;gap:6px;background:var(--surface-hi);border:1px solid var(--border-hi);color:var(--text);font-weight:800;font-size:13px;padding:9px 14px;border-radius:7px;text-decoration:none;transition:border-color .15s}}
     .btn-sec:hover{{border-color:var(--cyan);color:var(--cyan);text-decoration:none}}
-    .hero-search-btn{{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;max-width:560px;background:var(--input-bg);border:1px solid var(--border-hi);border-radius:9px;padding:11px 15px;color:var(--muted);font-size:14px;cursor:pointer;margin-bottom:22px;text-align:left}}
+    .hero-search-btn{{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;max-width:500px;background:var(--input-bg);border:1px solid var(--border-hi);border-radius:8px;padding:8px 12px;color:var(--muted);font-size:13px;cursor:pointer;margin-bottom:12px;text-align:left}}
     .hero-search-btn:hover{{border-color:var(--cyan);color:#fff}}
-    .stat-strip{{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px}}
-    .st-box{{background:rgba(14,14,22,.72);border:1px solid var(--border);border-radius:9px;padding:12px 14px}}
-    .st-box .v{{font-family:ui-monospace,monospace;font-size:24px;font-weight:900;color:#fff}}
+    .stat-strip{{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;max-width:980px;margin:10px auto 0;justify-items:stretch}}
+    @media(max-width:1020px){{.stat-strip{{grid-template-columns:repeat(3,minmax(0,1fr));max-width:680px}}}}
+    @media(max-width:520px){{.stat-strip{{grid-template-columns:repeat(2,minmax(0,1fr))}}}}
+    .st-box{{background:rgba(14,14,22,.72);border:1px solid var(--border);border-radius:8px;padding:8px 10px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center}}
+    .st-box .v{{font-family:ui-monospace,monospace;font-size:18px;font-weight:900;line-height:1.15;color:#fff}}
     .st-box .v.st-red{{color:var(--f1-red)}}
     .st-box .v.st-gold{{color:var(--yellow)}}
     .st-box .v.st-teal{{color:var(--cyan)}}
-    .st-box .k{{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-top:2px}}
+    .st-box .k{{font-size:9.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.45px;margin-top:2px}}
 
     /* Tokyo / Suzuka Japanese Neon Blade Side Countdown */
     .neon-sign{{position:fixed;right:14px;top:50%;transform:translateY(-50%);z-index:90;display:flex;flex-direction:column;align-items:center;gap:8px;width:66px;padding:12px 7px 11px;background:rgba(8,9,16,.92);backdrop-filter:blur(10px);border:1.5px solid var(--f1-red);border-radius:14px;box-shadow:0 0 18px rgba(225,6,0,.5),0 0 36px rgba(225,6,0,.2),inset 0 0 14px rgba(0,210,190,.18);text-decoration:none!important;transition:transform .2s ease,box-shadow .2s ease}}
@@ -165,35 +167,35 @@ def main():
       .ns-cell{{min-width:48px;padding:4px 6px}}
       .ns-close{{display:none}}
     }}
-    .sec-head{{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:28px 0 14px}}
-    .sec-head h2{{margin:0;font-size:19px;border-left:3px solid var(--f1-red);padding-left:10px}}
-    .bento{{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}}
+    .sec-head{{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:18px 0 10px}}
+    .sec-head h2{{margin:0;font-size:16.5px;border-left:3px solid var(--f1-red);padding-left:9px}}
+    .bento{{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}}
     .bento.two{{grid-template-columns:repeat(2,minmax(0,1fr))}}
     .bento.four{{grid-template-columns:repeat(4,minmax(0,1fr))}}
     @media(max-width:1180px){{.bento.four{{grid-template-columns:repeat(2,minmax(0,1fr))}}}}
     @media(max-width:1080px){{.bento{{grid-template-columns:repeat(2,minmax(0,1fr))}}}}
     @media(max-width:680px){{.bento,.bento.two,.bento.four{{grid-template-columns:1fr}}}}
-    .hub-card{{background:var(--surface);border:1px solid var(--border);border-radius:11px;padding:18px;display:flex;flex-direction:column;gap:10px;transition:border-color .16s,transform .14s}}
+    .hub-card{{background:var(--surface);border:1px solid var(--border);border-radius:9px;padding:13px 15px;display:flex;flex-direction:column;gap:7px;transition:border-color .16s,transform .14s}}
     .hub-card:hover{{border-color:var(--f1-red);transform:translateY(-2px)}}
     .hub-card.feat{{border-top:3px solid var(--f1-red)}}
     .hub-card.cyan{{border-top:3px solid var(--cyan)}}
     .hub-card.gold{{border-top:3px solid var(--yellow)}}
-    .hc-top{{display:flex;align-items:center;justify-content:space-between;gap:8px}}
-    .hc-title{{font-size:17px;font-weight:900;color:#fff;text-decoration:none}}
+    .hc-top{{display:flex;align-items:center;justify-content:space-between;gap:6px}}
+    .hc-title{{font-size:15px;font-weight:900;color:#fff;text-decoration:none}}
     .hc-title:hover{{color:var(--cyan);text-decoration:none}}
-    .hc-badge{{font-family:ui-monospace,monospace;font-size:10.5px;font-weight:800;padding:3px 8px;border-radius:99px;background:var(--surface-hi);border:1px solid var(--border-hi);color:var(--cyan);white-space:nowrap}}
-    .hc-desc{{font-size:13px;color:var(--text-soft);margin:0;flex:1}}
-    .hc-links{{display:flex;flex-wrap:wrap;gap:6px;padding-top:6px;border-top:1px solid var(--border)}}
-    .ql{{background:var(--surface-hi);border:1px solid var(--border);color:var(--text-soft);padding:4px 9px;border-radius:5px;font-size:11.5px;font-weight:700;text-decoration:none}}
+    .hc-badge{{font-family:ui-monospace,monospace;font-size:9.5px;font-weight:800;padding:2px 7px;border-radius:99px;background:var(--surface-hi);border:1px solid var(--border-hi);color:var(--cyan);white-space:nowrap}}
+    .hc-desc{{font-size:12.5px;line-height:1.45;color:var(--text-soft);margin:0;flex:1}}
+    .hc-links{{display:flex;flex-wrap:wrap;gap:5px;padding-top:6px;border-top:1px solid var(--border)}}
+    .ql{{background:var(--surface-hi);border:1px solid var(--border);color:var(--text-soft);padding:3px 8px;border-radius:5px;font-size:11px;font-weight:700;text-decoration:none}}
     .ql:hover{{border-color:var(--cyan);color:#fff;text-decoration:none}}
     .ql.go{{background:rgba(225,6,0,.16);border-color:rgba(225,6,0,.5);color:#fff}}
 
-    .ig-banner{{margin-top:26px;background:linear-gradient(120deg,var(--surface),var(--surface) 55%,var(--surface));border:1px solid var(--border-hi);border-radius:12px;padding:20px 22px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px}}
-    .ig-banner h3{{margin:0 0 4px;font-size:18px}}
-    .ig-banner p{{margin:0;color:var(--text-soft);font-size:13.5px}}
-    .hero-split{{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(290px,0.85fr);gap:22px;align-items:center}}
+    .ig-banner{{margin-top:18px;background:linear-gradient(120deg,var(--surface),var(--surface) 55%,var(--surface));border:1px solid var(--border-hi);border-radius:10px;padding:14px 18px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}}
+    .ig-banner h3{{margin:0 0 3px;font-size:16px}}
+    .ig-banner p{{margin:0;color:var(--text-soft);font-size:12.5px}}
+    .hero-split{{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(250px,0.8fr);gap:16px;align-items:center}}
     @media(max-width:940px){{.hero-split{{grid-template-columns:1fr}}.cine-box{{display:none}}}}
-    .cine-box{{background:radial-gradient(circle at 50% 45%,rgba(0,210,190,.1),rgba(10,11,18,.92) 72%);border:1px solid var(--border);border-radius:12px;padding:12px 14px;position:relative;overflow:hidden}}
+    .cine-box{{background:radial-gradient(circle at 50% 45%,rgba(0,210,190,.1),rgba(10,11,18,.92) 72%);border:1px solid var(--border);border-radius:10px;padding:9px 11px;position:relative;overflow:hidden}}
     .cine-top{{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;font-family:ui-monospace,monospace;font-size:10.5px;color:var(--muted)}}
     .cine-lights{{display:flex;gap:4px;align-items:center}}
     .cine-lights span{{width:7px;height:7px;border-radius:50%;background:var(--f1-red);box-shadow:0 0 8px var(--f1-red);animation:cinePulse 2.8s infinite}}
