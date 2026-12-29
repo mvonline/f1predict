@@ -141,6 +141,11 @@ def main():
             "endDate": ss[-1]["utc"].strftime("%Y-%m-%dT%H:%M:%SZ"),
             "location": {"@type": "Place", "name": ev["circuit"], "address": ev["loc"]},
             "url": f"{BASE_URL}/circuits/{ev['cid'].replace('_', '-')}/",
+            "description": f"2027 {ev['gp']} at {ev['circuit']}: full session schedule, live battle radar, energy and tyre strategy on F1 Battle Radar.",
+            "image": f"{BASE_URL}/og-card.png",
+            "eventStatus": "https://schema.org/EventScheduled",
+            "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+            "organizer": {"@type": "Organization", "name": "F1 Battle Radar", "url": BASE_URL},
         })
 
     # Flat session list for live countdown JS

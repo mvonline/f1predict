@@ -503,6 +503,9 @@ def main():
                 "url": url,
                 "location": {"@type": "Place", "name": c_name},
                 "description": desc,
+                "image": f"{BASE_URL}/og-card.png",
+                "eventStatus": "https://schema.org/EventScheduled",
+                "organizer": {"@type": "Organization", "name": "F1 Battle Radar", "url": BASE_URL},
             },
             {
                 "@context": "https://schema.org",
