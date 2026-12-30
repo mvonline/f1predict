@@ -139,7 +139,7 @@ def main():
             "sport": "Formula 1",
             "startDate": ss[0]["utc"].strftime("%Y-%m-%dT%H:%M:%SZ"),
             "endDate": ss[-1]["utc"].strftime("%Y-%m-%dT%H:%M:%SZ"),
-            "location": {"@type": "Place", "name": ev["circuit"], "address": ev["loc"]},
+            "location": {"@type": "Place", "name": ev["circuit"], "address": {"@type": "PostalAddress", "addressLocality": ev["loc"].rsplit(", ", 1)[0], "addressCountry": ev["loc"].rsplit(", ", 1)[-1]}},
             "url": f"{BASE_URL}/circuits/{ev['cid'].replace('_', '-')}/",
             "description": f"2027 {ev['gp']} at {ev['circuit']}: full session schedule, live battle radar, energy and tyre strategy on F1 Battle Radar.",
             "image": f"{BASE_URL}/og-card.png",

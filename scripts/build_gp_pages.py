@@ -147,6 +147,7 @@ def main():
     drivers = {d["id"]: d["name"] for d in json.load(open(f"{F1DB}/f1db-drivers.json", encoding="utf-8"))}
     constructors = {c["id"]: c["name"] for c in json.load(open(f"{F1DB}/f1db-constructors.json", encoding="utf-8"))}
     circuits = {c["id"]: c for c in json.load(open(f"{F1DB}/f1db-circuits.json", encoding="utf-8"))}
+    countries = {c["id"]: c.get("name", c["id"]) for c in json.load(open(f"{F1DB}/f1db-countries.json", encoding="utf-8"))}
     results = json.load(open(f"{F1DB}/f1db-races-race-results.json", encoding="utf-8"))
     fls = json.load(open(f"{F1DB}/f1db-races-fastest-laps.json", encoding="utf-8"))
     qual_path = f"{F1DB}/f1db-races-qualifying-results.json"
@@ -499,12 +500,14 @@ def main():
                 "@type": "SportsEvent",
                 "name": official,
                 "startDate": race.get("date") or f"{yr}-01-01",
+                "endDate": race.get("date") or f"{yr}-01-01",
                 "sport": "Formula 1",
                 "url": url,
-                "location": {"@type": "Place", "name": c_name},
+                "location": {"@type": "Place", "name": c_name, "address": {"@type": "PostalAddress", "addressLocality": c_obj.get("placeName") or c_name, "addressCountry": countries.get(c_obj.get("countryId"), c_obj.get("countryId") or c_name)}},
                 "description": desc,
                 "image": f"{BASE_URL}/og-card.png",
                 "eventStatus": "https://schema.org/EventScheduled",
+                "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
                 "organizer": {"@type": "Organization", "name": "F1 Battle Radar", "url": BASE_URL},
             },
             {

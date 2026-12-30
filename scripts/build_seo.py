@@ -114,7 +114,7 @@ def analyze_race(sk: int):
     }
 
 
-def render_race_page(s: dict, slug: str, stats: dict, season_links: list) -> str:
+def render_race_page(s: dict, slug: str, stats: dict, season_links: list, race_date: str = "", locality: str = "") -> str:
     sk = s["session_key"]
     year = s["year"]
     circuit = s["circuit"]
@@ -145,14 +145,17 @@ def render_race_page(s: dict, slug: str, stats: dict, season_links: list) -> str
         "@type": "SportsEvent",
         "name": f"{year} {circuit} Grand Prix",
         "sport": "Formula 1",
+        "startDate": race_date or f"{year}-01-01",
+        "endDate": race_date or f"{year}-01-01",
         "url": url,
         "description": desc,
         "image": f"{BASE_URL}/og-card.png",
         "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
         "location": {
             "@type": "Place",
             "name": f"{circuit} Circuit",
-            "address": {"@type": "PostalAddress", "addressCountry": country or circuit},
+            "address": {"@type": "PostalAddress", "addressLocality": locality or circuit, "addressCountry": country or circuit},
         },
         "competitor": [{"@type": "Person", "name": r["code"]} for r in rows[:3]],
         "organizer": {"@type": "Organization", "name": "F1 Battle Radar", "url": BASE_URL},
@@ -506,6 +509,13 @@ def main():
                 else:
                     sitemap_urls.append((gmu, "0.85", "weekly"))
 
+    # Race dates/localities for SportsEvent JSON-LD from the archive dataset
+    archive_by_slug = {}
+    archive_path = "docs/races/archive_1950_2026.json"
+    if os.path.exists(archive_path):
+        for rec in json.load(open(archive_path, encoding="utf-8")):
+            if rec[12]:
+                archive_by_slug[rec[12].rstrip("/").split("/")[-1]] = rec
     featured_sections = []
     gp_page_count = 0
     for yr in sorted(by_year.keys(), reverse=True):
@@ -518,7 +528,10 @@ def main():
             out_dir = os.path.join("docs", "races", slug)
             os.makedirs(out_dir, exist_ok=True)
             with open(os.path.join(out_dir, "index.html"), "w") as out:
-                out.write(render_race_page(s, slug, stats, season_links))
+                rec = archive_by_slug.get(slug)
+                out.write(render_race_page(s, slug, stats, season_links,
+                                           race_date=rec[2] if rec else "",
+                                           locality=s["circuit"]))
             sitemap_urls.append((f"{BASE_URL}/races/{slug}/", "0.8", "monthly"))
             gp_page_count += 1
             p1 = stats["final_rows"][0]["code"] if stats["final_rows"] else "--"
